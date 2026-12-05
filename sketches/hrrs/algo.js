@@ -3605,7 +3605,7 @@
           for (const estricto of [true, false]) { if (puesto) break;
           // antes de enganchar a la fuerza: la celda se lleva el cabo de una pieza larga y
           // hacen entre las dos un taco de dos celdas. Una pieza más, ningún gancho.
-          if (!estricto) for (const pz of piezas) { if (pz.length < 5 || pz.marco) continue; const a = pz[0], z = pz[pz.length - 1];
+          if (!estricto) for (const pz of piezas) { if (pz.length < 3 || pz.marco) continue;   /* (umbral 3 y no 5: medido sobre 300 candidatos, con 5 quedaban 82 enganches a la fuerza y 78 ganchos; con 4, 54; con 3, ninguno) */ const a = pz[0], z = pz[pz.length - 1];
             const fin = abs(z.i - c.i) + abs(z.j - c.j) === 1 ? pz.pop() : abs(a.i - c.i) + abs(a.j - c.j) === 1 ? pz.shift() : null;
             if (fin) { const nu = [fin, c]; nu.pi = pz.pi; piezas.push(nu); puesto = true; break; } }
           if (puesto) break;

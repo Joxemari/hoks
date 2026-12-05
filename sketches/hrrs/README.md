@@ -5077,6 +5077,19 @@ de cien: **en cuadrado suben** (de 24), sin explicación todavía. En la hoja es
 cambia el carácter: aparecen patas, peines y formas abiertas junto a las cerradas.
 `solape.js` 0 de 240, `pelo.js` 0 por debajo de g. Producción idéntica. **Se queda.**
 
+### Septuagésima octava vuelta — el gancho, localizado
+
+Instrumentando una copia del algoritmo (fuera del repo) sobre 300 candidatos de macizo:
+**0 ganchos antes de absorber celdas sueltas, 78 después, y 82 enganches a la fuerza.**
+Todos los ganchos salían de ahí: cuando la celda suelta no cabía en ninguna pieza sin
+doblarla, y ninguna pieza llegaba a cinco celdas para cederle el cabo, se enganchaba de
+todos modos. El umbral para ceder el cabo baja de cinco a tres celdas: con cuatro
+quedaban 54 ganchos; con tres, ninguno.
+
+Cien seeds: **0 obras con gancho** en macizo y en cercado, cuadrado y apaisado. Trazos
+del macizo 5 · 7 · 7 · 8, sin subir. `solape.js` 0 de 240, `pelo.js` 0 por debajo de g.
+Producción idéntica.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
