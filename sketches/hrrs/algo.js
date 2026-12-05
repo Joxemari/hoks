@@ -3150,7 +3150,7 @@
     // 1. la silueta: un blob de radios suavizados, más ancho que alto, que cabe en el pliego
     const nR = rng.int(9, 12), base = []; for (let i = 0; i < nR; i++) base.push(rng.range(0.55, 1.45));
     const sm = base.map((v, i) => (base[(i + nR - 1) % nR] + 2 * v + base[(i + 1) % nR]) / 4);
-    const aspect = rr(O.aspect) * (fw > fh ? 1.1 : fw < fh ? 0.9 : 1), areaObj = cob * S * S / 0.62;
+    const aspect = rr(O.aspect) * (O.caja ? (fw > fh ? 1.25 : fw < fh ? 0.68 : 1) : (fw > fh ? 1.1 : fw < fh ? 0.9 : 1)), areaObj   /* (la caja sigue al pliego: en vertical se componía casi cuadrada y no usaba la altura) */ = cob * S * S / 0.62;
     let a0 = 0; for (let i = 0; i < nR; i++) a0 += 0.5 * sm[i] * sm[(i + 1) % nR] * Math.sin(2 * Math.PI / nR) * aspect;
     const R0 = Math.sqrt(areaObj / a0);
     const cx = fw / 2 + rng.range(-0.04, 0.04) * S, cy = fh / 2 + rng.range(-0.04, 0.04) * S, rot0 = rng.range(-0.25, 0.25);

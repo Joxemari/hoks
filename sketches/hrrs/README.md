@@ -5007,6 +5007,14 @@ idéntica, 48 de 48.
 **En vertical** (primera hoja): los dos tipos funcionan pero componen una caja casi
 cuadrada en un pliego alto; no usan la altura.
 
+### Septuagésima tercera vuelta — la caja sigue al pliego
+
+Con `caja`, la proporción de la masa se multiplica por 0,68 en vertical y 1,25 en apaisado
+(los demás tipos siguen con 0,9 y 1,1). En vertical las dos variantes componían una caja
+casi cuadrada en un pliego alto; ahora salen cajas altas. La batería mide también
+`macizo-v` y `cercado-v`: `solape.js` 0 de 240, `pelo.js` 0 por debajo de g. Producción
+idéntica, 48 de 48.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
