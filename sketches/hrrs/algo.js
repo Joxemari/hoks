@@ -3094,7 +3094,7 @@
     // tope de trazos, una ventana que manda y contorno a eje—. Mismo paseo, mismos mandos.
     macizo: { ancho: [0.09, 0.104], gam: [0.07, 0.10], celdas: [40, 56], cobertura: [0.38, 0.48], aspect: [0.8, 1.5],
               racha: [2, 4], rachaE: [3, 5], trozo: [5, 10], lleno: 0.985, retira: 0, rama: 0, ventanas: [0, 1], hueco: true, bifurca: [1, 2],
-              cruza: 0, ladeo: [0.08, 0.16], caja: true, tope: 7, borde: 0, boca: 0.4, cabos: 0.7 },   /* (sin zigzag: las bandas inclinadas del bloque metían escalones en diagonal y la caja dejaba de leerse a eje) */
+              cruza: 0, ladeo: [0.16, 0.26], caja: true, tope: 7, borde: 0, boca: 0.4, cabos: 0.7, mano: 2.5 },   /* (sin zigzag: las bandas inclinadas del bloque metían escalones en diagonal y la caja dejaba de leerse a eje) */
     haz:    { ancho: [0.065, 0.085], gam: [0.1, 0.14], celdas: [60, 80], cobertura: [0.28, 0.38], aspect: [0.95, 1.25],
               // (vuelta 60: el haz no tiene referencia propia, pero salía en una de cada seis obras del
               // sorteo con todo lo que se ha ido corrigiendo en los demás —a escuadra, tiradas largas
@@ -3772,7 +3772,11 @@
       // MÁRGENES IGUALES (el autor): entre dos trazos paralelizados el margen nunca es
       // desigual. El giro por pieza y el desvío por vértice abrían las vecinas en cuña,
       // así que se van: la mano es solo el campo común, que curva a las dos juntas.
-      let pts = ejeDe(pz); const rot = 0;
+      let pts = ejeDe(pz);
+      // LA MANO POR PIEZA (vuelta 76, solo con `mano`): cada pieza gira un pelo sobre su centro,
+      // lo justo para que su cabo no se coma más de medio canal. Dos piezas vecinas dejan de
+      // ser paralelas exactas: el ángulo entre ellas ya no es 90, es 88–93.
+      const rot = O.mano ? rng.range(-1, 1) * min(O.mano * RAD, 0.5 * g / max(P, pz.length * P / 2)) : 0;
       const cen = pts.reduce((a, q) => ({ x: a.x + q.x / pts.length, y: a.y + q.y / pts.length }), { x: 0, y: 0 });
       pts = densa(giraYdesvia(pts, rot, cen.x, cen.y), !!pz.marco && !zig);   // (con zigzag el marco se deforma con la rejilla: por encima de la zona sigue recto, porque ahí el zigzag vale cero)
       const ramas = (pz.ramas || []).map(rc => densa(giraYdesvia(ejeDe(rc, true), rot, cen.x, cen.y)));

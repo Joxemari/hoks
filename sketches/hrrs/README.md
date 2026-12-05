@@ -5044,6 +5044,21 @@ ventana; sin corregir—; de las que no, ventana cerrada todas menos una. Trazos
 te, con entrada. `solape.js` 0 de 240, `pelo.js` 0 por debajo de g. Producción idéntica.
 **Se queda.**
 
+### Septuagésima sexta vuelta — la mano por pieza
+
+Hipótesis: el ángulo entre dos piezas no debe ser 90 exactos. Dos mandos:
+
+- `mano: 2,5` — cada pieza gira sobre su centro hasta 2,5°, **acotado a que su cabo no se
+  coma más de medio canal** (en una pieza larga el giro real queda por debajo de 1°).
+  `rot` estaba fijado a 0 en todo el paseo; sigue en 0 para los demás tipos.
+- `ladeo` del macizo de 0,08–0,16 a 0,16–0,26: es el campo que ya curvaba la rejilla y
+  mueve a las vecinas juntas, así que no toca el canal.
+
+En la hoja el cambio es **pequeño**: filos algo arqueados y canales que dejan de ser
+paralelas exactas. No llega a 88–93°; con el pelo a 0,07–0,10 de la anchura no hay sitio
+para más sin comerse el canal. Se queda porque no estropea nada. `solape.js` 0 de 159,
+`pelo.js` 0 por debajo de g (mínimo 1,12 g). Producción idéntica.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
