@@ -4914,8 +4914,22 @@ Medido: 12 de 12 con ocho trazos o menos y ventana. `solape.js` 0 de 160, `pelo.
 recinto, seguidores a un pelo y bocas. Queda sin desarrollar; el trabajo va sobre la
 base.
 
-**Sin decidir, y es del autor:** las ramas (piezas en te) en el macizo; si la ventana
-3×3 es demasiado grande; y el modelo `calco`, que lleva ejes de obras ajenas en un
+### Sexagésima séptima y octava vueltas — el macizo se cierra
+
+- **El anillo se cierra.** El paseo ya no se para por densidad dentro de la caja, y las
+  **celdas sueltas** —las que el paseo no alcanzó o quedaron solas al cortar— se las queda
+  la pieza cuyo cabo las toca. Antes se retiraban y cada una era un boquete en el anillo
+  de la ventana o en el contorno.
+- **Sin zigzag.** Las bandas inclinadas que el macizo heredaba del bloque metían escalones
+  en diagonal; en apaisado la caja dejaba de leerse a eje.
+- **Sin ramas** (`rama: 0`) y `retira: 0`. La ventana ocupa como mucho un quinto de las celdas.
+- `falta()` penaliza la ventana tallada que no queda envuelta y la masa por debajo del 20 %.
+
+Hoja de 12 en cuadrado y en apaisado: caja entera, a eje, 5–10 trazos (22 de 24 con ocho
+o menos). `solape.js` 0 de 200, `pelo.js` 0 por debajo de g (mínimo 1,12 g). Producción
+idéntica al píxel, 48 de 48.
+
+**Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
 ## Lo que queda abierto

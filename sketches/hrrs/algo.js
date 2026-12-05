@@ -3092,8 +3092,8 @@
     // MACIZO (diciembre de 2026, solo laboratorio): el bloque con tres reglas más —
     // tope de trazos, una ventana que manda y contorno a eje—. Mismo paseo, mismos mandos.
     macizo: { ancho: [0.078, 0.094], gam: [0.08, 0.11], celdas: [40, 56], cobertura: [0.36, 0.46], aspect: [0.8, 1.5],
-              racha: [2, 4], rachaE: [3, 5], trozo: [8, 14], lleno: 0.985, retira: 0.02, rama: 0, ventanas: [0, 1], hueco: true, bifurca: [1, 2],
-              zigzag: [2, 6], zigzag2: [2, 5], zigCero: 0.45, cruza: 0, ladeo: [0.08, 0.16], caja: true, tope: 8, borde: 0 },
+              racha: [2, 4], rachaE: [3, 5], trozo: [8, 14], lleno: 0.985, retira: 0, rama: 0, ventanas: [0, 1], hueco: true, bifurca: [1, 2],
+              cruza: 0, ladeo: [0.08, 0.16], caja: true, tope: 8, borde: 0 },   /* (sin zigzag: las bandas inclinadas del bloque metían escalones en diagonal y la caja dejaba de leerse a eje) */
     haz:    { ancho: [0.065, 0.085], gam: [0.1, 0.14], celdas: [60, 80], cobertura: [0.28, 0.38], aspect: [0.95, 1.25],
               // (vuelta 60: el haz no tiene referencia propia, pero salía en una de cada seis obras del
               // sorteo con todo lo que se ha ido corrigiendo en los demás —a escuadra, tiradas largas
@@ -3568,6 +3568,19 @@
         if (!hecho) { const a = piezas[par[0]].length >= piezas[par[1]].length ? par[0] : par[1], A = piezas[a];
           if (A.length >= 6) { const h = A.length >> 1, B = A.splice(h); B.pi = A.pi; piezas.splice(a + 1, 0, B); sinArreglo.clear(); hecho = true; } }
         if (!hecho) sinArreglo.add(min(par[0], par[1]) + ',' + max(par[0], par[1])); } }
+    // EL MACIZO NO DEJA CELDAS SUELTAS: la celda que el paseo no alcanzó, o que quedó sola
+    // al cortar, se la queda la pieza cuyo cabo la toca. Sueltas se retiraban, y cada una
+    // era un boquete en el anillo de la ventana o en el contorno.
+    if (O.caja) { const en = new Set(); for (const pz of piezas) if (pz.length > 1) for (const c of pz) en.add(key(c.i, c.j));
+      let sueltas = [...cells.values()].filter(c => !en.has(key(c.i, c.j)));
+      for (let pasada = 0; pasada < 6 && sueltas.length; pasada++) { const resto = [];
+        for (const c of sueltas) { let puesto = false;
+          for (const pz of piezas) { if (pz.length < 2 || pz.marco) continue; const a = pz[0], z = pz[pz.length - 1];
+            if (abs(z.i - c.i) + abs(z.j - c.j) === 1) { pz.push(c); puesto = true; break; }
+            if (abs(a.i - c.i) + abs(a.j - c.j) === 1) { pz.unshift(c); puesto = true; break; } }
+          if (puesto) { c.used = true; en.add(key(c.i, c.j)); } else resto.push(c); }
+        if (resto.length === sueltas.length) break; sueltas = resto; }
+      for (let k = piezas.length - 1; k >= 0; k--) if (piezas[k].length <= 1) piezas.splice(k, 1); }
     const dbg = { paseos: paseos.map(p => p.map(c => [c.i, c.j])), piezas: piezas.map(p => p.map(c => [c.i, c.j])) };
     // retirar: poco, y más en el lado abierto (dosificado: el cuerpo no se rompe)
     let vivas = piezas.filter(pz => { if (pz.length <= 1) return false; const ab = pz.reduce((a, c) => a + abierto01(c), 0) / pz.length, dm = pz.reduce((a, c) => a + dN(c), 0) / pz.length;
