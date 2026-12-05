@@ -5090,6 +5090,17 @@ Cien seeds: **0 obras con gancho** en macizo y en cercado, cuadrado y apaisado. 
 del macizo 5 · 7 · 7 · 8, sin subir. `solape.js` 0 de 240, `pelo.js` 0 por debajo de g.
 Producción idéntica.
 
+### Septuagésima novena vuelta — el umbral, retirado
+
+Hipótesis: un tipo que use el papel como eje —bandas a eje que salen por los cantos, un
+vacío enorme y un nudo pequeño— se puede sacar del macizo con `borde: 1`.
+
+No. Lo que sale es el macizo desplazado hacia un canto: sigue siendo un bloque con
+ventana, solo que descentrado, y en la mayoría de las obras ni siquiera llega al borde.
+No es otra subfamilia. **Retirado sin commitear código.** El tipo «marco» sigue sin
+existir; pide un modelo propio (bandas que atraviesan el pliego entero), no un ajuste
+del paseo en caja.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
