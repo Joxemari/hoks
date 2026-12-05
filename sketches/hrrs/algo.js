@@ -3116,9 +3116,9 @@
     // banda más gruesa, menos piezas y más largas, sin zigzag ni celdas sueltas—. Mismo
     // marco y un vacío tallado dentro, grande: el marco rodea la caja y el recinto es lo que encierra.
     // (Con las `zonas` del recinto el marco quedaba en mástil sobre una losa: sin vacío envuelto.)
-    cercado:  { ancho: [0.046, 0.058], gam: [0.10, 0.14], celdas: [70, 96], cobertura: [0.17, 0.24], aspect: [0.9, 1.25],
-                racha: [2, 4], rachaE: [10, 18], trozo: [8, 14], lleno: 0.97, retira: 0, rama: 0, ventanas: [0, 0], hueco: true,
-                bifurca: [1, 2], borde: 0, marco: true, caja: true, tope: 9, ladeo: [0.1, 0.18], ventanaMax: 0.32 },
+    cercado:  { ancho: [0.058, 0.068], gam: [0.10, 0.14], celdas: [46, 64], cobertura: [0.24, 0.32], aspect: [0.9, 1.3],
+                racha: [2, 4], rachaE: [10, 18], trozo: [10, 16], lleno: 0.97, retira: 0, rama: 0, ventanas: [0, 0], hueco: true,
+                bifurca: [1, 2], borde: 0, marco: true, caja: true, tope: 10, ladeo: [0.1, 0.18], ventanaMax: 0.32 },
     // TRAVESÍA (referencia 3), medida en su calco: tramos rectos de 5–14 anchuras y
     // quiebros de 25–55° encadenados, bifurcación a mitad de camino, y el margen del
     // pliego como salida o barrera. No es una rejilla ortogonal: es una rejilla de

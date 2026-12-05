@@ -4971,6 +4971,21 @@ dos barras a escuadra, el haz en diagonal, y un hueco en estrella en el nudo— 
 suelto sin compañía en 3 de 12. No se ha cambiado nada: es el tipo más trabajado, es
 producción, y es también el que más cerca queda de una obra concreta.
 
+### Septuagésima primera vuelta — el cercado engorda, y los dos tipos entran en el harness
+
+- **Cercado**: banda 0,058–0,068 (antes 0,046–0,058) y cobertura 0,24–0,32. `celdas` no
+  manda en los tipos con marco —el número de celdas sale de la banda y del área—, así que
+  bajar `celdas` no cambió nada (medido: idéntico). El tope pasa a diez, que es lo que
+  da: mediana 9 en cuadrado y 10 en apaisado, p90 10–11, máximo 12; ocupación 0,31 y
+  0,25; ventana cerrada 99 y 100 de 100.
+- **El harness** ofrece `macizo` y `cercado` en el selector de tipo, marcados «lab».
+- Vistos a color con las paletas reales: se sostienen como obra. **Un defecto a la
+  vista**: dentro de algunas piezas gordas queda una rajita corta —el pliegue de una
+  pieza que vuelve sobre sí misma una sola celda—, que a este grosor se lee como una
+  muesca y no como un pelo. Sin tocar todavía.
+
+`solape.js` 0 de 200, `pelo.js` 0 por debajo de g. Producción idéntica, 48 de 48.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
