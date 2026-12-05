@@ -3092,7 +3092,7 @@
     // MACIZO (diciembre de 2026, solo laboratorio): el bloque con tres reglas más —
     // tope de trazos, una ventana que manda y contorno a eje—. Mismo paseo, mismos mandos.
     macizo: { ancho: [0.078, 0.094], gam: [0.08, 0.11], celdas: [40, 56], cobertura: [0.36, 0.46], aspect: [0.8, 1.5],
-              racha: [2, 4], rachaE: [3, 5], trozo: [8, 14], lleno: 0.985, retira: 0.02, rama: 0.25, ventanas: [0, 1], hueco: true, bifurca: [1, 2],
+              racha: [2, 4], rachaE: [3, 5], trozo: [8, 14], lleno: 0.985, retira: 0.02, rama: 0, ventanas: [0, 1], hueco: true, bifurca: [1, 2],
               zigzag: [2, 6], zigzag2: [2, 5], zigCero: 0.45, cruza: 0, ladeo: [0.08, 0.16], caja: true, tope: 8, borde: 0 },
     haz:    { ancho: [0.065, 0.085], gam: [0.1, 0.14], celdas: [60, 80], cobertura: [0.28, 0.38], aspect: [0.95, 1.25],
               // (vuelta 60: el haz no tiene referencia propia, pero salía en una de cada seis obras del
@@ -3304,7 +3304,8 @@
     // mitad de las obras.
     let ventanaCaja = 0;
     if (O.caja && params.ventanas !== 0) { const cand = [];
-      for (const [w, h] of [[3, 3], [2, 4], [4, 2], [2, 3], [3, 2], [2, 2]]) { for (const c of cells.values()) { let ok = true;
+      const tams = [[3, 3], [2, 4], [4, 2], [2, 3], [3, 2], [2, 2]].filter(([w, h]) => w * h <= cells.size * 0.2);
+      for (const [w, h] of tams) { for (const c of cells.values()) { let ok = true;
           for (let a = -1; a <= w && ok; a++) for (let b = -1; b <= h && ok; b++) if (!cells.has(key(c.i + a, c.j + b))) ok = false;
           if (ok) cand.push([c, w, h]); }
         if (cand.length >= 2) break; }
@@ -3463,7 +3464,7 @@
       let cand = [...cells.values()].filter(c => !c.used); if (!cand.length) break;
       if (1 - cand.length / cells.size >= O.lleno) break;
       // y se para antes si lo que queda libre es poco denso: los huecos se dejan lejos de los centros
-      if (!O.marco && paseos.length >= 4 && max(...cand.map(densidad)) < 0.25) break;
+      if (!O.marco && !O.caja && paseos.length >= 4 && max(...cand.map(densidad)) < 0.25) break;   // (el macizo reparte la caja entera: el anillo de la ventana tiene que cerrarse)
       if (TRAV && paseos.length >= (params.trazos || rng.int(4, 6))) break;
       const espina = paseos.length === 0, nudo = !espina && paseos.length <= 3 && !O.marco;
       if (espina && TRAV) { const sal = Object.keys(bordes).filter(b => bordes[b] === 'sale');
@@ -3792,7 +3793,7 @@
              orto: true, travesia: false, halo: ctx.halo, cierre: CIERRE_POR, rumbos: [th / RAD],
              // la travesía pide tres piezas al menos: con una o dos la hoja está vacía, y
              // `falta` elige otro intento
-             tope: O.tope || 0,
+             tope: O.tope || 0, ventanaFr: ventanaCaja * P * P / (fw * fh),
              modelo: 'paseo', pedidos: TRAV ? max(3, ctx.trazos.length) : ctx.trazos.length, celdas: cells.size, cobertura: cob, dbg, bordes, ladeo, centros: centros.length,
              ojos: med.ojos, ocupacion: med.ocupacion, pasillos: pas.n, largoPas: pas.largo / W, vert, quiebros,
              largoMax: Ls.length ? Ls[Ls.length - 1] : 0, reparto: lMed > 0 ? Ls[Ls.length - 1] / lMed : 0,
@@ -5182,7 +5183,11 @@
     //    el que cabe en ocho piezas y tiene un vacío envuelto grande.
     if (c.tope) { if (c.trazos.length > c.tope) f += (c.trazos.length - c.tope) * 0.6; if (c.trazos.length < 5) f += (5 - c.trazos.length) * 0.8;
       const oj = (c.ojos || []).map(o => typeof o === 'number' ? o : (o.area || o.a || 0)), mayor = oj.length ? max(...oj) : 0, suma = oj.reduce((a, b) => a + b, 0);
-      if (!oj.length) f += 1.5; else if (mayor < suma * 0.5) f += (0.5 - mayor / suma) * 2; }
+      if (!oj.length) f += 1.5; else if (mayor < suma * 0.5) f += (0.5 - mayor / suma) * 2;
+      // la ventana tallada tiene que haber quedado ENVUELTA: si el anillo no se cerró, el
+      // vacío sale al papel y deja de ser ojo. Y la masa no puede quedarse en los huesos.
+      if (c.ventanaFr && mayor < c.ventanaFr * 0.55) f += 1.4;
+      if (c.ocupacion < 0.2) f += (0.2 - c.ocupacion) * 12; }
     return f;
   }
 
