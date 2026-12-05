@@ -4929,6 +4929,25 @@ Hoja de 12 en cuadrado y en apaisado: caja entera, a eje, 5–10 trazos (22 de 2
 o menos). `solape.js` 0 de 200, `pelo.js` 0 por debajo de g (mínimo 1,12 g). Producción
 idéntica al píxel, 48 de 48.
 
+### Sexagésima novena vuelta — el cercado: el recinto, con las reglas del macizo
+
+`cercado` es al `recinto` lo que `macizo` al `bloque`: mismo `tramarPaseo`, **solo
+laboratorio** (`prob: 0`).
+
+- Primer intento, con las `zonas` del recinto: banda más gruesa, sin zigzag ni celdas
+  sueltas. Salía limpio y a eje, pero **sin recinto**: el marco quedaba en mástil sobre
+  una losa y no había vacío envuelto. Retirado.
+- Lo que queda: **sin `zonas`**. El marco rodea la caja (la rama del marco en U que ya
+  existía) y dentro se talla la ventana del macizo, grande (`ventanaMax: 0,32` de las
+  celdas, hasta 5×4). El recinto es lo que el marco encierra, y el resto de la caja es
+  el haz.
+- Banda 0,046–0,058 (el recinto, 0,031–0,038), 70–96 celdas (150–200), trozo 8–14.
+
+Hoja de 12: marco, vacío y haz se leen en las doce. **El tope de nueve no se cumple**:
+7–13 trazos (con banda más fina la caja pide más piezas). `solape.js` 0 de 200 y
+`pelo.js` 0 por debajo de g (mínimo 1,11 g) entre `cercado`, `cercado-h`, `macizo` y
+`macizo-h`. Producción idéntica, 48 de 48.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

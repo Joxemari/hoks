@@ -60,6 +60,8 @@ const CONFIGS = [
   // produccion; se miden igual, porque la regla del pelo no distingue.
   { n: 'macizo',     fmt: 'square',     p: { tipo: 'macizo' } },
   { n: 'macizo-h',   fmt: 'horizontal', p: { tipo: 'macizo' } },
+  { n: 'cercado',    fmt: 'square',     p: { tipo: 'cercado' } },
+  { n: 'cercado-h',  fmt: 'horizontal', p: { tipo: 'cercado' } },
   { n: 'linea',      fmt: 'square',     p: { tipo: 'linea' } },
   { n: 'linea-h',    fmt: 'horizontal', p: { tipo: 'linea' } },
 ];

@@ -463,6 +463,7 @@
                        relleno: [1.6, 2.2], pega: [0.9, 1.0], recto: [0.5, 0.8], travesia: 0, patas: 0.9 },
                reja: { n: [6, 9], ancho: [0.038, 0.052], zona: [0.55, 0.70], pega: 0.95, recto: 0.8, cruza: 0, largo: [0.6, 1.5], giros: 3, giro: 6, sangra: false, lado: 0.3, marco: true, mano: [0.4, 0.9], ventanas: [0, 1] },
                libre: { n: [12, 18], ancho: [0.025, 0.035], zona: [0.42, 0.55], pega: 0.92, largo: [15, 40], ang: [60, 100], paso: [2.0, 5.0], alterna: 0.6, cruza: 0, sangra: false, lado: 0.3, marco: true, cobertura: [0.07, 0.14], companias: [0.7, 1.0] } },
+    cercado: { prob: 0, n: [7, 9], cerco: [3, 4], w: {}, ejes: {}, reja: {}, libre: {} },
     macizo:  { prob: 0, n: [6, 8], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     // LÍNEA: solo en el laboratorio (prob 0: no entra en el dado de producción; y va
     // antes del último para que el resto del dado quede exactamente como estaba)
@@ -3111,6 +3112,13 @@
     recinto:  { ancho: [0.031, 0.038], gam: [0.13, 0.17], celdas: [150, 200], cobertura: [0.07, 0.11], aspect: [0.85, 1.1],
                 racha: [1, 3], rachaE: [10, 18], trozo: [7, 14], lleno: 0.93, retira: 0.02, rama: 0.15, ventanas: [0, 1], hueco: true, zonas: true, zigzag: [20, 30], zigAlto: [2, 3], zigCero: 0.1, zigzag2: [5, 12],   /* (vuelta 58; el autor: la barra «puede ir inclinada, aunque si toca el borde del cuadro o sale o paraleliza con el borde». Las horizontales se inclinan por bandas en todo el recinto, barra incluida, sin la rampa que comprimía las filas y daba solapes.) */
                 bifurca: [1, 3], borde: 0, marco: true, ladeo: [0.22, 0.34] },
+    // CERCADO (diciembre de 2026, solo laboratorio): el recinto con las reglas del macizo —
+    // banda más gruesa, menos piezas y más largas, sin zigzag ni celdas sueltas—. Mismo
+    // marco y un vacío tallado dentro, grande: el marco rodea la caja y el recinto es lo que encierra.
+    // (Con las `zonas` del recinto el marco quedaba en mástil sobre una losa: sin vacío envuelto.)
+    cercado:  { ancho: [0.046, 0.058], gam: [0.10, 0.14], celdas: [70, 96], cobertura: [0.17, 0.24], aspect: [0.9, 1.25],
+                racha: [2, 4], rachaE: [10, 18], trozo: [8, 14], lleno: 0.97, retira: 0, rama: 0, ventanas: [0, 0], hueco: true,
+                bifurca: [1, 2], borde: 0, marco: true, caja: true, tope: 9, ladeo: [0.1, 0.18], ventanaMax: 0.32 },
     // TRAVESÍA (referencia 3), medida en su calco: tramos rectos de 5–14 anchuras y
     // quiebros de 25–55° encadenados, bifurcación a mitad de camino, y el margen del
     // pliego como salida o barrera. No es una rejilla ortogonal: es una rejilla de
@@ -3303,8 +3311,8 @@
     // y no quede en bahía. Elegirla entre candidatos (primer intento) solo la daba en la
     // mitad de las obras.
     let ventanaCaja = 0;
-    if (O.caja && params.ventanas !== 0) { const cand = [];
-      const tams = [[3, 3], [2, 4], [4, 2], [2, 3], [3, 2], [2, 2]].filter(([w, h]) => w * h <= cells.size * 0.2);
+    if (O.caja && !O.zonas && params.ventanas !== 0) { const cand = [];
+      const vMax = O.ventanaMax || 0.2, tams = [[5, 4], [4, 5], [4, 4], [3, 5], [5, 3], [3, 4], [4, 3], [3, 3], [2, 4], [4, 2], [2, 3], [3, 2], [2, 2]].filter(([w, h]) => w * h <= cells.size * vMax);
       for (const [w, h] of tams) { for (const c of cells.values()) { let ok = true;
           for (let a = -1; a <= w && ok; a++) for (let b = -1; b <= h && ok; b++) if (!cells.has(key(c.i + a, c.j + b))) ok = false;
           if (ok) cand.push([c, w, h]); }
@@ -5196,7 +5204,7 @@
     //    el que cabe en ocho piezas y tiene un vacío envuelto grande.
     if (c.tope) { if (c.trazos.length > c.tope) f += (c.trazos.length - c.tope) * 0.6; if (c.trazos.length < 5) f += (5 - c.trazos.length) * 0.8;
       const oj = (c.ojos || []).map(o => typeof o === 'number' ? o : (o.area || o.a || 0)), mayor = oj.length ? max(...oj) : 0, suma = oj.reduce((a, b) => a + b, 0);
-      if (!oj.length) f += 1.5; else if (mayor < suma * 0.5) f += (0.5 - mayor / suma) * 2;
+      if (!c.ventanaFr) { /* el vacío lo trae el tipo (cercado): no se pide ojo */ } else if (!oj.length) f += 1.5; else if (mayor < suma * 0.5) f += (0.5 - mayor / suma) * 2;
       // la ventana tallada tiene que haber quedado ENVUELTA: si el anillo no se cerró, el
       // vacío sale al papel y deja de ser ojo. Y la masa no puede quedarse en los huesos.
       if (c.ventanaFr && mayor < c.ventanaFr * 0.55) f += 1.4;
@@ -5226,7 +5234,7 @@
     const tipo = params.tipo || rng.weighted(TIPO_NAMES.map(n => ({ n, prob: TIPOS[n].prob }))).n;
     const t = TIPOS[tipo];
     let best = null, bestF = Infinity;
-    for (let i = 0; i < (tipo === 'macizo' ? 24 : REINTENTOS); i++) {
+    for (let i = 0; i < (PASEO[tipo] && PASEO[tipo].tope ? 24 : REINTENTOS); i++) {
       const r2 = new E.Rng((seed ^ (0x51E7 * (i + 1))) >>> 0);
       const N = params.trazos ? params.trazos : r2.int(t.n[0], t.n[1]);
       // EL MODELO: la retícula es la de los grabados y la de producción; el de
