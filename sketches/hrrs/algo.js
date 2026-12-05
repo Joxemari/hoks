@@ -3092,9 +3092,9 @@
               racha: [1, 3], rachaE: [2, 4], trozo: [5, 11], lleno: 0.97, retira: 0.02, rama: 0.4, ventanas: [1, 3], hueco: true, bifurca: [2, 4], zigzag: [7, 16], zigzag2: [4, 10], zigCero: 0.06, cruza: 0.4, ladeo: [0.2, 0.3] },
     // MACIZO (diciembre de 2026, solo laboratorio): el bloque con tres reglas más —
     // tope de trazos, una ventana que manda y contorno a eje—. Mismo paseo, mismos mandos.
-    macizo: { ancho: [0.078, 0.094], gam: [0.08, 0.11], celdas: [40, 56], cobertura: [0.36, 0.46], aspect: [0.8, 1.5],
-              racha: [2, 4], rachaE: [3, 5], trozo: [8, 14], lleno: 0.985, retira: 0, rama: 0, ventanas: [0, 1], hueco: true, bifurca: [1, 2],
-              cruza: 0, ladeo: [0.08, 0.16], caja: true, tope: 8, borde: 0 },   /* (sin zigzag: las bandas inclinadas del bloque metían escalones en diagonal y la caja dejaba de leerse a eje) */
+    macizo: { ancho: [0.09, 0.104], gam: [0.07, 0.10], celdas: [40, 56], cobertura: [0.38, 0.48], aspect: [0.8, 1.5],
+              racha: [2, 4], rachaE: [3, 5], trozo: [5, 10], lleno: 0.985, retira: 0, rama: 0, ventanas: [0, 1], hueco: true, bifurca: [1, 2],
+              cruza: 0, ladeo: [0.08, 0.16], caja: true, tope: 7, borde: 0 },   /* (sin zigzag: las bandas inclinadas del bloque metían escalones en diagonal y la caja dejaba de leerse a eje) */
     haz:    { ancho: [0.065, 0.085], gam: [0.1, 0.14], celdas: [60, 80], cobertura: [0.28, 0.38], aspect: [0.95, 1.25],
               // (vuelta 60: el haz no tiene referencia propia, pero salía en una de cada seis obras del
               // sorteo con todo lo que se ha ido corrigiendo en los demás —a escuadra, tiradas largas

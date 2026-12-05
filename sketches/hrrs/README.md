@@ -5015,6 +5015,17 @@ casi cuadrada en un pliego alto; ahora salen cajas altas. La batería mide tambi
 `macizo-v` y `cercado-v`: `solape.js` 0 de 240, `pelo.js` 0 por debajo de g. Producción
 idéntica, 48 de 48.
 
+### Septuagésima cuarta vuelta — el macizo, más gordo
+
+Hipótesis: el negro tiene que pesar; menos piezas y más gordas. Banda 0,09–0,104 (antes
+0,078–0,094; por encima de `W_MAX`, que es lo medido en las seis referencias: aquí es
+decisión, no medida), cobertura 0,38–0,48, trozo 5–10, tope 7.
+
+Cien seeds: trazos 6 · 7 · 7 · 8 en cuadrado (todas con ocho o menos) y 6 · 7 · 8 · 10 en
+apaisado (94). Ventana cerrada 100 de 100. Ganchos 22 y 28 de cien, sin cambio. En la
+hoja las piezas pasan a ser pocas y grandes y la ventana manda de verdad. `solape.js`
+0 de 240, `pelo.js` 0 por debajo de g. Producción idéntica. **Se queda.**
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
