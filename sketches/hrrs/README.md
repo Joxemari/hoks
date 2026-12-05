@@ -5101,6 +5101,19 @@ No es otra subfamilia. **Retirado sin commitear código.** El tipo «marco» sig
 existir; pide un modelo propio (bandas que atraviesan el pliego entero), no un ajuste
 del paseo en caja.
 
+### Octogésima vuelta — el haz del cercado
+
+Hipótesis: el haz interior del cercado era un laberinto menudo que chocaba con el marco.
+`racha` de 2–4 a 5–9 (las piezas del haz corren más antes de girar), `deriva: 0,45` (el
+peine del macizo: el haz se suelta en patas por el lado abierto), `mano: 2` y algo más de
+`ladeo`.
+
+Cien seeds: trazos 7 · 9 · 10 · 11 (cuadrado) y 9 · 10 · 11 · 12 (apaisado), sin cambio;
+ventana cerrada 63 y 66 de cien (el resto son las que la deriva abre, a propósito);
+ganchos 0. En la hoja el haz pasa de greca a tramos largos, y un tercio de las obras
+queda abierto, con patas. `solape.js` 0 de 240, `pelo.js` 0 por debajo de g. Producción
+idéntica. **Se queda.**
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
