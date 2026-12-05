@@ -4948,6 +4948,29 @@ Hoja de 12: marco, vacío y haz se leen en las doce. **El tope de nueve no se cu
 `pelo.js` 0 por debajo de g (mínimo 1,11 g) entre `cercado`, `cercado-h`, `macizo` y
 `macizo-h`. Producción idéntica, 48 de 48.
 
+### Septuagésima vuelta — medido sobre cien, y la travesía mirada sin tocar
+
+`render` devuelve ahora `ventana` (la fracción del pliego que ocupa la ventana tallada;
+0 si el tipo no talla). Con eso y `ojos`, cien seeds por formato (una ventana cuenta como
+cerrada si el ojo mayor mide al menos el 55 % de lo tallado):
+
+| tipo | formato | ventana cerrada | trazos (p10 · mediana · p90 · máx) | con ocho o menos | ocupación |
+|---|---|---|---|---|---|
+| macizo | cuadrado | 99 de 100 | 6 · 8 · 9 · 9 | 90 | 0,38 |
+| macizo | apaisado | 100 de 100 | 6 · 8 · 9 · 10 | 87 | 0,32 |
+| cercado | cuadrado | 99 de 100 | 8 · 9 · 11 · 11 | 21 | 0,25 |
+| cercado | apaisado | 99 de 100 | 8 · 9 · 11 · 12 | 19 | 0,19 |
+
+Lo que dicen: la ventana está resuelta; el tope de ocho del macizo se cumple en nueve de
+cada diez; **el de nueve del cercado no** (la mediana ya es nueve), y en apaisado el
+cercado se queda pequeño en el pliego (0,19).
+
+**La travesía, sin tocar.** Hoja de 12 de la de producción: más variada de lo que daban
+seis seeds, pero con tres cosas que se repiten —la columna que baja de arriba con una o
+dos barras a escuadra, el haz en diagonal, y un hueco en estrella en el nudo— y un trazo
+suelto sin compañía en 3 de 12. No se ha cambiado nada: es el tipo más trabajado, es
+producción, y es también el que más cerca queda de una obra concreta.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
