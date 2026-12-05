@@ -5114,6 +5114,25 @@ ganchos 0. En la hoja el haz pasa de greca a tramos largos, y un tercio de las o
 queda abierto, con patas. `solape.js` 0 de 240, `pelo.js` 0 por debajo de g. Producción
 idéntica. **Se queda.**
 
+### Octogésima primera y segunda vueltas — puestos al lado de producción, y el marco a salvo
+
+Hoja comparativa a color: `bloque` y `recinto` de producción junto a `macizo` y `cercado`,
+cinco seeds cada uno. Al lado, el macizo y el cercado pesan, van a eje y tienen un vacío
+que manda; el bloque y el recinto se leen como aparejo menudo y ladeado.
+
+Lo que la hoja enseñó de malo, y su arreglo: en el cercado **la deriva se comía el marco**
+(una obra de cinco quedaba en barras sueltas, sin recinto). Ahora, con marco, la deriva
+solo peina celdas interiores: ni el marco ni el anillo del vacío. Y como ya no abre la
+ventana, tampoco exime de cerrarla en `falta()`.
+
+Cien seeds de cercado: ventana cerrada 99 de 100 en los dos formatos (con la deriva de la
+vuelta 80 había bajado a 63–66), trazos 7 · 9 · 10 · 11 y 9 · 10 · 11 · 12, ganchos 0.
+`solape.js` 0 de 240, `pelo.js` 0 por debajo de g. Producción idéntica.
+
+**Lo que sigue flojo** (mirado, sin tocar): algunas obras de macizo salen como losa sin
+vacío a la vista cuando coinciden deriva y ventana pequeña; los tacos de dos celdas se
+leen como ladrillos; y el cercado en apaisado sigue pequeño en el pliego (0,24).
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

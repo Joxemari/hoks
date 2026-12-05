@@ -3334,6 +3334,7 @@
     let derivaCaja = 0;
     if (O.caja && O.deriva && (params._deriva != null ? params._deriva : rng.bool(O.deriva))) { const hondo = rng.range(0.6, 0.74), par = rng.int(0, 1);
       for (const [k, c] of [...cells.entries()]) { const t = ladoAb.ax === 'i' ? c.j : c.i;
+        if (O.marco && !interior(c)) continue;   // con marco, la deriva no se come ni el marco ni el anillo del vacío: peina solo el haz
         if (abierto01(c) > hondo && ((t % 2) + 2) % 2 === par) { cells.delete(k); derivaCaja++; } } }
     const formas = ['barra', 'ele', 'barra', 'rect'];
     for (let v = 0; v < nV; v++) { let ints = [...cells.values()].filter(interior); if (ints.length < 4) break;
@@ -3848,7 +3849,7 @@
              orto: true, travesia: false, halo: ctx.halo, cierre: CIERRE_POR, rumbos: [th / RAD],
              // la travesía pide tres piezas al menos: con una o dos la hoja está vacía, y
              // `falta` elige otro intento
-             ganchos, deriva: derivaCaja, boca: bocaCaja, tope: O.tope || 0, ventanaFr: ventanaCaja * P * P / (fw * fh),
+             ganchos, deriva: O.marco ? 0 : derivaCaja, boca: bocaCaja,   /* (con marco la deriva no abre la ventana, así que no exime de cerrarla) */ tope: O.tope || 0, ventanaFr: ventanaCaja * P * P / (fw * fh),
              modelo: 'paseo', pedidos: TRAV ? max(3, ctx.trazos.length) : ctx.trazos.length, celdas: cells.size, cobertura: cob, dbg, bordes, ladeo, centros: centros.length,
              ojos: med.ojos, ocupacion: med.ocupacion, pasillos: pas.n, largoPas: pas.largo / W, vert, quiebros,
              largoMax: Ls.length ? Ls[Ls.length - 1] : 0, reparto: lMed > 0 ? Ls[Ls.length - 1] / lMed : 0,
