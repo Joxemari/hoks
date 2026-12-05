@@ -469,6 +469,8 @@
                        relleno: [1.8, 2.6], pega: [0.7, 1.0], recto: [0.55, 0.9], travesia: 0.1, patas: 0.4 },
                reja: { n: [6, 9], ancho: [0.06, 0.09], zona: [0.6, 0.8], pega: 0.95, recto: 0.85, cruza: 0.05, largo: [0.5, 1.2], giros: 2, giro: 4, sangra: false, mano: [0.3, 0.8], ventanas: [0, 1] },
                libre: { n: [6, 10], ancho: [0.05, 0.08], zona: [0.55, 0.75], pega: 0.95, largo: [6, 12], ang: [15, 40], paso: [1.2, 2.6], alterna: 0.8, cruza: 0.05, sangra: false, coherente: 0.9, cobertura: [0.15, 0.32], companias: [0.75, 1.0] } },
+    // LÍNEA: solo en el laboratorio (prob 0: no entra en el dado de producción)
+    linea:   { prob: 0, n: [5, 7], cerco: [1, 1], w: {}, ejes: {}, reja: {}, libre: {} },
   };
   const TIPO_NAMES = Object.keys(TIPOS);
 
@@ -4713,6 +4715,138 @@
              sangrados: ctx.trazos.filter(x => x.sangra).length };
   }
 
+  // ── EL MODELO LÍNEA (diciembre de 2026): la subfamilia abierta ───────────────
+  // No sale de ningún calco. Es una gramática propia, escrita con reglas y no con
+  // ejes ajenos: banda fina, mucho aire, y como mucho ocho trazos largos.
+  //   1. EL RECINTO: un trazo que entra, rodea un vacío grande y vuelve a morir
+  //      con la boca a un pelo de su propio arranque. El vacío manda.
+  //   2. LOS SEGUIDORES: nacen a un pelo de un tramo ya puesto, lo acompañan una
+  //      parte del recorrido y luego se sueltan en una pata con el cabo al aire.
+  //   3. LAS BOCAS: trazos que nacen a escuadra contra un cuerpo —por fuera, una
+  //      pata; por dentro, un muñón— y se van.
+  // Todo a eje con la hoja, con el desvío del pulso y nada más. La regla es la de
+  // siempre y es la única: entre dos tintas el blanco mide g, nunca menos.
+  function tramarLinea(rng, fw, fh, tipo, params) {
+    const S = min(fw, fh), rr = (a, b) => rng.range(a, b), PI = Math.PI;
+    const W = S * (params.ancho ? W_MAX * params.ancho : rr(0.034, 0.046));
+    const g = W * (params.canal ? params.canal : rr(0.10, 0.15)), D = W + g, quiero = W / 2 + g;
+    const mg = S * 0.07, trazos = [];
+    const dSegs = (x, y, segs) => { let d = Infinity; for (const s of segs) { const v = pointSegDist(x, y, s[0], s[1], s[2], s[3]); if (v < d) d = v; } return d; };
+    // la validez de un trazo nuevo: a D de todos, salvo la boca contra su anfitrión
+    // (que va a W/2 + g: el pelo), dentro del margen, y sin rozarse a sí mismo
+    const vale = (pts, boca, selfBoca) => {
+      const ms = muestrear(pts, W / 5); let s = 0; const ac = [0];
+      for (let i = 1; i < ms.length; i++) { s += hypot(ms[i].x - ms[i - 1].x, ms[i].y - ms[i - 1].y); ac.push(s); }
+      for (let i = 0; i < ms.length; i++) { const q = ms[i];
+        if (q.x < mg || q.y < mg || q.x > fw - mg || q.y > fh - mg) return false;
+        for (let j = 0; j < trazos.length; j++) { const d = dSegs(q.x, q.y, trazos[j].segs);
+          if (boca && boca.host === j && (boca.fin ? s - ac[i] : ac[i]) < W * 0.75) { if (d < quiero * 0.97) return false; }
+          else if (d < D * 0.99) return false; }
+        for (let k = 0; k < i; k++) { if (ac[i] - ac[k] < D * 2.6) break;
+          const d = hypot(q.x - ms[k].x, q.y - ms[k].y);
+          if (selfBoca && s - ac[i] < W * 0.75) { if (d < quiero * 0.97) return false; } else if (d < D * 0.99) return false; } }
+      return true; };
+    const pon = (pts, rel) => { trazos.push({ pts, segs: segsDe(pts), rel }); return trazos.length - 1; };
+    const dentroPoli = (x, y, P) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { if ((P[i].y > y) !== (P[j].y > y) && x < (P[j].x - P[i].x) * (y - P[i].y) / (P[j].y - P[i].y) + P[i].x) c = !c; } return c; };
+    // el desplazado de una polilínea, a distancia d (signo = lado)
+    const desplaza = (pl, d) => { const out = [];
+      for (let i = 0; i < pl.length; i++) { const a = pl[max(0, i - 1)], b = pl[i], c = pl[min(pl.length - 1, i + 1)];
+        let u1x = b.x - a.x, u1y = b.y - a.y, u2x = c.x - b.x, u2y = c.y - b.y; let l1 = hypot(u1x, u1y), l2 = hypot(u2x, u2y);
+        if (l1 < 1e-9) { u1x = u2x; u1y = u2y; l1 = l2; } if (l2 < 1e-9) { u2x = u1x; u2y = u1y; l2 = l1; }
+        const n1x = -u1y / l1, n1y = u1x / l1, n2x = -u2y / l2, n2y = u2x / l2, cs = n1x * n2x + n1y * n2y;
+        const fuera = (u1x * u2y - u1y * u2x) * d < 0;                       // el desplazado va por el lado de fuera del codo
+        if (cs < 0.6 && fuera) { out.push({ x: b.x + n1x * d + u1x / l1 * abs(d) * 0.35, y: b.y + n1y * d + u1y / l1 * abs(d) * 0.35 }, { x: b.x + n2x * d - u2x / l2 * abs(d) * 0.35, y: b.y + n2y * d - u2y / l2 * abs(d) * 0.35 }); continue; }
+        let mx = n1x + n2x, my = n1y + n2y; const ml = hypot(mx, my) || 1e-9; mx /= ml; my /= ml;
+        const k = min(1.8, 1 / max(0.3, mx * n1x + my * n1y)); out.push({ x: b.x + mx * d * k, y: b.y + my * d * k }); }
+      return out; };
+    const sub = (pl, s0, s1) => { const ms = muestrear(pl, W / 4); let s = 0; const r = [];
+      for (let i = 0; i < ms.length; i++) { if (i) s += hypot(ms[i].x - ms[i - 1].x, ms[i].y - ms[i - 1].y); if (s >= s0 && s <= s1) r.push({ x: ms[i].x, y: ms[i].y }); }
+      return r.length >= 2 ? simplificar(r) : null; };
+    // la pata: desde p, con rumbo a, de uno a tres tramos que derivan hacia `meta`
+    const pata = (p, a, meta, n, lmin, lmax) => { const pts = []; let x = p.x, y = p.y, h = a;
+      for (let i = 0; i < n; i++) { const L = W * rr(lmin, lmax); x += Math.cos(h) * L; y += Math.sin(h) * L; pts.push({ x, y });
+        let dif = meta - h; while (dif > PI) dif -= 2 * PI; while (dif < -PI) dif += 2 * PI;
+        h += dif * rr(0.45, 0.9) + (i % 2 ? -1 : 1) * rr(0.15, 0.5); }
+      return pts; };
+
+    // 1 · EL RECINTO
+    const lado = rng.bool(0.5) ? -1 : 1;                       // a qué lado cae el vacío
+    const zw = fw * rr(0.60, 0.76), zh = fh * rr(0.52, 0.70);
+    const zx = fw / 2 + rr(-0.05, 0.05) * fw, zy = fh / 2 + rr(-0.06, 0.03) * fh;
+    const rw = zw * rr(0.40, 0.62), rh = zh * rr(0.42, 0.74);
+    const rcx = zx + lado * (zw - rw) * rr(0.30, 0.5), rcy = zy - (zh - rh) * rr(0.1, 0.5);
+    let poli = null;
+    for (let it = 0; it < 60 && !poli; it++) {
+      // la caja, a eje, con cada esquina movida por el pulso, y en uno a tres lados un
+      // vértice de más que mete o saca el lado: de cinco a siete lados, ninguno igual.
+      const j = () => rr(-0.13, 0.13), X0 = rcx - rw / 2, X1 = rcx + rw / 2, Y0 = rcy - rh / 2, Y1 = rcy + rh / 2;
+      const C = [{ x: X0 + j() * rw, y: Y0 + j() * rh }, { x: X1 + j() * rw, y: Y0 + j() * rh }, { x: X1 + j() * rw, y: Y1 + j() * rh }, { x: X0 + j() * rw, y: Y1 + j() * rh }];
+      if (lado > 0) { const t = C[0]; C[0] = C[1]; C[1] = t; const u = C[2]; C[2] = C[3]; C[3] = u; }
+      const lazo = []; let extra = rng.int(1, 3);
+      for (let i = 0; i < 4; i++) { const a = C[i], b = C[(i + 1) % 4]; lazo.push(a);
+        if (i < 3 && extra > 0 && rng.bool(0.7)) { extra--; const t = rr(0.25, 0.75), nx = -(b.y - a.y), ny = b.x - a.x, k = (rng.bool(0.5) ? 1 : -1) * rr(0.08, 0.2);
+          lazo.push({ x: a.x + (b.x - a.x) * t + nx * k, y: a.y + (b.y - a.y) * t + ny * k }); } }
+      // la entrada: el primer tramo viene de fuera y pasa por la primera esquina
+      const a = lazo[0], b = lazo[1], ux = (b.x - a.x), uy = (b.y - a.y), ul = hypot(ux, uy), ex = rr(2.5, 7) * W;
+      const ent = { x: a.x - ux / ul * ex + rr(-0.5, 0.5) * W, y: a.y - uy / ul * ex + rr(-1.2, 1.2) * W };
+      // el cierre: el último tramo vuelve hacia el arranque y se para a un pelo
+      const z = lazo[lazo.length - 1], vx = a.x - z.x, vy = a.y - z.y, vl = hypot(vx, vy);
+      const fin = { x: a.x - vx / vl * quiero * 1.02, y: a.y - vy / vl * quiero * 1.02 };
+      const pts = [ent, ...lazo, fin];
+      if (vale(pts, null, true)) { pon(pts, 'recinto'); poli = lazo; }
+    }
+    if (!poli) return null;
+    const cen = { x: rcx, y: rcy };
+
+    // 2 · LOS SEGUIDORES: de dos a cuatro, encadenados
+    const nSeg = params.trazos ? max(1, params.trazos - 3) : rng.int(2, 4);
+    for (let k = 0, puestos = 0; k < 90 && puestos < nSeg; k++) {
+      const hi = puestos === 0 ? 0 : (rng.bool(0.65) ? trazos.length - 1 : rng.int(0, trazos.length - 1)), host = trazos[hi];
+      if (host.rel === 'boca') continue;
+      const L = largoDe(host.pts), fr = rr(0.22, 0.5), s0 = rr(0.05, 0.9 - fr) * L, tramo = sub(host.pts, s0, s0 + fr * L);
+      if (!tramo) continue;
+      for (const sg of rng.bool(0.5) ? [1, -1] : [-1, 1]) {
+        let cuerpo = desplaza(tramo, sg * D * 1.01);
+        if (hi === 0 && dentroPoli(cuerpo[cuerpo.length >> 1].x, cuerpo[cuerpo.length >> 1].y, poli)) continue;   // por fuera del vacío
+        if (rng.bool(0.5)) cuerpo = cuerpo.slice().reverse();
+        const e = cuerpo[cuerpo.length - 1], p = cuerpo[cuerpo.length - 2], h = Math.atan2(e.y - p.y, e.x - p.x);
+        // la pata deriva hacia abajo y hacia fuera del recinto
+        const fuera = Math.atan2(e.y - cen.y, e.x - cen.x), meta = rng.bool(0.6) ? PI / 2 + rr(-0.35, 0.35) : fuera + rr(-0.4, 0.4);
+        const pts = simplificar([...cuerpo, ...pata(e, h + rr(-0.5, 0.5), meta, rng.int(2, 3), 3.5, 8)]);
+        if (largoDe(pts) < W * 7 || !vale(pts, null, false)) continue;
+        pon(pts, 'seguidor'); puestos++; break; }
+    }
+
+    // 3 · LAS BOCAS: una o dos patas por fuera, y a veces un muñón por dentro
+    const boca = (dentro) => { for (let k = 0; k < 60; k++) {
+        const hi = dentro ? 0 : rng.int(0, trazos.length - 1), host = trazos[hi]; if (host.rel === 'boca') continue;
+        const ms = muestrear(host.pts, W / 2); if (ms.length < 8) continue; const i = rng.int(3, ms.length - 4), q = ms[i], r = ms[i + 1];
+        const tx = r.x - q.x, ty = r.y - q.y, tl = hypot(tx, ty) || 1e-9; let nx = -ty / tl, ny = tx / tl;
+        const ins = dentroPoli(q.x + nx * D, q.y + ny * D, poli); if (ins !== dentro) { nx = -nx; ny = -ny; }
+        if (dentroPoli(q.x + nx * D, q.y + ny * D, poli) !== dentro) continue;
+        const p0 = { x: q.x + nx * quiero * 1.02, y: q.y + ny * quiero * 1.02 }, h = Math.atan2(ny, nx);
+        const pts = dentro ? [p0, ...pata(p0, h, h + rr(-0.5, 0.5), rng.int(1, 2), 1.6, 3.2)]
+                           : [p0, ...pata(p0, h, rng.bool(0.6) ? PI / 2 : h, rng.int(2, 3), 3.5, 8)];
+        if (!vale(pts, { host: hi, fin: false }, false)) continue;
+        pon(pts, 'boca'); return true; } return false; };
+    const nBoc = rng.int(1, 2); for (let i = 0; i < nBoc && trazos.length < 8; i++) boca(false);
+    if (rng.bool(0.6) && trazos.length < 8) boca(true);
+
+    // ── salida, con la forma de la hebra ─────────────────────────────────────
+    const ctx = { fw, fh, S, W, g, D, mg: S * MARGEN, trazos: [], gubAmp: 0, relleno: 1, halo: max(g, params.halo != null ? params.halo * W : g) };
+    for (const t of trazos) ctx.trazos.push({ pts: t.pts, segs: t.segs, ramas: [], W, rel: t.rel, sangra: false, gubia: null, fin: 'linea', celdas: 0, cruza: false, marco: false, caras: [null, null] });
+    holguras(ctx);
+    const med = medir(ctx.trazos, W, fw, fh), pas = pasillos(ctx.trazos, W, D);
+    let vert = 0, quiebros = 0; for (const t of ctx.trazos) { vert += t.pts.length; quiebros += max(0, t.pts.length - 2); }
+    const Ls = ctx.trazos.map(t => largoDe(t.pts) / S).sort((a, b) => a - b), lMed = Ls[Ls.length >> 1];
+    return { trazos: ctx.trazos, W, g, D, cerco: 1, patas: 0, masaN: 0, masa: med.ocupacion, objMasa: 0, mano: 1, ventanas: 1,
+             pega: 1, recto: 0.6, vibF: 0, conc: 0, relleno: 1, relCount: { linea: ctx.trazos.length }, vibra: false,
+             orto: true, travesia: false, halo: ctx.halo, cierre: CIERRE_POR, rumbos: [0],
+             modelo: 'linea', pedidos: 4, celdas: 0, cobertura: med.ocupacion, dbg: null, bordes: null, ladeo: 0, centros: 1,
+             ojos: med.ojos, ocupacion: med.ocupacion, pasillos: pas.n, largoPas: pas.largo / W, vert, quiebros,
+             largoMax: Ls[Ls.length - 1], reparto: lMed > 0 ? Ls[Ls.length - 1] / lMed : 0, sangrados: 0 };
+  }
+
   function tramarLibre(rng, fw, fh, tipo, params) {
     const t = TIPOS[tipo], lb = t.libre, ej = t.ejes || {};
     const S = min(fw, fh);
@@ -5044,9 +5178,11 @@
       // PRODUCCIÓN POR TIPO (vuelta 49): la rejilla llena para el bloque y el recinto, que es
       // quien da la zona densa entrelazada; la hebra para la travesía, que es un haz que
       // se deshace y no un cuerpo que se llena.
-      const modelo = params.modelo || (tipo === 'travesia' ? 'hebra' : 'paseo');
+      const modelo = params.modelo || (tipo === 'linea' ? 'linea' : tipo === 'travesia' ? 'hebra' : 'paseo');
       const r3 = new E.Rng((seed ^ (0x51E7 * (i + 1))) >>> 0);
-      const c = modelo === 'paseo' ? tramarPaseo(r3, fw, fh, tipo, params)
+      const c0 = modelo === 'linea' ? tramarLinea(r3, fw, fh, tipo, params) : null;
+      if (modelo === 'linea' && !c0) continue;
+      const c = c0 ? c0 : modelo === 'paseo' ? tramarPaseo(r3, fw, fh, tipo, params)
               : modelo === 'hebra' ? tramarHebra(r3, fw, fh, tipo, params)
               : modelo === 'calco' ? tramarCalco(r3, fw, fh, tipo, params)
               : modelo === 'libre' ? tramarLibre(r3, fw, fh, tipo, params)
