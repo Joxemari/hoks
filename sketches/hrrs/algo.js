@@ -3091,8 +3091,8 @@
               racha: [1, 3], rachaE: [2, 4], trozo: [5, 11], lleno: 0.97, retira: 0.02, rama: 0.4, ventanas: [1, 3], hueco: true, bifurca: [2, 4], zigzag: [7, 16], zigzag2: [4, 10], zigCero: 0.06, cruza: 0.4, ladeo: [0.2, 0.3] },
     // MACIZO (diciembre de 2026, solo laboratorio): el bloque con tres reglas más —
     // tope de trazos, una ventana que manda y contorno a eje—. Mismo paseo, mismos mandos.
-    macizo: { ancho: [0.078, 0.094], gam: [0.08, 0.11], celdas: [46, 60], cobertura: [0.36, 0.46], aspect: [1.0, 1.3],
-              racha: [2, 4], rachaE: [3, 5], trozo: [7, 13], lleno: 0.985, retira: 0.02, rama: 0.25, ventanas: [1, 2], hueco: false, bifurca: [1, 2],
+    macizo: { ancho: [0.078, 0.094], gam: [0.08, 0.11], celdas: [40, 52], cobertura: [0.36, 0.46], aspect: [1.0, 1.3],
+              racha: [2, 4], rachaE: [3, 5], trozo: [8, 14], lleno: 0.985, retira: 0.02, rama: 0.25, ventanas: [1, 2], hueco: false, bifurca: [1, 2],
               zigzag: [2, 6], zigzag2: [2, 5], zigCero: 0.45, cruza: 0, ladeo: [0.08, 0.16], caja: true, tope: 8, borde: 0 },
     haz:    { ancho: [0.065, 0.085], gam: [0.1, 0.14], celdas: [60, 80], cobertura: [0.28, 0.38], aspect: [0.95, 1.25],
               // (vuelta 60: el haz no tiene referencia propia, pero salía en una de cada seis obras del
@@ -3444,7 +3444,6 @@
       // y se para antes si lo que queda libre es poco denso: los huecos se dejan lejos de los centros
       if (!O.marco && paseos.length >= 4 && max(...cand.map(densidad)) < 0.25) break;
       if (TRAV && paseos.length >= (params.trazos || rng.int(4, 6))) break;
-      if (O.tope && paseos.length >= O.tope) break;   // el tope de trazos del macizo: lo que no cabe en ocho piezas, no se pinta
       const espina = paseos.length === 0, nudo = !espina && paseos.length <= 3 && !O.marco;
       if (espina && TRAV) { const sal = Object.keys(bordes).filter(b => bordes[b] === 'sale');
         const enB = c => { const q = centro(c.i, c.j); return (sal.includes('izq') && q.x < P) || (sal.includes('der') && q.x > fw - P) || (sal.includes('arriba') && q.y < P) || (sal.includes('abajo') && q.y > fh - P); };
@@ -3716,6 +3715,12 @@
       // paralelas— y ±2 % por pieza
       ctx.trazos.push({ pts, segs: segsDe(pts), ramas, W: W * rng.range(0.98, 1.02), rel: pz === vivas[0] ? 'espina' : 'paseo', sangra: fuera, gubia: params.gubia ? gubiaDe(rng, ctx) : null, fin: 'paseo', celdas: pz.length, cruza: !!pz.cruza, marco: !!pz.marco });
     }
+    // EL MACIZO SE RECENTRA: lo pintado, no la caja prevista, es lo que se pone en el centro
+    // del pliego (las ventanas y las celdas que no se llenan lo descentraban).
+    if (O.caja && !Object.keys(bordes).length && ctx.trazos.length) { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      for (const t of ctx.trazos) for (const q of t.pts) { x0 = min(x0, q.x); y0 = min(y0, q.y); x1 = max(x1, q.x); y1 = max(y1, q.y); }
+      const dx = fw / 2 - (x0 + x1) / 2, dy = fh / 2 - (y0 + y1) / 2, mv = pl => pl.map(q => Object.assign({}, q, { x: q.x + dx, y: q.y + dy }));
+      for (const t of ctx.trazos) { t.pts = mv(t.pts); t.segs = segsDe(t.pts); t.ramas = (t.ramas || []).map(mv); } }
     // (Se probó IGUALAR el margen sobre la geometría ya curvada —cada vértice
     // empujado hasta dejar el hueco con su vecino paralelo en D— para sostener una
     // cizalla fuerte en la travesía. Con la cizalla fuerte no bastaba y con la
@@ -3766,6 +3771,7 @@
              orto: true, travesia: false, halo: ctx.halo, cierre: CIERRE_POR, rumbos: [th / RAD],
              // la travesía pide tres piezas al menos: con una o dos la hoja está vacía, y
              // `falta` elige otro intento
+             tope: O.tope || 0,
              modelo: 'paseo', pedidos: TRAV ? max(3, ctx.trazos.length) : ctx.trazos.length, celdas: cells.size, cobertura: cob, dbg, bordes, ladeo, centros: centros.length,
              ojos: med.ojos, ocupacion: med.ocupacion, pasillos: pas.n, largoPas: pas.largo / W, vert, quiebros,
              largoMax: Ls.length ? Ls[Ls.length - 1] : 0, reparto: lMed > 0 ? Ls[Ls.length - 1] / lMed : 0,
@@ -5151,6 +5157,11 @@
     //    porque es un juicio sobre la obra terminada: de los siete candidatos se
     //    queda el que tiene un trazo que manda.
     if (c.trazos.length >= 3 && c.reparto < 1.5) f += (1.5 - c.reparto) * 0.9;
+    // 5. (macizo) el tope de trazos y la ventana que manda: de los candidatos se queda
+    //    el que cabe en ocho piezas y tiene un vacío envuelto grande.
+    if (c.tope) { if (c.trazos.length > c.tope) f += (c.trazos.length - c.tope) * 0.6; if (c.trazos.length < 5) f += (5 - c.trazos.length) * 0.8;
+      const oj = (c.ojos || []).map(o => typeof o === 'number' ? o : (o.area || o.a || 0)), mayor = oj.length ? max(...oj) : 0, suma = oj.reduce((a, b) => a + b, 0);
+      if (!oj.length) f += 1.5; else if (mayor < suma * 0.5) f += (0.5 - mayor / suma) * 2; }
     return f;
   }
 
@@ -5176,7 +5187,7 @@
     const tipo = params.tipo || rng.weighted(TIPO_NAMES.map(n => ({ n, prob: TIPOS[n].prob }))).n;
     const t = TIPOS[tipo];
     let best = null, bestF = Infinity;
-    for (let i = 0; i < REINTENTOS; i++) {
+    for (let i = 0; i < (tipo === 'macizo' ? 24 : REINTENTOS); i++) {
       const r2 = new E.Rng((seed ^ (0x51E7 * (i + 1))) >>> 0);
       const N = params.trazos ? params.trazos : r2.int(t.n[0], t.n[1]);
       // EL MODELO: la retícula es la de los grabados y la de producción; el de
