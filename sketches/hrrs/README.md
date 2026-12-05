@@ -4986,6 +4986,27 @@ producción, y es también el que más cerca queda de una obra concreta.
 
 `solape.js` 0 de 200, `pelo.js` 0 por debajo de g. Producción idéntica, 48 de 48.
 
+### Septuagésima segunda vuelta — el gancho
+
+A color se veía una rajita corta dentro de algunas piezas gordas. Es un **gancho**: la
+pieza dobla sobre sí misma en una sola celda (cuatro celdas en cuadro). `render` devuelve
+ahora `ganchos` y se cuenta en todos los tipos: **el bloque de producción tiene 0 en 200
+obras**, así que los ganchos los metía la absorción de celdas sueltas del macizo.
+
+- Al absorber, la celda va primero a la pieza donde **no** hace gancho.
+- Si no hay, se lleva el cabo de una pieza larga y forman un **taco de dos celdas**
+  (una pieza más, ningún gancho). Solo en último caso se engancha.
+- `falta()` penaliza cada gancho.
+
+Obras con gancho, de cien (cuadrado · apaisado): cercado 52 · 67 → **20 · 33**; macizo
+23 · 33 → **25 · 21**. O sea: mejora clara en el cercado, y **en el macizo no** —lo que
+queda no viene de la absorción a la fuerza y está sin localizar—. Ventana cerrada 99–100
+de 100 en los cuatro. `solape.js` 0 de 200, `pelo.js` 0 por debajo de g. Producción
+idéntica, 48 de 48.
+
+**En vertical** (primera hoja): los dos tipos funcionan pero componen una caja casi
+cuadrada en un pliego alto; no usan la altura.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

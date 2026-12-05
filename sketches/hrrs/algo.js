@@ -3583,12 +3583,26 @@
       let sueltas = [...cells.values()].filter(c => !en.has(key(c.i, c.j)));
       for (let pasada = 0; pasada < 6 && sueltas.length; pasada++) { const resto = [];
         for (const c of sueltas) { let puesto = false;
+          // dos pasadas por celda: primero solo a la pieza donde no hace gancho (no toca a
+          // ninguna otra celda suya salvo el cabo); si no hay, a la que sea antes que dejar el boquete
+          const toca = (pz, sal) => pz.some(q => q !== sal && abs(q.i - c.i) + abs(q.j - c.j) === 1);
+          for (const estricto of [true, false]) { if (puesto) break;
+          // antes de enganchar a la fuerza: la celda se lleva el cabo de una pieza larga y
+          // hacen entre las dos un taco de dos celdas. Una pieza más, ningún gancho.
+          if (!estricto) for (const pz of piezas) { if (pz.length < 5 || pz.marco) continue; const a = pz[0], z = pz[pz.length - 1];
+            const fin = abs(z.i - c.i) + abs(z.j - c.j) === 1 ? pz.pop() : abs(a.i - c.i) + abs(a.j - c.j) === 1 ? pz.shift() : null;
+            if (fin) { const nu = [fin, c]; nu.pi = pz.pi; piezas.push(nu); puesto = true; break; } }
+          if (puesto) break;
           for (const pz of piezas) { if (pz.length < 2 || pz.marco) continue; const a = pz[0], z = pz[pz.length - 1];
-            if (abs(z.i - c.i) + abs(z.j - c.j) === 1) { pz.push(c); puesto = true; break; }
-            if (abs(a.i - c.i) + abs(a.j - c.j) === 1) { pz.unshift(c); puesto = true; break; } }
+            if (abs(z.i - c.i) + abs(z.j - c.j) === 1 && !(estricto && toca(pz, z))) { pz.push(c); puesto = true; break; }
+            if (abs(a.i - c.i) + abs(a.j - c.j) === 1 && !(estricto && toca(pz, a))) { pz.unshift(c); puesto = true; break; } } }
           if (puesto) { c.used = true; en.add(key(c.i, c.j)); } else resto.push(c); }
         if (resto.length === sueltas.length) break; sueltas = resto; }
       for (let k = piezas.length - 1; k >= 0; k--) if (piezas[k].length <= 1) piezas.splice(k, 1); }
+    // EL GANCHO: una pieza que dobla sobre sí misma en una sola celda (cuatro celdas en
+    // cuadro). En banda gorda la rajita que deja se lee como muesca, no como pelo. Se cuenta
+    // siempre; el macizo además lo evita al absorber (ver `engancha`).
+    let ganchos = 0; for (const pz of piezas) { let g = false; for (let k = 3; k < pz.length && !g; k++) if (abs(pz[k].i - pz[k - 3].i) + abs(pz[k].j - pz[k - 3].j) === 1) g = true; if (g) ganchos++; }
     const dbg = { paseos: paseos.map(p => p.map(c => [c.i, c.j])), piezas: piezas.map(p => p.map(c => [c.i, c.j])) };
     // retirar: poco, y más en el lado abierto (dosificado: el cuerpo no se rompe)
     let vivas = piezas.filter(pz => { if (pz.length <= 1) return false; const ab = pz.reduce((a, c) => a + abierto01(c), 0) / pz.length, dm = pz.reduce((a, c) => a + dN(c), 0) / pz.length;
@@ -3814,7 +3828,7 @@
              orto: true, travesia: false, halo: ctx.halo, cierre: CIERRE_POR, rumbos: [th / RAD],
              // la travesía pide tres piezas al menos: con una o dos la hoja está vacía, y
              // `falta` elige otro intento
-             tope: O.tope || 0, ventanaFr: ventanaCaja * P * P / (fw * fh),
+             ganchos, tope: O.tope || 0, ventanaFr: ventanaCaja * P * P / (fw * fh),
              modelo: 'paseo', pedidos: TRAV ? max(3, ctx.trazos.length) : ctx.trazos.length, celdas: cells.size, cobertura: cob, dbg, bordes, ladeo, centros: centros.length,
              ojos: med.ojos, ocupacion: med.ocupacion, pasillos: pas.n, largoPas: pas.largo / W, vert, quiebros,
              largoMax: Ls.length ? Ls[Ls.length - 1] : 0, reparto: lMed > 0 ? Ls[Ls.length - 1] / lMed : 0,
@@ -5208,7 +5222,8 @@
       // la ventana tallada tiene que haber quedado ENVUELTA: si el anillo no se cerró, el
       // vacío sale al papel y deja de ser ojo. Y la masa no puede quedarse en los huesos.
       if (c.ventanaFr && mayor < c.ventanaFr * 0.55) f += 1.4;
-      if (c.ocupacion < 0.2) f += (0.2 - c.ocupacion) * 12; }
+      if (c.ocupacion < 0.2) f += (0.2 - c.ocupacion) * 12;
+      f += (c.ganchos || 0) * 0.35; }
     return f;
   }
 
@@ -5360,7 +5375,7 @@
              quiebros: best.quiebros, vibra: best.vibra, sangrados: best.sangrados,
              rel: best.relCount,
              anchoRel: best.W / min(fw, fh), gam: best.g / best.W,
-             ojos: best.ojos, ocupacion: best.ocupacion, esq: 0, ventana: best.ventanaFr || 0,
+             ojos: best.ojos, ocupacion: best.ocupacion, esq: 0, ventana: best.ventanaFr || 0, ganchos: best.ganchos || 0,
              cierre: best.cierre,
              geo: { cintas: best.trazos.map(x => x.pts), sangra: best.trazos.map(x => !!x.sangra),
                     // la holgura POR VERTICE de cada trazo (lo que `holguras` le permite
