@@ -4884,6 +4884,40 @@ trazo, 79 % (antes 76; calco 96). `cabos.js`: pegados de costado 0 %, juntas con
 2 %. Ficha: 5 · 3 · 4. Núcleo mayor 18 % (calco 34): sin cambio.
 Solape 0 de 300, pelo 0 por debajo de g, batería N=220 como antes.
 
+### Sexagésima sexta vuelta — el macizo: el bloque, con el mapa de la obra entera delante
+
+Diciembre de 2026. Con dieciséis referencias sobre la mesa y un mapa de la obra gráfica
+completa, el diagnóstico de `bloque`, `haz` y `recinto` fue uno solo: salen como el
+mismo aparejo de codos cortos (9–15 trazos, la masa ladeada unos 10°, el blanco
+repartido en 10–19 rendijas, el contorno deshilachado). Lo que las xilografías macizas
+tienen y el motor no: **pocas piezas grandes, contorno a eje, y un vacío envuelto que
+manda**.
+
+`macizo` es el `bloque` con eso, sobre el mismo `tramarPaseo`. **Solo laboratorio**
+(`prob: 0`; va antes del último tipo para que el dado de producción quede exactamente
+igual: 48 de 48 obras idénticas al píxel contra la vuelta 65).
+
+- **Contorno a eje** (`caja`): la silueta es la caja y la rejilla gira lo que el pulso,
+  ±1,5°, en vez de hasta 8°. Con una **muesca** (0,6) y a veces un **saliente** (0,45).
+- **Menos piezas, más largas**: 40–56 celdas (el bloque, 90–120), trozo 8–14.
+- **La ventana se talla antes de repartir**: un rectángulo de celdas con su anillo
+  entero alrededor. Primero se intentó elegirla entre candidatos y solo salía en la
+  mitad de las obras; construida, sale en todas.
+- **El tope es criterio, no corte**: cortar el paseo al llegar a ocho dejaba la caja a
+  medias y la masa arrinconada. Ahora la caja se reparte entera y `falta()` elige,
+  entre 24 candidatos del mismo seed, el que cabe en ocho piezas. Lo pintado se recentra.
+
+Medido: 12 de 12 con ocho trazos o menos y ventana. `solape.js` 0 de 160, `pelo.js`
+0 por debajo de g (mínimo 1,12 g), en `macizo` y `macizo-h`.
+
+`linea` (`tramarLinea`) es un boceto de la subfamilia abierta escrito aparte: un
+recinto, seguidores a un pelo y bocas. Queda sin desarrollar; el trabajo va sobre la
+base.
+
+**Sin decidir, y es del autor:** las ramas (piezas en te) en el macizo; si la ventana
+3×3 es demasiado grande; y el modelo `calco`, que lleva ejes de obras ajenas en un
+repositorio público.
+
 ## Lo que queda abierto
 
 - **El reparto de tamaños de los ojos no está verificado.** Es el criterio de

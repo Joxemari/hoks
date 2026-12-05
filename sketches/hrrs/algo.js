@@ -3091,8 +3091,8 @@
               racha: [1, 3], rachaE: [2, 4], trozo: [5, 11], lleno: 0.97, retira: 0.02, rama: 0.4, ventanas: [1, 3], hueco: true, bifurca: [2, 4], zigzag: [7, 16], zigzag2: [4, 10], zigCero: 0.06, cruza: 0.4, ladeo: [0.2, 0.3] },
     // MACIZO (diciembre de 2026, solo laboratorio): el bloque con tres reglas más —
     // tope de trazos, una ventana que manda y contorno a eje—. Mismo paseo, mismos mandos.
-    macizo: { ancho: [0.078, 0.094], gam: [0.08, 0.11], celdas: [40, 52], cobertura: [0.36, 0.46], aspect: [1.0, 1.3],
-              racha: [2, 4], rachaE: [3, 5], trozo: [8, 14], lleno: 0.985, retira: 0.02, rama: 0.25, ventanas: [1, 2], hueco: false, bifurca: [1, 2],
+    macizo: { ancho: [0.078, 0.094], gam: [0.08, 0.11], celdas: [40, 56], cobertura: [0.36, 0.46], aspect: [0.8, 1.5],
+              racha: [2, 4], rachaE: [3, 5], trozo: [8, 14], lleno: 0.985, retira: 0.02, rama: 0.25, ventanas: [0, 1], hueco: true, bifurca: [1, 2],
               zigzag: [2, 6], zigzag2: [2, 5], zigCero: 0.45, cruza: 0, ladeo: [0.08, 0.16], caja: true, tope: 8, borde: 0 },
     haz:    { ancho: [0.065, 0.085], gam: [0.1, 0.14], celdas: [60, 80], cobertura: [0.28, 0.38], aspect: [0.95, 1.25],
               // (vuelta 60: el haz no tiene referencia propia, pero salía en una de cada seis obras del
@@ -3170,6 +3170,15 @@
         else if (lado === 2) salientes.push({ x0: bx0 + (bx1 - bx0) * u - ancho / 2, x1: bx0 + (bx1 - bx0) * u + ancho / 2, y0: by1 - P, y1: by1 + largo });
         else if (lado === 1) salientes.push({ x0: bx1 - P, x1: bx1 + largo, y0: by0 + (by1 - by0) * u - ancho / 2, y1: by0 + (by1 - by0) * u + ancho / 2 });
         else salientes.push({ x0: bx0 - largo, x1: bx0 + P, y0: by0 + (by1 - by0) * u - ancho / 2, y1: by0 + (by1 - by0) * u + ancho / 2 }); } }
+    if (O.caja) { const bx0 = sil[0].x, bx1 = sil[1].x, by0 = sil[0].y, by1 = sil[2].y;
+      const rectLado = (lado, ancho, largo, u, fuera) => { const a = fuera ? -largo : -P, b = fuera ? P : largo;
+        return lado === 0 ? { x0: bx0 + (bx1 - bx0) * u - ancho / 2, x1: bx0 + (bx1 - bx0) * u + ancho / 2, y0: by0 + a, y1: by0 + b }
+             : lado === 2 ? { x0: bx0 + (bx1 - bx0) * u - ancho / 2, x1: bx0 + (bx1 - bx0) * u + ancho / 2, y0: by1 - b, y1: by1 - a }
+             : lado === 1 ? { x0: bx1 - b, x1: bx1 - a, y0: by0 + (by1 - by0) * u - ancho / 2, y1: by0 + (by1 - by0) * u + ancho / 2 }
+             : { x0: bx0 + a, x1: bx0 + b, y0: by0 + (by1 - by0) * u - ancho / 2, y1: by0 + (by1 - by0) * u + ancho / 2 }; };
+      const lm = rng.int(0, 3);
+      if (rng.bool(0.6)) bahias.push(rectLado(lm, P * rng.range(1.1, 2.6), P * rng.range(1.2, 2.4), rng.bool(0.5) ? rng.range(0.05, 0.25) : rng.range(0.3, 0.7), false));   // la muesca: en una esquina o en mitad del lado
+      if (rng.bool(0.45)) salientes.push(rectLado((lm + rng.int(1, 3)) % 4, P * rng.range(1.0, 1.2), P * rng.range(1.6, 3.2), rng.range(0.15, 0.85), true)); }          // la pieza que sale
     const enRect = (r, x, y) => x >= r.x0 && x <= r.x1 && y >= r.y0 && y <= r.y1;
     { let A = 0; for (let i = 0; i < sil.length; i++) { const a = sil[i], b = sil[(i + 1) % sil.length]; A += a.x * b.y - b.x * a.y; } A = abs(A) / 2;
       // si en la silueta caben menos celdas de las pedidas, la anchura baja hasta que quepan
@@ -3289,6 +3298,18 @@
     // ventana no es un cuadrado de celdas que sobra: tiene forma propia —un rectángulo
     // largo de 1×3 a 2×5, o una ele de dos brazos— y se apoya en el núcleo por un
     // lado, para que la espina y el nudo la bordeen y la cierren.
+    // LA VENTANA DEL MACIZO se talla antes de repartir las piezas, y es un vacío ENVUELTO:
+    // un rectángulo de celdas con su anillo entero alrededor, para que lo cierre la tinta
+    // y no quede en bahía. Elegirla entre candidatos (primer intento) solo la daba en la
+    // mitad de las obras.
+    let ventanaCaja = 0;
+    if (O.caja && params.ventanas !== 0) { const cand = [];
+      for (const [w, h] of [[3, 3], [2, 4], [4, 2], [2, 3], [3, 2], [2, 2]]) { for (const c of cells.values()) { let ok = true;
+          for (let a = -1; a <= w && ok; a++) for (let b = -1; b <= h && ok; b++) if (!cells.has(key(c.i + a, c.j + b))) ok = false;
+          if (ok) cand.push([c, w, h]); }
+        if (cand.length >= 2) break; }
+      if (cand.length) { const [c, w, h] = cand[rng.int(0, cand.length - 1)];
+        for (let a = 0; a < w; a++) for (let b = 0; b < h; b++) cells.delete(key(c.i + a, c.j + b)); ventanaCaja = w * h; } }
     const formas = ['barra', 'ele', 'barra', 'rect'];
     for (let v = 0; v < nV; v++) { let ints = [...cells.values()].filter(interior); if (ints.length < 4) break;
       ints = ints.filter(c => abierto01(c) > 0.4 && dN(c) >= 2 && dN(c) <= 4); if (ints.length < 2) ints = [...cells.values()].filter(c => interior(c) && dN(c) >= 2); if (ints.length < 2) break;
