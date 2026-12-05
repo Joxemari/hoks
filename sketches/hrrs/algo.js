@@ -463,6 +463,7 @@
                        relleno: [1.6, 2.2], pega: [0.9, 1.0], recto: [0.5, 0.8], travesia: 0, patas: 0.9 },
                reja: { n: [6, 9], ancho: [0.038, 0.052], zona: [0.55, 0.70], pega: 0.95, recto: 0.8, cruza: 0, largo: [0.6, 1.5], giros: 3, giro: 6, sangra: false, lado: 0.3, marco: true, mano: [0.4, 0.9], ventanas: [0, 1] },
                libre: { n: [12, 18], ancho: [0.025, 0.035], zona: [0.42, 0.55], pega: 0.92, largo: [15, 40], ang: [60, 100], paso: [2.0, 5.0], alterna: 0.6, cruza: 0, sangra: false, lado: 0.3, marco: true, cobertura: [0.07, 0.14], companias: [0.7, 1.0] } },
+    macizo:  { prob: 0, n: [6, 8], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     // LÍNEA: solo en el laboratorio (prob 0: no entra en el dado de producción; y va
     // antes del último para que el resto del dado quede exactamente como estaba)
     linea:   { prob: 0, n: [5, 7], cerco: [1, 1], w: {}, ejes: {}, reja: {}, libre: {} },
@@ -3088,6 +3089,11 @@
   const PASEO = {
     bloque: { ancho: [0.062, 0.075], gam: [0.09, 0.13], celdas: [90, 120], cobertura: [0.3, 0.42], aspect: [1.3, 1.55],
               racha: [1, 3], rachaE: [2, 4], trozo: [5, 11], lleno: 0.97, retira: 0.02, rama: 0.4, ventanas: [1, 3], hueco: true, bifurca: [2, 4], zigzag: [7, 16], zigzag2: [4, 10], zigCero: 0.06, cruza: 0.4, ladeo: [0.2, 0.3] },
+    // MACIZO (diciembre de 2026, solo laboratorio): el bloque con tres reglas más —
+    // tope de trazos, una ventana que manda y contorno a eje—. Mismo paseo, mismos mandos.
+    macizo: { ancho: [0.078, 0.094], gam: [0.08, 0.11], celdas: [46, 60], cobertura: [0.36, 0.46], aspect: [1.0, 1.3],
+              racha: [2, 4], rachaE: [3, 5], trozo: [7, 13], lleno: 0.985, retira: 0.02, rama: 0.25, ventanas: [1, 2], hueco: false, bifurca: [1, 2],
+              zigzag: [2, 6], zigzag2: [2, 5], zigCero: 0.45, cruza: 0, ladeo: [0.08, 0.16], caja: true, tope: 8, borde: 0 },
     haz:    { ancho: [0.065, 0.085], gam: [0.1, 0.14], celdas: [60, 80], cobertura: [0.28, 0.38], aspect: [0.95, 1.25],
               // (vuelta 60: el haz no tiene referencia propia, pero salía en una de cada seis obras del
               // sorteo con todo lo que se ha ido corrigiendo en los demás —a escuadra, tiradas largas
@@ -3151,7 +3157,7 @@
     // redondo. Se guardan como rectángulos que `inside` descuenta o añade.
     const bahias = [], salientes = [];
     if (TRAV) { sil.length = 0; const m2 = -P * 1.5; sil.push({ x: m2, y: m2 }, { x: fw - m2, y: m2 }, { x: fw - m2, y: fh - m2 }, { x: m2, y: fh - m2 }); }
-    else if (O.marco) { const bx0 = min(...sil.map(q => q.x)), bx1 = max(...sil.map(q => q.x)), by0 = min(...sil.map(q => q.y)), by1 = max(...sil.map(q => q.y)); sil.length = 0; sil.push({ x: bx0, y: by0 }, { x: bx1, y: by0 }, { x: bx1, y: by1 }, { x: bx0, y: by1 }); }
+    else if (O.marco || O.caja) { const bx0 = min(...sil.map(q => q.x)), bx1 = max(...sil.map(q => q.x)), by0 = min(...sil.map(q => q.y)), by1 = max(...sil.map(q => q.y)); sil.length = 0; sil.push({ x: bx0, y: by0 }, { x: bx1, y: by0 }, { x: bx1, y: by1 }, { x: bx0, y: by1 }); }
     else { const nB = 1, bx0 = min(...sil.map(q => q.x)), bx1 = max(...sil.map(q => q.x)), by0 = min(...sil.map(q => q.y)), by1 = max(...sil.map(q => q.y));
       // la bahía nunca parte el cuerpo: su fondo no pasa del 40 % del cuerpo en ese eje
       for (let b = 0; b < nB; b++) { const lado = rng.int(0, 3), boca = P * rng.range(1.2, 2.2), fondo = min(P * rng.range(1.8, 2.8), 0.35 * (lado % 2 === 0 ? by1 - by0 : bx1 - bx0)), u = rng.range(0.25, 0.75);
@@ -3211,7 +3217,7 @@
     // quiebro el paseo elige, cuando puede, el lado que ese campo ABRE (una zeta se
     // abre entera si su brazo del medio se inclina hacia el lado bueno).
     // (con bandas, el giro del conjunto se queda en ±3°: más, y vuelven a inclinarse todos al mismo lado)
-    const th = O.marco ? 0 : rng.range(-1, 1) * (Object.keys(bordes).length ? 2.5 : O.zigzag ? 3 : 8) * RAD;
+    const th = O.marco ? 0 : O.caja ? rng.range(-1, 1) * 1.5 * RAD : rng.range(-1, 1) * (Object.keys(bordes).length ? 2.5 : O.zigzag ? 3 : 8) * RAD;
     // EL SESGO (vuelta 51; el autor: «sigue todo horizontal o vertical»). Medido: en el calco 2
     // el codo típico mide 73° y solo el 10 % son a escuadra; aquí 88° y el 40 %. La rejilla deja
     // de ser de cuadrados: es de PARALELOGRAMOS de ángulo `sesgo`, hacia un lado o hacia el
@@ -3438,6 +3444,7 @@
       // y se para antes si lo que queda libre es poco denso: los huecos se dejan lejos de los centros
       if (!O.marco && paseos.length >= 4 && max(...cand.map(densidad)) < 0.25) break;
       if (TRAV && paseos.length >= (params.trazos || rng.int(4, 6))) break;
+      if (O.tope && paseos.length >= O.tope) break;   // el tope de trazos del macizo: lo que no cabe en ocho piezas, no se pinta
       const espina = paseos.length === 0, nudo = !espina && paseos.length <= 3 && !O.marco;
       if (espina && TRAV) { const sal = Object.keys(bordes).filter(b => bordes[b] === 'sale');
         const enB = c => { const q = centro(c.i, c.j); return (sal.includes('izq') && q.x < P) || (sal.includes('der') && q.x > fw - P) || (sal.includes('arriba') && q.y < P) || (sal.includes('abajo') && q.y > fh - P); };
