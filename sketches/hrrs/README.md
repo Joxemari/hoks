@@ -5026,6 +5026,24 @@ apaisado (94). Ventana cerrada 100 de 100. Ganchos 22 y 28 de cien, sin cambio. 
 hoja las piezas pasan a ser pocas y grandes y la ventana manda de verdad. `solape.js`
 0 de 240, `pelo.js` 0 por debajo de g. Producción idéntica. **Se queda.**
 
+### Septuagésima quinta vuelta — la boca y los cabos
+
+Hipótesis: el macizo se leía como laberinto cerrado. El vacío envuelto manda, pero
+también tiene que poder comunicarse con el papel, y la masa tiene que soltar algún cabo.
+
+- **La boca** (`boca: 0,4`): tras tallar la ventana, en parte de las obras se abre un
+  pasillo recto de una celda de ancho desde la ventana hasta el canto más cercano (a tres
+  celdas como mucho). El recinto pasa de ojo cerrado a sitio con entrada. `render`
+  devuelve `boca`; `falta()` no le pide ojo envuelto a la obra que la tiene.
+- **Los cabos** (`cabos: 0,7`): uno o dos salientes, más largos (2,2–4,6 pasos).
+
+Cien seeds: con boca 62 (cuadrado) y 51 (apaisado) —**más del 40 % pedido**: la selección
+entre candidatos favorece al que tiene boca, porque no carga con la penalización de la
+ventana; sin corregir—; de las que no, ventana cerrada todas menos una. Trazos 6 · 7 · 7
+· 8. Ganchos 25 y 19 de cien. En la hoja dejan de ser cajas: salen formas en C, en E y en
+te, con entrada. `solape.js` 0 de 240, `pelo.js` 0 por debajo de g. Producción idéntica.
+**Se queda.**
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

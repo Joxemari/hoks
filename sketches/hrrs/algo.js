@@ -3094,7 +3094,7 @@
     // tope de trazos, una ventana que manda y contorno a eje—. Mismo paseo, mismos mandos.
     macizo: { ancho: [0.09, 0.104], gam: [0.07, 0.10], celdas: [40, 56], cobertura: [0.38, 0.48], aspect: [0.8, 1.5],
               racha: [2, 4], rachaE: [3, 5], trozo: [5, 10], lleno: 0.985, retira: 0, rama: 0, ventanas: [0, 1], hueco: true, bifurca: [1, 2],
-              cruza: 0, ladeo: [0.08, 0.16], caja: true, tope: 7, borde: 0 },   /* (sin zigzag: las bandas inclinadas del bloque metían escalones en diagonal y la caja dejaba de leerse a eje) */
+              cruza: 0, ladeo: [0.08, 0.16], caja: true, tope: 7, borde: 0, boca: 0.4, cabos: 0.7 },   /* (sin zigzag: las bandas inclinadas del bloque metían escalones en diagonal y la caja dejaba de leerse a eje) */
     haz:    { ancho: [0.065, 0.085], gam: [0.1, 0.14], celdas: [60, 80], cobertura: [0.28, 0.38], aspect: [0.95, 1.25],
               // (vuelta 60: el haz no tiene referencia propia, pero salía en una de cada seis obras del
               // sorteo con todo lo que se ha ido corrigiendo en los demás —a escuadra, tiradas largas
@@ -3186,7 +3186,8 @@
              : { x0: bx0 + a, x1: bx0 + b, y0: by0 + (by1 - by0) * u - ancho / 2, y1: by0 + (by1 - by0) * u + ancho / 2 }; };
       const lm = rng.int(0, 3);
       if (rng.bool(0.6)) bahias.push(rectLado(lm, P * rng.range(1.1, 2.6), P * rng.range(1.2, 2.4), rng.bool(0.5) ? rng.range(0.05, 0.25) : rng.range(0.3, 0.7), false));   // la muesca: en una esquina o en mitad del lado
-      if (rng.bool(0.45)) salientes.push(rectLado((lm + rng.int(1, 3)) % 4, P * rng.range(1.0, 1.2), P * rng.range(1.6, 3.2), rng.range(0.15, 0.85), true)); }          // la pieza que sale
+      const nSal = O.cabos ? (rng.bool(O.cabos) ? (rng.bool(0.4) ? 2 : 1) : 0) : (rng.bool(0.45) ? 1 : 0), l0 = rng.int(1, 3);
+      for (let k = 0; k < nSal; k++) salientes.push(rectLado((lm + l0 + k * 2) % 4, P * rng.range(1.0, 1.2), P * rng.range(O.cabos ? 2.2 : 1.6, O.cabos ? 4.6 : 3.2), k ? rng.range(0.05, 0.3) : rng.range(0.55, 0.95), true)); }          // la pieza que sale
     const enRect = (r, x, y) => x >= r.x0 && x <= r.x1 && y >= r.y0 && y <= r.y1;
     { let A = 0; for (let i = 0; i < sil.length; i++) { const a = sil[i], b = sil[(i + 1) % sil.length]; A += a.x * b.y - b.x * a.y; } A = abs(A) / 2;
       // si en la silueta caben menos celdas de las pedidas, la anchura baja hasta que quepan
@@ -3310,7 +3311,7 @@
     // un rectángulo de celdas con su anillo entero alrededor, para que lo cierre la tinta
     // y no quede en bahía. Elegirla entre candidatos (primer intento) solo la daba en la
     // mitad de las obras.
-    let ventanaCaja = 0;
+    let ventanaCaja = 0, bocaCaja = false;
     if (O.caja && !O.zonas && params.ventanas !== 0) { const cand = [];
       const vMax = O.ventanaMax || 0.2, tams = [[5, 4], [4, 5], [4, 4], [3, 5], [5, 3], [3, 4], [4, 3], [3, 3], [2, 4], [4, 2], [2, 3], [3, 2], [2, 2]].filter(([w, h]) => w * h <= cells.size * vMax);
       for (const [w, h] of tams) { for (const c of cells.values()) { let ok = true;
@@ -3318,7 +3319,15 @@
           if (ok) cand.push([c, w, h]); }
         if (cand.length >= 2) break; }
       if (cand.length) { const [c, w, h] = cand[rng.int(0, cand.length - 1)];
-        for (let a = 0; a < w; a++) for (let b = 0; b < h; b++) cells.delete(key(c.i + a, c.j + b)); ventanaCaja = w * h; } }
+        for (let a = 0; a < w; a++) for (let b = 0; b < h; b++) cells.delete(key(c.i + a, c.j + b)); ventanaCaja = w * h;
+        // LA BOCA (vuelta 75): en parte de las obras el vacío de dentro sale al papel por un
+        // pasillo de una celda, recto, hasta el canto más cercano. El recinto deja de ser un
+        // ojo cerrado y pasa a ser un sitio con entrada. Solo sin marco (el cercado tiene el suyo).
+        if (!O.marco && rng.bool(O.boca || 0)) { const lados = [];
+          for (const [di, dj] of DIRS) { const i0 = di > 0 ? c.i + w : di < 0 ? c.i - 1 : c.i + rng.int(0, w - 1), j0 = dj > 0 ? c.j + h : dj < 0 ? c.j - 1 : c.j + rng.int(0, h - 1);
+            let n = 0; while (cells.has(key(i0 + di * n, j0 + dj * n)) && n < 12) n++; if (n >= 1 && n <= 3) lados.push([i0, j0, di, dj, n]); }
+          if (lados.length) { lados.sort((a, b) => a[4] - b[4]); const [i0, j0, di, dj, n] = lados[rng.int(0, min(1, lados.length - 1))];
+            for (let k = 0; k < n; k++) cells.delete(key(i0 + di * k, j0 + dj * k)); bocaCaja = true; } } } }
     const formas = ['barra', 'ele', 'barra', 'rect'];
     for (let v = 0; v < nV; v++) { let ints = [...cells.values()].filter(interior); if (ints.length < 4) break;
       ints = ints.filter(c => abierto01(c) > 0.4 && dN(c) >= 2 && dN(c) <= 4); if (ints.length < 2) ints = [...cells.values()].filter(c => interior(c) && dN(c) >= 2); if (ints.length < 2) break;
@@ -3828,7 +3837,7 @@
              orto: true, travesia: false, halo: ctx.halo, cierre: CIERRE_POR, rumbos: [th / RAD],
              // la travesía pide tres piezas al menos: con una o dos la hoja está vacía, y
              // `falta` elige otro intento
-             ganchos, tope: O.tope || 0, ventanaFr: ventanaCaja * P * P / (fw * fh),
+             ganchos, boca: bocaCaja, tope: O.tope || 0, ventanaFr: ventanaCaja * P * P / (fw * fh),
              modelo: 'paseo', pedidos: TRAV ? max(3, ctx.trazos.length) : ctx.trazos.length, celdas: cells.size, cobertura: cob, dbg, bordes, ladeo, centros: centros.length,
              ojos: med.ojos, ocupacion: med.ocupacion, pasillos: pas.n, largoPas: pas.largo / W, vert, quiebros,
              largoMax: Ls.length ? Ls[Ls.length - 1] : 0, reparto: lMed > 0 ? Ls[Ls.length - 1] / lMed : 0,
@@ -5218,10 +5227,10 @@
     //    el que cabe en ocho piezas y tiene un vacío envuelto grande.
     if (c.tope) { if (c.trazos.length > c.tope) f += (c.trazos.length - c.tope) * 0.6; if (c.trazos.length < 5) f += (5 - c.trazos.length) * 0.8;
       const oj = (c.ojos || []).map(o => typeof o === 'number' ? o : (o.area || o.a || 0)), mayor = oj.length ? max(...oj) : 0, suma = oj.reduce((a, b) => a + b, 0);
-      if (!c.ventanaFr) { /* el vacío lo trae el tipo (cercado): no se pide ojo */ } else if (!oj.length) f += 1.5; else if (mayor < suma * 0.5) f += (0.5 - mayor / suma) * 2;
+      if (!c.ventanaFr || c.boca) { /* el vacío lo trae el tipo (cercado): no se pide ojo */ } else if (!oj.length) f += 1.5; else if (mayor < suma * 0.5) f += (0.5 - mayor / suma) * 2;
       // la ventana tallada tiene que haber quedado ENVUELTA: si el anillo no se cerró, el
       // vacío sale al papel y deja de ser ojo. Y la masa no puede quedarse en los huesos.
-      if (c.ventanaFr && mayor < c.ventanaFr * 0.55) f += 1.4;
+      if (c.ventanaFr && !c.boca && mayor < c.ventanaFr * 0.55) f += 1.4;
       if (c.ocupacion < 0.2) f += (0.2 - c.ocupacion) * 12;
       f += (c.ganchos || 0) * 0.35; }
     return f;
@@ -5375,7 +5384,7 @@
              quiebros: best.quiebros, vibra: best.vibra, sangrados: best.sangrados,
              rel: best.relCount,
              anchoRel: best.W / min(fw, fh), gam: best.g / best.W,
-             ojos: best.ojos, ocupacion: best.ocupacion, esq: 0, ventana: best.ventanaFr || 0, ganchos: best.ganchos || 0,
+             ojos: best.ojos, ocupacion: best.ocupacion, esq: 0, boca: !!best.boca, ventana: best.ventanaFr || 0, ganchos: best.ganchos || 0,
              cierre: best.cierre,
              geo: { cintas: best.trazos.map(x => x.pts), sangra: best.trazos.map(x => !!x.sangra),
                     // la holgura POR VERTICE de cada trazo (lo que `holguras` le permite
