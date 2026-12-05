@@ -5059,6 +5059,24 @@ paralelas exactas. No llega a 88–93°; con el pelo a 0,07–0,10 de la anchura
 para más sin comerse el canal. Se queda porque no estropea nada. `solape.js` 0 de 159,
 `pelo.js` 0 por debajo de g (mínimo 1,12 g). Producción idéntica.
 
+### Septuagésima séptima vuelta — la deriva, y el dado que se tiraba de más
+
+Hipótesis: la masa no puede pesar igual en toda la caja; por un lado tiene que deshacerse.
+
+- **La deriva** (`deriva: 0,5`): por el lado abierto, en el último tercio de la caja, se
+  quita una fila de cada dos. Quedan dedos de una celda con una celda de aire: denso a
+  un lado, peine al otro.
+- **El sesgo de la boca, corregido.** La boca y la deriva se sorteaban dentro de cada
+  candidato, y `falta()` se quedaba con el que tenía boca porque no cargaba con la
+  penalización de la ventana: pidiendo 0,4 salía en el 51–62 %, y con la deriva en el
+  68–83 %. Ahora se sortean **una vez por obra** (un `Rng` propio sembrado con la seed)
+  y los 24 candidatos compiten con la misma consigna. Con boca: 42 y 43 de cien.
+
+Cien seeds: trazos 5 · 7 · 7 · 8 (cuadrado) y 6 · 7 · 8 · 9 (apaisado). Ganchos 33 y 16
+de cien: **en cuadrado suben** (de 24), sin explicación todavía. En la hoja es donde más
+cambia el carácter: aparecen patas, peines y formas abiertas junto a las cerradas.
+`solape.js` 0 de 240, `pelo.js` 0 por debajo de g. Producción idéntica. **Se queda.**
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

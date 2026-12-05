@@ -3094,7 +3094,7 @@
     // tope de trazos, una ventana que manda y contorno a eje—. Mismo paseo, mismos mandos.
     macizo: { ancho: [0.09, 0.104], gam: [0.07, 0.10], celdas: [40, 56], cobertura: [0.38, 0.48], aspect: [0.8, 1.5],
               racha: [2, 4], rachaE: [3, 5], trozo: [5, 10], lleno: 0.985, retira: 0, rama: 0, ventanas: [0, 1], hueco: true, bifurca: [1, 2],
-              cruza: 0, ladeo: [0.16, 0.26], caja: true, tope: 7, borde: 0, boca: 0.4, cabos: 0.7, mano: 2.5 },   /* (sin zigzag: las bandas inclinadas del bloque metían escalones en diagonal y la caja dejaba de leerse a eje) */
+              cruza: 0, ladeo: [0.16, 0.26], caja: true, tope: 7, borde: 0, boca: 0.4, cabos: 0.7, mano: 2.5, deriva: 0.5 },   /* (sin zigzag: las bandas inclinadas del bloque metían escalones en diagonal y la caja dejaba de leerse a eje) */
     haz:    { ancho: [0.065, 0.085], gam: [0.1, 0.14], celdas: [60, 80], cobertura: [0.28, 0.38], aspect: [0.95, 1.25],
               // (vuelta 60: el haz no tiene referencia propia, pero salía en una de cada seis obras del
               // sorteo con todo lo que se ha ido corrigiendo en los demás —a escuadra, tiradas largas
@@ -3323,11 +3323,18 @@
         // LA BOCA (vuelta 75): en parte de las obras el vacío de dentro sale al papel por un
         // pasillo de una celda, recto, hasta el canto más cercano. El recinto deja de ser un
         // ojo cerrado y pasa a ser un sitio con entrada. Solo sin marco (el cercado tiene el suyo).
-        if (!O.marco && rng.bool(O.boca || 0)) { const lados = [];
+        if (!O.marco && (params._boca != null ? params._boca : rng.bool(O.boca || 0))) { const lados = [];
           for (const [di, dj] of DIRS) { const i0 = di > 0 ? c.i + w : di < 0 ? c.i - 1 : c.i + rng.int(0, w - 1), j0 = dj > 0 ? c.j + h : dj < 0 ? c.j - 1 : c.j + rng.int(0, h - 1);
             let n = 0; while (cells.has(key(i0 + di * n, j0 + dj * n)) && n < 12) n++; if (n >= 1 && n <= 3) lados.push([i0, j0, di, dj, n]); }
           if (lados.length) { lados.sort((a, b) => a[4] - b[4]); const [i0, j0, di, dj, n] = lados[rng.int(0, min(1, lados.length - 1))];
             for (let k = 0; k < n; k++) cells.delete(key(i0 + di * k, j0 + dj * k)); bocaCaja = true; } } } }
+    // LA DERIVA (vuelta 77): la masa no pesa igual en toda la caja. Por el lado abierto se
+    // deshace en dedos: de cada dos filas se quita una, en el último tercio, y lo que queda
+    // son patas de una celda con una celda de aire entre ellas. Denso a un lado, peine al otro.
+    let derivaCaja = 0;
+    if (O.caja && O.deriva && (params._deriva != null ? params._deriva : rng.bool(O.deriva))) { const hondo = rng.range(0.6, 0.74), par = rng.int(0, 1);
+      for (const [k, c] of [...cells.entries()]) { const t = ladoAb.ax === 'i' ? c.j : c.i;
+        if (abierto01(c) > hondo && ((t % 2) + 2) % 2 === par) { cells.delete(k); derivaCaja++; } } }
     const formas = ['barra', 'ele', 'barra', 'rect'];
     for (let v = 0; v < nV; v++) { let ints = [...cells.values()].filter(interior); if (ints.length < 4) break;
       ints = ints.filter(c => abierto01(c) > 0.4 && dN(c) >= 2 && dN(c) <= 4); if (ints.length < 2) ints = [...cells.values()].filter(c => interior(c) && dN(c) >= 2); if (ints.length < 2) break;
@@ -3841,7 +3848,7 @@
              orto: true, travesia: false, halo: ctx.halo, cierre: CIERRE_POR, rumbos: [th / RAD],
              // la travesía pide tres piezas al menos: con una o dos la hoja está vacía, y
              // `falta` elige otro intento
-             ganchos, boca: bocaCaja, tope: O.tope || 0, ventanaFr: ventanaCaja * P * P / (fw * fh),
+             ganchos, deriva: derivaCaja, boca: bocaCaja, tope: O.tope || 0, ventanaFr: ventanaCaja * P * P / (fw * fh),
              modelo: 'paseo', pedidos: TRAV ? max(3, ctx.trazos.length) : ctx.trazos.length, celdas: cells.size, cobertura: cob, dbg, bordes, ladeo, centros: centros.length,
              ojos: med.ojos, ocupacion: med.ocupacion, pasillos: pas.n, largoPas: pas.largo / W, vert, quiebros,
              largoMax: Ls.length ? Ls[Ls.length - 1] : 0, reparto: lMed > 0 ? Ls[Ls.length - 1] / lMed : 0,
@@ -5231,10 +5238,10 @@
     //    el que cabe en ocho piezas y tiene un vacío envuelto grande.
     if (c.tope) { if (c.trazos.length > c.tope) f += (c.trazos.length - c.tope) * 0.6; if (c.trazos.length < 5) f += (5 - c.trazos.length) * 0.8;
       const oj = (c.ojos || []).map(o => typeof o === 'number' ? o : (o.area || o.a || 0)), mayor = oj.length ? max(...oj) : 0, suma = oj.reduce((a, b) => a + b, 0);
-      if (!c.ventanaFr || c.boca) { /* el vacío lo trae el tipo (cercado): no se pide ojo */ } else if (!oj.length) f += 1.5; else if (mayor < suma * 0.5) f += (0.5 - mayor / suma) * 2;
+      if (!c.ventanaFr || c.boca || c.deriva) { /* el vacío lo trae el tipo (cercado): no se pide ojo */ } else if (!oj.length) f += 1.5; else if (mayor < suma * 0.5) f += (0.5 - mayor / suma) * 2;
       // la ventana tallada tiene que haber quedado ENVUELTA: si el anillo no se cerró, el
       // vacío sale al papel y deja de ser ojo. Y la masa no puede quedarse en los huesos.
-      if (c.ventanaFr && !c.boca && mayor < c.ventanaFr * 0.55) f += 1.4;
+      if (c.ventanaFr && !c.boca && !c.deriva && mayor < c.ventanaFr * 0.55) f += 1.4;
       if (c.ocupacion < 0.2) f += (0.2 - c.ocupacion) * 12;
       f += (c.ganchos || 0) * 0.35; }
     return f;
@@ -5262,6 +5269,11 @@
     const tipo = params.tipo || rng.weighted(TIPO_NAMES.map(n => ({ n, prob: TIPOS[n].prob }))).n;
     const t = TIPOS[tipo];
     let best = null, bestF = Infinity;
+    // LA BOCA Y LA DERIVA SE SORTEAN UNA VEZ POR OBRA, no por candidato: sorteadas dentro
+    // de cada candidato, la selección se quedaba con el que tenía boca (no cargaba con la
+    // penalización de la ventana) y salía en el 51–83 % pidiendo el 40.
+    const OP = PASEO[tipo], dadoObra = OP && OP.tope ? new E.Rng((seed ^ 0xB0CA5) >>> 0) : null;
+    const paramsObra = dadoObra ? Object.assign({}, params, { _boca: dadoObra.bool(OP.boca || 0), _deriva: dadoObra.bool(OP.deriva || 0) }) : params;
     for (let i = 0; i < (PASEO[tipo] && PASEO[tipo].tope ? 24 : REINTENTOS); i++) {
       const r2 = new E.Rng((seed ^ (0x51E7 * (i + 1))) >>> 0);
       const N = params.trazos ? params.trazos : r2.int(t.n[0], t.n[1]);
@@ -5276,7 +5288,7 @@
       const r3 = new E.Rng((seed ^ (0x51E7 * (i + 1))) >>> 0);
       const c0 = modelo === 'linea' ? tramarLinea(r3, fw, fh, tipo, params) : null;
       if (modelo === 'linea' && !c0) continue;
-      const c = c0 ? c0 : modelo === 'paseo' ? tramarPaseo(r3, fw, fh, tipo, params)
+      const c = c0 ? c0 : modelo === 'paseo' ? tramarPaseo(r3, fw, fh, tipo, paramsObra)
               : modelo === 'hebra' ? tramarHebra(r3, fw, fh, tipo, params)
               : modelo === 'calco' ? tramarCalco(r3, fw, fh, tipo, params)
               : modelo === 'libre' ? tramarLibre(r3, fw, fh, tipo, params)
