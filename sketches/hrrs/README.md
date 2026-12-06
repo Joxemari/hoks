@@ -5146,6 +5146,19 @@ son sobre todo los dedos de la deriva, que miden dos celdas a propósito. Obras 
 deriva abre, y se leen como peine, no como losa. Sin tocar. Trazos, ventana y ganchos,
 igual. `solape.js` 0 de 240, `pelo.js` 0 por debajo de g. Producción idéntica.
 
+### Octogésima cuarta vuelta — el cercado crece con el pliego apaisado
+
+El cercado se dimensionaba contra el lado corto, así que en apaisado se quedaba del
+tamaño del cuadrado inscrito: 0,24 del papel frente a 0,28 en cuadrado. Ahora
+(`pliego: 0.6`) la caja y la banda crecen a la vez con el área del pliego: es la misma
+obra más grande, no una con más piezas. Ocupación en apaisado **0,28**; ventana cerrada
+100 de cien; trazos mediana 10 (igual); ganchos 0.
+
+**Solo en apaisado.** Aplicado también en vertical, dos tintas llegaban a pisarse en
+2 obras de 240 (antes 0): se quita ahí y el vertical queda como estaba. Con el cambio
+acotado, `solape.js` 0 de 480 en cercado apaisado y vertical, 0 de 240 en la batería
+completa; `pelo.js` 0 por debajo de g. Producción idéntica.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

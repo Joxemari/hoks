@@ -3118,7 +3118,7 @@
     // (Con las `zonas` del recinto el marco quedaba en mástil sobre una losa: sin vacío envuelto.)
     cercado:  { ancho: [0.058, 0.068], gam: [0.10, 0.14], celdas: [46, 64], cobertura: [0.24, 0.32], aspect: [0.9, 1.3],
                 racha: [5, 9], rachaE: [10, 18], trozo: [10, 16], lleno: 0.97, retira: 0, rama: 0, ventanas: [0, 0], hueco: true,
-                bifurca: [1, 2], borde: 0, marco: true, caja: true, tope: 10, ladeo: [0.14, 0.22], ventanaMax: 0.32, deriva: 0.45, mano: 2 },
+                bifurca: [1, 2], borde: 0, marco: true, caja: true, tope: 10, pliego: 0.6, ladeo: [0.14, 0.22], ventanaMax: 0.32, deriva: 0.45, mano: 2 },
     // TRAVESÍA (referencia 3), medida en su calco: tramos rectos de 5–14 anchuras y
     // quiebros de 25–55° encadenados, bifurcación a mitad de camino, y el margen del
     // pliego como salida o barrera. No es una rejilla ortogonal: es una rejilla de
@@ -3142,6 +3142,10 @@
     const TRAV = !!(O.travesia || O.oblicua);   // la gramática de la travesía (pliego entero, bordes, pocos trazos largos)
     const S = min(fw, fh), rr = v => rng.range(v[0], v[1]);
     let W = params.ancho ? S * W_MAX * params.ancho : S * rr(O.ancho);
+    // el cercado crece con el pliego: en apaisado se quedaba del tamaño del cuadrado inscrito (0,24 del papel).
+    // Solo en apaisado: en vertical, con la banda más ancha, dos tintas llegaban a pisarse (2 de 240).
+    // Crecen a la vez la caja y la banda, para que sea la misma obra más grande y no una con más piezas.
+    const kPliego = O.pliego && fw > fh ? Math.pow(fw * fh / (S * S), O.pliego) : 1; W *= Math.sqrt(kPliego);
     const gam = params.canal ? params.canal : rr(O.gam);
     let g = W * gam, P = W + g;
     const nCel = params.trazos ? params.trazos * 6 : rng.int(O.celdas[0], O.celdas[1]);
@@ -3150,7 +3154,7 @@
     // 1. la silueta: un blob de radios suavizados, más ancho que alto, que cabe en el pliego
     const nR = rng.int(9, 12), base = []; for (let i = 0; i < nR; i++) base.push(rng.range(0.55, 1.45));
     const sm = base.map((v, i) => (base[(i + nR - 1) % nR] + 2 * v + base[(i + 1) % nR]) / 4);
-    const aspect = rr(O.aspect) * (O.caja ? (fw > fh ? 1.25 : fw < fh ? 0.68 : 1) : (fw > fh ? 1.1 : fw < fh ? 0.9 : 1)), areaObj   /* (la caja sigue al pliego: en vertical se componía casi cuadrada y no usaba la altura) */ = cob * S * S / 0.62;
+    const aspect = rr(O.aspect) * (O.caja ? (fw > fh ? 1.25 : fw < fh ? 0.68 : 1) : (fw > fh ? 1.1 : fw < fh ? 0.9 : 1)), areaObj   /* (la caja sigue al pliego: en vertical se componía casi cuadrada y no usaba la altura) */ = cob * S * S * kPliego / 0.62;
     let a0 = 0; for (let i = 0; i < nR; i++) a0 += 0.5 * sm[i] * sm[(i + 1) % nR] * Math.sin(2 * Math.PI / nR) * aspect;
     const R0 = Math.sqrt(areaObj / a0);
     const cx = fw / 2 + rng.range(-0.04, 0.04) * S, cy = fh / 2 + rng.range(-0.04, 0.04) * S, rot0 = rng.range(-0.25, 0.25);
