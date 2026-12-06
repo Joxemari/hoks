@@ -64,6 +64,7 @@ const CONFIGS = [
   { n: 'cercado-h',  fmt: 'horizontal', p: { tipo: 'cercado' } },
   { n: 'macizo-v',   fmt: 'vertical',   p: { tipo: 'macizo' } },
   { n: 'cercado-v',  fmt: 'vertical',   p: { tipo: 'cercado' } },
+  { n: 'trav-v',     fmt: 'vertical',   p: { tipo: 'travesia' } },
   { n: 'cauce',      fmt: 'square',     p: { tipo: 'cauce' } },
   { n: 'cauce-h',    fmt: 'horizontal', p: { tipo: 'cauce' } },
   { n: 'cauce-v',    fmt: 'vertical',   p: { tipo: 'cauce' } },

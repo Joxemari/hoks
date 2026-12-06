@@ -468,6 +468,7 @@
     // LÍNEA: solo en el laboratorio (prob 0: no entra en el dado de producción; y va
     // antes del último para que el resto del dado quede exactamente como estaba)
     cauce:   { prob: 0.30, n: [4, 9], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
+    travesiaGuion: { prob: 0, n: [4, 6], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     nudo:    { prob: 0, n: [6, 13], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     linea:   { prob: 0, n: [5, 7], cerco: [1, 1], w: {}, ejes: {}, reja: {}, libre: {} },
     haz:     { prob: 0.12, n: [5, 8], cerco: [0, 3],
@@ -3935,7 +3936,13 @@
     // 0,065–0,085, que es lo que aguanta la mano; el pelo del original pide otra mano, no otro número.)
     // (vuelta 61: la anchura del calco, 0,087–0,092 del ancho: antes 0,10–0,125. Con ella caben los
     // trazos del original —seis o siete— y la parte acompañada sube del 81 al 90 %.)
-    travesia: { ancho: [0.086, 0.1], gam: [0.065, 0.085], cuerpo: [1, 1], alto: [1, 1],
+    // TRAVESÍA (vuelta 94): pasa a la gramática del cauce. Un haz grueso que entra por un borde, quiebra y sale por
+    // otro, con BARRAS a eje del pliego que van del haz al canto. El guion anterior (la ele, el relevo, las barras de
+    // una obra concreta) queda en `travesiaGuion`, solo para el laboratorio.
+    travesia: { ancho: [0.086, 0.112], gam: [0.06, 0.09], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
+                bandas: [2, 3], tramo: [2.1, 4.4], paso: [1.4, 2.8], jog: [28, 55], giros: [4, 7], cauces: [1, 2], zona: [1, 1], lazo: 0, companeras: [0, 0],
+                papel: { llena: 1 }, barras: [1, 3], corte: 0.35, parte: 0.3, minTrazos: 4, maxTrazos: 8, minHaces: 1 },
+    travesiaGuion: { ancho: [0.086, 0.1], gam: [0.065, 0.085], cuerpo: [1, 1], alto: [1, 1],
                 haces: [1, 2], hebras: [1, 3], jog: [25, 55], recto: [1, 3], quiebro: [1, 2.2], marco: false, travesia: true, barra: 0.7,
                 racha: [4, 7], lleno: [0.30, 0.40] },
     // CAUCE (vuelta 87, laboratorio). La revisión de las referencias: lo que más falta no es otra caja, es el
@@ -4243,6 +4250,16 @@
             else if (rng.bool(0.5)) { const Lc = W * rng.range(0.8, 3.5); pl[pl.length - 1] = { x: b.x + Math.cos(hf * RAD) * Lc, y: b.y + Math.sin(hf * RAD) * Lc }; } }
           const antes = trazos.length; pon(pl, 'hebra', W * (c === 0 ? 3 : 4)); if (trazos.length > antes) { puestos.add(c); if (c === 0 && !lazos) for (let q = antes; q < trazos.length; q++) trazos[q].principal = true; } } }
       haces = puestos.size;
+      // LAS BARRAS (travesía): bandas a eje del pliego —horizontales o verticales, sin quiebro— que nacen del costado del
+      // haz y van derechas hasta salir por el canto. Son lo único de la obra que no quiebra, y por eso la atan al papel.
+      if (O.barras && trazos.length) { const nBr = rng.int(O.barras[0], O.barras[1]); let hechas = 0;
+        for (let intento = 0; intento < 40 && hechas < nBr; intento++) { const t = trazos[rng.int(0, trazos.length - 1)], i = rng.int(0, t.pts.length - 2), a = t.pts[i], b = t.pts[i + 1], u = rng.range(0.15, 0.85);
+          const p0 = { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u }; if (!dentroH(p0.x, p0.y, -W * 2)) continue;
+          const horizontal = abs(b.y - a.y) > abs(b.x - a.x), sg = rng.bool(0.5) ? 1 : -1, ux = horizontal ? sg : 0, uy = horizontal ? 0 : sg;   // a escuadra con el tramo del que nace, redondeado al eje
+          const tilt = rng.range(-2.5, 2.5) * RAD, vx = ux * Math.cos(tilt) - uy * Math.sin(tilt), vy = ux * Math.sin(tilt) + uy * Math.cos(tilt);
+          let s2 = D * 1.9, ok = true; while (dentroH(p0.x + vx * s2, p0.y + vy * s2, W * 1.6)) { if (distA(p0.x + vx * s2, p0.y + vy * s2) < D * 1.6) { ok = false; break; } s2 += W / 3; }
+          if (!ok || s2 < W * 4) continue;
+          const antes = trazos.length; pon([p0, { x: p0.x + vx * s2, y: p0.y + vy * s2 }], 'hebra', W * 3.5); if (trazos.length > antes) hechas++; } }
       // LAS PATAS: del nudo bajan bandas que acaban en el blanco. Nacen del costado de una banda de la mitad de abajo, bajan
       // casi a plomo con un paso en diagonal a media altura, y `pon` les recorta la boca. Solo cuenta el trozo que nace arriba.
       if (O.patas && trazos.length) { const nP = rng.int(O.patas[0], O.patas[1]); let hechas = 0;
@@ -5482,7 +5499,7 @@
       // PRODUCCIÓN POR TIPO (vuelta 49): la rejilla llena para el bloque y el recinto, que es
       // quien da la zona densa entrelazada; la hebra para la travesía, que es un haz que
       // se deshace y no un cuerpo que se llena.
-      const modelo = params.modelo || (tipo === 'linea' ? 'linea' : tipo === 'travesia' || (HEBRA[tipo] && HEBRA[tipo].cauce) ? 'hebra' : 'paseo');
+      const modelo = params.modelo || (tipo === 'linea' ? 'linea' : tipo === 'travesia' || tipo === 'travesiaGuion' || (HEBRA[tipo] && HEBRA[tipo].cauce) ? 'hebra' : 'paseo');
       const r3 = new E.Rng((seed ^ (0x51E7 * (i + 1))) >>> 0);
       const c0 = modelo === 'linea' ? tramarLinea(r3, fw, fh, tipo, params) : null;
       if (modelo === 'linea' && !c0) continue;

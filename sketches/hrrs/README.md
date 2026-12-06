@@ -5308,6 +5308,15 @@ paralelas pisándose junto a un codo) y se commiteó así por error; corregido e
 siguiente con una **red** final: el trazo cuyo cuerpo —todo menos los 0,7 W de cada cabo—
 queda a menos de un pelo de otro se quita entero. Con la red, 0 de 720.
 
+**Vuelta 94 — la travesía pasa a ser gramática.** `travesia` deja el guion de una sola obra y
+usa el cauce: un haz grueso de dos o tres bandas que entra por un borde, quiebra de cuatro a
+siete veces y sale por otro, siempre en régimen «llena», más de una a tres **barras** a eje
+del pliego que nacen del costado del haz y van derechas al canto. El guion anterior queda
+como `travesiaGuion`, solo en el laboratorio. Doce seeds dan ya doce composiciones.
+`solape.js` 0 de 360 (cuadrado, apaisado, vertical); `pelo.js` 0 por debajo de g.
+**Flojo:** alguna barra queda como un muñón corto junto al canto; y el haz casi nunca dobla
+a escuadra a media obra, que es lo que hace el cartel de la referencia.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
