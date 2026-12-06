@@ -5317,6 +5317,15 @@ como `travesiaGuion`, solo en el laboratorio. Doce seeds dan ya doce composicion
 **Flojo:** alguna barra queda como un muñón corto junto al canto; y el haz casi nunca dobla
 a escuadra a media obra, que es lo que hace el cartel de la referencia.
 
+**Vuelta 95 — `peine` (familia C), laboratorio.** Motor nuevo y corto, dentro de
+`tramarHebra`: una sola línea fina que hace esquina —dintel y poste, tres de cada cuatro
+veces con un tercer lado corto— y de dos a cuatro **dientes** por lado hacia dentro, cortos,
+desiguales, alguno con codo. Es una sola tinta: los dientes son `ramas` del mismo trazo, no
+piezas a un pelo. Cuatro orientaciones; el centro, por encima de la mitad del papel.
+`solape.js` 0 de 240. `pelo.js` no aplica (una sola pieza: no hay pelo que medir).
+**Aviso:** es la familia con menos margen entre «la gramática» y «la obra»: un dintel con
+dientes es casi toda la referencia. Que se publique o no es decisión del autor.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

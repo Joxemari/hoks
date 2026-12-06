@@ -469,6 +469,7 @@
     // antes del último para que el resto del dado quede exactamente como estaba)
     cauce:   { prob: 0.30, n: [4, 9], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     travesiaGuion: { prob: 0, n: [4, 6], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
+    peine:   { prob: 0, n: [1, 1], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     nudo:    { prob: 0, n: [6, 13], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     linea:   { prob: 0, n: [5, 7], cerco: [1, 1], w: {}, ejes: {}, reja: {}, libre: {} },
     haz:     { prob: 0.12, n: [5, 8], cerco: [0, 3],
@@ -3952,6 +3953,7 @@
     // de una obra (la travesía lo es: su ele, su relevo, sus barras): es una gramática.
     cauce: { ancho: [0.062, 0.092], gam: [0.07, 0.11], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
              bandas: [2, 4], tramo: [2.4, 6], paso: [1.3, 2.8], jog: [28, 56], giros: [4, 8], cauces: [2, 3], zona: [0.72, 0.95], lazo: 0.3, companeras: [0, 1], papel: { pequena: 0.42, llena: 0.40, media: 0.18 } },
+    peine: { ancho: [0.03, 0.042], gam: [0.2, 0.3], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], peine: true, caja: [0.5, 0.74], dientes: [2, 4] },
     // NUDO (vuelta 89; familia F de las referencias): el cauce con banda FINA. Más cauces, más quiebros, el pelo ancho
     // (un tercio de la banda), el cuerpo pequeño en el papel y PATAS: bandas que bajan del nudo y acaban en el blanco.
     nudo:  { ancho: [0.036, 0.05], gam: [0.2, 0.3], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
@@ -4157,7 +4159,24 @@
     const subPoli = (pl, s0, s1) => { const ac = arco(pl), en = sv => { let i = 0; while (i + 2 < pl.length && ac[i + 1] < sv) i++; const L = ac[i + 1] - ac[i] || 1e-9, u = clamp((sv - ac[i]) / L, 0, 1); return { x: pl[i].x + (pl[i + 1].x - pl[i].x) * u, y: pl[i].y + (pl[i + 1].y - pl[i].y) * u }; };
       const out = [en(s0)]; for (let i = 1; i < pl.length - 1; i++) if (ac[i] > s0 + 1e-6 && ac[i] < s1 - 1e-6) out.push({ x: pl[i].x, y: pl[i].y }); out.push(en(s1)); return out; };
     let haces = 0; const puestos = new Set();
-    if (O.cauce) {
+    if (O.peine) {
+      // EL PEINE (vuelta 95; familia C de las referencias). Una sola línea fina que hace esquina —un dintel y un poste, a
+      // veces con un tercer lado corto— y DIENTES hacia dentro: cortos, desiguales, a escuadra, alguno con codo. Es una
+      // sola tinta: los dientes son ramas del mismo trazo, no piezas a un pelo. Casi todo es papel.
+      const bw = S * rr(O.caja) * Math.pow(fw / S, 0.7), bh = S * rng.range(O.caja[0] * 0.75, O.caja[1] * 0.9) * Math.pow(fh / S, 0.7);
+      const ox = fw / 2 - bw / 2 + rng.range(-0.06, 0.06) * fw, oy = fh * rng.range(0.4, 0.47) - bh / 2;
+      const sim = rng.int(0, 3), T = q => { const u = sim & 1 ? bw - q.x : q.x, v = sim & 2 ? bh - q.y : q.y; return { x: ox + u, y: oy + v }; };   // las cuatro esquinas posibles
+      const j = () => rng.range(-0.012, 0.012) * S, hA = bh * rng.range(0.14, 0.38), tercero = rng.bool(0.75);
+      const B = { x: j(), y: j() }, C = { x: bw + j(), y: j() }, Dp = { x: bw + j(), y: bh + j() }, A = { x: j(), y: hA };
+      const eje = (tercero ? [A, B] : [B]).concat([{ x: bw * 0.5, y: j() * 0.6 }, C, { x: bw + j() * 0.6, y: bh * 0.5 }, Dp]);
+      const ramas = [], n1 = rng.int(O.dientes[0], O.dientes[1]), n2 = rng.int(O.dientes[0], O.dientes[1]); let hMax = 0;
+      const reparte = (n, a, b) => { const xs = []; for (let k = 0; k < 60 && xs.length < n; k++) { const x = rng.range(a, b); if (xs.every(y => abs(y - x) > W * 2.6)) xs.push(x); } return xs.sort((p, q) => p - q); };
+      for (const x of reparte(n1, W * 3, bw - W * 6)) { const L = W * rng.range(1.2, 3.8); hMax = max(hMax, L); ramas.push([{ x, y: 0 }, { x: x + j() * 0.3, y: L }]); }
+      for (const y of reparte(n2, hMax + W * 2.8, bh - W * 2.5)) { const L = W * rng.range(1.5, 4.8), pl = [{ x: bw, y }, { x: bw - L, y: y + j() * 0.3 }]; if (rng.bool(0.35)) pl.push({ x: bw - L + j() * 0.2, y: y + W * rng.range(1.3, 2.4) }); ramas.push(pl); }
+      if (tercero && rng.bool(0.6)) ramas.push([{ x: 0, y: hA }, { x: W * rng.range(1.2, 2.6), y: hA + j() * 0.3 }]);                                                                     // el pie del lado corto
+      const pts = eje.map(T), rs = ramas.map(r => r.map(T));
+      trazos.push({ pts, segs: segsDe(pts), rel: 'hebra', ramas: rs, rsegs: [].concat(...rs.map(r => segsDe(r))) });
+    } else if (O.cauce) {
       const zona0 = rr(O.zona), zona = papel === 'pequena' ? 0.34 + 0.14 * pU : zona0;
       let zw = S * zona * Math.pow(fw / S, 0.75) / 2, zh = S * zona * Math.pow(fh / S, 0.75) / 2;
       if (papel === 'pequena') { const k = rng.range(1.05, 1.35); if (fh > fw) { zw *= k; zh /= k; } else if (fw > fh) { zh *= 1.1; zw /= 1.1; } }   // a contrapelo del papel
@@ -5499,7 +5518,7 @@
       // PRODUCCIÓN POR TIPO (vuelta 49): la rejilla llena para el bloque y el recinto, que es
       // quien da la zona densa entrelazada; la hebra para la travesía, que es un haz que
       // se deshace y no un cuerpo que se llena.
-      const modelo = params.modelo || (tipo === 'linea' ? 'linea' : tipo === 'travesia' || tipo === 'travesiaGuion' || (HEBRA[tipo] && HEBRA[tipo].cauce) ? 'hebra' : 'paseo');
+      const modelo = params.modelo || (tipo === 'linea' ? 'linea' : tipo === 'travesia' || tipo === 'travesiaGuion' || (HEBRA[tipo] && (HEBRA[tipo].cauce || HEBRA[tipo].peine)) ? 'hebra' : 'paseo');
       const r3 = new E.Rng((seed ^ (0x51E7 * (i + 1))) >>> 0);
       const c0 = modelo === 'linea' ? tramarLinea(r3, fw, fh, tipo, params) : null;
       if (modelo === 'linea' && !c0) continue;
