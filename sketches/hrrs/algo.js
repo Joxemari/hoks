@@ -4171,7 +4171,7 @@
     const arco = pl => { const a = [0]; for (let i = 1; i < pl.length; i++) a.push(a[i - 1] + hypot(pl[i].x - pl[i - 1].x, pl[i].y - pl[i - 1].y)); return a; };
     const subPoli = (pl, s0, s1) => { const ac = arco(pl), en = sv => { let i = 0; while (i + 2 < pl.length && ac[i + 1] < sv) i++; const L = ac[i + 1] - ac[i] || 1e-9, u = clamp((sv - ac[i]) / L, 0, 1); return { x: pl[i].x + (pl[i + 1].x - pl[i].x) * u, y: pl[i].y + (pl[i + 1].y - pl[i].y) * u }; };
       const out = [en(s0)]; for (let i = 1; i < pl.length - 1; i++) if (ac[i] > s0 + 1e-6 && ac[i] < s1 - 1e-6) out.push({ x: pl[i].x, y: pl[i].y }); out.push(en(s1)); return out; };
-    let haces = 0, patasN = 0; const puestos = new Set();
+    let haces = 0, patasN = 0; const puestos = new Set(), redQ = [0, 0];
     if (O.masa) {
       // MASA Y MARCO (vuelta 97; familia E de las referencias). Todo a eje y sin un solo quiebro: un marco del tamaño del
       // pliego —dos postes que bajan hasta sangrar y dos medios dinteles—, un TRAVESAÑO grueso que lo cruza, y en el centro
@@ -4374,15 +4374,18 @@
           if (distA(a.x - uy * W / 2, a.y + ux * W / 2, t) >= lim && distA(a.x + uy * W / 2, a.y - ux * W / 2, t) >= lim) break;
           if (m > W * 0.3) { const q = { x: a.x - ux * W / 8, y: a.y - uy * W / 8 }; if (fin) t.pts[n - 1] = q; else t.pts[0] = q; } else if (n > 2) { if (fin) t.pts.pop(); else t.pts.shift(); } else break; }
         t.segs = segsDe(t.pts); }
+      // (APAGADA desde la vuelta 104, queda tras `params.red`: medida, no cazaba nada —0 solapes en 900 obras sin ella— y
+      // quitaba un trazo legítimo en una de cada diez o doce obras. Los fallos que la motivaron los arreglaron después las
+      // esquinas de la boca y las compañeras del lazo.)
       // LA RED: tras rematar bocas y retirar esquinas, ningún trazo puede tener su CUERPO (todo menos los últimos 0,7 W de
       // cada cabo, que son los que chocan) a menos de un pelo de otro. El que lo tenga, y llegó después, se quita entero.
-      if (!params.sinRed && !O.portico) for (let k = trazos.length - 1; k >= 1; k--) { const t = trazos[k], ms = muestrear(t.pts, W / 6), n = ms.length, m0 = Math.ceil(0.7 * 6);
+      if (params.red) for (let k = trazos.length - 1; k >= 1; k--) { const t = trazos[k], ms = muestrear(t.pts, W / 6), n = ms.length, m0 = Math.ceil(0.7 * 6);
         // (El cuerpo de un trazo SÍ puede tener cerca el CABO de otro que choca contra él de frente: es la junta. Sin esta
         // salvedad la red quitaba al que recibe el choque —la jamba del pórtico, el haz del que nace otro—.)
         const junta = (p, ux, uy) => { for (const t2 of trazos) { if (t2 === t) continue; const m2 = t2.pts.length; for (let j = 0; j + 1 < m2; j++) { const a = t2.pts[j], b = t2.pts[j + 1], d = pointSegDist(p.x, p.y, a.x, a.y, b.x, b.y); if (d >= D * 0.96) continue;
               const lx = b.x - a.x, ly = b.y - a.y, lm = hypot(lx, ly) || 1e-9, deFrente = abs(ux * lx + uy * ly) / lm < 0.72, A0 = t2.pts[0], B0 = t2.pts[m2 - 1], e0 = hypot(p.x - A0.x, p.y - A0.y) < W * 0.5 + g * 1.4 + W * 0.3, e1 = hypot(p.x - B0.x, p.y - B0.y) < W * 0.5 + g * 1.4 + W * 0.3;   /* (cerca de un CABO del otro, sea cual sea su último tramo: `rematar` le añade uno corto) */
               if (!(deFrente && (e0 || e1))) return true; } } return false; };
-        let mal = false; for (let i = m0; i < n - m0 && !mal; i++) { const dx = ms[i + 1].x - ms[i - 1].x, dy = ms[i + 1].y - ms[i - 1].y, dm = hypot(dx, dy) || 1e-9; if (junta(ms[i], dx / dm, dy / dm)) mal = true; }
+        let mal = false, porCuerpo = false; for (let i = m0; i < n - m0 && !mal; i++) { const dx = ms[i + 1].x - ms[i - 1].x, dy = ms[i + 1].y - ms[i - 1].y, dm = hypot(dx, dy) || 1e-9; if (junta(ms[i], dx / dm, dy / dm)) { mal = true; porCuerpo = true; } }
         // …y en los cabos solo vale acercarse DE FRENTE: un cabo que llega casi paralelo a otra banda y se le arrima de lado
         // no es un choque, es un solape pequeño (1 de 720, 0,25 W², a 4°).
         // (Y «de lado» es de lado: la otra mitad de una banda partida está casi paralela y a un pelo, pero DELANTE, en la misma
@@ -4391,7 +4394,7 @@
           for (const t2 of trazos) { if (t2 === t || mal) continue; for (const sg of t2.segs) { const lx = sg[2] - sg[0], ly = sg[3] - sg[1], lm = hypot(lx, ly) || 1e-9; if (abs(ux * lx + uy * ly) / lm < 0.7) continue;
               const tt = clamp(((p.x - sg[0]) * lx + (p.y - sg[1]) * ly) / (lm * lm), 0, 1), cx = sg[0] + lx * tt, cy = sg[1] + ly * tt, vx = cx - p.x, vy = cy - p.y;
               if (hypot(vx, vy) < D * 0.96 && abs(vx * uy - vy * ux) > W * 0.5) { mal = true; break; } } } }
-        if (mal) trazos.splice(k, 1); }
+        if (mal) { trazos.splice(k, 1); if (porCuerpo) redQ[0]++; else redQ[1]++; } }
       // UN SOLO CUERPO: lo que no queda a un pelo de nadie se quita (trozos que el recorte dejó sueltos, o un cauce
       // que no llegó a nacer del costado de otro). Se queda el grupo que más tinta lleva.
       { const n = trazos.length, grupo = new Array(n).fill(-1); let ng = 0;
@@ -4977,7 +4980,7 @@
     const Ls = ctx.trazos.map(t => largoDe(t.pts) / S).sort((a, b) => a - b), lMed = Ls.length ? Ls[Ls.length >> 1] : 0;
     return { trazos: ctx.trazos, W, g, D, cerco: 0, patas: 0, masaN: 0, masa: med.ocupacion, objMasa: 0, mano: 1, ventanas: 0,
              pega: 1, recto: 0.6, vibF: 0, conc: 0, relleno: 1, relCount: { hebra: ctx.trazos.length }, vibra: false,
-             cauce: !!O.cauce, papel, patasN, haces: O.cauce ? haces : 0, minTrazos: O.minTrazos || 0, maxTrazos: O.maxTrazos || 0, minHaces: O.minHaces || 0, orto: false, travesia: TRAV, halo: ctx.halo, cierre: CIERRE_POR, rumbos: [0],
+             cauce: !!O.cauce, papel, redQ, patasN, haces: O.cauce ? haces : 0, minTrazos: O.minTrazos || 0, maxTrazos: O.maxTrazos || 0, minHaces: O.minHaces || 0, orto: false, travesia: TRAV, halo: ctx.halo, cierre: CIERRE_POR, rumbos: [0],
              modelo: 'hebra', pedidos: max(3, ctx.trazos.length), celdas: 0, cobertura: med.ocupacion, dbg: null, bordes: null, ladeo: 0, centros: 1,
              ojos: med.ojos, ocupacion: med.ocupacion, pasillos: pas.n, largoPas: pas.largo / W, vert, quiebros,
              largoMax: Ls.length ? Ls[Ls.length - 1] : 0, reparto: lMed > 0 ? Ls[Ls.length - 1] / lMed : 0,
@@ -5740,7 +5743,7 @@
              quiebros: best.quiebros, vibra: best.vibra, sangrados: best.sangrados,
              rel: best.relCount,
              anchoRel: best.W / min(fw, fh), gam: best.g / best.W,
-             ojos: best.ojos, ocupacion: best.ocupacion * kPapelP * kPapelP, esq: 0, patasN: best.patasN || 0, cortos: best.trazos.filter(x => largoDe(x.pts) < best.W * 5).length, reparto: best.reparto || 0, papel: best.papel || (kPapelP !== 1 ? 'pequena' : paramsObra._papel ? 'media' : null), centroY: cyPapel != null ? cyPapel : (() => { let y0 = 1e9, y1 = -1e9; for (const t of best.trazos) for (const q of t.pts) { y0 = min(y0, q.y); y1 = max(y1, q.y); } return (max(0, y0) + min(fh, y1)) / 2 / fh; })(), densidad: (() => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const t of best.trazos) for (const q of t.pts) { x0 = min(x0, q.x); y0 = min(y0, q.y); x1 = max(x1, q.x); y1 = max(y1, q.y); } const a = (x1 - x0 + best.W) * (y1 - y0 + best.W); return a > 0 ? best.ocupacion * fw * fh / a : 0; })(), materia: paramsObra._relleno != null ? paramsObra._relleno : null, tacos: best.trazos.filter(x => x.celdas === 2).length, boca: !!best.boca, ventana: best.ventanaFr || 0, ganchos: best.ganchos || 0,
+             ojos: best.ojos, ocupacion: best.ocupacion * kPapelP * kPapelP, esq: 0, redQ: best.redQ || null, patasN: best.patasN || 0, cortos: best.trazos.filter(x => largoDe(x.pts) < best.W * 5).length, reparto: best.reparto || 0, papel: best.papel || (kPapelP !== 1 ? 'pequena' : paramsObra._papel ? 'media' : null), centroY: cyPapel != null ? cyPapel : (() => { let y0 = 1e9, y1 = -1e9; for (const t of best.trazos) for (const q of t.pts) { y0 = min(y0, q.y); y1 = max(y1, q.y); } return (max(0, y0) + min(fh, y1)) / 2 / fh; })(), densidad: (() => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const t of best.trazos) for (const q of t.pts) { x0 = min(x0, q.x); y0 = min(y0, q.y); x1 = max(x1, q.x); y1 = max(y1, q.y); } const a = (x1 - x0 + best.W) * (y1 - y0 + best.W); return a > 0 ? best.ocupacion * fw * fh / a : 0; })(), materia: paramsObra._relleno != null ? paramsObra._relleno : null, tacos: best.trazos.filter(x => x.celdas === 2).length, boca: !!best.boca, ventana: best.ventanaFr || 0, ganchos: best.ganchos || 0,
              cierre: best.cierre,
              geo: { cintas: best.trazos.map(x => x.pts), sangra: best.trazos.map(x => !!x.sangra),
                     // la holgura POR VERTICE de cada trazo (lo que `holguras` le permite

@@ -5447,6 +5447,16 @@ encontrado por qué**; como su geometría es construida, ahí la red se salta.
 `pelo.js` 0 por debajo de g. **Abierto:** si la red quita de más en el pórtico, puede estar
 quitándolo en cauce y nudo sin que se note.
 
+**Vuelta 104 — la red, medida y apagada.** Instrumentada (`redQ`) y contada en ochenta obras
+por tipo: quitaba un trazo en 7 de 80 obras de cauce, 4 de 80 de nudo y 8 de 80 de travesía,
+siempre por la regla del cuerpo. Y sin ella: **0 solapes en 900 obras** (300 por tipo). O sea,
+no cazaba nada y se llevaba un trazo legítimo en una de cada diez o doce obras. Los solapes
+que la motivaron (vuelta 93) los arreglaron después las esquinas de la boca y las compañeras
+del lazo. Queda apagada tras `params.red`.
+Batería completa sin red: `solape.js` **0 de 1.440** (cauce, nudo, travesía y pórtico en
+sus formatos, más el dado por defecto); `pelo.js` 0 por debajo de g.
+Lección para el registro: una red que no se mide tapa su propio daño.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
