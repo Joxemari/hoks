@@ -5159,6 +5159,26 @@ obra más grande, no una con más piezas. Ocupación en apaisado **0,28**; venta
 acotado, `solape.js` 0 de 480 en cercado apaisado y vertical, 0 de 240 en la batería
 completa; `pelo.js` 0 por debajo de g. Producción idéntica.
 
+### Octogésima quinta vuelta — la materia se sortea
+
+El autor: «algunos están muy rellenados; estaría bien un rango variable de relleno dentro
+del azar». Todas las obras de macizo y cercado salían igual de llenas: la caja se repartía
+entera menos una ventana de tamaño casi fijo.
+
+Ahora cada obra sortea su **materia** una vez, de 0 (aireada) a 1 (densa), con el dado de
+la obra y no el del candidato. Se llama `params.materia` y no `relleno`, que ya era el
+relleno de esquina. Mueve tres cosas: el tamaño de la ventana, lo hondo de la deriva y
+—solo en macizo— las muescas: con poca materia son una o dos y más hondas, con mucha casi
+ninguna. Tras morder se queda **una sola masa**: las islas de celdas que quedaban lejos
+del cuerpo salían como trazos sueltos flotando.
+
+Medido como tinta sobre la caja que la envuelve, en cien obras: macizo de **0,36 a 0,60**
+(p10–p90, mediana 0,46); con la materia fijada a 0, mediana 0,43 y ninguna hoja vacía.
+En el **cercado el rango es corto** (0,47–0,59): su marco no se muerde y solo cambian la
+ventana y la deriva. Trazos, ganchos y ventana cerrada, igual. `solape.js` 0 de 360,
+`pelo.js` 0 por debajo de g (mínimo 1,112 g). Producción idéntica. El lab lleva un mando
+«Materia» en el afinado (auto · seed).
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

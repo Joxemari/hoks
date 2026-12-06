@@ -3189,7 +3189,11 @@
              : lado === 1 ? { x0: bx1 - b, x1: bx1 - a, y0: by0 + (by1 - by0) * u - ancho / 2, y1: by0 + (by1 - by0) * u + ancho / 2 }
              : { x0: bx0 + a, x1: bx0 + b, y0: by0 + (by1 - by0) * u - ancho / 2, y1: by0 + (by1 - by0) * u + ancho / 2 }; };
       const lm = rng.int(0, 3);
-      if (rng.bool(0.6)) bahias.push(rectLado(lm, P * rng.range(1.1, 2.6), P * rng.range(1.2, 2.4), rng.bool(0.5) ? rng.range(0.05, 0.25) : rng.range(0.3, 0.7), false));   // la muesca: en una esquina o en mitad del lado
+      // la muesca: en una esquina o en mitad del lado. Con poca MATERIA (vuelta 85) son más y más hondas —mordiscos
+      // por lados distintos—; con mucha, casi ninguna. El cercado no entra: su marco no se muerde.
+      const mat = O.marco || params._relleno == null ? 0.6 : params._relleno;
+      const nBah = mat > 0.75 ? (rng.bool(0.25) ? 1 : 0) : mat > 0.45 ? (rng.bool(0.6) ? 1 : 0) : mat > 0.25 ? 1 : 2, kB = 1 + max(0, 0.6 - mat) * 0.9;   /* (tres mordiscos a 1,7 dejaban trozos sueltos y alguna hoja vacía) */
+      for (let k = 0; k < nBah; k++) bahias.push(rectLado((lm + k) % 4, P * rng.range(1.1, 2.6) * kB, P * rng.range(1.2, 2.4) * kB, rng.bool(0.5) ? rng.range(0.05, 0.25) : rng.range(0.3, 0.7), false));
       const nSal = O.cabos ? (rng.bool(O.cabos) ? (rng.bool(0.4) ? 2 : 1) : 0) : (rng.bool(0.45) ? 1 : 0), l0 = rng.int(1, 3);
       for (let k = 0; k < nSal; k++) salientes.push(rectLado((lm + l0 + k * 2) % 4, P * rng.range(1.0, 1.2), P * rng.range(O.cabos ? 2.2 : 1.6, O.cabos ? 4.6 : 3.2), k ? rng.range(0.05, 0.3) : rng.range(0.55, 0.95), true)); }          // la pieza que sale
     const enRect = (r, x, y) => x >= r.x0 && x <= r.x1 && y >= r.y0 && y <= r.y1;
@@ -3317,7 +3321,7 @@
     // mitad de las obras.
     let ventanaCaja = 0, bocaCaja = false;
     if (O.caja && !O.zonas && params.ventanas !== 0) { const cand = [];
-      const vMax = O.ventanaMax || 0.2, tams = [[5, 4], [4, 5], [4, 4], [3, 5], [5, 3], [3, 4], [4, 3], [3, 3], [2, 4], [4, 2], [2, 3], [3, 2], [2, 2]].filter(([w, h]) => w * h <= cells.size * vMax);
+      const rel = params._relleno != null ? params._relleno : 0.6, vMax = (O.ventanaMax || 0.2) * (1.9 - 1.5 * rel), tams = [[6, 5], [5, 6], [5, 5], [6, 4], [4, 6], [5, 4], [4, 5], [4, 4], [3, 5], [5, 3], [3, 4], [4, 3], [3, 3], [2, 4], [4, 2], [2, 3], [3, 2], [2, 2]].filter(([w, h]) => w * h <= cells.size * vMax);
       for (const [w, h] of tams) { for (const c of cells.values()) { let ok = true;
           for (let a = -1; a <= w && ok; a++) for (let b = -1; b <= h && ok; b++) if (!cells.has(key(c.i + a, c.j + b))) ok = false;
           if (ok) cand.push([c, w, h]); }
@@ -3336,10 +3340,17 @@
     // deshace en dedos: de cada dos filas se quita una, en el último tercio, y lo que queda
     // son patas de una celda con una celda de aire entre ellas. Denso a un lado, peine al otro.
     let derivaCaja = 0;
-    if (O.caja && O.deriva && (params._deriva != null ? params._deriva : rng.bool(O.deriva))) { const hondo = rng.range(0.6, 0.74), par = rng.int(0, 1);
+    if (O.caja && O.deriva && (params._deriva != null ? params._deriva : rng.bool(O.deriva))) { const hondo = rng.range(0.6, 0.74) - 0.16 * (0.6 - (params._relleno != null ? params._relleno : 0.6)), par = rng.int(0, 1);
       for (const [k, c] of [...cells.entries()]) { const t = ladoAb.ax === 'i' ? c.j : c.i;
         if (O.marco && !interior(c)) continue;   // con marco, la deriva no se come ni el marco ni el anillo del vacío: peina solo el haz
         if (abierto01(c) > hondo && ((t % 2) + 2) % 2 === par) { cells.delete(k); derivaCaja++; } } }
+    // UNA SOLA MASA (vuelta 85): con poca materia los mordiscos podían dejar islas de celdas lejos del cuerpo,
+    // que salían como trazos sueltos flotando en el papel. Se queda la componente mayor.
+    if (O.caja && params._relleno != null) { const vistos = new Set(); let mayor = null;
+      for (const k0 of cells.keys()) { if (vistos.has(k0)) continue; const comp = [k0], cola = [k0]; vistos.add(k0);
+        while (cola.length) { const c = cells.get(cola.pop()); for (const [di, dj] of DIRS) { const k = key(c.i + di, c.j + dj); if (cells.has(k) && !vistos.has(k)) { vistos.add(k); comp.push(k); cola.push(k); } } }
+        if (!mayor || comp.length > mayor.length) mayor = comp; }
+      if (mayor && mayor.length < cells.size) { const q = new Set(mayor); for (const k of [...cells.keys()]) if (!q.has(k)) cells.delete(k); } }
     const formas = ['barra', 'ele', 'barra', 'rect'];
     for (let v = 0; v < nV; v++) { let ints = [...cells.values()].filter(interior); if (ints.length < 4) break;
       ints = ints.filter(c => abierto01(c) > 0.4 && dN(c) >= 2 && dN(c) <= 4); if (ints.length < 2) ints = [...cells.values()].filter(c => interior(c) && dN(c) >= 2); if (ints.length < 2) break;
@@ -5292,7 +5303,10 @@
     // de cada candidato, la selección se quedaba con el que tenía boca (no cargaba con la
     // penalización de la ventana) y salía en el 51–83 % pidiendo el 40.
     const OP = PASEO[tipo], dadoObra = OP && OP.tope ? new E.Rng((seed ^ 0xB0CA5) >>> 0) : null;
-    const paramsObra = dadoObra ? Object.assign({}, params, { _boca: dadoObra.bool(OP.boca || 0), _deriva: dadoObra.bool(OP.deriva || 0) }) : params;
+    const paramsObra = dadoObra ? Object.assign({}, params, { _boca: dadoObra.bool(OP.boca || 0), _deriva: dadoObra.bool(OP.deriva || 0),
+      // LA MATERIA (vuelta 85; `params.materia`, no `relleno`, que ya es el de esquina): cuánta materia lleva la caja se sortea una vez por obra, de aireada (0) a densa (1).
+      // Antes todas salían igual de llenas: la caja se repartía entera menos una ventana de tamaño casi fijo.
+      _relleno: params.materia != null && params.materia >= 0 ? +params.materia : dadoObra.range(0, 1) }) : params;
     for (let i = 0; i < (PASEO[tipo] && PASEO[tipo].tope ? 24 : REINTENTOS); i++) {
       const r2 = new E.Rng((seed ^ (0x51E7 * (i + 1))) >>> 0);
       const N = params.trazos ? params.trazos : r2.int(t.n[0], t.n[1]);
@@ -5419,7 +5433,7 @@
              quiebros: best.quiebros, vibra: best.vibra, sangrados: best.sangrados,
              rel: best.relCount,
              anchoRel: best.W / min(fw, fh), gam: best.g / best.W,
-             ojos: best.ojos, ocupacion: best.ocupacion, esq: 0, tacos: best.trazos.filter(x => x.celdas === 2).length, boca: !!best.boca, ventana: best.ventanaFr || 0, ganchos: best.ganchos || 0,
+             ojos: best.ojos, ocupacion: best.ocupacion, esq: 0, densidad: (() => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const t of best.trazos) for (const q of t.pts) { x0 = min(x0, q.x); y0 = min(y0, q.y); x1 = max(x1, q.x); y1 = max(y1, q.y); } const a = (x1 - x0 + best.W) * (y1 - y0 + best.W); return a > 0 ? best.ocupacion * fw * fh / a : 0; })(), materia: paramsObra._relleno != null ? paramsObra._relleno : null, tacos: best.trazos.filter(x => x.celdas === 2).length, boca: !!best.boca, ventana: best.ventanaFr || 0, ganchos: best.ganchos || 0,
              cierre: best.cierre,
              geo: { cintas: best.trazos.map(x => x.pts), sangra: best.trazos.map(x => !!x.sangra),
                     // la holgura POR VERTICE de cada trazo (lo que `holguras` le permite
