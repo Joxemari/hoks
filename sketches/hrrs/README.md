@@ -5337,6 +5337,19 @@ sin nadie a un pelo y la regla de un solo cuerpo lo quita); el mástil a veces f
 el dintel y el nudo sin llegar a ninguno; y el nudo es siempre un haz paralelo, sin las
 piezas trabadas de la referencia.
 
+**Vuelta 97 — `masa` (familia E), laboratorio. Dos grosores.** Todo a eje y sin un quiebro:
+dos postes que bajan hasta sangrar, medios dinteles (o el marco entero saliendo del pliego,
+una de cada dos veces), un **travesaño** grueso que lo cruza y, en el centro, dos o tres
+**bloques** verticales de anchura y media a casi dos y media, a distinta altura. Los bloques
+parten el travesaño y el travesaño parte los postes: entre cada dos tintas, un pelo. Cada
+trazo lleva su anchura (`wk`): es el primer tipo donde la banda y la masa conviven.
+La geometría se calcula, no se recorta: aquí no hay `pon`.
+`solape.js` 0 de 720; `pelo.js` 0 por debajo de g. Tres ajustes hasta llegar ahí, medidos:
+los bloques se salían contra un poste cuando no cabían (18 de 360) y ahora se quitan o
+estrechan; su ladeo se comía el pelo entre dos de ellos (7 de 720) y se quita.
+**Aviso:** como el peine, esta familia tiene poco margen: marco, travesaño y bloques son la
+referencia entera. La variedad está en cuántos bloques, a qué altura y si sangra.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

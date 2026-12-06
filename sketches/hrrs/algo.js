@@ -470,6 +470,7 @@
     cauce:   { prob: 0.30, n: [4, 9], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     travesiaGuion: { prob: 0, n: [4, 6], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     portico: { prob: 0, n: [4, 9], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
+    masa:    { prob: 0, n: [7, 10], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     peine:   { prob: 0, n: [1, 1], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     nudo:    { prob: 0, n: [6, 13], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     linea:   { prob: 0, n: [5, 7], cerco: [1, 1], w: {}, ejes: {}, reja: {}, libre: {} },
@@ -3957,6 +3958,7 @@
     portico: { ancho: [0.046, 0.06], gam: [0.1, 0.16], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true, portico: true,
                bandas: [2, 3], tramo: [2, 4], paso: [1.3, 2.6], jog: [35, 60], giros: [0, 0], cauces: [1, 1], zona: [0.5, 0.7], mastiles: [1, 2], lazo: 0, parte: 0.25,
                papel: { pequena: 0.55, media: 0.45 }, minTrazos: 4, maxTrazos: 9, minHaces: 1 },
+    masa: { ancho: [0.07, 0.092], gam: [0.07, 0.11], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], masa: true },
     peine: { ancho: [0.03, 0.042], gam: [0.2, 0.3], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], peine: true, caja: [0.5, 0.74], dientes: [2, 4] },
     // NUDO (vuelta 89; familia F de las referencias): el cauce con banda FINA. Más cauces, más quiebros, el pelo ancho
     // (un tercio de la banda), el cuerpo pequeño en el papel y PATAS: bandas que bajan del nudo y acaban en el blanco.
@@ -4163,7 +4165,34 @@
     const subPoli = (pl, s0, s1) => { const ac = arco(pl), en = sv => { let i = 0; while (i + 2 < pl.length && ac[i + 1] < sv) i++; const L = ac[i + 1] - ac[i] || 1e-9, u = clamp((sv - ac[i]) / L, 0, 1); return { x: pl[i].x + (pl[i + 1].x - pl[i].x) * u, y: pl[i].y + (pl[i + 1].y - pl[i].y) * u }; };
       const out = [en(s0)]; for (let i = 1; i < pl.length - 1; i++) if (ac[i] > s0 + 1e-6 && ac[i] < s1 - 1e-6) out.push({ x: pl[i].x, y: pl[i].y }); out.push(en(s1)); return out; };
     let haces = 0; const puestos = new Set();
-    if (O.peine) {
+    if (O.masa) {
+      // MASA Y MARCO (vuelta 97; familia E de las referencias). Todo a eje y sin un solo quiebro: un marco del tamaño del
+      // pliego —dos postes que bajan hasta sangrar y dos medios dinteles—, un TRAVESAÑO grueso que lo cruza, y en el centro
+      // dos o tres BLOQUES verticales, más anchos que nada, a distinta altura. Los bloques parten el travesaño: entre cada
+      // dos tintas, un pelo. Es el único tipo con DOS GROSORES: la banda del marco y la masa de los bloques.
+      const sangra = rng.bool(0.5), mx = sangra ? -W * 0.2 : fw * rng.range(0.06, 0.1), yT = sangra ? W * 0.3 : fh * rng.range(0.07, 0.11), yB = fh + W * 2;
+      const xL = mx + W / 2, xR = fw - mx - W / 2, kB = rng.range(1.35, 1.9), Wb = W * kB, yBar = fh * rng.range(0.3, 0.42);
+      let nBl = rng.int(2, 3); const ks = [], xs = []; for (let k = 0; k < nBl; k++) ks.push(rng.range(1.5, 2.4));
+      const gB = g * 1.35, anchoDe = () => ks.reduce((a, k) => a + W * k, 0) + (ks.length - 1) * gB, cabe = (xR - xL) - W * 6.6;   // los bloques y, a cada lado, poste, pelo y al menos anchura y media de travesaño
+      while (anchoDe() > cabe && ks.length > 2) ks.pop(); if (anchoDe() > cabe) { const f = cabe / anchoDe(); for (let k = 0; k < ks.length; k++) ks[k] = max(1.15, ks[k] * f); } nBl = ks.length; const ancho = anchoDe();
+      let x = clamp((xL + xR) / 2 - ancho / 2 + rng.range(-0.08, 0.08) * fw, xL + W * 2.2, xR - W * 2.2 - ancho); const x0 = x;   // los bloques, siempre con travesaño a los dos lados
+      const rect = (pts, wk, rel) => trazos.push({ pts, segs: segsDe(pts), rel: rel || 'hebra', wk });
+      const tops = [], bots = [];
+      for (let k = 0; k < nBl; k++) { const wk = ks[k], xc = x + W * wk / 2; xs.push(xc); x += W * wk + gB;
+        const top = max(yT + (k === (nBl >> 1) && rng.bool(0.6) ? 0 : W * rng.range(1.6, 4)), yBar - Wb / 2 - W * rng.range(1.2, 5)), bot = yBar + Wb / 2 + W * rng.range(0.6, 4.2); tops.push(top); bots.push(bot);
+        rect([{ x: xc, y: top }, { x: xc, y: bot }], wk); }   /* (sin ladeo: con el pelo a 0,07 W, seis centésimas de inclinación se lo comían entre dos bloques) */
+      const x1 = x - gB;
+      // el travesaño, partido por los bloques; y los postes, partidos por el travesaño
+      const izq = sangra ? -W * 2 : xL - W / 2, der = sangra ? fw + W * 2 : xR + W / 2;
+      rect([{ x: izq, y: yBar }, { x: x0 - g, y: yBar + rng.range(-0.05, 0.05) * W }], kB);
+      rect([{ x: x1 + g, y: yBar + rng.range(-0.05, 0.05) * W }, { x: der, y: yBar }], kB);
+      const xa = x0 - g - W * rng.range(0.2, 1.6), xb = x1 + g + W * rng.range(0.2, 1.6), yUp = yBar - Wb / 2 - g, yDn = yBar + Wb / 2 + g;
+      if (!sangra) { rect([{ x: xL, y: yUp }, { x: xL, y: yT + W / 2 }, { x: min(xa, xs[0] - W * ks[0] / 2 - g), y: yT + W / 2 }], 1); rect([{ x: xR, y: yUp }, { x: xR, y: yT + W / 2 }, { x: max(xb, xs[nBl - 1] + W * ks[nBl - 1] / 2 + g), y: yT + W / 2 }], 1); }
+      else { rect([{ x: xL, y: yUp }, { x: xL, y: -W * 2 }], 1); rect([{ x: xR, y: yUp }, { x: xR, y: -W * 2 }], 1); }
+      rect([{ x: xL, y: yDn }, { x: xL + rng.range(-0.1, 0.1) * W, y: yB }], 1); rect([{ x: xR, y: yDn }, { x: xR + rng.range(-0.1, 0.1) * W, y: yB }], 1);
+      // los medios dinteles no pueden pisar un bloque que suba hasta arriba: se recortan a un pelo de él
+      for (const t of trazos) if (t.pts.length === 3) { const e = t.pts[2]; for (let k = 0; k < nBl; k++) if (tops[k] < yT + W + g) { const a = xs[k] - W * ks[k] / 2 - g, b = xs[k] + W * ks[k] / 2 + g; if (t.pts[0].x < xs[k]) e.x = min(e.x, a); else e.x = max(e.x, b); } t.segs = segsDe(t.pts); }
+    } else if (O.peine) {
       // EL PEINE (vuelta 95; familia C de las referencias). Una sola línea fina que hace esquina —un dintel y un poste, a
       // veces con un tercer lado corto— y DIENTES hacia dentro: cortos, desiguales, a escuadra, alguno con codo. Es una
       // sola tinta: los dientes son ramas del mismo trazo, no piezas a un pelo. Casi todo es papel.
@@ -4893,7 +4922,7 @@
       // (la anchura varía ±2 % por trazo; en la travesía, con el pelo a 0,04 W, eso se
       // comía medio canal, y aun ±0,5 % de una banda de 82 px es medio píxel por filo:
       // ahí la anchura es la misma en todos los trazos)
-      ctx.trazos.push({ pts: t.pts, segs: t.segs, ramas: t.ramas || [], W: W * (TRAV ? 1 : rng.range(0.98, 1.02)), rel: t.rel, sangra: fuera, gubia: null, fin: 'hebra', celdas: 0, cruza: false, marco: t.rel === 'marco', caras: [null, null] }); }
+      ctx.trazos.push({ pts: t.pts, segs: t.segs, ramas: t.ramas || [], W: W * (t.wk || 1) * (TRAV || t.wk ? 1 : rng.range(0.98, 1.02)), rel: t.rel, sangra: fuera, gubia: null, fin: 'hebra', celdas: 0, cruza: false, marco: t.rel === 'marco', caras: [null, null] }); }
     holguras(ctx);
     const med = ctx.trazos.length ? medir(ctx.trazos, W, fw, fh) : { ojos: [], ocupacion: 0 };
     const pas = pasillos(ctx.trazos, W, D);
@@ -5539,7 +5568,7 @@
       // PRODUCCIÓN POR TIPO (vuelta 49): la rejilla llena para el bloque y el recinto, que es
       // quien da la zona densa entrelazada; la hebra para la travesía, que es un haz que
       // se deshace y no un cuerpo que se llena.
-      const modelo = params.modelo || (tipo === 'linea' ? 'linea' : tipo === 'travesia' || tipo === 'travesiaGuion' || (HEBRA[tipo] && (HEBRA[tipo].cauce || HEBRA[tipo].peine)) ? 'hebra' : 'paseo');
+      const modelo = params.modelo || (tipo === 'linea' ? 'linea' : tipo === 'travesia' || tipo === 'travesiaGuion' || (HEBRA[tipo] && (HEBRA[tipo].cauce || HEBRA[tipo].peine || HEBRA[tipo].masa)) ? 'hebra' : 'paseo');
       const r3 = new E.Rng((seed ^ (0x51E7 * (i + 1))) >>> 0);
       const c0 = modelo === 'linea' ? tramarLinea(r3, fw, fh, tipo, params) : null;
       if (modelo === 'linea' && !c0) continue;
