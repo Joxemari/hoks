@@ -5129,9 +5129,22 @@ Cien seeds de cercado: ventana cerrada 99 de 100 en los dos formatos (con la der
 vuelta 80 había bajado a 63–66), trazos 7 · 9 · 10 · 11 y 9 · 10 · 11 · 12, ganchos 0.
 `solape.js` 0 de 240, `pelo.js` 0 por debajo de g. Producción idéntica.
 
-**Lo que sigue flojo** (mirado, sin tocar): algunas obras de macizo salen como losa sin
-vacío a la vista cuando coinciden deriva y ventana pequeña; los tacos de dos celdas se
-leen como ladrillos; y el cercado en apaisado sigue pequeño en el pliego (0,24).
+**Lo que seguía flojo** (ver la vuelta 83): obras de macizo sin vacío a la vista, tacos
+de dos celdas, y el cercado pequeño en apaisado (0,24).
+
+### Octogésima tercera vuelta — el taco se funde
+
+`render` devuelve `tacos` (piezas de dos celdas). Medido antes: 89 de cien obras de
+macizo en cuadrado tenían alguno (141 en total) y 73 en apaisado (115). Se leen como
+ladrillos. Ahora un taco cuyo cabo toca el cabo de otra pieza se funde con ella si, al
+unirse, no roza ninguna otra celda suya (ni gancho ni pliegue), y la pieza no pasa de
+doce celdas.
+
+Después: 69 obras (100 tacos) y 62 (87). **Baja un tercio, no desaparece**: lo que queda
+son sobre todo los dedos de la deriva, que miden dos celdas a propósito. Obras de macizo
+**sin vacío a la vista** (ni ventana cerrada ni boca): 20 y 22 de cien; son las que la
+deriva abre, y se leen como peine, no como losa. Sin tocar. Trazos, ventana y ganchos,
+igual. `solape.js` 0 de 240, `pelo.js` 0 por debajo de g. Producción idéntica.
 
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.

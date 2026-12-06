@@ -3616,6 +3616,20 @@
           if (puesto) { c.used = true; en.add(key(c.i, c.j)); } else resto.push(c); }
         if (resto.length === sueltas.length) break; sueltas = resto; }
       for (let k = piezas.length - 1; k >= 0; k--) if (piezas[k].length <= 1) piezas.splice(k, 1); }
+    // EL TACO SE FUNDE (vuelta 83): una pieza de dos celdas se lee como ladrillo. Si uno de
+    // sus cabos toca el cabo de otra pieza y, unidas, la segunda celda no roza a ninguna otra
+    // de esa pieza (no hace gancho ni pliegue), pasan a ser una sola. Medido antes: 89 de
+    // cien obras de macizo tenían algún taco, 1,4 de media.
+    if (O.caja) { const ady = (p, q) => abs(p.i - q.i) + abs(p.j - q.j) === 1;
+      for (let vuelta = 0; vuelta < 12; vuelta++) { let hecho = false;
+        for (let a = 0; a < piezas.length && !hecho; a++) { const T = piezas[a]; if (T.length !== 2 || T.marco) continue;
+          for (let b = 0; b < piezas.length && !hecho; b++) { const B = piezas[b]; if (b === a || B.marco || B.length < 2 || B.length > 10) continue;
+            for (const [t0, t1] of [[T[0], T[1]], [T[1], T[0]]]) { if (hecho) break;
+              for (const fin of [true, false]) { const cabo = fin ? B[B.length - 1] : B[0];
+                if (!ady(t0, cabo)) continue;
+                if (B.some(q => q !== cabo && (ady(q, t0) || ady(q, t1))) || ady(t1, cabo)) continue;
+                if (fin) B.push(t0, t1); else B.unshift(t1, t0); piezas.splice(a, 1); hecho = true; break; } } } }
+        if (!hecho) break; } }
     // EL GANCHO: una pieza que dobla sobre sí misma en una sola celda (cuatro celdas en
     // cuadro). En banda gorda la rajita que deja se lee como muesca, no como pelo. Se cuenta
     // siempre; el macizo además lo evita al absorber (ver `engancha`).
@@ -5401,7 +5415,7 @@
              quiebros: best.quiebros, vibra: best.vibra, sangrados: best.sangrados,
              rel: best.relCount,
              anchoRel: best.W / min(fw, fh), gam: best.g / best.W,
-             ojos: best.ojos, ocupacion: best.ocupacion, esq: 0, boca: !!best.boca, ventana: best.ventanaFr || 0, ganchos: best.ganchos || 0,
+             ojos: best.ojos, ocupacion: best.ocupacion, esq: 0, tacos: best.trazos.filter(x => x.celdas === 2).length, boca: !!best.boca, ventana: best.ventanaFr || 0, ganchos: best.ganchos || 0,
              cierre: best.cierre,
              geo: { cintas: best.trazos.map(x => x.pts), sangra: best.trazos.map(x => !!x.sangra),
                     // la holgura POR VERTICE de cada trazo (lo que `holguras` le permite
