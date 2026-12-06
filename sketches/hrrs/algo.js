@@ -3102,8 +3102,8 @@
     // (`denso`): sus cauces se guardan anchura y media unos de otros y nunca llegan a trabarse—; sale del paseo por celdas,
     // que es el que garantiza el encaje. Es el `bloque` de siempre (silueta libre, rejilla cizallada por bandas: de ahí sus
     // oblicuas) con las medidas del macizo: banda gruesa, pocas piezas y largas, tope de nueve.
-    trabado: { ancho: [0.084, 0.098], gam: [0.08, 0.11], celdas: [44, 60], cobertura: [0.36, 0.46], aspect: [0.95, 1.3],
-               racha: [2, 4], rachaE: [3, 6], trozo: [6, 12], lleno: 0.97, retira: 0.02, rama: 0.3, ventanas: [1, 3], hueco: true, bifurca: [1, 2], zigzag: [3, 9], zigzag2: [2, 6], zigCero: 0.3, cruza: 0, ladeo: [0.06, 0.16], tope: 9, papel: { pequena: 0.4, media: 0.6 } },
+    trabado: { ancho: [0.07, 0.084], gam: [0.08, 0.11], celdas: [58, 78], cobertura: [0.36, 0.46], aspect: [0.95, 1.3],
+               racha: [2, 4], rachaE: [3, 6], trozo: [6, 12], lleno: 0.97, retira: 0.02, rama: 0.3, ventanas: [1, 3], hueco: true, bifurca: [1, 2], zigzag: [3, 9], zigzag2: [2, 6], zigCero: 0.3, cruza: 0, ladeo: [0.06, 0.16], tope: 9, dentro: true, papel: { pequena: 0.4, media: 0.6 } },
     // MACIZO (diciembre de 2026, solo laboratorio): el bloque con tres reglas más —
     // tope de trazos, una ventana que manda y contorno a eje—. Mismo paseo, mismos mandos.
     macizo: { ancho: [0.09, 0.104], gam: [0.07, 0.10], celdas: [40, 56], cobertura: [0.38, 0.48], aspect: [0.8, 1.5],
@@ -5773,9 +5773,13 @@
     // lado corto—, así que la obra PEQUEÑA se hace al pintar: la figura entera, una semejanza (misma obra, más lejos),
     // con el centro por encima de la mitad del papel. Solo si nada sangra: una obra que sale del pliego no se encoge.
     let kPapelP = 1, cyPapel = null;
-    if (!OH && paramsObra._papel === 'pequena' && best.trazos.length && !best.trazos.some(x => x.sangra)) { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    const dentroP = !OH && PASEO[tipo] && PASEO[tipo].dentro;   // (vuelta 111) el bloque ENTERO dentro del pliego, también en papel «media»
+    if (!OH && (paramsObra._papel === 'pequena' || dentroP) && best.trazos.length && (dentroP || !best.trazos.some(x => x.sangra))) { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
       for (const t of best.trazos) for (const pl of [t.pts].concat(t.ramas || [])) for (const q of pl) { x0 = min(x0, q.x); y0 = min(y0, q.y); x1 = max(x1, q.x); y1 = max(y1, q.y); }
-      const pu = paramsObra._papelU, pv = paramsObra._papelV; kPapelP = 0.5 + 0.14 * pu; const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, nx = fw * (0.5 + (pv - 0.5) * 0.14), ny = fh * (0.40 + 0.06 * pv); cyPapel = ny / fh;
+      const pu = paramsObra._papelU, pv = paramsObra._papelV; kPapelP = 0.5 + 0.14 * pu; const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2; let nx = fw * (0.5 + (pv - 0.5) * 0.14), ny = fh * (0.40 + 0.06 * pv);
+      if (paramsObra._papel !== 'pequena') { const mg = min(fw, fh) * 0.07 + best.W / 2, bw = x1 - x0, bh = y1 - y0; kPapelP = min(1, (fw - 2 * mg) / bw, (fh - 2 * mg) / bh); ny = fh * (0.44 + 0.05 * pv);
+        nx = max(mg + bw * kPapelP / 2, min(fw - mg - bw * kPapelP / 2, nx)); ny = max(mg + bh * kPapelP / 2, min(fh - mg - bh * kPapelP / 2, ny)); }
+      cyPapel = ny / fh;
       ctx.save(); ctx.translate(ox + nx * S - kPapelP * (ox + cx * S), ny * S - kPapelP * cy * S); ctx.scale(kPapelP, kPapelP); }
     if (pintor === 'halo') pintarHalo(ctx, best.trazos, best.W, best.g, S, ox, rol.tinta, W, H, esquina, null, manoSeed, manoAmp, funde);
     else pintarCampo(ctx, best.trazos, best.W, best.g, best.relleno || 1, S, ox, rol.tinta, W, H, cruza);

@@ -5559,6 +5559,24 @@ recta más de cuatro anchuras— y largo; (3) el `portico` no tiene el nudo a es
 referencia principal; (4) la `travesia` es corta, y la escuadra forzada de la vuelta 105 va
 contra su referencia, que quiebra en oblicuo: se revisa. Ese es el orden de la noche.
 
+**Vuelta 111 — el trabado, entero dentro del pliego y con la banda más fina.** Con las dos
+referencias del bloque al lado de una hoja de doce, lo que separaba no era lo que decía la tabla
+de la vuelta 110. **Dos correcciones a esa tabla:** la longitud de referencia del bloque estaba
+sobrestimada (contando: bloque de ~10 × 9 anchuras, 9–10 piezas → 6–8 anchuras de media, no
+8–20), y la columna «toca el canto» de `mide.py` no vale para los tipos de celdas, porque mide
+antes de la semejanza del papel. Lo que sí separaba, mirando:
+- **Composición:** el nuestro salía cortado por el canto en 4 de 12 (el motor de celdas nació
+  para el bloque que sangra); el de la referencia está entero, con blanco alrededor, algo por
+  encima del centro. Ahora `dentro: true` lleva la figura entera al pliego también en papel
+  «media» (traslación, y semejanza solo si no cabe), centro a 0,44–0,49 de la altura.
+- **Proporción banda/bloque:** el bloque de referencia mide 9–11 anchuras de lado; el nuestro
+  6–7. Banda 0,070–0,084 (era 0,084–0,098) y 58–78 celdas (eran 44–60).
+Medido después: 8,6 piezas, mediana 5,3 anchuras (era 4,5), 2,5 quiebros por pieza.
+**Flojo:** donde el motor había cortado la figura contra el canto viejo queda un borde recto
+(se ve en alguna obra como un lado «a regla»); el contorno sigue siendo más desflecado que el
+de la referencia, que es casi un rectángulo con dientes; un 13 % de piezas de menos de 3 anchuras.
+**Batería:** solape 0 de 1200 (trabado ×3 formatos); pelo 0 por debajo de g en 300.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
