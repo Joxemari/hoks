@@ -5350,6 +5350,19 @@ estrechan; su ladeo se comía el pelo entre dos de ellos (7 de 720) y se quita.
 **Aviso:** como el peine, esta familia tiene poco margen: marco, travesaño y bloques son la
 referencia entera. La variedad está en cuántos bloques, a qué altura y si sangra.
 
+**Vuelta 98 — el bloque denso (familia A): un intento fallido y `trabado`.**
+*Fallido:* `denso`, el cauce con banda gruesa y muchos cauces cortos. No se traba: sus cauces
+se guardan anchura y media unos de otros y la obra queda en piezas sueltas con blanco ancho
+entre ellas (5–7 trazos, ninguna masa). Retirado. De ese intento queda una relación nueva,
+**acompañar y soltarse**: un cauce puede nacer pegado al costado de otro, seguirlo a un pelo
+un tramo y soltarse hacia fuera (cauce 0,3; nudo 0,35).
+*Se queda:* **`trabado`**, sobre el paseo por celdas, que es el motor que garantiza el encaje.
+Es el `bloque` —silueta libre, rejilla cizallada por bandas, de ahí sus oblicuas— con las
+medidas del macizo: banda de 0,084–0,098, trozos de 6 a 12 celdas, tope de nueve piezas.
+En la hoja, de 6 a 9 piezas gruesas y largas, encajadas, con contorno irregular: es lo que
+`bloque` (quince o veinte trozos) y `macizo` (caja y a eje) no daban.
+`solape.js` 0 de 540 (trabado, cauce, nudo, travesía, pórtico); `pelo.js` 0 por debajo de g.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

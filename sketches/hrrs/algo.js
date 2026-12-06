@@ -471,6 +471,7 @@
     travesiaGuion: { prob: 0, n: [4, 6], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     portico: { prob: 0, n: [4, 9], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     masa:    { prob: 0, n: [7, 10], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
+    trabado: { prob: 0, n: [7, 10], cerco: [0, 1], w: {}, ejes: {}, reja: {}, libre: {} },
     peine:   { prob: 0, n: [1, 1], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     nudo:    { prob: 0, n: [6, 13], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     linea:   { prob: 0, n: [5, 7], cerco: [1, 1], w: {}, ejes: {}, reja: {}, libre: {} },
@@ -3096,6 +3097,12 @@
   const PASEO = {
     bloque: { ancho: [0.062, 0.075], gam: [0.09, 0.13], celdas: [90, 120], cobertura: [0.3, 0.42], aspect: [1.3, 1.55],
               racha: [1, 3], rachaE: [2, 4], trozo: [5, 11], lleno: 0.97, retira: 0.02, rama: 0.4, ventanas: [1, 3], hueco: true, bifurca: [2, 4], zigzag: [7, 16], zigzag2: [4, 10], zigCero: 0.06, cruza: 0.4, ladeo: [0.2, 0.3] },
+    // TRABADO (vuelta 98; familia A de las referencias). El bloque denso de piezas gruesas no sale del cauce —se probó
+    // (`denso`): sus cauces se guardan anchura y media unos de otros y nunca llegan a trabarse—; sale del paseo por celdas,
+    // que es el que garantiza el encaje. Es el `bloque` de siempre (silueta libre, rejilla cizallada por bandas: de ahí sus
+    // oblicuas) con las medidas del macizo: banda gruesa, pocas piezas y largas, tope de nueve.
+    trabado: { ancho: [0.084, 0.098], gam: [0.08, 0.11], celdas: [44, 60], cobertura: [0.36, 0.46], aspect: [0.95, 1.3],
+               racha: [2, 4], rachaE: [3, 6], trozo: [6, 12], lleno: 0.97, retira: 0.02, rama: 0.15, ventanas: [0, 2], hueco: true, bifurca: [1, 2], zigzag: [7, 16], zigzag2: [4, 10], zigCero: 0.06, cruza: 0, ladeo: [0.2, 0.3], tope: 9 },
     // MACIZO (diciembre de 2026, solo laboratorio): el bloque con tres reglas más —
     // tope de trazos, una ventana que manda y contorno a eje—. Mismo paseo, mismos mandos.
     macizo: { ancho: [0.09, 0.104], gam: [0.07, 0.10], celdas: [40, 56], cobertura: [0.38, 0.48], aspect: [0.8, 1.5],
@@ -3954,7 +3961,7 @@
     // piezas y largas, con cabos que se sueltan del haz y acaban en el blanco o salen del pliego. No es un guion
     // de una obra (la travesía lo es: su ele, su relevo, sus barras): es una gramática.
     cauce: { ancho: [0.062, 0.092], gam: [0.07, 0.11], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
-             bandas: [2, 4], tramo: [2.4, 6], paso: [1.3, 2.8], jog: [28, 56], giros: [4, 8], cauces: [2, 3], zona: [0.72, 0.95], lazo: 0.3, companeras: [0, 1], papel: { pequena: 0.42, llena: 0.40, media: 0.18 } },
+             bandas: [2, 4], tramo: [2.4, 6], paso: [1.3, 2.8], jog: [28, 56], giros: [4, 8], cauces: [2, 3], zona: [0.72, 0.95], lazo: 0.3, companeras: [0, 1], acompana: 0.3, papel: { pequena: 0.42, llena: 0.40, media: 0.18 } },
     portico: { ancho: [0.046, 0.06], gam: [0.1, 0.16], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true, portico: true,
                bandas: [2, 3], tramo: [2, 4], paso: [1.3, 2.6], jog: [35, 60], giros: [0, 0], cauces: [1, 1], zona: [0.5, 0.7], mastiles: [1, 2], lazo: 0, parte: 0.25,
                papel: { pequena: 0.55, media: 0.45 }, minTrazos: 4, maxTrazos: 9, minHaces: 1 },
@@ -3963,7 +3970,7 @@
     // NUDO (vuelta 89; familia F de las referencias): el cauce con banda FINA. Más cauces, más quiebros, el pelo ancho
     // (un tercio de la banda), el cuerpo pequeño en el papel y PATAS: bandas que bajan del nudo y acaban en el blanco.
     nudo:  { ancho: [0.036, 0.05], gam: [0.2, 0.3], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
-             bandas: [2, 4], tramo: [3, 7.5], paso: [1.5, 3.4], jog: [25, 58], giros: [5, 9], cauces: [3, 5], zona: [0.56, 0.74], patas: [2, 4], arriba: 0.1, minTrazos: 7, maxTrazos: 14, minHaces: 3, lazo: 0.75, companeras: [1, 2], papel: { pequena: 0.6, media: 0.4 } },
+             bandas: [2, 4], tramo: [3, 7.5], paso: [1.5, 3.4], jog: [25, 58], giros: [5, 9], cauces: [3, 5], zona: [0.56, 0.74], patas: [2, 4], arriba: 0.1, minTrazos: 7, maxTrazos: 14, minHaces: 3, lazo: 0.75, companeras: [1, 2], acompana: 0.35, papel: { pequena: 0.6, media: 0.4 } },
   };
   // la paralela de una polilínea a distancia d (positiva: a la izquierda del avance),
   // con las esquinas VIVAS (inglete) y sin los bucles que deja el lado de dentro
@@ -4230,8 +4237,8 @@
         if (!avanza(W * rr(O.tramo), media + D * 2.2)) { if (!avanza(W * 2.2, media + D * 2.2)) return null; }
         for (let k = 0; k < nG; k++) { let hecho = false;
           for (let prueba = 0; prueba < 6 && !hecho; prueba++) { const hA = h, xA = x, yA = y, nA = pts.length, sg = rng.bool(0.5) ? 1 : -1, r = rng.range(0, 1);
-            if (r < 0.62) { const a = sg * rr(O.jog); h = hA + a; if (avanza(W * rr(O.paso), 0)) { h = hA + (rng.bool(0.8) ? 0 : sg * rng.range(84, 96)); if (avanza(W * rr(O.tramo), 0)) hecho = true; } }   // el paso en diagonal y de vuelta al rumbo
-            else if (r < 0.86) { h = hA + sg * rng.range(84, 96); if (avanza(W * rr(O.tramo), 0)) hecho = true; }                                                                        // el codo
+            if (r < (O.pJog != null ? O.pJog : 0.62)) { const a = sg * rr(O.jog); h = hA + a; if (avanza(W * rr(O.paso), 0)) { h = hA + (rng.bool(0.8) ? 0 : sg * rng.range(84, 96)); if (avanza(W * rr(O.tramo), 0)) hecho = true; } }   // el paso en diagonal y de vuelta al rumbo
+            else if (r < (O.pJog != null ? O.pJog : 0.62) + (O.pCodo != null ? O.pCodo : 0.24)) { h = hA + sg * rng.range(84, 96); if (avanza(W * rr(O.tramo), 0)) hecho = true; }                                                                        // el codo
             else { h = hA + sg * rr(O.jog); if (avanza(W * rr(O.tramo), 0)) hecho = true; }                                                                                             // cambia de rumbo y se queda
             if (!hecho) { h = hA; x = xA; y = yA; pts.length = nA; } }
           if (!hecho) break; }
@@ -4291,7 +4298,13 @@
             p0 = { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u };
             let gx = 0, gy = 0, gn = 0; for (const q of (prin.length ? prin : trazos)) for (const v of q.pts) { gx += v.x; gy += v.y; gn++; } gx /= gn; gy /= gn;
             const nx = -(b.y - a.y) / m, ny = (b.x - a.x) / m, sg = (p0.x - gx) * nx + (p0.y - gy) * ny >= 0 ? 1 : -1;
-            h0 = Math.atan2(b.y - a.y, b.x - a.x) / RAD + sg * rng.range(86, 94); sale = papel !== 'pequena' && rng.bool(0.35); }
+            h0 = Math.atan2(b.y - a.y, b.x - a.x) / RAD + sg * rng.range(86, 94); sale = papel !== 'pequena' && rng.bool(0.35);
+            // ACOMPAÑAR Y SOLTARSE (vuelta 98): en vez de nacer a escuadra, el cauce nace PEGADO al costado de otro: lo sigue a un
+            // pelo un tramo —es su paralela— y luego se suelta hacia fuera y sigue por su cuenta. Es la relación que más se repite
+            // en el bloque denso: eles anidadas, piezas trabadas.
+            if (rng.bool(O.acompana || 0)) { const lado = rng.bool(0.5) ? 1 : -1, pk = paralela(t.pts, lado * (D + (nB - 1) * D / 2)); if (pk && pk.length >= 2) { const ak = arco(pk), Lk = ak[ak.length - 1], largo = min(Lk * 0.8, W * rng.range(2.5, 6)), s0 = rng.range(0, Lk - largo), tramo = subPoli(pk, s0, s0 + largo), inv = rng.bool(0.5);
+                if (inv) tramo.reverse(); const e = tramo[tramo.length - 1], d = tramo[tramo.length - 2], hE = Math.atan2(e.y - d.y, e.x - d.x) / RAD, fuera = (inv ? -lado : lado) * (rng.bool(0.6) ? rng.range(84, 96) : rr(O.jog));
+                const cont = espina(e, hE + fuera, media, false); if (cont) { sp = tramo.concat(cont.slice(1)); continue; } } } }
           sp = espina(p0, h0, media, sale);
           // LLENA: el cauce no acaba dentro; su último tramo sigue recto hasta salir del pliego, si va hacia un canto de frente
           if (sp && papel === 'llena' && c === 0) { const a = sp[sp.length - 2], b = sp[sp.length - 1], m = hypot(b.x - a.x, b.y - a.y) || 1e-9, ux = (b.x - a.x) / m, uy = (b.y - a.y) / m;
