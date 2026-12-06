@@ -3977,7 +3977,7 @@
     // NUDO (vuelta 89; familia F de las referencias): el cauce con banda FINA. Más cauces, más quiebros, el pelo ancho
     // (un tercio de la banda), el cuerpo pequeño en el papel y PATAS: bandas que bajan del nudo y acaban en el blanco.
     nudo:  { ancho: [0.036, 0.05], gam: [0.2, 0.3], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
-             bandas: [2, 3], tramo: [3, 7.5], paso: [1.5, 3.4], jog: [25, 58], giros: [8, 13], cauces: [3, 4], zona: [0.6, 0.78], patas: [2, 3], arriba: 0.1, minTrazos: 6, maxTrazos: 12, minHaces: 3, minL: 6.5, lazo: 0.85, companeras: [1, 2], acompana: 0.35, puente: 0.6, papel: { pequena: 0.6, media: 0.4 } },
+             bandas: [2, 3], tramo: [3, 7.5], paso: [1.5, 3.4], jog: [25, 58], giros: [8, 13], cauces: [3, 4], zona: [0.6, 0.78], patas: [2, 3], arriba: 0.1, minTrazos: 6, maxTrazos: 12, minHaces: 3, minL: 6.5, lazo: 0.85, companeras: [1, 2], acompana: 0.35, puente: 0.6, puentes: [2, 4], puenteL: [4, 10], papel: { pequena: 0.6, media: 0.4 } },
   };
   // la paralela de una polilínea a distancia d (positiva: a la izquierda del avance),
   // con las esquinas VIVAS (inglete) y sin los bucles que deja el lado de dentro
@@ -4454,10 +4454,11 @@
       // EL PUENTE (vuelta 99): una banda que pasa POR ENCIMA de otras. Se pone la última —el pintor borra un pelo a su
       // alrededor y la pinta entera, así que corta a las de debajo— y cruza de frente: donde toca a otra, lo hace a más de
       // 55° de ella; nunca corre pegada a nadie. Sus dos cabos acaban en blanco limpio o fuera del pliego.
-      if (O.puente && trazos.length >= 2 && rng.bool(O.puente)) { let hecho = false;
+      // (vuelta 109, nudo) `puentes: [a, b]` pone varios: cada uno cruza de frente lo que haya, puentes anteriores incluidos.
+      for (let nPu = O.puentes ? rng.int(O.puentes[0], O.puentes[1]) : (O.puente && trazos.length >= 2 && rng.bool(O.puente) ? 1 : 0); nPu > 0 && trazos.length >= 2; nPu--) { let hecho = false; const pL = O.puenteL || [3, 7];
         for (let intento = 0; intento < 40 && !hecho; intento++) { const prin = trazos.filter(q => q.principal), de = prin.length ? prin : trazos, t = de[rng.int(0, de.length - 1)], i = rng.int(0, t.pts.length - 2), a = t.pts[i], b = t.pts[i + 1], m = hypot(b.x - a.x, b.y - a.y); if (m < W * 2.4) continue;
           const u = rng.range(0.3, 0.7), P0 = { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u }, th = Math.atan2(b.y - a.y, b.x - a.x) + Math.PI / 2 + rng.range(-14, 14) * RAD, ux = Math.cos(th), uy = Math.sin(th);
-          const A = { x: P0.x - ux * W * rng.range(3, 7), y: P0.y - uy * W * rng.range(3, 7) }, B = { x: P0.x + ux * W * rng.range(3, 7), y: P0.y + uy * W * rng.range(3, 7) }, pl = [A, B];
+          const A = { x: P0.x - ux * W * rng.range(pL[0], pL[1]), y: P0.y - uy * W * rng.range(pL[0], pL[1]) }, B = { x: P0.x + ux * W * rng.range(pL[0], pL[1]), y: P0.y + uy * W * rng.range(pL[0], pL[1]) }, pl = [A, B];
           let ok = true, cruces = 0; const ms = muestrear(pl, W / 6), n = ms.length;
           for (let q = 0; q < n && ok; q++) { const p = ms[q], dx = q + 1 < n ? ms[q + 1].x - p.x : p.x - ms[q - 1].x, dy = q + 1 < n ? ms[q + 1].y - p.y : p.y - ms[q - 1].y, dm = hypot(dx, dy) || 1e-9, cabo = q < 5 || q >= n - 5;
             for (const t2 of trazos) for (const sg of t2.segs) { const d = pointSegDist(p.x, p.y, sg[0], sg[1], sg[2], sg[3]); if (d > D * (cabo ? 1.5 : 1.3)) continue;   /* (recto y sin codo: con codo, su segundo tramo acababa corriendo pegado a otro) */

@@ -5511,6 +5511,21 @@ diagonal, y U, repartidos. **Flojo:** sigue poco hondo (ocupación 9–10 %, cen
 **Batería:** solape 0 de 900 (colgado ×3 formatos); pelo 0 en 300. La nota de la vuelta 106
 sobre «una W de cada doce» queda superada por esta.
 
+**Vuelta 109 — el nudo se cruza.** Era el tipo más flojo frente a su familia: bandas que se
+arriman y nunca se enredan. El puente —la banda que se pone la última y corta a las de
+debajo— pasa de uno (o ninguno) a entre dos y cuatro por obra (`puentes: [2, 4]`), más largos
+(`puenteL: [4, 10]` anchuras por lado); cada uno cruza de frente lo que haya, puentes
+anteriores incluidos. En la hoja de doce hay cruces en casi todas.
+**Flojo:** el puente es una recta: se lee como un palo atravesado, y en las referencias las
+líneas que cruzan también quiebran. Con codo, la versión de la vuelta 99 acababa corriendo
+pegada a otra banda; queda sin resolver.
+**El verificador cambió, y hay que decirlo:** `solape.js` medía el ángulo de un solape en su
+centroide; si un trazo cruza a otro DOS veces, el centroide cae entre los dos cruces y cantaba
+0–3° en cruces limpios a 90° (4 de 1200). Ahora, si el centroide no está sobre la tinta
+solapada, mide en cada mancha y vale el peor ángulo. Comprobado contra la versión rota de la
+vuelta 105: sigue cantando sus 2 solapes de 720. **Batería:** solape 0 de 1200 (nudo ×3
+formatos, cauce, travesía); pelo 0 en 300.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
