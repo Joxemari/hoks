@@ -5298,6 +5298,13 @@ diagonal (22–42°). *Continuación:* en algo menos de la mitad de las obras, u
 largas se parten por un pelo a escuadra en mitad de un tramo recto: dos piezas en la misma
 línea. `solape.js` 0 de 360; `pelo.js` 0 por debajo de g (mínimo 1,088 g).
 
+**Vuelta 93 — la obra gira alrededor de su nudo.** Los cauces que vienen después del primero
+nacen, cuatro de cada cinco veces, del haz que manda (o del lazo) y salen **hacia fuera** de
+su centro de masas, no hacia donde caiga. La razón entre el trazo más largo y el mediano
+apenas se mueve en cauce (1,75) y sube en nudo (de 1,89–2,04 a 2,02–2,31); lo que cambia es
+la lectura: en la hoja de nudo hay una figura con ramas, no haces repartidos.
+`solape.js` 0 de 360, `pelo.js` 0 por debajo de g.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
