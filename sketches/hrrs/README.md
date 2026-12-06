@@ -5395,6 +5395,28 @@ píxel encogido; en una pequeña a 760 px el pelo visible ronda los 3 px.
 **Sin hacer:** `bloque`, `recinto` y `haz` siguen solo en el régimen de en medio; y ninguno
 de los tipos del paseo tiene régimen «llena».
 
+**Vuelta 101 — el dado, por familias.** Con un motor por familia, el sorteo se reparte según
+lo que pesa cada una en las referencias, y los tipos que menos se les parecen bajan o salen:
+
+| tipo | antes | ahora | familia |
+|---|---|---|---|
+| nudo | — | 0,22 | F |
+| cauce | 0,30 | 0,16 | G, D |
+| travesía (gramática) | 0,10 | 0,14 | D |
+| trabado | — | 0,14 | A |
+| pórtico | — | 0,10 | B |
+| masa | — | 0,08 | E |
+| recinto | 0,22 | 0,05 | — |
+| peine | — | 0,04 | C |
+| cercado | — | 0,04 | — |
+| bloque | 0,26 | 0,03 | A, a medias |
+| haz, macizo, línea, travesiaGuion | 0,12 / 0 / 0 / 0 | 0 (laboratorio) | — |
+
+Con el dado nuevo, sin fijar tipo: `solape.js` 0 de 480 (cuadrado y apaisado), `pelo.js` 0
+por debajo de g. El lab abre todos los tipos sin errores.
+**Es una propuesta, no una decisión:** los pesos son del autor. En particular, peine, masa
+y pórtico entran al sorteo siendo las tres familias más pegadas a su referencia.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
