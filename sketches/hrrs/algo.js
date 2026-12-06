@@ -5066,7 +5066,17 @@
     if (O.marco) podar(2.5); else if (BL) podar(1.5);   // (bloque: una pieza no se va sola al blanco más de anchura y media)
     // ── salida, con la forma del paseo ───────────────────────────────────────
     const ctx = { fw, fh, S, W, g, D, mg: S * MARGEN, trazos: [], gubAmp: 0, relleno: 1, halo: max(g, params.halo != null ? params.halo * W : g) };
-    for (const t of trazos) { const fuera = t.pts.some(q => q.x < 0 || q.y < 0 || q.x > fw || q.y > fh);
+    // EL CABO NO SE VA MÁS ALLÁ DEL SANGRADO (vuelta 119). Los haces que salen del pliego seguían rectos lo que hiciera falta
+    // —algún cabo acababa a media hoja de distancia del canto—: no se ve, pero la regla de la familia es que un trazo se
+    // sale solo hasta el sangrado declarado, y `obra.js` lo cantaba (98 de 487). Se recortan los DOS cabos contra el pliego
+    // ensanchado en el sangrado; lo de en medio no se toca.
+    { const mS = SANGRE * min(fw, fh) * 0.94 - W * 0.56, den = q => q.x >= -mS && q.y >= -mS && q.x <= fw + mS && q.y <= fh + mS;
+      const corta = (a, b) => { let lo = 0, hi = 1; for (let k = 0; k < 24; k++) { const m = (lo + hi) / 2; if (den({ x: a.x + (b.x - a.x) * m, y: a.y + (b.y - a.y) * m })) lo = m; else hi = m; } return { x: a.x + (b.x - a.x) * lo, y: a.y + (b.y - a.y) * lo }; };   // a dentro, b fuera
+      for (const t of trazos) { if (t.ramas && t.ramas.length) continue; let p = t.pts, toca = false;
+        while (p.length > 2 && !den(p[0]) && !den(p[1])) { p = p.slice(1); toca = true; } if (!den(p[0]) && den(p[1])) { p = [corta(p[1], p[0])].concat(p.slice(1)); toca = true; }
+        while (p.length > 2 && !den(p[p.length - 1]) && !den(p[p.length - 2])) { p = p.slice(0, -1); toca = true; } if (!den(p[p.length - 1]) && den(p[p.length - 2])) { p = p.slice(0, -1).concat([corta(p[p.length - 2], p[p.length - 1])]); toca = true; }
+        if (toca && p.length >= 2) { t.pts = p; t.segs = segsDe(p); } } }
+    for (const t of trazos) { const hW = W * (t.wk || 1) * 0.52, fuera = t.pts.some(q => q.x < hW || q.y < hW || q.x > fw - hW || q.y > fh - hW);   /* (sangra quien toca el canto con su TINTA, no solo con su eje) */
       // (la anchura varía ±2 % por trazo; en la travesía, con el pelo a 0,04 W, eso se
       // comía medio canal, y aun ±0,5 % de una banda de 82 px es medio píxel por filo:
       // ahí la anchura es la misma en todos los trazos)

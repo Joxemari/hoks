@@ -5686,6 +5686,31 @@ propia `travesia`. Lo que le falta de ella: banda aún más gruesa, la esquina i
 referencia del haz no son haces: son nudos y bloques PEQUEÑOS en mucho papel, y eso lo dan
 `nudo`, `lazos` y `trabado` en régimen de papel pequeño, no el `cauce`.
 
+**Vuelta 119 — la batería larga, bloque a bloque, y lo que cantó.** `mil.sh` no se había
+corrido desde antes de los motores nuevos. Corrido por bloques (con sus controles rotos), no
+entero ni a 1000: la muestra va entre paréntesis.
+- **canal** (270): 0 holguras que se coman el pelo; los dos controles disparan (19/31 y 102/108).
+- **det** (54): píxel idéntico 54/54; misma huella a 760 / 2400 / 4200 px 54/54 — la comba
+  escala con la anchura y no cambia con la resolución.
+- **solape** y **pelo**: los ceros de las vueltas de esta noche (sin sus controles de `mil.sh`,
+  pero `solape.js` se comprobó contra una versión rota en la vuelta 109).
+- **obra** (487) — **aquí cantó: 98 obras con un trazo escapado.** Causa: los haces que salen
+  del pliego seguían rectos lo que hiciera falta (algún cabo a media hoja del canto) y pasaban
+  del sangrado declarado; además un trazo solo se declaraba sangrado si su EJE salía, no su
+  tinta. Arreglado: los dos cabos se recortan contra el pliego ensanchado en el sangrado, y
+  sangra quien toca el canto con la tinta. Quedan **22 de 487**, todos en tipos de celdas
+  (`haz`, `bloque`, `apaisado`, `trabado`): en `haz` y `bloque` ya estaban antes de esta
+  vuelta (medido sobre el commit anterior); en `trabado` es que el detector mide la geometría
+  antes de llevar el bloque dentro del pliego. **No arreglado.**
+- **obra, lo demás, que NO es veredicto:** «pizcas» 228 de 487 y «muestrario» 53 de 487. Sus
+  umbrales se fijaron para el bloque y el recinto (ningún trazo de menos de 0,20 del lado
+  corto; longitudes desiguales) y los tipos nuevos los incumplen por diseño: los bloques de la
+  masa, las obras pequeñas en mucho papel, el haz de dos bandas iguales. Y **el control
+  «garabato» ya no dispara** (0 de 108): ese detector está ciego. El bloque `obra` hay que
+  rehacerlo por tipo; no se ha hecho.
+**Batería tras el recorte de cabos:** solape 0 de 1500 (doce configuraciones de los tipos de
+hebra); pelo 0 por debajo de g en 240.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
