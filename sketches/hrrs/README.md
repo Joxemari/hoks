@@ -5291,6 +5291,13 @@ el centro a 0,43; llena **0,34 · 0,29**; nudo pequeña **0,05 · 0,045**. Es lo
 referencias (3–10 % y 25–45 %). `solape.js` 0 de 360, `pelo.js` 0 por debajo de g.
 Sin tocar: macizo, cercado y los tipos del paseo siguen en el régimen de en medio.
 
+**Vuelta 92 — el corte común y la continuación.** Dos relaciones entre trazos que faltaban.
+*Corte común:* los cabos de un haz ya no acaban cada uno donde cae; en seis de cada diez
+extremos los corta una misma línea que pasa por la espina, a escuadra con el haz o en
+diagonal (22–42°). *Continuación:* en algo menos de la mitad de las obras, una o dos bandas
+largas se parten por un pelo a escuadra en mitad de un tramo recto: dos piezas en la misma
+línea. `solape.js` 0 de 360; `pelo.js` 0 por debajo de g (mínimo 1,088 g).
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

@@ -4216,13 +4216,23 @@
             if (max(abs(ux), abs(uy)) > 0.82) { let s2 = 0, ok = true; while (dentroH(b.x + ux * s2, b.y + uy * s2, W * 1.6) && s2 < S * 1.6) { s2 += W / 3; if (s2 > W * 2 && distA(b.x + ux * s2, b.y + uy * s2) < media + D * 1.6) { ok = false; break; } }
               if (ok) sp[sp.length - 1] = { x: b.x + ux * s2, y: b.y + uy * s2 }; else sp = null; } else sp = null; } }
         if (!sp) continue;
-        const orden = []; for (let k = 0; k < nB; k++) orden.push(k); 
+        const orden = []; for (let k = 0; k < nB; k++) orden.push(k);
+        // EL CORTE COMÚN (vuelta 92): los cabos de un haz no acaban cada uno donde cae: los corta una misma línea, a
+        // escuadra con el haz o en diagonal. Se sortea por cada extremo; si no hay corte, van escalonados como antes.
+        const acS = arco(sp), LS = acS[acS.length - 1];
+        const lineaEn = sv => { let i = 0; while (i + 2 < sp.length && acS[i + 1] < sv) i++; const a = sp[i], b = sp[i + 1], m = hypot(b.x - a.x, b.y - a.y) || 1e-9, u = clamp((sv - acS[i]) / m, 0, 1), th = Math.atan2(b.y - a.y, b.x - a.x) + Math.PI / 2 + (rng.bool(0.5) ? 0 : (rng.bool(0.5) ? 1 : -1) * rng.range(22, 42) * RAD);
+          return { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u, dx: Math.cos(th), dy: Math.sin(th) }; };
+        const cruceCon = (pl, ln) => { let mejor = null; const ac = arco(pl); for (let i = 0; i + 1 < pl.length; i++) { const a = pl[i], b = pl[i + 1], rx = b.x - a.x, ry = b.y - a.y, den = rx * ln.dy - ry * ln.dx; if (abs(den) < 1e-9) continue;
+            const t = ((ln.x - a.x) * ln.dy - (ln.y - a.y) * ln.dx) / den; if (t < 0 || t > 1) continue; const px = a.x + rx * t, py = a.y + ry * t, d = hypot(px - ln.x, py - ln.y); if (d > media * 2 + D) continue; if (!mejor || d < mejor.d) mejor = { d, s: ac[i] + hypot(rx, ry) * t }; } return mejor ? mejor.s : null; };
+        const corte0 = nB > 1 && !(papel === 'llena' && c === 0) && rng.bool(O.corte != null ? O.corte : 0.6) ? lineaEn(LS * rng.range(0.02, 0.2)) : null;
+        const corte1 = nB > 1 && rng.bool(O.corte != null ? O.corte : 0.6) ? lineaEn(LS * rng.range(0.8, 0.98)) : null;
         for (const k of orden) { const d = (k - (nB - 1) / 2) * D; let pl = d === 0 ? sp.map(q => ({ x: q.x, y: q.y })) : paralela(sp, d); if (!pl || pl.length < 2) continue;
           const ac = arco(pl), L = ac[ac.length - 1], borde = k === 0 || k === nB - 1;
           const s0 = (papel === 'llena' && c === 0) || (c === 0 && rng.bool(0.55)) ? 0 : L * rng.range(0, 0.22), s1 = (papel === 'llena' && c === 0 && rng.bool(0.75)) || rng.bool(0.5) ? L : L * rng.range(0.7, 1);
-          pl = subPoli(pl, s0, s1); if (pl.length < 2) continue;
+          const c0 = corte0 ? cruceCon(pl, corte0) : null, c1 = corte1 ? cruceCon(pl, corte1) : null, cortado1 = c1 != null && c1 > (c0 != null ? c0 : s0) + W * 3;
+          pl = subPoli(pl, c0 != null ? c0 : s0, cortado1 ? c1 : s1); if (pl.length < 2) continue;
           // el cabo: la banda de fuera se suelta del haz —a escuadra o en diagonal— y sigue sola; las de dentro alargan una pata
-          if (s1 === L) { const a = pl[pl.length - 2], b = pl[pl.length - 1], hf = Math.atan2(b.y - a.y, b.x - a.x) / RAD;
+          if (s1 === L && !cortado1) { const a = pl[pl.length - 2], b = pl[pl.length - 1], hf = Math.atan2(b.y - a.y, b.x - a.x) / RAD;
             if (borde && nB > 1 && rng.bool(0.6)) { const lado = k === 0 ? -1 : 1, hh = hf + lado * (rng.bool(0.5) ? rng.range(84, 96) : rr(O.jog)), Lc = W * rng.range(2.5, 6.5); pl.push({ x: b.x + Math.cos(hh * RAD) * Lc, y: b.y + Math.sin(hh * RAD) * Lc }); }
             else if (rng.bool(0.5)) { const Lc = W * rng.range(0.8, 3.5); pl[pl.length - 1] = { x: b.x + Math.cos(hf * RAD) * Lc, y: b.y + Math.sin(hf * RAD) * Lc }; } }
           const antes = trazos.length; pon(pl, 'hebra', W * (c === 0 ? 3 : 4)); if (trazos.length > antes) puestos.add(c); } }
@@ -4260,6 +4270,14 @@
         for (let i = 0; i < n; i++) { if (grupo[i] >= 0) continue; grupo[i] = ng; const cola = [i]; while (cola.length) { const a = cola.pop(); for (let b = 0; b < n; b++) if (grupo[b] < 0 && (junto(trazos[a], trazos[b]) || junto(trazos[b], trazos[a]))) { grupo[b] = ng; cola.push(b); } } ng++; }
         const peso = new Array(ng).fill(0); trazos.forEach((t, i) => { peso[grupo[i]] += largoDe(t.pts); }); const gM = peso.indexOf(max(...peso));
         for (let i = n - 1; i >= 0; i--) if (grupo[i] !== gM) trazos.splice(i, 1); }
+      // LA CONTINUACIÓN (vuelta 92): una banda larga partida por un pelo a escuadra. Son dos piezas en la misma línea: una
+      // acaba y la otra sigue. Se quita del eje un tramo del tamaño del pelo, en mitad de un tramo recto y lejos de los codos.
+      if (rng.bool(O.parte != null ? O.parte : 0.45)) { let cortes = rng.int(1, 2);
+        for (let k = trazos.length - 1; k >= 0 && cortes > 0; k--) { const t = trazos[k]; if (largoDe(t.pts) < W * 9 || !rng.bool(0.6)) continue;
+          const ac = arco(t.pts), cand = []; for (let i = 0; i + 1 < t.pts.length; i++) { const m = ac[i + 1] - ac[i]; if (m > W * 3.4 && ac[i] + m / 2 > W * 3.5 && ac[ac.length - 1] - ac[i] - m / 2 > W * 3.5) cand.push(i); }
+          if (!cand.length) continue; const i = cand[rng.int(0, cand.length - 1)], m = ac[i + 1] - ac[i], sc = ac[i] + m * rng.range(0.4, 0.6), L = ac[ac.length - 1];
+          const A = subPoli(t.pts, 0, sc - g / 2), B = subPoli(t.pts, sc + g / 2, L); if (A.length < 2 || B.length < 2) continue;
+          trazos.splice(k, 1, { pts: A, segs: segsDe(A), rel: t.rel }, { pts: B, segs: segsDe(B), rel: t.rel }); cortes--; } }
     } else if (!TRAV) {
       // EL PRIMER TRAZO (vuelta 31, medido en el calco): el meandro que baja hasta la
       // base y BARRE POR ELLA HASTA EL CANTO del lado que pesa. Fija la base y ese
