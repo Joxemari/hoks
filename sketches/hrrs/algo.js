@@ -3970,7 +3970,7 @@
     // NUDO (vuelta 89; familia F de las referencias): el cauce con banda FINA. Más cauces, más quiebros, el pelo ancho
     // (un tercio de la banda), el cuerpo pequeño en el papel y PATAS: bandas que bajan del nudo y acaban en el blanco.
     nudo:  { ancho: [0.036, 0.05], gam: [0.2, 0.3], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
-             bandas: [2, 4], tramo: [3, 7.5], paso: [1.5, 3.4], jog: [25, 58], giros: [5, 9], cauces: [3, 5], zona: [0.56, 0.74], patas: [2, 4], arriba: 0.1, minTrazos: 7, maxTrazos: 14, minHaces: 3, lazo: 0.75, companeras: [1, 2], acompana: 0.35, puente: 0.6, papel: { pequena: 0.6, media: 0.4 } },
+             bandas: [2, 3], tramo: [3, 7.5], paso: [1.5, 3.4], jog: [25, 58], giros: [8, 13], cauces: [3, 4], zona: [0.6, 0.78], patas: [2, 3], arriba: 0.1, minTrazos: 6, maxTrazos: 12, minHaces: 3, minL: 6.5, lazo: 0.85, companeras: [1, 2], acompana: 0.35, puente: 0.6, papel: { pequena: 0.6, media: 0.4 } },
   };
   // la paralela de una polilínea a distancia d (positiva: a la izquierda del avance),
   // con las esquinas VIVAS (inglete) y sin los bucles que deja el lado de dentro
@@ -4171,7 +4171,7 @@
     const arco = pl => { const a = [0]; for (let i = 1; i < pl.length; i++) a.push(a[i - 1] + hypot(pl[i].x - pl[i - 1].x, pl[i].y - pl[i - 1].y)); return a; };
     const subPoli = (pl, s0, s1) => { const ac = arco(pl), en = sv => { let i = 0; while (i + 2 < pl.length && ac[i + 1] < sv) i++; const L = ac[i + 1] - ac[i] || 1e-9, u = clamp((sv - ac[i]) / L, 0, 1); return { x: pl[i].x + (pl[i + 1].x - pl[i].x) * u, y: pl[i].y + (pl[i + 1].y - pl[i].y) * u }; };
       const out = [en(s0)]; for (let i = 1; i < pl.length - 1; i++) if (ac[i] > s0 + 1e-6 && ac[i] < s1 - 1e-6) out.push({ x: pl[i].x, y: pl[i].y }); out.push(en(s1)); return out; };
-    let haces = 0; const puestos = new Set();
+    let haces = 0, patasN = 0; const puestos = new Set();
     if (O.masa) {
       // MASA Y MARCO (vuelta 97; familia E de las referencias). Todo a eje y sin un solo quiebro: un marco del tamaño del
       // pliego —dos postes que bajan hasta sangrar y dos medios dinteles—, un TRAVESAÑO grueso que lo cruza, y en el centro
@@ -4330,7 +4330,7 @@
           if (s1 === L && !cortado1 && !fija) { const a = pl[pl.length - 2], b = pl[pl.length - 1], hf = Math.atan2(b.y - a.y, b.x - a.x) / RAD;
             if (borde && nB > 1 && rng.bool(0.6)) { const lado = k === 0 ? -1 : 1, hh = hf + lado * (rng.bool(0.5) ? rng.range(84, 96) : rr(O.jog)), Lc = W * rng.range(2.5, 6.5); pl.push({ x: b.x + Math.cos(hh * RAD) * Lc, y: b.y + Math.sin(hh * RAD) * Lc }); }
             else if (rng.bool(0.5)) { const Lc = W * rng.range(0.8, 3.5); pl[pl.length - 1] = { x: b.x + Math.cos(hf * RAD) * Lc, y: b.y + Math.sin(hf * RAD) * Lc }; } }
-          const antes = trazos.length; pon(pl, 'hebra', W * (c === 0 ? 3 : 4)); if (trazos.length > antes) { puestos.add(c); if (c === 0 && !lazos) for (let q = antes; q < trazos.length; q++) trazos[q].principal = true; } } }
+          const antes = trazos.length; pon(pl, 'hebra', W * (O.minL || (c === 0 ? 3 : 4))); if (trazos.length > antes) { puestos.add(c); if (c === 0 && !lazos) for (let q = antes; q < trazos.length; q++) trazos[q].principal = true; } } }
       haces = puestos.size;
       // LAS BARRAS (travesía): bandas a eje del pliego —horizontales o verticales, sin quiebro— que nacen del costado del
       // haz y van derechas hasta salir por el canto. Son lo único de la obra que no quiebra, y por eso la atan al papel.
@@ -4346,13 +4346,13 @@
       // casi a plomo con un paso en diagonal a media altura, y `pon` les recorta la boca. Solo cuenta el trozo que nace arriba.
       if (O.patas && trazos.length) { const nP = rng.int(O.patas[0], O.patas[1]); let hechas = 0;
         for (let intento = 0; intento < 40 && hechas < nP; intento++) { const t = trazos[rng.int(0, trazos.length - 1)], i = rng.int(0, t.pts.length - 2), a = t.pts[i], b = t.pts[i + 1], u = rng.range(0.15, 0.85);
-          const p0 = { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u }; if (p0.y < zy) continue; if (abs(b.y - a.y) > abs(b.x - a.x) * 1.2) continue;   // de un tramo tendido, no de uno que ya baja
-          const L = W * rng.range(7, 14), h1 = 90 + rng.range(-7, 7), sg = rng.bool(0.5) ? 1 : -1, pl = [p0]; let x = p0.x, y = p0.y;
+          const p0 = { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u }; if (p0.y < zy - zh * (intento > 20 ? 1 : 0.2)) continue; if (abs(b.y - a.y) > abs(b.x - a.x) * 1.2) continue;   // de un tramo tendido, no de uno que ya baja (y de la mitad de abajo, mientras se pueda)
+          const L = W * rng.range(8, 16), h1 = 90 + rng.range(-7, 7), sg = rng.bool(0.5) ? 1 : -1, pl = [p0]; let x = p0.x, y = p0.y;
           const va = (h, l) => { x += Math.cos(h * RAD) * l; y += Math.sin(h * RAD) * l; pl.push({ x, y }); };
           va(h1, L * rng.range(0.3, 0.5)); if (rng.bool(0.7)) va(h1 + sg * rng.range(25, 45), W * rng.range(1.5, 3)); va(h1 + rng.range(-5, 5), L * rng.range(0.35, 0.55));
           if (y > fh - W * 2) continue;
-          const ms = muestrear(pl, W / 3); if (ms.some(q => hypot(q.x - p0.x, q.y - p0.y) > D * 1.8 && distA(q.x, q.y) < D * 2.2)) continue;   // baja por blanco limpio
-          const antes = trazos.length; pon(pl, 'hebra', W * 5); if (trazos.length > antes) hechas++; } }
+          const ms = muestrear(pl, W / 3); if (ms.some(q => hypot(q.x - p0.x, q.y - p0.y) > D * 1.8 && distA(q.x, q.y) < D * (intento > 20 ? 1.3 : 2.2))) continue;   // baja por blanco limpio
+          const antes = trazos.length; pon(pl, 'hebra', W * 5); if (trazos.length > antes) hechas++; } patasN = hechas; }
       // LA BOCA A UN PELO: `pon` recorta por el eje, así que un cabo que choca contra el costado de otro se quedaba a
       // media anchura más el pelo. `rematar` lo lleva hasta el pelo y pone su último tramo a escuadra con ese costado.
       for (const t of trazos) for (const fin of [1, 0]) { const n = t.pts.length, a = fin ? t.pts[n - 1] : t.pts[0], b = fin ? t.pts[n - 2] : t.pts[1];
@@ -4961,7 +4961,7 @@
     const Ls = ctx.trazos.map(t => largoDe(t.pts) / S).sort((a, b) => a - b), lMed = Ls.length ? Ls[Ls.length >> 1] : 0;
     return { trazos: ctx.trazos, W, g, D, cerco: 0, patas: 0, masaN: 0, masa: med.ocupacion, objMasa: 0, mano: 1, ventanas: 0,
              pega: 1, recto: 0.6, vibF: 0, conc: 0, relleno: 1, relCount: { hebra: ctx.trazos.length }, vibra: false,
-             cauce: !!O.cauce, papel, haces: O.cauce ? haces : 0, minTrazos: O.minTrazos || 0, maxTrazos: O.maxTrazos || 0, minHaces: O.minHaces || 0, orto: false, travesia: TRAV, halo: ctx.halo, cierre: CIERRE_POR, rumbos: [0],
+             cauce: !!O.cauce, papel, patasN, haces: O.cauce ? haces : 0, minTrazos: O.minTrazos || 0, maxTrazos: O.maxTrazos || 0, minHaces: O.minHaces || 0, orto: false, travesia: TRAV, halo: ctx.halo, cierre: CIERRE_POR, rumbos: [0],
              modelo: 'hebra', pedidos: max(3, ctx.trazos.length), celdas: 0, cobertura: med.ocupacion, dbg: null, bordes: null, ladeo: 0, centros: 1,
              ojos: med.ojos, ocupacion: med.ocupacion, pasillos: pas.n, largoPas: pas.largo / W, vert, quiebros,
              largoMax: Ls.length ? Ls[Ls.length - 1] : 0, reparto: lMed > 0 ? Ls[Ls.length - 1] / lMed : 0,
@@ -5724,7 +5724,7 @@
              quiebros: best.quiebros, vibra: best.vibra, sangrados: best.sangrados,
              rel: best.relCount,
              anchoRel: best.W / min(fw, fh), gam: best.g / best.W,
-             ojos: best.ojos, ocupacion: best.ocupacion * kPapelP * kPapelP, esq: 0, reparto: best.reparto || 0, papel: best.papel || (kPapelP !== 1 ? 'pequena' : paramsObra._papel ? 'media' : null), centroY: cyPapel != null ? cyPapel : (() => { let y0 = 1e9, y1 = -1e9; for (const t of best.trazos) for (const q of t.pts) { y0 = min(y0, q.y); y1 = max(y1, q.y); } return (max(0, y0) + min(fh, y1)) / 2 / fh; })(), densidad: (() => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const t of best.trazos) for (const q of t.pts) { x0 = min(x0, q.x); y0 = min(y0, q.y); x1 = max(x1, q.x); y1 = max(y1, q.y); } const a = (x1 - x0 + best.W) * (y1 - y0 + best.W); return a > 0 ? best.ocupacion * fw * fh / a : 0; })(), materia: paramsObra._relleno != null ? paramsObra._relleno : null, tacos: best.trazos.filter(x => x.celdas === 2).length, boca: !!best.boca, ventana: best.ventanaFr || 0, ganchos: best.ganchos || 0,
+             ojos: best.ojos, ocupacion: best.ocupacion * kPapelP * kPapelP, esq: 0, patasN: best.patasN || 0, cortos: best.trazos.filter(x => largoDe(x.pts) < best.W * 5).length, reparto: best.reparto || 0, papel: best.papel || (kPapelP !== 1 ? 'pequena' : paramsObra._papel ? 'media' : null), centroY: cyPapel != null ? cyPapel : (() => { let y0 = 1e9, y1 = -1e9; for (const t of best.trazos) for (const q of t.pts) { y0 = min(y0, q.y); y1 = max(y1, q.y); } return (max(0, y0) + min(fh, y1)) / 2 / fh; })(), densidad: (() => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const t of best.trazos) for (const q of t.pts) { x0 = min(x0, q.x); y0 = min(y0, q.y); x1 = max(x1, q.x); y1 = max(y1, q.y); } const a = (x1 - x0 + best.W) * (y1 - y0 + best.W); return a > 0 ? best.ocupacion * fw * fh / a : 0; })(), materia: paramsObra._relleno != null ? paramsObra._relleno : null, tacos: best.trazos.filter(x => x.celdas === 2).length, boca: !!best.boca, ventana: best.ventanaFr || 0, ganchos: best.ganchos || 0,
              cierre: best.cierre,
              geo: { cintas: best.trazos.map(x => x.pts), sangra: best.trazos.map(x => !!x.sangra),
                     // la holgura POR VERTICE de cada trazo (lo que `holguras` le permite

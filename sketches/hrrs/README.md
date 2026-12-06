@@ -5417,6 +5417,21 @@ por debajo de g. El lab abre todos los tipos sin errores.
 **Es una propuesta, no una decisión:** los pesos son del autor. En particular, peine, masa
 y pórtico entran al sorteo siendo las tres familias más pegadas a su referencia.
 
+**Hoja comparativa (13:25) y segunda tanda.** Referencias junto a cuatro salidas de su motor.
+Juicio propio: peine y masa, bien; trabado, travesía y cauce, a medias; pórtico, flojo; y
+**nudo, el más flojo siendo la familia más numerosa**: piezas cortas y sueltas donde la
+referencia tiene líneas largas que cierran lazos y sueltan patas.
+
+**Vuelta 102 — nudo, líneas largas y patas.** La espina principal da de 8 a 13 giros (eran
+5–9); los cauces bajan a 3–4 y ninguna pieza de un cauce mide menos de 6,5 W; lazo en el
+85 % de las obras; y las patas dejan de pedir lo imposible: tras veinte intentos aceptan
+nacer de cualquier altura y bajar con menos blanco alrededor. Medido en cien obras
+(cuadrado · vertical): con alguna pata **64 · 84** (antes salían en pocas); trazos de menos
+de 5 W por obra 0,35; largo máximo sobre mediana 2,06 · 2,32.
+`solape.js` 0 de 540; `pelo.js` 0 por debajo de g.
+**Sigue lejos:** las líneas de la referencia se enredan —pasan unas entre otras y vuelven—;
+aquí cada haz va a lo suyo y el conjunto se lee abierto, no anudado.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
