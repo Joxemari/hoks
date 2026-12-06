@@ -5673,6 +5673,19 @@ obras donde dos o tres piezas quedan como barras sueltas alrededor del bloque.
 **Batería:** solape 0 de 600 (trabado ×3 formatos; es más lento con más celdas y la muestra
 es la mitad que otras vueltas); pelo 0 por debajo de g en 180 (mínimo 1,16 g).
 
+**Vuelta 118 — el puente del nudo quiebra; y a quién cubre el cauce.** El puente era una
+recta («un palo atravesado», vuelta 109). El tramo que cruza sigue recto —cruzar de frente es
+lo que deja el corte limpio—, pero pasado el último cruce cada cabo puede doblar 20–45° y
+seguir (`puenteQ` 0,75). La comprobación ya era por muestra: la cola que acabe pegada a otra
+banda se rechaza. **Batería:** solape 0 de 900 (nudo ×3 formatos); pelo 0 en 150.
+**El cauce, mirado contra las referencias (sin cambios de código):** el `cauce` en papel lleno
+—haz grueso de tres bandas con su pelo, que entra por un canto y dobla— es en realidad el
+motor del recorte de la travesía gruesa, una de las tres referencias que mandan, mejor que la
+propia `travesia`. Lo que le falta de ella: banda aún más gruesa, la esquina interior roma
+(pendiente de preguntar) y la barra corta a escuadra. Y las seis estampas pequeñas de la
+referencia del haz no son haces: son nudos y bloques PEQUEÑOS en mucho papel, y eso lo dan
+`nudo`, `lazos` y `trabado` en régimen de papel pequeño, no el `cauce`.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

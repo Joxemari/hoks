@@ -3992,7 +3992,7 @@
     // NUDO (vuelta 89; familia F de las referencias): el cauce con banda FINA. Más cauces, más quiebros, el pelo ancho
     // (un tercio de la banda), el cuerpo pequeño en el papel y PATAS: bandas que bajan del nudo y acaban en el blanco.
     nudo:  { ancho: [0.036, 0.05], gam: [0.2, 0.3], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
-             bandas: [2, 3], tramo: [1.8, 4.4], paso: [1.2, 2.6], jog: [22, 50], giros: [13, 21], cauces: [3, 4], zona: [0.6, 0.78], patas: [2, 3], ejeH: 0.8, arriba: 0.1, minTrazos: 6, maxTrazos: 12, minHaces: 3, minL: 6.5, lazo: 0.85, companeras: [1, 2], acompana: 0.35, puente: 0.6, puentes: [2, 4], puenteL: [4, 10], papel: { pequena: 0.6, media: 0.4 } },
+             bandas: [2, 3], tramo: [1.8, 4.4], paso: [1.2, 2.6], jog: [22, 50], giros: [13, 21], cauces: [3, 4], zona: [0.6, 0.78], patas: [2, 3], ejeH: 0.8, arriba: 0.1, minTrazos: 6, maxTrazos: 12, minHaces: 3, minL: 6.5, lazo: 0.85, companeras: [1, 2], acompana: 0.35, puente: 0.6, puentes: [2, 4], puenteL: [3, 7], puenteQ: 0.75, papel: { pequena: 0.6, media: 0.4 } },
     // LOS LAZOS (vuelta 114, lab): el nudo de lazos de la referencia. Línea fina, dos o tres lazos encadenados en diagonal,
     // cada uno con su compañera paralela a un pelo ancho (el par de líneas), cabos sueltos, sin patas ni puentes.
     lazos: { ancho: [0.022, 0.03], gam: [0.5, 0.8], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
@@ -4503,11 +4503,15 @@
         for (let intento = 0; intento < 40 && !hecho; intento++) { const prin = trazos.filter(q => q.principal), de = prin.length ? prin : trazos, t = de[rng.int(0, de.length - 1)], i = rng.int(0, t.pts.length - 2), a = t.pts[i], b = t.pts[i + 1], m = hypot(b.x - a.x, b.y - a.y); if (m < W * 2.4) continue;
           const u = rng.range(0.3, 0.7), P0 = { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u }, th = Math.atan2(b.y - a.y, b.x - a.x) + Math.PI / 2 + rng.range(-14, 14) * RAD, ux = Math.cos(th), uy = Math.sin(th);
           const A = { x: P0.x - ux * W * rng.range(pL[0], pL[1]), y: P0.y - uy * W * rng.range(pL[0], pL[1]) }, B = { x: P0.x + ux * W * rng.range(pL[0], pL[1]), y: P0.y + uy * W * rng.range(pL[0], pL[1]) }, pl = [A, B];
+          // (vuelta 118) EL PUENTE QUIEBRA EN LAS COLAS: el tramo que cruza sigue recto, pero pasado el último cruce cada cabo
+          // puede doblar 20–45° y seguir un trecho. La comprobación de abajo es por muestra, así que una cola que acabe
+          // corriendo pegada a otra banda se rechaza igual que antes.
+          if (O.puenteQ) for (const [P, s] of [[A, -1], [B, 1]]) if (rng.bool(O.puenteQ)) { const an = th + (rng.bool(0.5) ? 1 : -1) * rng.range(20, 45) * RAD, l = W * rng.range(2, 5.5), E2 = { x: P.x + s * Math.cos(an) * l, y: P.y + s * Math.sin(an) * l }; if (s < 0) pl.unshift(E2); else pl.push(E2); }
           let ok = true, cruces = 0; const ms = muestrear(pl, W / 6), n = ms.length;
           for (let q = 0; q < n && ok; q++) { const p = ms[q], dx = q + 1 < n ? ms[q + 1].x - p.x : p.x - ms[q - 1].x, dy = q + 1 < n ? ms[q + 1].y - p.y : p.y - ms[q - 1].y, dm = hypot(dx, dy) || 1e-9, cabo = q < 5 || q >= n - 5;
             for (const t2 of trazos) for (const sg of t2.segs) { const d = pointSegDist(p.x, p.y, sg[0], sg[1], sg[2], sg[3]); if (d > D * (cabo ? 1.5 : 1.3)) continue;   /* (recto y sin codo: con codo, su segundo tramo acababa corriendo pegado a otro) */
               const lx = sg[2] - sg[0], ly = sg[3] - sg[1], c = abs(dx * lx + dy * ly) / (dm * (hypot(lx, ly) || 1e-9)); if (cabo || c > 0.42) { ok = false; break; } } }   /* (a 55° dejaba astillas de la banda cortada junto al puente: se pide 65°) */
-          if (!ok) continue; for (const t2 of trazos) if (t2.segs.some(sg => segsDe(pl).some(s2 => !!corteDe(sg, s2)))) { cruces++; for (const e of [t2.pts[0], t2.pts[t2.pts.length - 1]]) if (pointSegDist(e.x, e.y, A.x, A.y, B.x, B.y) < W * 2.6) ok = false; }   // no junto al cabo de la que cruza: dejaba un muñón al otro lado
+          if (!ok) continue; for (const t2 of trazos) if (t2.segs.some(sg => segsDe(pl).some(s2 => !!corteDe(sg, s2)))) { cruces++; for (const e of [t2.pts[0], t2.pts[t2.pts.length - 1]]) for (let j = 0; j + 1 < pl.length; j++) if (pointSegDist(e.x, e.y, pl[j].x, pl[j].y, pl[j + 1].x, pl[j + 1].y) < W * 2.6) ok = false; }   // no junto al cabo de la que cruza: dejaba un muñón al otro lado
           if (!ok) continue;
           if (cruces < 1 || cruces > 4) continue; trazos.push({ pts: pl, segs: segsDe(pl), rel: 'hebra', puente: true }); hecho = true; } }
       // LA CONTINUACIÓN (vuelta 92): una banda larga partida por un pelo a escuadra. Son dos piezas en la misma línea: una
