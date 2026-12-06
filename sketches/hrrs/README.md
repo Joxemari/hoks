@@ -5159,6 +5159,74 @@ obra más grande, no una con más piezas. Ocupación en apaisado **0,28**; venta
 acotado, `solape.js` 0 de 480 en cercado apaisado y vertical, 0 de 240 en la batería
 completa; `pelo.js` 0 por debajo de g. Producción idéntica.
 
+### Octogésima quinta vuelta — la materia se sortea
+
+El autor: «algunos están muy rellenados; estaría bien un rango variable de relleno dentro
+del azar». Todas las obras de macizo y cercado salían igual de llenas: la caja se repartía
+entera menos una ventana de tamaño casi fijo.
+
+Ahora cada obra sortea su **materia** una vez, de 0 (aireada) a 1 (densa), con el dado de
+la obra y no el del candidato. Se llama `params.materia` y no `relleno`, que ya era el
+relleno de esquina. Mueve tres cosas: el tamaño de la ventana, lo hondo de la deriva y
+—solo en macizo— las muescas: con poca materia son una o dos y más hondas, con mucha casi
+ninguna. Tras morder se queda **una sola masa**: las islas de celdas que quedaban lejos
+del cuerpo salían como trazos sueltos flotando.
+
+Medido como tinta sobre la caja que la envuelve, en cien obras: macizo de **0,36 a 0,60**
+(p10–p90, mediana 0,46); con la materia fijada a 0, mediana 0,43 y ninguna hoja vacía.
+En el **cercado el rango es corto** (0,47–0,59): su marco no se muerde y solo cambian la
+ventana y la deriva. Trazos, ganchos y ventana cerrada, igual. `solape.js` 0 de 360,
+`pelo.js` 0 por debajo de g (mínimo 1,112 g). Producción idéntica. El lab lleva un mando
+«Materia» en el afinado (auto · seed).
+
+### Octogésima sexta vuelta — la escuadra abierta
+
+Los 88–93° no salían girando cada pieza: con el pelo que hay, una pieza de seis celdas
+no gira ni un grado sin comerse el canal. El autor aceptó ensanchar el canal, pero **no
+ha hecho falta**: en macizo (`escuadra: [-2, 3]`) la rejilla entera se cizalla con un
+término lineal, el mismo para todas las piezas, y los dos ejes quedan a 88–93°. Es campo
+común: las paralelas siguen paralelas y el margen igual, que es la regla del autor.
+
+**En el cercado, retirado**: su marco va liso y el haz cizallado se le echaba encima
+(solape en 4 de 360). Para llevarlo ahí habría que cizallar también el marco.
+Con el cambio acotado a macizo: `solape.js` 0 de 360, `pelo.js` 0 por debajo de g
+(mínimo 1,112 g). Producción idéntica.
+
+### Octogésima séptima vuelta — el cauce, y entra en el dado
+
+Revisadas otra vez las dieciséis referencias contra hojas de todos los tipos. Lo que más
+falta no es otra caja: es **el quiebro oblicuo de bandas que corren juntas**, pocas piezas
+y largas, y cabos que acaban en el blanco. Macizo y cercado no tienen una sola diagonal;
+bloque y haz tienen quince o veinte trozos cortos; y la travesía, que es lo más cercano,
+es el guion de una sola obra (su ele, su relevo, sus barras): doce seeds, doce veces la
+misma composición.
+
+**`cauce`** (en `tramarHebra`, con sus mismas herramientas) es una gramática, no un guion.
+Una *espina* avanza recta, da un paso en diagonal de 28–56° y vuelve a su rumbo —o dobla a
+escuadra, o cambia de rumbo y se queda—, de cuatro a ocho veces. El *haz* son sus paralelas
+a un pelo, de dos a cuatro: quiebran todas a la vez. Cada banda entra y sale del haz a su
+altura; la de fuera puede soltarse, a escuadra o en diagonal, y seguir sola. De uno a dos
+cauces más nacen del costado de una banda ya puesta. El cuerpo no va centrado y la espina
+puede entrar por un borde.
+
+Tres arreglos sobre la marcha, los tres medidos:
+- la espina moría en su primer quiebro (se comparaba con el tramo de dos antes, que tras
+  un paso en diagonal está a un paso);
+- los cabos que chocan quedaban a media anchura más el pelo: `rematar` los lleva al pelo
+  y pone la boca a escuadra;
+- un cabo que llega en diagonal metía una esquina de la boca en la vecina (1 de 180): se
+  retira de octavo en octavo hasta que caben las dos.
+Y se queda **un solo cuerpo**: lo que no está a un pelo de nadie se quita.
+
+`solape.js` 0 de 480 y `pelo.js` 0 por debajo de g (mínimo 1,138 g), en los tres formatos.
+Trazos por obra: mediana 5, p90 7. **Flojo:** 14 de cien obras se quedan en tres trazos y
+se leen pobres; no hay vacíos encerrados; un solo grosor.
+
+**El dado cambia** (el autor: «que no te importe modificar o romper lo que ya está»):
+cauce 0,30, bloque 0,26, recinto 0,22, haz 0,12, travesía 0,10. De paso: con cauce a 0,30
+y los demás sin tocar la suma era 1,18 y el haz, último de la lista, no salía nunca.
+**La prueba de producción idéntica deja de valer desde aquí**, a propósito.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

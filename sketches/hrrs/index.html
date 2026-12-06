@@ -80,6 +80,7 @@
         <option value="recinto">recinto · banda fina, cerco y hebras colgando, apiñado a un lado (ref. 1)</option>
         <option value="haz">haz · paralelos cortos engranados, dos peines (ref. 6)</option>
         <option value="macizo">macizo · lab · el bloque a eje: ocho piezas, caja y una ventana que manda</option>
+        <option value="cauce">cauce · un haz de bandas que quiebra en diagonal, con cabos sueltos</option>
         <option value="cercado">cercado · lab · el recinto a eje: marco en caja, vacío tallado y haz</option>
       </select>
         <span class="hintline">cada tipo trae su anchura, su retícula, sus cruces y su concentración: son las lecturas de los grabados</span>
@@ -220,6 +221,11 @@
           <input type="range" id="ma" min="-1" max="60" step="1" value="-1">
           <span class="hintline">experimento: trazos pegados a un pelo hasta una densidad · 0 = apagada</span>
         </div>
+        <div class="group">
+          <span class="lbl">Materia · <span id="mtV">auto</span></span>
+          <input type="range" id="mt" min="-1" max="100" step="5" value="-1">
+          <span class="hintline">macizo y cercado · cuánta tinta lleva la caja: 0 aireada, 100 densa · auto = la sortea cada seed</span>
+        </div>
       </details>
     </section>
 
@@ -267,7 +273,7 @@
 <script src="../_batch.js?v=11"></script>
 <script src="../_cartela.js?v=7"></script>
 <script src="../_engine.js?v=7"></script>
-<script src="./algo.js?v=8"></script>
+<script src="./algo.js?v=10"></script>
 <script>
 const WORK = HOKS.HRRS;
 const BASE = 1000, SHEET_BASE = 300;   // lado corto: hoja y grid de obras
@@ -315,6 +321,7 @@ function params() {
     recto:      autoF($('re').value, 100),
     concentra:  autoF($('co').value, 100),
     masa:       autoF($('ma').value, 100),
+    materia:    autoF($('mt').value, 100),
     vibAmp:     autoF($('va').value, 100),
     relleno:    autoF($('rl').value, 100),
     modelo:     $('modelo').value || null,
@@ -415,7 +422,7 @@ $('sa').oninput = () => { const v = parseInt($('sa').value, 10);
 $('ci').oninput = () => { $('ciV').textContent = $('ci').value === '0' ? 'auto' : $('ci').value; refresh(); };
 $('pl').oninput = () => { $('plV').textContent = $('pl').value === '-1' ? 'auto' : $('pl').value; refresh(); };
 $('an').oninput = () => { $('anV').textContent = parseFloat($('an').value) === 0 ? 'auto' : '×' + parseFloat($('an').value).toFixed(2); refresh(); };
-['pe', 're', 'co', 'ma', 'va', 'rl', 'cr', 'gi', 'in', 'mn', 've'].forEach(id => {
+['pe', 're', 'co', 'ma', 'mt', 'va', 'rl', 'cr', 'gi', 'in', 'mn', 've'].forEach(id => {
   $(id).oninput = () => { const v = parseInt($(id).value, 10);
     $(id + 'V').textContent = v < 0 ? 'auto' : (id === 'va' || id === 'rl' ? '×' + (v / 100).toFixed(2) : id === 'gi' || id === 've' ? String(v) : id === 'in' ? v + '°' : v + '%'); refresh(); };
 });
