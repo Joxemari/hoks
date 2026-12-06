@@ -5363,6 +5363,17 @@ En la hoja, de 6 a 9 piezas gruesas y largas, encajadas, con contorno irregular:
 `bloque` (quince o veinte trozos) y `macizo` (caja y a eje) no daban.
 `solape.js` 0 de 540 (trabado, cauce, nudo, travesía, pórtico); `pelo.js` 0 por debajo de g.
 
+**Vuelta 99 — el puente.** Una banda que pasa por encima de otras. No hizo falta tocar el
+pintor: el de halo borra un pelo alrededor de cada trazo antes de pintarlo, así que el que
+se pone el último corta a los de debajo. El puente nace sobre un tramo recto del haz que
+manda, lo cruza a escuadra (±14°) y sigue recto de 3 a 7 anchuras por cada lado; donde se
+acerca a otra banda lo hace a más de 65° de ella, y sus cabos acaban en blanco limpio.
+Nudo 0,6 · travesía 0,4 · cauce 0,3. `solape.js` cuenta 619 cruces legales en 720 obras.
+Dos versiones retiradas por el camino: a 55° dejaba astillas de la banda cortada, y con un
+codo al final su segundo tramo acababa corriendo pegado a otra (1 de 540, 1,94 W²).
+**Queda 1 de 720 con solape** (nudo apaisado, seed 3837834126, 0,25 W² entre dos bandas casi
+paralelas que no son el puente): **sin localizar**. `pelo.js` 0 por debajo de g.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
