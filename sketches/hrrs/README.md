@@ -5179,6 +5179,19 @@ ventana y la deriva. Trazos, ganchos y ventana cerrada, igual. `solape.js` 0 de 
 `pelo.js` 0 por debajo de g (mínimo 1,112 g). Producción idéntica. El lab lleva un mando
 «Materia» en el afinado (auto · seed).
 
+### Octogésima sexta vuelta — la escuadra abierta
+
+Los 88–93° no salían girando cada pieza: con el pelo que hay, una pieza de seis celdas
+no gira ni un grado sin comerse el canal. El autor aceptó ensanchar el canal, pero **no
+ha hecho falta**: en macizo (`escuadra: [-2, 3]`) la rejilla entera se cizalla con un
+término lineal, el mismo para todas las piezas, y los dos ejes quedan a 88–93°. Es campo
+común: las paralelas siguen paralelas y el margen igual, que es la regla del autor.
+
+**En el cercado, retirado**: su marco va liso y el haz cizallado se le echaba encima
+(solape en 4 de 360). Para llevarlo ahí habría que cizallar también el marco.
+Con el cambio acotado a macizo: `solape.js` 0 de 360, `pelo.js` 0 por debajo de g
+(mínimo 1,112 g). Producción idéntica.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

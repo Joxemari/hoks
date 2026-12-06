@@ -3094,7 +3094,7 @@
     // tope de trazos, una ventana que manda y contorno a eje—. Mismo paseo, mismos mandos.
     macizo: { ancho: [0.09, 0.104], gam: [0.07, 0.10], celdas: [40, 56], cobertura: [0.38, 0.48], aspect: [0.8, 1.5],
               racha: [2, 4], rachaE: [3, 5], trozo: [5, 10], lleno: 0.985, retira: 0, rama: 0, ventanas: [0, 1], hueco: true, bifurca: [1, 2],
-              cruza: 0, ladeo: [0.16, 0.26], caja: true, tope: 7, borde: 0, boca: 0.4, cabos: 0.7, mano: 2.5, deriva: 0.5 },   /* (sin zigzag: las bandas inclinadas del bloque metían escalones en diagonal y la caja dejaba de leerse a eje) */
+              cruza: 0, ladeo: [0.16, 0.26], caja: true, tope: 7, borde: 0, boca: 0.4, cabos: 0.7, mano: 2.5, deriva: 0.5, escuadra: [-2, 3] },   /* (sin zigzag: las bandas inclinadas del bloque metían escalones en diagonal y la caja dejaba de leerse a eje) */
     haz:    { ancho: [0.065, 0.085], gam: [0.1, 0.14], celdas: [60, 80], cobertura: [0.28, 0.38], aspect: [0.95, 1.25],
               // (vuelta 60: el haz no tiene referencia propia, pero salía en una de cada seis obras del
               // sorteo con todo lo que se ha ido corrigiendo en los demás —a escuadra, tiradas largas
@@ -3118,7 +3118,7 @@
     // (Con las `zonas` del recinto el marco quedaba en mástil sobre una losa: sin vacío envuelto.)
     cercado:  { ancho: [0.058, 0.068], gam: [0.10, 0.14], celdas: [46, 64], cobertura: [0.24, 0.32], aspect: [0.9, 1.3],
                 racha: [5, 9], rachaE: [10, 18], trozo: [10, 16], lleno: 0.97, retira: 0, rama: 0, ventanas: [0, 0], hueco: true,
-                bifurca: [1, 2], borde: 0, marco: true, caja: true, tope: 10, pliego: 0.6, ladeo: [0.14, 0.22], ventanaMax: 0.32, deriva: 0.45, mano: 2 },
+                bifurca: [1, 2], borde: 0, marco: true, caja: true, tope: 10, pliego: 0.6, ladeo: [0.14, 0.22], ventanaMax: 0.32, deriva: 0.45, mano: 2 },   /* (sin `escuadra`: el marco va liso y el haz cizallado se le echaba encima: solape en 4 de 360) */
     // TRAVESÍA (referencia 3), medida en su calco: tramos rectos de 5–14 anchuras y
     // quiebros de 25–55° encadenados, bifurcación a mitad de camino, y el margen del
     // pliego como salida o barrera. No es una rejilla ortogonal: es una rejilla de
@@ -3374,14 +3374,19 @@
     // (en el recinto las ondas son más cortas aún: el quiebro cambia de ángulo dentro del mismo trazo)
     const onda = O.marco ? [6, 10] : TRAV ? [8, 14] : [4, 7];
     const amp = ladeo * W, k1 = 2 * Math.PI / (rng.range(onda[0], onda[1]) * W), k2 = 2 * Math.PI / (rng.range(onda[0] + 1, onda[1] + 1) * W), f1 = rng.range(0, 6.28), f2 = rng.range(0, 6.28), f3 = rng.range(0, 6.28);
+    // LA ESCUADRA ABIERTA (vuelta 86, solo con `escuadra`): la rejilla entera deja de ser ortogonal. Un cizallamiento
+    // LINEAL —el mismo para todas las piezas— pone los dos ejes a 88–93° en vez de a 90. Es campo común: las
+    // paralelas siguen paralelas y el margen igual, que es la regla del autor; por eso no hace falta más canal.
+    // (El giro por pieza no llegaba: con el pelo que hay, una pieza de seis celdas no gira ni un grado sin comerse el canal.)
+    const escD = O.escuadra ? rng.range(O.escuadra[0], O.escuadra[1]) * RAD : 0, escT = O.escuadra ? rng.range(0.2, 0.8) : 0, sA = Math.tan(escD * escT), sB = Math.tan(escD * (1 - escT));
     // CIZALLA PURA, no estiramiento: x se desplaza según y, e y según x. Así las
     // paralelas no se separan ni se juntan (el margen queda), solo se inclinan.
     const desp = q => {
       // coordenadas de rejilla (a lo largo de u, a lo largo de v)
       const a = (q.x - cx) * ux + (q.y - cy) * uy, b = (q.x - cx) * vx + (q.y - cy) * vy;
       // desplazamiento A a lo largo de u, que depende sobre todo de b (entre filas) y poco de a
-      const dA = amp * Math.sin(k1 * b + f1) * (0.6 + 0.4 * Math.cos(k2 * 0.35 * a + f3));
-      const dB = amp * 0.7 * Math.sin(k2 * a + f2) * (0.6 + 0.4 * Math.cos(k1 * 0.35 * b + f1));
+      const dA = amp * Math.sin(k1 * b + f1) * (0.6 + 0.4 * Math.cos(k2 * 0.35 * a + f3)) + sA * b;
+      const dB = amp * 0.7 * Math.sin(k2 * a + f2) * (0.6 + 0.4 * Math.cos(k1 * 0.35 * b + f1)) + sB * a;
       // EL ZIGZAG DE LA ZONA DENSA (vuelta 52; el autor: «veo mucho vertical y horizontal»). En
       // el calco 1 el 40 % de las secciones son oblicuas y aquí ninguna. La rejilla de la zona
       // se CIZALLA POR BANDAS: cada dos a cuatro filas se inclina a un lado, a la siguiente al
