@@ -445,31 +445,38 @@
   // `ejes` manda sobre los rangos globales de auto; un mando del laboratorio manda
   // sobre los dos.
   const TIPOS = {
-    bloque:  { prob: 0.26, n: [6, 9], cerco: [0, 2],
+    bloque:  { prob: 0.03, n: [6, 9], cerco: [0, 2],
                w: { paralelo: 0.46, abanico: 0.06, tangencia: 0.04, continua: 0.18, caboCabo: 0.10, caboCuerpo: 0.16 },
                ejes: { ancho: [0.70, 1.00], cruza: 0, orto: 0.9, conc: [0.70, 0.95], seca: 0.9, sangra: [0.1, 0.25],
                        relleno: [2.0, 2.6], pega: [0.8, 1.0], recto: [0.7, 0.95], travesia: 0, patas: 0.2 },
                reja: { n: [5, 8], ancho: [0.085, 0.11], zona: [0.70, 0.85], pega: 0.9, recto: 0.85, cruza: 0, largo: [0.8, 1.8], giros: 3, giro: 4, sangra: false, mano: [0.3, 0.8], ventanas: [0, 2] },
                libre: { n: [6, 9], ancho: [0.07, 0.10], zona: [0.6, 0.8], pega: 0.85, largo: [5, 12], ang: [40, 90], paso: [1.2, 3.0], alterna: 0.55, cruza: 0, sangra: false, coherente: 0.85, cobertura: [0.22, 0.42], companias: [0.7, 1.0] } },
-    travesia:{ prob: 0.10, n: [4, 6], cerco: [0, 0],
+    travesia:{ prob: 0.14, n: [4, 6], cerco: [0, 0],
                w: { paralelo: 0.50, abanico: 0.08, tangencia: 0.04, continua: 0.10, caboCabo: 0.04, caboCuerpo: 0.24 },
                ejes: { ancho: [0.80, 1.00], cruza: 0.45, orto: 0.85, conc: [0.30, 0.60], seca: 0.05, sangra: [0.5, 0.9],
                        relleno: [1.6, 2.2], pega: [0.8, 1.0], recto: [0.8, 1.0], travesia: 1, patas: 0.1 },
                reja: { n: [3, 4], ancho: [0.085, 0.11], zona: [1.0, 1.1], pega: 0.4, recto: 0.95, cruza: 0.7, largo: [1.0, 1.6], giros: 2, giro: 3, sangra: true, borde: true, mano: [0.3, 0.7], ventanas: [0, 1] },
                libre: { n: [3, 5], ancho: [0.08, 0.11], zona: [1.0, 1.0], pega: 0.8, largo: [10, 22], ang: [25, 50], paso: [1.5, 3.0], alterna: 0.8, cruza: 0.6, sangra: true, coherente: 0.5, cobertura: [0.2, 0.38], companias: [0.7, 1.0] } },
-    recinto: { prob: 0.22, n: [7, 10], cerco: [3, 4],
+    recinto: { prob: 0.05, n: [7, 10], cerco: [3, 4],
                w: { paralelo: 0.52, abanico: 0.08, tangencia: 0.04, continua: 0.14, caboCabo: 0.08, caboCuerpo: 0.14 },
                ejes: { ancho: [0.35, 0.55], cruza: 0, orto: 0.7, conc: [0.80, 0.95], seca: 0.8, sangra: [0.1, 0.3],
                        relleno: [1.6, 2.2], pega: [0.9, 1.0], recto: [0.5, 0.8], travesia: 0, patas: 0.9 },
                reja: { n: [6, 9], ancho: [0.038, 0.052], zona: [0.55, 0.70], pega: 0.95, recto: 0.8, cruza: 0, largo: [0.6, 1.5], giros: 3, giro: 6, sangra: false, lado: 0.3, marco: true, mano: [0.4, 0.9], ventanas: [0, 1] },
                libre: { n: [12, 18], ancho: [0.025, 0.035], zona: [0.42, 0.55], pega: 0.92, largo: [15, 40], ang: [60, 100], paso: [2.0, 5.0], alterna: 0.6, cruza: 0, sangra: false, lado: 0.3, marco: true, cobertura: [0.07, 0.14], companias: [0.7, 1.0] } },
-    cercado: { prob: 0, n: [7, 9], cerco: [3, 4], w: {}, ejes: {}, reja: {}, libre: {} },
+    cercado: { prob: 0.04, n: [7, 9], cerco: [3, 4], w: {}, ejes: {}, reja: {}, libre: {} },
     macizo:  { prob: 0, n: [6, 8], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     // LÍNEA: solo en el laboratorio (prob 0: no entra en el dado de producción; y va
     // antes del último para que el resto del dado quede exactamente como estaba)
-    cauce:   { prob: 0.30, n: [4, 9], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
+    cauce:   { prob: 0.16, n: [4, 9], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
+    travesiaGuion: { prob: 0, n: [4, 6], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
+    portico: { prob: 0.10, n: [4, 9], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
+    masa:    { prob: 0.08, n: [7, 10], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
+    trabado: { prob: 0.14, n: [7, 10], cerco: [0, 1], w: {}, ejes: {}, reja: {}, libre: {} },
+    peine:   { prob: 0.04, n: [1, 1], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
+    colgado: { prob: 0, n: [2, 4], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
+    nudo:    { prob: 0.22, n: [6, 13], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     linea:   { prob: 0, n: [5, 7], cerco: [1, 1], w: {}, ejes: {}, reja: {}, libre: {} },
-    haz:     { prob: 0.12, n: [5, 8], cerco: [0, 3],
+    haz:     { prob: 0, n: [5, 8], cerco: [0, 3],
                w: { paralelo: 0.50, abanico: 0.18, tangencia: 0.05, continua: 0.14, caboCabo: 0.06, caboCuerpo: 0.07 },
                ejes: { ancho: [0.6, 1.0], cruza: 0.05, orto: 0.6, conc: [0.6, 0.9], seca: 0.6, sangra: [0.1, 0.4],
                        relleno: [1.8, 2.6], pega: [0.7, 1.0], recto: [0.55, 0.9], travesia: 0.1, patas: 0.4 },
@@ -3091,11 +3098,17 @@
   const PASEO = {
     bloque: { ancho: [0.062, 0.075], gam: [0.09, 0.13], celdas: [90, 120], cobertura: [0.3, 0.42], aspect: [1.3, 1.55],
               racha: [1, 3], rachaE: [2, 4], trozo: [5, 11], lleno: 0.97, retira: 0.02, rama: 0.4, ventanas: [1, 3], hueco: true, bifurca: [2, 4], zigzag: [7, 16], zigzag2: [4, 10], zigCero: 0.06, cruza: 0.4, ladeo: [0.2, 0.3] },
+    // TRABADO (vuelta 98; familia A de las referencias). El bloque denso de piezas gruesas no sale del cauce —se probó
+    // (`denso`): sus cauces se guardan anchura y media unos de otros y nunca llegan a trabarse—; sale del paseo por celdas,
+    // que es el que garantiza el encaje. Es el `bloque` de siempre (silueta libre, rejilla cizallada por bandas: de ahí sus
+    // oblicuas) con las medidas del macizo: banda gruesa, pocas piezas y largas, tope de nueve.
+    trabado: { ancho: [0.084, 0.098], gam: [0.08, 0.11], celdas: [44, 60], cobertura: [0.36, 0.46], aspect: [0.95, 1.3],
+               racha: [2, 4], rachaE: [3, 6], trozo: [6, 12], lleno: 0.97, retira: 0.02, rama: 0.3, ventanas: [1, 3], hueco: true, bifurca: [1, 2], zigzag: [3, 9], zigzag2: [2, 6], zigCero: 0.3, cruza: 0, ladeo: [0.06, 0.16], tope: 9, papel: { pequena: 0.4, media: 0.6 } },
     // MACIZO (diciembre de 2026, solo laboratorio): el bloque con tres reglas más —
     // tope de trazos, una ventana que manda y contorno a eje—. Mismo paseo, mismos mandos.
     macizo: { ancho: [0.09, 0.104], gam: [0.07, 0.10], celdas: [40, 56], cobertura: [0.38, 0.48], aspect: [0.8, 1.5],
               racha: [2, 4], rachaE: [3, 5], trozo: [5, 10], lleno: 0.985, retira: 0, rama: 0, ventanas: [0, 1], hueco: true, bifurca: [1, 2],
-              cruza: 0, ladeo: [0.16, 0.26], caja: true, tope: 7, borde: 0, boca: 0.4, cabos: 0.7, mano: 2.5, deriva: 0.5, escuadra: [-2, 3] },   /* (sin zigzag: las bandas inclinadas del bloque metían escalones en diagonal y la caja dejaba de leerse a eje) */
+              cruza: 0, ladeo: [0.16, 0.26], caja: true, tope: 7, borde: 0, boca: 0.4, cabos: 0.7, mano: 2.5, deriva: 0.5, escuadra: [-2, 3], papel: { pequena: 0.35, media: 0.65 } },   /* (sin zigzag: las bandas inclinadas del bloque metían escalones en diagonal y la caja dejaba de leerse a eje) */
     haz:    { ancho: [0.065, 0.085], gam: [0.1, 0.14], celdas: [60, 80], cobertura: [0.28, 0.38], aspect: [0.95, 1.25],
               // (vuelta 60: el haz no tiene referencia propia, pero salía en una de cada seis obras del
               // sorteo con todo lo que se ha ido corrigiendo en los demás —a escuadra, tiradas largas
@@ -3119,7 +3132,7 @@
     // (Con las `zonas` del recinto el marco quedaba en mástil sobre una losa: sin vacío envuelto.)
     cercado:  { ancho: [0.058, 0.068], gam: [0.10, 0.14], celdas: [46, 64], cobertura: [0.24, 0.32], aspect: [0.9, 1.3],
                 racha: [5, 9], rachaE: [10, 18], trozo: [10, 16], lleno: 0.97, retira: 0, rama: 0, ventanas: [0, 0], hueco: true,
-                bifurca: [1, 2], borde: 0, marco: true, caja: true, tope: 10, pliego: 0.6, ladeo: [0.14, 0.22], ventanaMax: 0.32, deriva: 0.45, mano: 2 },   /* (sin `escuadra`: el marco va liso y el haz cizallado se le echaba encima: solape en 4 de 360) */
+                bifurca: [1, 2], borde: 0, marco: true, caja: true, tope: 10, pliego: 0.6, ladeo: [0.14, 0.22], ventanaMax: 0.32, deriva: 0.45, mano: 2, papel: { pequena: 0.35, media: 0.65 } },   /* (sin `escuadra`: el marco va liso y el haz cizallado se le echaba encima: solape en 4 de 360) */
     // TRAVESÍA (referencia 3), medida en su calco: tramos rectos de 5–14 anchuras y
     // quiebros de 25–55° encadenados, bifurcación a mitad de camino, y el margen del
     // pliego como salida o barrera. No es una rejilla ortogonal: es una rejilla de
@@ -3934,7 +3947,13 @@
     // 0,065–0,085, que es lo que aguanta la mano; el pelo del original pide otra mano, no otro número.)
     // (vuelta 61: la anchura del calco, 0,087–0,092 del ancho: antes 0,10–0,125. Con ella caben los
     // trazos del original —seis o siete— y la parte acompañada sube del 81 al 90 %.)
-    travesia: { ancho: [0.086, 0.1], gam: [0.065, 0.085], cuerpo: [1, 1], alto: [1, 1],
+    // TRAVESÍA (vuelta 94): pasa a la gramática del cauce. Un haz grueso que entra por un borde, quiebra y sale por
+    // otro, con BARRAS a eje del pliego que van del haz al canto. El guion anterior (la ele, el relevo, las barras de
+    // una obra concreta) queda en `travesiaGuion`, solo para el laboratorio.
+    travesia: { ancho: [0.086, 0.112], gam: [0.06, 0.09], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
+                bandas: [2, 3], tramo: [2.1, 4.4], paso: [1.4, 2.8], jog: [28, 55], giros: [4, 7], cauces: [1, 2], zona: [1, 1], lazo: 0, companeras: [0, 0],
+                papel: { llena: 1 }, barras: [1, 3], corte: 0.35, parte: 0.3, puente: 0.4, codoMin: 1, pJog: 0.5, pCodo: 0.34, minTrazos: 4, maxTrazos: 8, minHaces: 1 },
+    travesiaGuion: { ancho: [0.086, 0.1], gam: [0.065, 0.085], cuerpo: [1, 1], alto: [1, 1],
                 haces: [1, 2], hebras: [1, 3], jog: [25, 55], recto: [1, 3], quiebro: [1, 2.2], marco: false, travesia: true, barra: 0.7,
                 racha: [4, 7], lleno: [0.30, 0.40] },
     // CAUCE (vuelta 87, laboratorio). La revisión de las referencias: lo que más falta no es otra caja, es el
@@ -3943,7 +3962,22 @@
     // piezas y largas, con cabos que se sueltan del haz y acaban en el blanco o salen del pliego. No es un guion
     // de una obra (la travesía lo es: su ele, su relevo, sus barras): es una gramática.
     cauce: { ancho: [0.062, 0.092], gam: [0.07, 0.11], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
-             bandas: [2, 4], tramo: [2.4, 6], paso: [1.3, 2.8], jog: [28, 56], giros: [4, 8], cauces: [2, 3], zona: [0.72, 0.95] },
+             bandas: [2, 4], tramo: [2.4, 6], paso: [1.3, 2.8], jog: [28, 56], giros: [4, 8], cauces: [2, 3], zona: [0.72, 0.95], lazo: 0.3, companeras: [0, 1], acompana: 0.3, puente: 0.3, papel: { pequena: 0.42, llena: 0.40, media: 0.18 } },
+    portico: { ancho: [0.046, 0.06], gam: [0.1, 0.16], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true, portico: true,
+               bandas: [2, 4], tramo: [2, 4], paso: [1.3, 2.6], jog: [35, 60], giros: [0, 0], cauces: [1, 1], zona: [0.5, 0.7], mastiles: [1, 3], lazo: 0, parte: 0,
+               papel: { pequena: 0.55, media: 0.45 }, minTrazos: 4, maxTrazos: 9, minHaces: 1 },
+    masa: { ancho: [0.07, 0.092], gam: [0.07, 0.11], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], masa: true },
+    // EL COLGADO (vuelta 106, lab): un solo haz de dos o tres bandas que entra por un canto —casi siempre el de arriba—,
+    // baja y sube en zigzag de quiebro vivo y vuelve a salir por el mismo canto (o muere dentro, cortado en diagonal).
+    // Nada más: el resto del pliego es blanco. Es la familia del haz grabado en su forma más corta.
+    colgado: { ancho: [0.046, 0.066], gam: [0.08, 0.12], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true, colgado: true,
+               bandas: [2, 3], tramo: [2, 4], paso: [1.3, 2.6], jog: [35, 60], giros: [0, 0], cauces: [1, 1], zona: [0.5, 0.7], lazo: 0, parte: 0, puente: 0,
+               bajos: [1, 3], fondo: [0.24, 0.44], vano: [0.6, 0.9], muere: 0.3, papel: { media: 1 }, minTrazos: 2, maxTrazos: 5, minHaces: 1 },
+    peine: { ancho: [0.03, 0.042], gam: [0.2, 0.3], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], peine: true, caja: [0.5, 0.74], dientes: [2, 4] },
+    // NUDO (vuelta 89; familia F de las referencias): el cauce con banda FINA. Más cauces, más quiebros, el pelo ancho
+    // (un tercio de la banda), el cuerpo pequeño en el papel y PATAS: bandas que bajan del nudo y acaban en el blanco.
+    nudo:  { ancho: [0.036, 0.05], gam: [0.2, 0.3], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
+             bandas: [2, 3], tramo: [3, 7.5], paso: [1.5, 3.4], jog: [25, 58], giros: [8, 13], cauces: [3, 4], zona: [0.6, 0.78], patas: [2, 3], arriba: 0.1, minTrazos: 6, maxTrazos: 12, minHaces: 3, minL: 6.5, lazo: 0.85, companeras: [1, 2], acompana: 0.35, puente: 0.6, puentes: [2, 4], puenteL: [4, 10], papel: { pequena: 0.6, media: 0.4 } },
   };
   // la paralela de una polilínea a distancia d (positiva: a la izquierda del avance),
   // con las esquinas VIVAS (inglete) y sin los bucles que deja el lado de dentro
@@ -4002,7 +4036,9 @@
   function tramarHebra(rng, fw, fh, tipo, params) {
     const O = HEBRA[tipo] || HEBRA.recinto, TRAV = !!O.travesia, BL = !!O.bloque;
     const S = min(fw, fh), rr = v => rng.range(v[0], v[1]);
-    const W = params.ancho ? S * W_MAX * params.ancho : S * rr(O.ancho);
+    const papel = O.cauce ? (params._papel || 'media') : null, pU = params._papelU != null ? params._papelU : 0.5, pV = params._papelV != null ? params._papelV : 0.5;
+    const kPapel = papel === 'pequena' ? 0.46 + 0.16 * pU : papel === 'llena' ? 1.08 : 1;   // en la pequeña todo encoge con el cuerpo: es la misma obra más lejos
+    const W = (params.ancho ? S * W_MAX * params.ancho : S * rr(O.ancho)) * kPapel;
     const g = W * (params.canal ? params.canal : rr(O.gam)), D = W + g, quiero = W / 2 + g;
     const trazos = [];   // lo ya puesto: { pts, segs, rel }
     // LAS ZONAS VACÍAS (vuelta 43): predicados sobre un punto; `recortar` no deja que ningún
@@ -4142,53 +4178,236 @@
     const arco = pl => { const a = [0]; for (let i = 1; i < pl.length; i++) a.push(a[i - 1] + hypot(pl[i].x - pl[i - 1].x, pl[i].y - pl[i - 1].y)); return a; };
     const subPoli = (pl, s0, s1) => { const ac = arco(pl), en = sv => { let i = 0; while (i + 2 < pl.length && ac[i + 1] < sv) i++; const L = ac[i + 1] - ac[i] || 1e-9, u = clamp((sv - ac[i]) / L, 0, 1); return { x: pl[i].x + (pl[i + 1].x - pl[i].x) * u, y: pl[i].y + (pl[i + 1].y - pl[i].y) * u }; };
       const out = [en(s0)]; for (let i = 1; i < pl.length - 1; i++) if (ac[i] > s0 + 1e-6 && ac[i] < s1 - 1e-6) out.push({ x: pl[i].x, y: pl[i].y }); out.push(en(s1)); return out; };
-    if (O.cauce) {
-      const zona = rr(O.zona), zw = S * zona * Math.pow(fw / S, 0.75) / 2, zh = S * zona * Math.pow(fh / S, 0.75) / 2;
-      const zx = fw / 2 + rng.range(-1, 1) * (fw / 2 - zw) * 0.5, zy = fh / 2 + rng.range(-1, 1) * (fh / 2 - zh) * 0.5;   // el cuerpo no va centrado
+    let haces = 0, patasN = 0; const puestos = new Set(), redQ = [0, 0];
+    if (O.masa) {
+      // MASA Y MARCO (vuelta 97; familia E de las referencias). Todo a eje y sin un solo quiebro: un marco del tamaño del
+      // pliego —dos postes que bajan hasta sangrar y dos medios dinteles—, un TRAVESAÑO grueso que lo cruza, y en el centro
+      // dos o tres BLOQUES verticales, más anchos que nada, a distinta altura. Los bloques parten el travesaño: entre cada
+      // dos tintas, un pelo. Es el único tipo con DOS GROSORES: la banda del marco y la masa de los bloques.
+      const sangra = rng.bool(0.5), mx = sangra ? -W * 0.2 : fw * rng.range(0.06, 0.1), yT = sangra ? W * 0.3 : fh * rng.range(0.07, 0.11), yB = fh + W * 2;
+      const xL = mx + W / 2, xR = fw - mx - W / 2, kB = rng.range(1.35, 1.9), Wb = W * kB, yBar = fh * rng.range(0.3, 0.42);
+      let nBl = rng.int(2, 3); const ks = [], xs = []; for (let k = 0; k < nBl; k++) ks.push(rng.range(1.5, 2.4));
+      const gB = g * 1.35, anchoDe = () => ks.reduce((a, k) => a + W * k, 0) + (ks.length - 1) * gB, cabe = (xR - xL) - W * 6.6;   // los bloques y, a cada lado, poste, pelo y al menos anchura y media de travesaño
+      while (anchoDe() > cabe && ks.length > 2) ks.pop(); if (anchoDe() > cabe) { const f = cabe / anchoDe(); for (let k = 0; k < ks.length; k++) ks[k] = max(1.15, ks[k] * f); } nBl = ks.length; const ancho = anchoDe();
+      let x = clamp((xL + xR) / 2 - ancho / 2 + rng.range(-0.08, 0.08) * fw, xL + W * 2.2, xR - W * 2.2 - ancho); const x0 = x;   // los bloques, siempre con travesaño a los dos lados
+      const rect = (pts, wk, rel) => trazos.push({ pts, segs: segsDe(pts), rel: rel || 'hebra', wk });
+      const tops = [], bots = [];
+      for (let k = 0; k < nBl; k++) { const wk = ks[k], xc = x + W * wk / 2; xs.push(xc); x += W * wk + gB;
+        const top = max(yT + (k === (nBl >> 1) && rng.bool(0.6) ? 0 : W * rng.range(1.6, 4)), yBar - Wb / 2 - W * rng.range(1.2, 5)), bot = yBar + Wb / 2 + W * rng.range(0.6, 4.2); tops.push(top); bots.push(bot);
+        rect([{ x: xc, y: top }, { x: xc, y: bot }], wk); }   /* (sin ladeo: con el pelo a 0,07 W, seis centésimas de inclinación se lo comían entre dos bloques) */
+      const x1 = x - gB;
+      // el travesaño, partido por los bloques; y los postes, partidos por el travesaño
+      const izq = sangra ? -W * 2 : xL - W / 2, der = sangra ? fw + W * 2 : xR + W / 2;
+      rect([{ x: izq, y: yBar }, { x: x0 - g, y: yBar + rng.range(-0.05, 0.05) * W }], kB);
+      rect([{ x: x1 + g, y: yBar + rng.range(-0.05, 0.05) * W }, { x: der, y: yBar }], kB);
+      const xa = x0 - g - W * rng.range(0.2, 1.6), xb = x1 + g + W * rng.range(0.2, 1.6), yUp = yBar - Wb / 2 - g, yDn = yBar + Wb / 2 + g;
+      if (!sangra) { rect([{ x: xL, y: yUp }, { x: xL, y: yT + W / 2 }, { x: min(xa, xs[0] - W * ks[0] / 2 - g), y: yT + W / 2 }], 1); rect([{ x: xR, y: yUp }, { x: xR, y: yT + W / 2 }, { x: max(xb, xs[nBl - 1] + W * ks[nBl - 1] / 2 + g), y: yT + W / 2 }], 1); }
+      else { rect([{ x: xL, y: yUp }, { x: xL, y: -W * 2 }], 1); rect([{ x: xR, y: yUp }, { x: xR, y: -W * 2 }], 1); }
+      rect([{ x: xL, y: yDn }, { x: xL + rng.range(-0.1, 0.1) * W, y: yB }], 1); rect([{ x: xR, y: yDn }, { x: xR + rng.range(-0.1, 0.1) * W, y: yB }], 1);
+      // los medios dinteles no pueden pisar un bloque que suba hasta arriba: se recortan a un pelo de él
+      for (const t of trazos) if (t.pts.length === 3) { const e = t.pts[2]; for (let k = 0; k < nBl; k++) if (tops[k] < yT + W + g) { const a = xs[k] - W * ks[k] / 2 - g, b = xs[k] + W * ks[k] / 2 + g; if (t.pts[0].x < xs[k]) e.x = min(e.x, a); else e.x = max(e.x, b); } t.segs = segsDe(t.pts); }
+    } else if (O.peine) {
+      // EL PEINE (vuelta 95; familia C de las referencias). Una sola línea fina que hace esquina —un dintel y un poste, a
+      // veces con un tercer lado corto— y DIENTES hacia dentro: cortos, desiguales, a escuadra, alguno con codo. Es una
+      // sola tinta: los dientes son ramas del mismo trazo, no piezas a un pelo. Casi todo es papel.
+      const bw = S * rr(O.caja) * Math.pow(fw / S, 0.7), bh = S * rng.range(O.caja[0] * 0.75, O.caja[1] * 0.9) * Math.pow(fh / S, 0.7);
+      const ox = fw / 2 - bw / 2 + rng.range(-0.06, 0.06) * fw, oy = fh * rng.range(0.4, 0.47) - bh / 2;
+      const sim = rng.int(0, 3), T = q => { const u = sim & 1 ? bw - q.x : q.x, v = sim & 2 ? bh - q.y : q.y; return { x: ox + u, y: oy + v }; };   // las cuatro esquinas posibles
+      const j = () => rng.range(-0.012, 0.012) * S, hA = bh * rng.range(0.14, 0.38), tercero = rng.bool(0.75);
+      const B = { x: j(), y: j() }, C = { x: bw + j(), y: j() }, Dp = { x: bw + j(), y: bh + j() }, A = { x: j(), y: hA };
+      const eje = (tercero ? [A, B] : [B]).concat([{ x: bw * 0.5, y: j() * 0.6 }, C, { x: bw + j() * 0.6, y: bh * 0.5 }, Dp]);
+      const ramas = [], n1 = rng.int(O.dientes[0], O.dientes[1]), n2 = rng.int(O.dientes[0], O.dientes[1]); let hMax = 0;
+      const reparte = (n, a, b) => { const xs = []; for (let k = 0; k < 60 && xs.length < n; k++) { const x = rng.range(a, b); if (xs.every(y => abs(y - x) > W * 2.6)) xs.push(x); } return xs.sort((p, q) => p - q); };
+      for (const x of reparte(n1, W * 3, bw - W * 6)) { const L = W * rng.range(1.2, 3.8); hMax = max(hMax, L); ramas.push([{ x, y: 0 }, { x: x + j() * 0.3, y: L }]); }
+      for (const y of reparte(n2, hMax + W * 2.8, bh - W * 2.5)) { const L = W * rng.range(1.5, 4.8), pl = [{ x: bw, y }, { x: bw - L, y: y + j() * 0.3 }]; if (rng.bool(0.35)) pl.push({ x: bw - L + j() * 0.2, y: y + W * rng.range(1.3, 2.4) }); ramas.push(pl); }
+      if (tercero && rng.bool(0.6)) ramas.push([{ x: 0, y: hA }, { x: W * rng.range(1.2, 2.6), y: hA + j() * 0.3 }]);                                                                     // el pie del lado corto
+      const pts = eje.map(T), rs = ramas.map(r => r.map(T));
+      trazos.push({ pts, segs: segsDe(pts), rel: 'hebra', ramas: rs, rsegs: [].concat(...rs.map(r => segsDe(r))) });
+    } else if (O.cauce) {
+      const zona0 = rr(O.zona), zona = papel === 'pequena' ? 0.34 + 0.14 * pU : zona0;
+      let zw = S * zona * Math.pow(fw / S, 0.75) / 2, zh = S * zona * Math.pow(fh / S, 0.75) / 2;
+      if (papel === 'pequena') { const k = rng.range(1.05, 1.35); if (fh > fw) { zw *= k; zh /= k; } else if (fw > fh) { zh *= 1.1; zw /= 1.1; } }   // a contrapelo del papel
+      if (papel === 'llena') { zw = fw / 2 - W * 2.2; zh = fh / 2 - W * 2.2; }
+      const zx0 = fw / 2 + rng.range(-1, 1) * (fw / 2 - zw) * 0.5, zy0 = fh / 2 + rng.range(-1, 1) * (fh / 2 - zh) * 0.5 - (O.arriba || 0) * fh;
+      const zx = papel === 'pequena' ? fw * (0.5 + (pV - 0.5) * 0.16) : papel === 'llena' ? fw / 2 : zx0, zy = papel === 'pequena' ? fh * (0.40 + 0.06 * pV) : papel === 'llena' ? fh / 2 : zy0;   // la pequeña, con el centro por encima de la mitad   // el cuerpo no va centrado
       const enZona = (x, y, m) => abs(x - zx) < zw + m && abs(y - zy) < zh + m;
       const lejos = (x, y, r) => distA(x, y) >= r;
       // la espina: desde p0 con rumbo h (grados), tramos rectos y quiebros; `media` es media anchura del haz
-      const espina = (p0, h0, media, sale) => { const pts = [p0]; let h = h0, x = p0.x, y = p0.y; const nG = rng.int(O.giros[0], O.giros[1]);
+      const espina = (p0, h0, media, sale) => { const pts = [p0]; let h = h0, x = p0.x, y = p0.y, codos = 0; const nG = rng.int(O.giros[0], O.giros[1]);
         const libre = (ax, ay, bx, by, desde) => { const n = max(2, Math.ceil(hypot(bx - ax, by - ay) / (W / 3)));
           for (let m = 1; m <= n; m++) { const qx = ax + (bx - ax) * m / n, qy = ay + (by - ay) * m / n;
-            if (!enZona(qx, qy, 0) && !(sale && pts.length === 1)) return false;   /* (solo el primer tramo viene de fuera: con el pliego entero por zona la espina se iba a rozar los bordes) */
+            if (!enZona(qx, qy, 0) && !(sale && pts.length === 1)) return false; if (vacios.length && vacios.some(f => f({ x: qx, y: qy }))) return false;   /* (solo el primer tramo viene de fuera: con el pliego entero por zona la espina se iba a rozar los bordes) */
             if (hypot(qx - p0.x, qy - p0.y) > desde && !lejos(qx, qy, media + D * 1.6)) return false;
             for (let i = 0; i + 3 < pts.length; i++) if (pointSegDist(qx, qy, pts[i].x, pts[i].y, pts[i + 1].x, pts[i + 1].y) < 2 * media + D * 1.5) return false; }   /* (los dos tramos anteriores no cuentan: tras un paso en diagonal el de antes queda a un paso, y la espina moría en su primer quiebro) */
           return true; };
         const avanza = (L, desde) => { const bx = x + Math.cos(h * RAD) * L, by = y + Math.sin(h * RAD) * L; if (!libre(x, y, bx, by, desde)) return false; x = bx; y = by; pts.push({ x, y }); return true; };
         if (!avanza(W * rr(O.tramo), media + D * 2.2)) { if (!avanza(W * 2.2, media + D * 2.2)) return null; }
         for (let k = 0; k < nG; k++) { let hecho = false;
-          for (let prueba = 0; prueba < 6 && !hecho; prueba++) { const hA = h, xA = x, yA = y, nA = pts.length, sg = rng.bool(0.5) ? 1 : -1, r = rng.range(0, 1);
-            if (r < 0.62) { const a = sg * rr(O.jog); h = hA + a; if (avanza(W * rr(O.paso), 0)) { h = hA + (rng.bool(0.8) ? 0 : sg * rng.range(84, 96)); if (avanza(W * rr(O.tramo), 0)) hecho = true; } }   // el paso en diagonal y de vuelta al rumbo
-            else if (r < 0.86) { h = hA + sg * rng.range(84, 96); if (avanza(W * rr(O.tramo), 0)) hecho = true; }                                                                        // el codo
+          for (let prueba = 0; prueba < 6 && !hecho; prueba++) { const hA = h, xA = x, yA = y, nA = pts.length, sg = rng.bool(0.5) ? 1 : -1, r0 = rng.range(0, 1), pJ = O.pJog != null ? O.pJog : 0.62,
+              r = O.codoMin && codos < O.codoMin && k >= (nG >> 1) - 1 && prueba < 4 ? pJ + 0.001 : r0;   // (travesía: si a media obra el haz aún no ha doblado a escuadra, dobla)
+            if (r < (O.pJog != null ? O.pJog : 0.62)) { const a = sg * rr(O.jog); h = hA + a; if (avanza(W * rr(O.paso), 0)) { h = hA + (rng.bool(0.8) ? 0 : sg * rng.range(84, 96)); if (avanza(W * rr(O.tramo), 0)) hecho = true; } }   // el paso en diagonal y de vuelta al rumbo
+            else if (r < (O.pJog != null ? O.pJog : 0.62) + (O.pCodo != null ? O.pCodo : 0.24)) { h = hA + sg * rng.range(84, 96); if (avanza(W * rr(O.tramo), 0)) { hecho = true; codos++; } }                                                           // el codo
             else { h = hA + sg * rr(O.jog); if (avanza(W * rr(O.tramo), 0)) hecho = true; }                                                                                             // cambia de rumbo y se queda
             if (!hecho) { h = hA; x = xA; y = yA; pts.length = nA; } }
           if (!hecho) break; }
         return pts.length >= 3 ? pts : null; };
-      const nC = rng.int(O.cauces[0], O.cauces[1]);
-      for (let c = 0; c < nC; c++) { const nB = c === 0 ? rng.int(max(2, O.bandas[0]), O.bandas[1]) : rng.int(1, max(1, O.bandas[1] - 1)), media = (nB - 1) * D / 2 + W / 2;
-        let sp = null;
+      // EL LAZO (vuelta 90): una banda que da la vuelta a un vacío y vuelve a morir contra su propio arranque, a un pelo.
+      // Es un polígono irregular de cinco a siete lados —no una caja—: el vacío encerrado tiene la forma que le deja la
+      // mano. Arranca con una cola que viene de fuera y puede llevar compañeras por fuera, a tramos. Nadie entra en él.
+      let lazos = 0;
+      if (O.lazo && rng.bool(O.lazo)) for (let intento = 0; intento < 12 && !lazos; intento++) {
+        const nV = rng.int(5, 7), rx = zw * rng.range(0.36, 0.6), ry = zh * rng.range(0.32, 0.56), cxL = zx + rng.range(-0.3, 0.3) * zw, cyL = zy + rng.range(-0.3, 0.3) * zh, a0 = rng.range(0, 360), sent = rng.bool(0.5) ? 1 : -1, vs = [];
+        for (let k = 0; k < nV; k++) { const an = (a0 + sent * (k + rng.range(-0.28, 0.28)) * 360 / nV) * RAD, rad = rng.range(0.74, 1.16); vs.push({ x: cxL + Math.cos(an) * rx * rad, y: cyL + Math.sin(an) * ry * rad }); }
+        let corto = false; for (let k = 0; k + 1 < nV; k++) if (hypot(vs[k + 1].x - vs[k].x, vs[k + 1].y - vs[k].y) < W * 2.6) corto = true; if (corto) continue;
+        const v0 = vs[0], v1 = vs[1], vn = vs[nV - 1], m01 = hypot(v1.x - v0.x, v1.y - v0.y), ux = (v1.x - v0.x) / m01, uy = (v1.y - v0.y) / m01;
+        const tu = ((vn.x - v0.x) * ux + (vn.y - v0.y) * uy) / m01; if (tu < 0.18 || tu > 0.85) continue;                       // el cabo cae a escuadra sobre el primer lado
+        const T = { x: v0.x + ux * m01 * tu, y: v0.y + uy * m01 * tu }, dT = hypot(T.x - vn.x, T.y - vn.y); if (dT < W * 2.6) continue;
+        const fin = { x: T.x - (T.x - vn.x) / dT * (W / 2 + g * 1.05), y: T.y - (T.y - vn.y) / dT * (W / 2 + g * 1.05) }, Lc = W * rng.range(1.5, 6), cola = { x: v0.x - ux * Lc, y: v0.y - uy * Lc };
+        const pl = [cola, ...vs, fin], poli = [...vs, T];
+        if (pl.some(q => !dentroH(q.x, q.y, -W))) continue;
+        const dentro = q => { let c = false; for (let i = 0, j = poli.length - 1; i < poli.length; j = i++) { const a = poli[i], b = poli[j]; if ((a.y > q.y) !== (b.y > q.y) && q.x < (b.x - a.x) * (q.y - a.y) / (b.y - a.y) + a.x) c = !c; } return c; };
+        trazos.push({ pts: pl, segs: segsDe(pl), rel: 'hebra', lazo: true, principal: true }); lazos = 1; puestos.add('lazo');
+        // las compañeras, por fuera: la paralela del lado que no mira al centro, a tramos
+        const cen = { x: cxL, y: cyL }, pA = paralela(vs, D), pB = paralela(vs, -D),   /* (las compañeras siguen la vuelta v0…vn, sin la cola ni el cabo que cierra: la paralela de la polilínea entera se cruzaba consigo misma en el cierre y `pon` no compara dos trozos de una misma pieza) */ fuera = pA && pA.length > 2 && hypot(pA[2].x - cen.x, pA[2].y - cen.y) > hypot(pB[2].x - cen.x, pB[2].y - cen.y) ? 1 : -1;
+        const nComp = rng.int(O.companeras ? O.companeras[0] : 0, O.companeras ? O.companeras[1] : 2);
+        for (let k = 1; k <= nComp; k++) { const pk = paralela(vs, fuera * D * k); if (!pk || pk.length < 3) continue; const ac = arco(pk), L = ac[ac.length - 1], largo = L * rng.range(0.3, 0.62), s0 = rng.range(0, L - largo); pon(subPoli(pk, s0, s0 + largo), 'hebra', W * 4); }
+        vacios.push(dentro); }
+      // EL PÓRTICO (vuelta 96; familia B de las referencias): dos postes —o un dintel con sus dos jambas— y, entre ellos, un
+      // NUDO: un haz que va de poste a poste quebrando en diagonal y muere a un pelo contra los dos. Del nudo sube (o baja)
+      // algún mástil hasta el canto de la plancha. Todo lo demás es vacío: el de arriba y el de abajo, que el nudo separa.
+      const fijas = [];
+      if (O.portico) { const xL = zx - zw, xR = zx + zw, yT = zy - zh, yB = zy + zh, dintel = rng.bool(O.dintel != null ? O.dintel : 0.5);
+        const nBk = rng.int(O.bandas[0], O.bandas[1]), yk = zy + zh * rng.range(-0.25, 0.3), nJ = rng.int(2, 3), sp = [{ x: xL, y: yk }]; let y = yk;
+        for (let k = 1; k <= nJ; k++) { const xm = xL + (xR - xL) * (k + rng.range(-0.22, 0.22)) / (nJ + 1), dy = (rng.bool(0.5) ? 1 : -1) * W * rng.range(1.3, 2.8), dx = abs(dy) / Math.tan(rr(O.jog) * RAD);
+          if (abs(y + dy - zy) > zh * 0.55) continue; sp.push({ x: xm - dx / 2, y }, { x: xm + dx / 2, y: y + dy }); y += dy; }
+        sp.push({ x: xR, y });
+        { const yMax = max(...sp.map(q => q.y)) + (nBk - 1) * D / 2 + W * 0.5, bajo = () => min(yB, yMax + W * rng.range(1.6, 5));
+          if (dintel) { const pl = [{ x: xL, y: bajo() }, { x: xL, y: yT }, { x: xR, y: yT }, { x: xR, y: bajo() }]; trazos.push({ pts: pl, segs: segsDe(pl), rel: 'hebra' }); }
+          else for (const x of [xL, xR]) { const pl = [{ x, y: yT }, { x: x + rng.range(-0.3, 0.3) * W, y: zy }, { x, y: yB }]; trazos.push({ pts: pl, segs: segsDe(pl), rel: 'hebra' }); } }
+        fijas.push({ sp, n: nBk, trabado: rng.bool(O.trabado != null ? O.trabado : 0.7) });
+        const nM = rng.int(O.mastiles[0], O.mastiles[1]);
+        for (let k = 0; k < nM; k++) { const i = 2 * rng.int(0, (sp.length - 2) >> 1), a = sp[i], b = sp[i + 1]; if (!b || abs(b.x - a.x) < W * 3) continue;
+          const x = a.x + (b.x - a.x) * rng.range(0.3, 0.7), sube = k === 0 || rng.bool(0.6), yFin = sube ? yT : yB, sgy = sube ? -1 : 1, alto = abs(yFin - a.y), dxm = (rng.bool(0.5) ? 1 : -1) * W * rng.range(0.9, 2), hm = abs(dxm) / Math.tan(rr(O.jog) * RAD), y1 = a.y + sgy * alto * rng.range(0.3, 0.6);
+          fijas.push({ sp: [{ x, y: a.y }, { x, y: y1 }, { x: x + dxm, y: y1 + sgy * hm }, { x: x + dxm, y: yFin }], n: rng.bool(0.3) ? 2 : 1 }); } }
+      if (O.colgado) { const r = rng.range(0, 1), lado = r < 0.64 ? 0 : r < 0.76 ? 1 : r < 0.88 ? 2 : 3, horiz = lado === 0 || lado === 3, A = horiz ? fw : fh, P = horiz ? fh : fw;   // 0 arriba · 1 izquierda · 2 derecha · 3 abajo
+        const aXY = (u, v) => lado === 0 ? { x: u, y: v } : lado === 3 ? { x: u, y: fh - v } : lado === 1 ? { x: v, y: u } : { x: fw - v, y: u };
+        const nLowR = rng.int(O.bajos[0], O.bajos[1]), nLow0 = pU != null ? min(O.bajos[1], O.bajos[0] + Math.floor(pU * (O.bajos[1] - O.bajos[0] + 1))) : nLowR,   /* (cuántas bajadas: dado de la OBRA, no del candidato; si no, la selección se quedaba siempre con la U) */ nBk0 = rng.bool(0.65) ? O.bandas[0] : rng.int(O.bandas[0], O.bandas[1]);
+        for (let intento = 0; intento < 48 && !fijas.length; intento++) { const nBk = intento < 36 ? nBk0 : O.bandas[0], nLow = max(1, nLow0 - (intento < 30 ? 0 : ((intento - 18) / 12) | 0)), muere = rng.bool(O.muere), nV = 2 * nLow + (muere ? 0 : 1);
+          const span = min(A * rr(O.vano), A * 0.9), u0 = rng.range(0.05 * A, 0.95 * A - span), paso = span / max(1, nV - 1), fuera = -(W * 1.2 + nBk * D), sp = [];
+          if (paso < nBk * D * 1.25) continue;
+          for (let i = 0; i < nV; i++) { const cabo = i === 0 || (!muere && i === nV - 1), u = u0 + paso * (i + (cabo ? 0 : rng.range(-0.15, 0.15))), v = i % 2 ? P * rr(O.fondo) : cabo || rng.bool(0.5) ? fuera : P * rng.range(0.03, 0.1);
+            // (la pierna no baja recta: a media altura da un paso de lado, como las del grabado)
+            if (i > 0 && rng.bool(0.5) && hypot(u - sp[sp.length - 1].u, v - sp[sp.length - 1].v) > W * 9) { const q = sp[sp.length - 1], tA = rng.range(0.35, 0.6), dl = (rng.bool(0.5) ? 1 : -1) * W * rng.range(0.5, 1.1); sp.push({ u: q.u + (u - q.u) * tA + dl, v: q.v + (v - q.v) * tA }); }
+            sp.push({ u, v }); }
+          // EL QUIEBRO, NO LA PUNTA: un vértice vivo de más de 80° no se dibuja en pico —la paralela de fuera se bisela y la de
+          // dentro pierde su vértice—: se corta con un chaflán corto, dos quiebros en vez de uno, como los dobla la mano.
+          const pl0 = sp.map(q => aXY(q.u, q.v)), pl = [pl0[0]];
+          for (let i = 1; i + 1 < pl0.length; i++) { const a = pl0[i - 1], b = pl0[i], c = pl0[i + 1], l1 = hypot(b.x - a.x, b.y - a.y), l2 = hypot(c.x - b.x, c.y - b.y), cs = ((b.x - a.x) * (c.x - b.x) + (b.y - a.y) * (c.y - b.y)) / (l1 * l2 || 1e-9);
+            if (cs > 0.17) { pl.push(b); continue; } const ch = min(l1 * 0.42, l2 * 0.42, ((nBk - 1) * D * 0.95 + W * rng.range(0.9, 1.6)) / (2 * Math.sqrt(max(0.05, (1 + cs) / 2))));   /* (el chaflán, medido en la espina, tiene que dejarle tramo a la banda de dentro) */
+            pl.push({ x: b.x - (b.x - a.x) / l1 * ch, y: b.y - (b.y - a.y) / l1 * ch }, { x: b.x + (c.x - b.x) / l2 * ch, y: b.y + (c.y - b.y) / l2 * ch }); }
+          pl.push(pl0[pl0.length - 1]); let sano = true;
+          for (let k = 0; k < nBk && sano; k++) { const d = (k - (nBk - 1) / 2) * D; if (abs(d) < 1e-9) continue; const pk = paralela(pl, d); if (!pk || pk.length < 2) { sano = false; break; }
+            for (const q of muestrear(pk, W / 4)) { let dmin = Infinity; for (let j = 0; j + 1 < pl.length; j++) dmin = min(dmin, pointSegDist(q.x, q.y, pl[j].x, pl[j].y, pl[j + 1].x, pl[j + 1].y)); if (dmin < abs(d) * 0.97) { sano = false; break; } } }
+          // y banda con banda: dos vecinas del haz no pueden arrimarse en ningún punto (si no, `pon` parte la de dentro en muñones)
+          if (sano) { const ps = []; for (let k = 0; k < nBk; k++) { const d = (k - (nBk - 1) / 2) * D; ps.push(abs(d) < 1e-9 ? pl : paralela(pl, d)); }
+            for (let k = 0; k + 1 < nBk && sano; k++) for (const [A2, B2] of [[ps[k], ps[k + 1]], [ps[k + 1], ps[k]]]) { if (!sano) break; for (const q of muestrear(A2, W / 4)) { let dmin = Infinity; for (let j = 0; j + 1 < B2.length; j++) dmin = min(dmin, pointSegDist(q.x, q.y, B2[j].x, B2[j].y, B2[j + 1].x, B2[j + 1].y)); if (dmin < D * 0.985) { sano = false; break; } } }
+            // (y ningún tramo de ninguna banda por debajo de 0,55 W: `sinCortos` le quitaría el vértice y la banda atajaría el quiebro)
+            for (let k = 0; k < nBk && sano; k++) for (let j = 0; j + 1 < ps[k].length; j++) if (hypot(ps[k][j + 1].x - ps[k][j].x, ps[k][j + 1].y - ps[k][j].y) < W * 0.55) { sano = false; break; }
+            // ni una banda consigo misma: dos piernas vecinas del zigzag guardan al menos un pelo ancho entre sus tintas
+            for (let k = 0; k < nBk && sano; k++) { const P2 = ps[k], ms = muestrear(P2, W / 3), ac = []; let acc = 0; for (let j = 0; j < ms.length; j++) { if (j) acc += hypot(ms[j].x - ms[j - 1].x, ms[j].y - ms[j - 1].y); ac.push(acc); }
+              for (let i = 0; i < ms.length && sano; i++) for (let j = i + 1; j < ms.length; j++) if (ac[j] - ac[i] > D * 3.2 && hypot(ms[i].x - ms[j].x, ms[i].y - ms[j].y) < D * 1.06) { sano = false; break; } } }
+          if (sano) fijas.push({ sp: pl, n: nBk, corte1: muere }); } }
+      const nC = O.portico || O.colgado ? fijas.length : rng.int(O.cauces[0], O.cauces[1]) - lazos;
+      for (let c = 0; c < nC; c++) { const fija = fijas[c] || null; const nB = fija ? fija.n : c === 0 ? rng.int(max(2, O.bandas[1] - 1), O.bandas[1]) : rng.int(O.bandas[0] > 2 ? 2 : 1, max(1, O.bandas[1] - 2)),   /* (el primero manda: lleva más bandas que los que nacen de él) */ media = (nB - 1) * D / 2 + W / 2;
+        let sp = fija ? fija.sp : null;
         for (let intento = 0; intento < 30 && !sp; intento++) { let p0, h0, sale = false;
-          if (c === 0 || !trazos.length) { const eje = rng.int(0, 3);
-            if (rng.bool(0.4)) { sale = true; const u = rng.range(0.25, 0.75); p0 = eje === 0 ? { x: -W * 1.5, y: fh * u } : eje === 1 ? { x: fw * u, y: -W * 1.5 } : eje === 2 ? { x: fw + W * 1.5, y: fh * u } : { x: fw * u, y: fh + W * 1.5 }; }   // entra por un borde
+          if (!trazos.length) { const eje = rng.int(0, 3);
+            if (papel === 'llena' || (papel !== 'pequena' && rng.bool(0.4))) { sale = true; const u = rng.range(0.25, 0.75); p0 = eje === 0 ? { x: -W * 1.5, y: fh * u } : eje === 1 ? { x: fw * u, y: -W * 1.5 } : eje === 2 ? { x: fw + W * 1.5, y: fh * u } : { x: fw * u, y: fh + W * 1.5 }; }   // entra por un borde
             else { const u = rng.range(-0.6, 0.6); p0 = eje === 0 ? { x: zx - zw, y: zy + zh * u } : eje === 1 ? { x: zx + zw * u, y: zy - zh } : eje === 2 ? { x: zx + zw, y: zy + zh * u } : { x: zx + zw * u, y: zy + zh }; }
             h0 = eje * 90 + rng.range(-5, 5); }
           else { // nace del costado de una banda ya puesta, a escuadra: `pon` le recorta la boca a un pelo
-            const t = trazos[rng.int(0, trazos.length - 1)], ac = arco(t.pts), L = ac[ac.length - 1], sv = L * rng.range(0.2, 0.8); let i = 0; while (i + 2 < t.pts.length && ac[i + 1] < sv) i++;
-            const a = t.pts[i], b = t.pts[i + 1], m = hypot(b.x - a.x, b.y - a.y) || 1e-9, u = (sv - ac[i]) / m, sg = rng.bool(0.5) ? 1 : -1;
-            p0 = { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u }; h0 = Math.atan2(b.y - a.y, b.x - a.x) / RAD + sg * rng.range(86, 94); sale = rng.bool(0.35); }
-          sp = espina(p0, h0, media, sale); }
+            // LA OBRA GIRA ALREDEDOR DE SU NUDO (vuelta 93): los cauces que vienen después nacen del haz que manda (o del
+            // lazo), cuatro de cada cinco veces, y salen HACIA FUERA de él, no hacia donde caiga.
+            const prin = trazos.filter(q => q.principal), de = prin.length && rng.bool(0.8) ? prin : trazos;
+            const t = de[rng.int(0, de.length - 1)], ac = arco(t.pts), L = ac[ac.length - 1], sv = L * rng.range(0.2, 0.8); let i = 0; while (i + 2 < t.pts.length && ac[i + 1] < sv) i++;
+            const a = t.pts[i], b = t.pts[i + 1], m = hypot(b.x - a.x, b.y - a.y) || 1e-9, u = (sv - ac[i]) / m;
+            p0 = { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u };
+            let gx = 0, gy = 0, gn = 0; for (const q of (prin.length ? prin : trazos)) for (const v of q.pts) { gx += v.x; gy += v.y; gn++; } gx /= gn; gy /= gn;
+            const nx = -(b.y - a.y) / m, ny = (b.x - a.x) / m, sg = (p0.x - gx) * nx + (p0.y - gy) * ny >= 0 ? 1 : -1;
+            h0 = Math.atan2(b.y - a.y, b.x - a.x) / RAD + sg * rng.range(86, 94); sale = papel !== 'pequena' && rng.bool(0.35);
+            // ACOMPAÑAR Y SOLTARSE (vuelta 98): en vez de nacer a escuadra, el cauce nace PEGADO al costado de otro: lo sigue a un
+            // pelo un tramo —es su paralela— y luego se suelta hacia fuera y sigue por su cuenta. Es la relación que más se repite
+            // en el bloque denso: eles anidadas, piezas trabadas.
+            if (rng.bool(O.acompana || 0)) { const lado = rng.bool(0.5) ? 1 : -1, pk = paralela(t.pts, lado * (D + (nB - 1) * D / 2)); if (pk && pk.length >= 2) { const ak = arco(pk), Lk = ak[ak.length - 1], largo = min(Lk * 0.8, W * rng.range(2.5, 6)), s0 = rng.range(0, Lk - largo), tramo = subPoli(pk, s0, s0 + largo), inv = rng.bool(0.5);
+                if (inv) tramo.reverse(); const e = tramo[tramo.length - 1], d = tramo[tramo.length - 2], hE = Math.atan2(e.y - d.y, e.x - d.x) / RAD, fuera = (inv ? -lado : lado) * (rng.bool(0.6) ? rng.range(84, 96) : rr(O.jog));
+                const cont = espina(e, hE + fuera, media, false); if (cont) { sp = tramo.concat(cont.slice(1)); continue; } } } }
+          sp = espina(p0, h0, media, sale);
+          // LLENA: el cauce no acaba dentro; su último tramo sigue recto hasta salir del pliego, si va hacia un canto de frente
+          if (sp && papel === 'llena' && c === 0) { const a = sp[sp.length - 2], b = sp[sp.length - 1], m = hypot(b.x - a.x, b.y - a.y) || 1e-9, ux = (b.x - a.x) / m, uy = (b.y - a.y) / m;
+            if (max(abs(ux), abs(uy)) > 0.82) { let s2 = 0, ok = true; while (dentroH(b.x + ux * s2, b.y + uy * s2, W * 1.6) && s2 < S * 1.6) { s2 += W / 3; if (s2 > W * 2 && distA(b.x + ux * s2, b.y + uy * s2) < media + D * 1.6) { ok = false; break; } }
+              if (ok) sp[sp.length - 1] = { x: b.x + ux * s2, y: b.y + uy * s2 }; else sp = null; } else sp = null; } }
+        // EL HAZ SANO (vuelta 105): tras un codo, si el tramo siguiente es corto para el ancho del haz, la paralela de dentro
+        // se colapsa y `paralela` devuelve un último tramo sin sentido, que acaba metido en otra banda del mismo haz (1 de 720
+        // en travesía). Se mide cada banda contra su espina antes de poner ninguna: ni más cerca que su distancia, ni más lejos
+        // que la punta de un inglete a escuadra. Si no, el haz no se pone.
+        if (sp && !fija && nB > 1) { let sano = true;
+          for (let k = 0; k < nB && sano; k++) { const d = abs((k - (nB - 1) / 2) * D); if (d < 1e-9) continue; const pl = paralela(sp, (k - (nB - 1) / 2) * D); if (!pl || pl.length < 2) { sano = false; break; }
+            for (const q of muestrear(pl, W / 4)) { let dmin = Infinity; for (let j = 0; j + 1 < sp.length; j++) dmin = min(dmin, pointSegDist(q.x, q.y, sp[j].x, sp[j].y, sp[j + 1].x, sp[j + 1].y)); if (dmin < d * 0.97 || dmin > d * 1.55 + W * 0.05) { sano = false; break; } } }
+          if (!sano) sp = null; }
         if (!sp) continue;
-        const orden = []; for (let k = 0; k < nB; k++) orden.push(k); 
+        const orden = []; for (let k = 0; k < nB; k++) orden.push(k);
+        // EL CORTE COMÚN (vuelta 92): los cabos de un haz no acaban cada uno donde cae: los corta una misma línea, a
+        // escuadra con el haz o en diagonal. Se sortea por cada extremo; si no hay corte, van escalonados como antes.
+        const acS = arco(sp), LS = acS[acS.length - 1];
+        const lineaEn = sv => { let i = 0; while (i + 2 < sp.length && acS[i + 1] < sv) i++; const a = sp[i], b = sp[i + 1], m = hypot(b.x - a.x, b.y - a.y) || 1e-9, u = clamp((sv - acS[i]) / m, 0, 1), th = Math.atan2(b.y - a.y, b.x - a.x) + Math.PI / 2 + (rng.bool(0.5) ? 0 : (rng.bool(0.5) ? 1 : -1) * rng.range(22, 42) * RAD);
+          return { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u, dx: Math.cos(th), dy: Math.sin(th) }; };
+        const cruceCon = (pl, ln) => { let mejor = null; const ac = arco(pl); for (let i = 0; i + 1 < pl.length; i++) { const a = pl[i], b = pl[i + 1], rx = b.x - a.x, ry = b.y - a.y, den = rx * ln.dy - ry * ln.dx; if (abs(den) < 1e-9) continue;
+            const t = ((ln.x - a.x) * ln.dy - (ln.y - a.y) * ln.dx) / den; if (t < 0 || t > 1) continue; const px = a.x + rx * t, py = a.y + ry * t, d = hypot(px - ln.x, py - ln.y); if (d > media * 2 + D) continue; if (!mejor || d < mejor.d) mejor = { d, s: ac[i] + hypot(rx, ry) * t }; } return mejor ? mejor.s : null; };
+        const corte0 = !fija && nB > 1 && !(papel === 'llena' && c === 0) && rng.bool(O.corte != null ? O.corte : 0.6) ? lineaEn(LS * rng.range(0.02, 0.2)) : null;
+        const corte1 = fija && fija.corte1 ? lineaEn(LS * rng.range(0.9, 0.97)) : !fija && nB > 1 && rng.bool(O.corte != null ? O.corte : 0.6) ? lineaEn(LS * rng.range(0.8, 0.98)) : null;
         for (const k of orden) { const d = (k - (nB - 1) / 2) * D; let pl = d === 0 ? sp.map(q => ({ x: q.x, y: q.y })) : paralela(sp, d); if (!pl || pl.length < 2) continue;
           const ac = arco(pl), L = ac[ac.length - 1], borde = k === 0 || k === nB - 1;
-          const s0 = c === 0 && rng.bool(0.55) ? 0 : L * rng.range(0, 0.22), s1 = rng.bool(0.5) ? L : L * rng.range(0.7, 1);
-          pl = subPoli(pl, s0, s1); if (pl.length < 2) continue;
+          const s0 = fija || (papel === 'llena' && c === 0) || (c === 0 && rng.bool(0.55)) ? 0 : L * rng.range(0, 0.22), s1 = fija || (papel === 'llena' && c === 0 && rng.bool(0.75)) || rng.bool(0.5) ? L : L * rng.range(0.7, 1);
+          const c0 = corte0 ? cruceCon(pl, corte0) : null, c1 = corte1 ? cruceCon(pl, corte1) : null, cortado1 = c1 != null && c1 > (c0 != null ? c0 : s0) + W * 3;
+          pl = subPoli(pl, c0 != null ? c0 : s0, cortado1 ? c1 : s1); if (pl.length < 2) continue;
           // el cabo: la banda de fuera se suelta del haz —a escuadra o en diagonal— y sigue sola; las de dentro alargan una pata
-          if (s1 === L) { const a = pl[pl.length - 2], b = pl[pl.length - 1], hf = Math.atan2(b.y - a.y, b.x - a.x) / RAD;
+          if (s1 === L && !cortado1 && !fija) { const nPl = pl.length, a = pl[pl.length - 2], b = pl[pl.length - 1], hf = Math.atan2(b.y - a.y, b.x - a.x) / RAD;
             if (borde && nB > 1 && rng.bool(0.6)) { const lado = k === 0 ? -1 : 1, hh = hf + lado * (rng.bool(0.5) ? rng.range(84, 96) : rr(O.jog)), Lc = W * rng.range(2.5, 6.5); pl.push({ x: b.x + Math.cos(hh * RAD) * Lc, y: b.y + Math.sin(hh * RAD) * Lc }); }
-            else if (rng.bool(0.5)) { const Lc = W * rng.range(0.8, 3.5); pl[pl.length - 1] = { x: b.x + Math.cos(hf * RAD) * Lc, y: b.y + Math.sin(hf * RAD) * Lc }; } }
-          pon(pl, 'hebra', W * 3); } }
+            else if (rng.bool(0.5)) { const Lc = W * rng.range(0.8, 3.5); pl[pl.length - 1] = { x: b.x + Math.cos(hf * RAD) * Lc, y: b.y + Math.sin(hf * RAD) * Lc }; }
+            // (vuelta 105) el cabo suelto no puede volver sobre su propia banda: `pon` lo mide contra las demás, no contra
+            // ella misma, y con un haz que ha doblado dos veces el "hacia fuera" del cabo cae sobre un tramo anterior.
+            { const e = pl[pl.length - 1], Le = hypot(e.x - b.x, e.y - b.y) || 1e-9; let pisa = false;
+              for (let sv = D * 1.2; sv <= Le && !pisa; sv += W / 4) { const qx = b.x + (e.x - b.x) * sv / Le, qy = b.y + (e.y - b.y) * sv / Le; for (let j = 0; j + 1 < nPl - 1; j++) if (pointSegDist(qx, qy, pl[j].x, pl[j].y, pl[j + 1].x, pl[j + 1].y) < D * 1.05) { pisa = true; break; } }
+              if (pisa) { pl.length = nPl; pl[nPl - 1] = b; } } }
+          const antes = trazos.length;
+          // EL NUDO TRABADO (vuelta 103, pórtico): cada banda del nudo se parte por un pelo, y los cortes van ALTERNADOS —una
+          // a un tercio, la siguiente a dos tercios—. Deja de ser un haz que cruza de jamba a jamba: son brazos que salen de
+          // una jamba y brazos que salen de la otra, metidos unos entre otros.
+          if (fija && fija.trabado && nB > 1) { const acp = arco(pl), Lp = acp[acp.length - 1], sc = Lp * ((k % 2 ? 0.64 : 0.36) + rng.range(-0.07, 0.07));
+            pon(subPoli(pl, 0, sc - g / 2), 'hebra', W * 2); pon(subPoli(pl, sc + g / 2, Lp), 'hebra', W * 2); }
+          else pon(pl, 'hebra', W * (O.minL || (c === 0 ? 3 : 4))); if (trazos.length > antes) { puestos.add(c); if (c === 0 && !lazos) for (let q = antes; q < trazos.length; q++) trazos[q].principal = true; } } }
+      haces = puestos.size;
+      // LAS BARRAS (travesía): bandas a eje del pliego —horizontales o verticales, sin quiebro— que nacen del costado del
+      // haz y van derechas hasta salir por el canto. Son lo único de la obra que no quiebra, y por eso la atan al papel.
+      if (O.barras && trazos.length) { const nBr = rng.int(O.barras[0], O.barras[1]); let hechas = 0;
+        for (let intento = 0; intento < 40 && hechas < nBr; intento++) { const t = trazos[rng.int(0, trazos.length - 1)], i = rng.int(0, t.pts.length - 2), a = t.pts[i], b = t.pts[i + 1], u = rng.range(0.15, 0.85);
+          const p0 = { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u }; if (!dentroH(p0.x, p0.y, -W * 2)) continue;
+          const horizontal = abs(b.y - a.y) > abs(b.x - a.x), sg = rng.bool(0.5) ? 1 : -1, ux = horizontal ? sg : 0, uy = horizontal ? 0 : sg;   // a escuadra con el tramo del que nace, redondeado al eje
+          const tilt = rng.range(-2.5, 2.5) * RAD, vx = ux * Math.cos(tilt) - uy * Math.sin(tilt), vy = ux * Math.sin(tilt) + uy * Math.cos(tilt);
+          let s2 = D * 1.9, ok = true; while (dentroH(p0.x + vx * s2, p0.y + vy * s2, W * 1.6)) { if (distA(p0.x + vx * s2, p0.y + vy * s2) < D * 1.6) { ok = false; break; } s2 += W / 3; }
+          if (!ok || s2 < W * 4) continue;
+          const antes = trazos.length; pon([p0, { x: p0.x + vx * s2, y: p0.y + vy * s2 }], 'hebra', W * 3.5); if (trazos.length > antes) hechas++; } }
+      // LAS PATAS: del nudo bajan bandas que acaban en el blanco. Nacen del costado de una banda de la mitad de abajo, bajan
+      // casi a plomo con un paso en diagonal a media altura, y `pon` les recorta la boca. Solo cuenta el trozo que nace arriba.
+      if (O.patas && trazos.length) { const nP = rng.int(O.patas[0], O.patas[1]); let hechas = 0;
+        for (let intento = 0; intento < 40 && hechas < nP; intento++) { const t = trazos[rng.int(0, trazos.length - 1)], i = rng.int(0, t.pts.length - 2), a = t.pts[i], b = t.pts[i + 1], u = rng.range(0.15, 0.85);
+          const p0 = { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u }; if (p0.y < zy - zh * (intento > 20 ? 1 : 0.2)) continue; if (abs(b.y - a.y) > abs(b.x - a.x) * 1.2) continue;   // de un tramo tendido, no de uno que ya baja (y de la mitad de abajo, mientras se pueda)
+          const L = W * rng.range(8, 16), h1 = 90 + rng.range(-7, 7), sg = rng.bool(0.5) ? 1 : -1, pl = [p0]; let x = p0.x, y = p0.y;
+          const va = (h, l) => { x += Math.cos(h * RAD) * l; y += Math.sin(h * RAD) * l; pl.push({ x, y }); };
+          va(h1, L * rng.range(0.3, 0.5)); if (rng.bool(0.7)) va(h1 + sg * rng.range(25, 45), W * rng.range(1.5, 3)); va(h1 + rng.range(-5, 5), L * rng.range(0.35, 0.55));
+          if (y > fh - W * 2) continue;
+          const ms = muestrear(pl, W / 3); if (ms.some(q => hypot(q.x - p0.x, q.y - p0.y) > D * 1.8 && distA(q.x, q.y) < D * (intento > 20 ? 1.3 : 2.2))) continue;   // baja por blanco limpio
+          const antes = trazos.length; pon(pl, 'hebra', W * 5); if (trazos.length > antes) hechas++; } patasN = hechas; }
       // LA BOCA A UN PELO: `pon` recorta por el eje, así que un cabo que choca contra el costado de otro se quedaba a
       // media anchura más el pelo. `rematar` lo lleva hasta el pelo y pone su último tramo a escuadra con ese costado.
       for (const t of trazos) for (const fin of [1, 0]) { const n = t.pts.length, a = fin ? t.pts[n - 1] : t.pts[0], b = fin ? t.pts[n - 2] : t.pts[1];
@@ -4204,6 +4423,27 @@
           if (distA(a.x - uy * W / 2, a.y + ux * W / 2, t) >= lim && distA(a.x + uy * W / 2, a.y - ux * W / 2, t) >= lim) break;
           if (m > W * 0.3) { const q = { x: a.x - ux * W / 8, y: a.y - uy * W / 8 }; if (fin) t.pts[n - 1] = q; else t.pts[0] = q; } else if (n > 2) { if (fin) t.pts.pop(); else t.pts.shift(); } else break; }
         t.segs = segsDe(t.pts); }
+      // (APAGADA desde la vuelta 104, queda tras `params.red`: medida, no cazaba nada —0 solapes en 900 obras sin ella— y
+      // quitaba un trazo legítimo en una de cada diez o doce obras. Los fallos que la motivaron los arreglaron después las
+      // esquinas de la boca y las compañeras del lazo.)
+      // LA RED: tras rematar bocas y retirar esquinas, ningún trazo puede tener su CUERPO (todo menos los últimos 0,7 W de
+      // cada cabo, que son los que chocan) a menos de un pelo de otro. El que lo tenga, y llegó después, se quita entero.
+      if (params.red) for (let k = trazos.length - 1; k >= 1; k--) { const t = trazos[k], ms = muestrear(t.pts, W / 6), n = ms.length, m0 = Math.ceil(0.7 * 6);
+        // (El cuerpo de un trazo SÍ puede tener cerca el CABO de otro que choca contra él de frente: es la junta. Sin esta
+        // salvedad la red quitaba al que recibe el choque —la jamba del pórtico, el haz del que nace otro—.)
+        const junta = (p, ux, uy) => { for (const t2 of trazos) { if (t2 === t) continue; const m2 = t2.pts.length; for (let j = 0; j + 1 < m2; j++) { const a = t2.pts[j], b = t2.pts[j + 1], d = pointSegDist(p.x, p.y, a.x, a.y, b.x, b.y); if (d >= D * 0.96) continue;
+              const lx = b.x - a.x, ly = b.y - a.y, lm = hypot(lx, ly) || 1e-9, deFrente = abs(ux * lx + uy * ly) / lm < 0.72, A0 = t2.pts[0], B0 = t2.pts[m2 - 1], e0 = hypot(p.x - A0.x, p.y - A0.y) < W * 0.5 + g * 1.4 + W * 0.3, e1 = hypot(p.x - B0.x, p.y - B0.y) < W * 0.5 + g * 1.4 + W * 0.3;   /* (cerca de un CABO del otro, sea cual sea su último tramo: `rematar` le añade uno corto) */
+              if (!(deFrente && (e0 || e1))) return true; } } return false; };
+        let mal = false, porCuerpo = false; for (let i = m0; i < n - m0 && !mal; i++) { const dx = ms[i + 1].x - ms[i - 1].x, dy = ms[i + 1].y - ms[i - 1].y, dm = hypot(dx, dy) || 1e-9; if (junta(ms[i], dx / dm, dy / dm)) { mal = true; porCuerpo = true; } }
+        // …y en los cabos solo vale acercarse DE FRENTE: un cabo que llega casi paralelo a otra banda y se le arrima de lado
+        // no es un choque, es un solape pequeño (1 de 720, 0,25 W², a 4°).
+        // (Y «de lado» es de lado: la otra mitad de una banda partida está casi paralela y a un pelo, pero DELANTE, en la misma
+        // línea; contarla borraba las continuaciones y los nudos trabados. Solo cuenta lo que queda a más de media anchura del eje.)
+        for (const i of [1, 2, 3, n - 4, n - 3, n - 2]) { if (mal || i < 1 || i > n - 2) continue; const p = ms[i], dx = ms[i + 1].x - ms[i - 1].x, dy = ms[i + 1].y - ms[i - 1].y, dm = hypot(dx, dy) || 1e-9, ux = dx / dm, uy = dy / dm;
+          for (const t2 of trazos) { if (t2 === t || mal) continue; for (const sg of t2.segs) { const lx = sg[2] - sg[0], ly = sg[3] - sg[1], lm = hypot(lx, ly) || 1e-9; if (abs(ux * lx + uy * ly) / lm < 0.7) continue;
+              const tt = clamp(((p.x - sg[0]) * lx + (p.y - sg[1]) * ly) / (lm * lm), 0, 1), cx = sg[0] + lx * tt, cy = sg[1] + ly * tt, vx = cx - p.x, vy = cy - p.y;
+              if (hypot(vx, vy) < D * 0.96 && abs(vx * uy - vy * ux) > W * 0.5) { mal = true; break; } } } }
+        if (mal) { trazos.splice(k, 1); if (porCuerpo) redQ[0]++; else redQ[1]++; } }
       // UN SOLO CUERPO: lo que no queda a un pelo de nadie se quita (trozos que el recorte dejó sueltos, o un cauce
       // que no llegó a nacer del costado de otro). Se queda el grupo que más tinta lleva.
       { const n = trazos.length, grupo = new Array(n).fill(-1); let ng = 0;
@@ -4211,6 +4451,29 @@
         for (let i = 0; i < n; i++) { if (grupo[i] >= 0) continue; grupo[i] = ng; const cola = [i]; while (cola.length) { const a = cola.pop(); for (let b = 0; b < n; b++) if (grupo[b] < 0 && (junto(trazos[a], trazos[b]) || junto(trazos[b], trazos[a]))) { grupo[b] = ng; cola.push(b); } } ng++; }
         const peso = new Array(ng).fill(0); trazos.forEach((t, i) => { peso[grupo[i]] += largoDe(t.pts); }); const gM = peso.indexOf(max(...peso));
         for (let i = n - 1; i >= 0; i--) if (grupo[i] !== gM) trazos.splice(i, 1); }
+      // EL PUENTE (vuelta 99): una banda que pasa POR ENCIMA de otras. Se pone la última —el pintor borra un pelo a su
+      // alrededor y la pinta entera, así que corta a las de debajo— y cruza de frente: donde toca a otra, lo hace a más de
+      // 55° de ella; nunca corre pegada a nadie. Sus dos cabos acaban en blanco limpio o fuera del pliego.
+      // (vuelta 109, nudo) `puentes: [a, b]` pone varios: cada uno cruza de frente lo que haya, puentes anteriores incluidos.
+      for (let nPu = O.puentes ? rng.int(O.puentes[0], O.puentes[1]) : (O.puente && trazos.length >= 2 && rng.bool(O.puente) ? 1 : 0); nPu > 0 && trazos.length >= 2; nPu--) { let hecho = false; const pL = O.puenteL || [3, 7];
+        for (let intento = 0; intento < 40 && !hecho; intento++) { const prin = trazos.filter(q => q.principal), de = prin.length ? prin : trazos, t = de[rng.int(0, de.length - 1)], i = rng.int(0, t.pts.length - 2), a = t.pts[i], b = t.pts[i + 1], m = hypot(b.x - a.x, b.y - a.y); if (m < W * 2.4) continue;
+          const u = rng.range(0.3, 0.7), P0 = { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u }, th = Math.atan2(b.y - a.y, b.x - a.x) + Math.PI / 2 + rng.range(-14, 14) * RAD, ux = Math.cos(th), uy = Math.sin(th);
+          const A = { x: P0.x - ux * W * rng.range(pL[0], pL[1]), y: P0.y - uy * W * rng.range(pL[0], pL[1]) }, B = { x: P0.x + ux * W * rng.range(pL[0], pL[1]), y: P0.y + uy * W * rng.range(pL[0], pL[1]) }, pl = [A, B];
+          let ok = true, cruces = 0; const ms = muestrear(pl, W / 6), n = ms.length;
+          for (let q = 0; q < n && ok; q++) { const p = ms[q], dx = q + 1 < n ? ms[q + 1].x - p.x : p.x - ms[q - 1].x, dy = q + 1 < n ? ms[q + 1].y - p.y : p.y - ms[q - 1].y, dm = hypot(dx, dy) || 1e-9, cabo = q < 5 || q >= n - 5;
+            for (const t2 of trazos) for (const sg of t2.segs) { const d = pointSegDist(p.x, p.y, sg[0], sg[1], sg[2], sg[3]); if (d > D * (cabo ? 1.5 : 1.3)) continue;   /* (recto y sin codo: con codo, su segundo tramo acababa corriendo pegado a otro) */
+              const lx = sg[2] - sg[0], ly = sg[3] - sg[1], c = abs(dx * lx + dy * ly) / (dm * (hypot(lx, ly) || 1e-9)); if (cabo || c > 0.42) { ok = false; break; } } }   /* (a 55° dejaba astillas de la banda cortada junto al puente: se pide 65°) */
+          if (!ok) continue; for (const t2 of trazos) if (t2.segs.some(sg => segsDe(pl).some(s2 => !!corteDe(sg, s2)))) { cruces++; for (const e of [t2.pts[0], t2.pts[t2.pts.length - 1]]) if (pointSegDist(e.x, e.y, A.x, A.y, B.x, B.y) < W * 2.6) ok = false; }   // no junto al cabo de la que cruza: dejaba un muñón al otro lado
+          if (!ok) continue;
+          if (cruces < 1 || cruces > 4) continue; trazos.push({ pts: pl, segs: segsDe(pl), rel: 'hebra', puente: true }); hecho = true; } }
+      // LA CONTINUACIÓN (vuelta 92): una banda larga partida por un pelo a escuadra. Son dos piezas en la misma línea: una
+      // acaba y la otra sigue. Se quita del eje un tramo del tamaño del pelo, en mitad de un tramo recto y lejos de los codos.
+      if (rng.bool(O.parte != null ? O.parte : 0.45)) { let cortes = rng.int(1, 2);
+        for (let k = trazos.length - 1; k >= 0 && cortes > 0; k--) { const t = trazos[k]; if (t.puente || largoDe(t.pts) < W * 9 || !rng.bool(0.6)) continue;
+          const ac = arco(t.pts), cand = []; for (let i = 0; i + 1 < t.pts.length; i++) { const m = ac[i + 1] - ac[i]; if (m > W * 3.4 && ac[i] + m / 2 > W * 3.5 && ac[ac.length - 1] - ac[i] - m / 2 > W * 3.5) cand.push(i); }
+          if (!cand.length) continue; const i = cand[rng.int(0, cand.length - 1)], m = ac[i + 1] - ac[i], sc = ac[i] + m * rng.range(0.4, 0.6), L = ac[ac.length - 1];
+          const A = subPoli(t.pts, 0, sc - g / 2), B = subPoli(t.pts, sc + g / 2, L); if (A.length < 2 || B.length < 2) continue;
+          trazos.splice(k, 1, { pts: A, segs: segsDe(A), rel: t.rel }, { pts: B, segs: segsDe(B), rel: t.rel }); cortes--; } }
     } else if (!TRAV) {
       // EL PRIMER TRAZO (vuelta 31, medido en el calco): el meandro que baja hasta la
       // base y BARRE POR ELLA HASTA EL CANTO del lado que pesa. Fija la base y ese
@@ -4759,7 +5022,7 @@
       // (la anchura varía ±2 % por trazo; en la travesía, con el pelo a 0,04 W, eso se
       // comía medio canal, y aun ±0,5 % de una banda de 82 px es medio píxel por filo:
       // ahí la anchura es la misma en todos los trazos)
-      ctx.trazos.push({ pts: t.pts, segs: t.segs, ramas: t.ramas || [], W: W * (TRAV ? 1 : rng.range(0.98, 1.02)), rel: t.rel, sangra: fuera, gubia: null, fin: 'hebra', celdas: 0, cruza: false, marco: t.rel === 'marco', caras: [null, null] }); }
+      ctx.trazos.push({ pts: t.pts, segs: t.segs, ramas: t.ramas || [], W: W * (t.wk || 1) * (TRAV || t.wk ? 1 : rng.range(0.98, 1.02)), rel: t.rel, sangra: fuera, gubia: null, fin: 'hebra', celdas: 0, cruza: false, marco: t.rel === 'marco', caras: [null, null] }); }
     holguras(ctx);
     const med = ctx.trazos.length ? medir(ctx.trazos, W, fw, fh) : { ojos: [], ocupacion: 0 };
     const pas = pasillos(ctx.trazos, W, D);
@@ -4767,7 +5030,7 @@
     const Ls = ctx.trazos.map(t => largoDe(t.pts) / S).sort((a, b) => a - b), lMed = Ls.length ? Ls[Ls.length >> 1] : 0;
     return { trazos: ctx.trazos, W, g, D, cerco: 0, patas: 0, masaN: 0, masa: med.ocupacion, objMasa: 0, mano: 1, ventanas: 0,
              pega: 1, recto: 0.6, vibF: 0, conc: 0, relleno: 1, relCount: { hebra: ctx.trazos.length }, vibra: false,
-             orto: false, travesia: TRAV, halo: ctx.halo, cierre: CIERRE_POR, rumbos: [0],
+             cauce: !!O.cauce, papel, redQ, patasN, haces: O.cauce ? haces : 0, minTrazos: O.minTrazos || 0, maxTrazos: O.maxTrazos || 0, minHaces: O.minHaces || 0, orto: false, travesia: TRAV, halo: ctx.halo, cierre: CIERRE_POR, rumbos: [0],
              modelo: 'hebra', pedidos: max(3, ctx.trazos.length), celdas: 0, cobertura: med.ocupacion, dbg: null, bordes: null, ladeo: 0, centros: 1,
              ojos: med.ojos, ocupacion: med.ocupacion, pasillos: pas.n, largoPas: pas.largo / W, vert, quiebros,
              largoMax: Ls.length ? Ls[Ls.length - 1] : 0, reparto: lMed > 0 ? Ls[Ls.length - 1] / lMed : 0,
@@ -5346,6 +5609,8 @@
     //    porque es un juicio sobre la obra terminada: de los siete candidatos se
     //    queda el que tiene un trazo que manda.
     if (c.trazos.length >= 3 && c.reparto < 1.5) f += (1.5 - c.reparto) * 0.9;
+    // 4b. (cauce) con menos de cuatro trazos la obra se lee pobre; y que haya más de un cauce (alguien que nazca de alguien)
+    if (c.cauce) { const mn = c.minTrazos || 4; if (c.trazos.length < mn) f += (mn - c.trazos.length) * 1.5; if (c.haces < (c.minHaces || 2)) f += 0.8; if (c.trazos.length > (c.maxTrazos || 9)) f += (c.trazos.length - (c.maxTrazos || 9)) * 0.5; }
     // 5. (macizo) el tope de trazos y la ventana que manda: de los candidatos se queda
     //    el que cabe en ocho piezas y tiene un vacío envuelto grande.
     if (c.tope) { if (c.trazos.length > c.tope) f += (c.trazos.length - c.tope) * 0.6; if (c.trazos.length < 5) f += (5 - c.trazos.length) * 0.8;
@@ -5384,12 +5649,16 @@
     // LA BOCA Y LA DERIVA SE SORTEAN UNA VEZ POR OBRA, no por candidato: sorteadas dentro
     // de cada candidato, la selección se quedaba con el que tenía boca (no cargaba con la
     // penalización de la ventana) y salía en el 51–83 % pidiendo el 40.
-    const OP = PASEO[tipo], dadoObra = OP && OP.tope ? new E.Rng((seed ^ 0xB0CA5) >>> 0) : null;
+    const OH = HEBRA[tipo] && HEBRA[tipo].cauce ? HEBRA[tipo] : null, OP = PASEO[tipo] || OH || {}, dadoObra = (PASEO[tipo] && (PASEO[tipo].tope || PASEO[tipo].papel)) || OH ? new E.Rng((seed ^ 0xB0CA5) >>> 0) : null;
     const paramsObra = dadoObra ? Object.assign({}, params, { _boca: dadoObra.bool(OP.boca || 0), _deriva: dadoObra.bool(OP.deriva || 0),
       // LA MATERIA (vuelta 85; `params.materia`, no `relleno`, que ya es el de esquina): cuánta materia lleva la caja se sortea una vez por obra, de aireada (0) a densa (1).
       // Antes todas salían igual de llenas: la caja se repartía entera menos una ventana de tamaño casi fijo.
-      _relleno: params.materia != null && params.materia >= 0 ? +params.materia : dadoObra.range(0, 1) }) : params;
-    for (let i = 0; i < (PASEO[tipo] && PASEO[tipo].tope ? 24 : REINTENTOS); i++) {
+      _relleno: params.materia != null && params.materia >= 0 ? +params.materia : dadoObra.range(0, 1),
+      // EL PAPEL (vuelta 91): la obra es PEQUEÑA en mucho papel, o LLENA el pliego y sangra, y casi nunca lo de en medio.
+      // Se sortea una vez por obra (si no, la selección se quedaba siempre con el mismo régimen).
+      _papel: params.papel || (OP.papel ? dadoObra.weighted(Object.keys(OP.papel).map(n => ({ n, prob: OP.papel[n] }))).n : null),
+      _papelU: dadoObra.range(0, 1), _papelV: dadoObra.range(0, 1) }) : params;
+    for (let i = 0; i < ((PASEO[tipo] && PASEO[tipo].tope) || (HEBRA[tipo] && HEBRA[tipo].cauce) ? 24 : REINTENTOS); i++) {
       const r2 = new E.Rng((seed ^ (0x51E7 * (i + 1))) >>> 0);
       const N = params.trazos ? params.trazos : r2.int(t.n[0], t.n[1]);
       // EL MODELO: la retícula es la de los grabados y la de producción; el de
@@ -5399,12 +5668,12 @@
       // PRODUCCIÓN POR TIPO (vuelta 49): la rejilla llena para el bloque y el recinto, que es
       // quien da la zona densa entrelazada; la hebra para la travesía, que es un haz que
       // se deshace y no un cuerpo que se llena.
-      const modelo = params.modelo || (tipo === 'linea' ? 'linea' : tipo === 'travesia' || tipo === 'cauce' ? 'hebra' : 'paseo');
+      const modelo = params.modelo || (tipo === 'linea' ? 'linea' : tipo === 'travesia' || tipo === 'travesiaGuion' || (HEBRA[tipo] && (HEBRA[tipo].cauce || HEBRA[tipo].peine || HEBRA[tipo].masa)) ? 'hebra' : 'paseo');
       const r3 = new E.Rng((seed ^ (0x51E7 * (i + 1))) >>> 0);
       const c0 = modelo === 'linea' ? tramarLinea(r3, fw, fh, tipo, params) : null;
       if (modelo === 'linea' && !c0) continue;
       const c = c0 ? c0 : modelo === 'paseo' ? tramarPaseo(r3, fw, fh, tipo, paramsObra)
-              : modelo === 'hebra' ? tramarHebra(r3, fw, fh, tipo, params)
+              : modelo === 'hebra' ? tramarHebra(r3, fw, fh, tipo, paramsObra)
               : modelo === 'calco' ? tramarCalco(r3, fw, fh, tipo, params)
               : modelo === 'libre' ? tramarLibre(r3, fw, fh, tipo, params)
               : modelo === 'reja' ? tramarReja(r3, fw, fh, tipo, params)
@@ -5500,8 +5769,17 @@
     const pintor = params.pintor || 'halo';
     const esquina = params.esquina != null ? params.esquina : ESQUINA;
     const manoSeed = (seed ^ 0x3A7D1) >>> 0, manoAmp = params.vibra != null ? params.vibra : 1, funde = params.funde != null ? params.funde : P_FUNDE;
+    // EL PAPEL EN LOS TIPOS DEL PASEO (vuelta 100). Su geometría no sabe encoger —la banda, el pelo y la caja van contra el
+    // lado corto—, así que la obra PEQUEÑA se hace al pintar: la figura entera, una semejanza (misma obra, más lejos),
+    // con el centro por encima de la mitad del papel. Solo si nada sangra: una obra que sale del pliego no se encoge.
+    let kPapelP = 1, cyPapel = null;
+    if (!OH && paramsObra._papel === 'pequena' && best.trazos.length && !best.trazos.some(x => x.sangra)) { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      for (const t of best.trazos) for (const pl of [t.pts].concat(t.ramas || [])) for (const q of pl) { x0 = min(x0, q.x); y0 = min(y0, q.y); x1 = max(x1, q.x); y1 = max(y1, q.y); }
+      const pu = paramsObra._papelU, pv = paramsObra._papelV; kPapelP = 0.5 + 0.14 * pu; const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, nx = fw * (0.5 + (pv - 0.5) * 0.14), ny = fh * (0.40 + 0.06 * pv); cyPapel = ny / fh;
+      ctx.save(); ctx.translate(ox + nx * S - kPapelP * (ox + cx * S), ny * S - kPapelP * cy * S); ctx.scale(kPapelP, kPapelP); }
     if (pintor === 'halo') pintarHalo(ctx, best.trazos, best.W, best.g, S, ox, rol.tinta, W, H, esquina, null, manoSeed, manoAmp, funde);
     else pintarCampo(ctx, best.trazos, best.W, best.g, best.relleno || 1, S, ox, rol.tinta, W, H, cruza);
+    if (kPapelP !== 1) ctx.restore();
 
     E.grain(ctx, W, H, colors, grainScale, E.unit(W, H, REF), seed);
 
@@ -5515,7 +5793,7 @@
              quiebros: best.quiebros, vibra: best.vibra, sangrados: best.sangrados,
              rel: best.relCount,
              anchoRel: best.W / min(fw, fh), gam: best.g / best.W,
-             ojos: best.ojos, ocupacion: best.ocupacion, esq: 0, densidad: (() => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const t of best.trazos) for (const q of t.pts) { x0 = min(x0, q.x); y0 = min(y0, q.y); x1 = max(x1, q.x); y1 = max(y1, q.y); } const a = (x1 - x0 + best.W) * (y1 - y0 + best.W); return a > 0 ? best.ocupacion * fw * fh / a : 0; })(), materia: paramsObra._relleno != null ? paramsObra._relleno : null, tacos: best.trazos.filter(x => x.celdas === 2).length, boca: !!best.boca, ventana: best.ventanaFr || 0, ganchos: best.ganchos || 0,
+             ojos: best.ojos, ocupacion: best.ocupacion * kPapelP * kPapelP, esq: 0, redQ: best.redQ || null, patasN: best.patasN || 0, cortos: best.trazos.filter(x => largoDe(x.pts) < best.W * 5).length, reparto: best.reparto || 0, papel: best.papel || (kPapelP !== 1 ? 'pequena' : paramsObra._papel ? 'media' : null), centroY: cyPapel != null ? cyPapel : (() => { let y0 = 1e9, y1 = -1e9; for (const t of best.trazos) for (const q of t.pts) { y0 = min(y0, q.y); y1 = max(y1, q.y); } return (max(0, y0) + min(fh, y1)) / 2 / fh; })(), densidad: (() => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const t of best.trazos) for (const q of t.pts) { x0 = min(x0, q.x); y0 = min(y0, q.y); x1 = max(x1, q.x); y1 = max(y1, q.y); } const a = (x1 - x0 + best.W) * (y1 - y0 + best.W); return a > 0 ? best.ocupacion * fw * fh / a : 0; })(), materia: paramsObra._relleno != null ? paramsObra._relleno : null, tacos: best.trazos.filter(x => x.celdas === 2).length, boca: !!best.boca, ventana: best.ventanaFr || 0, ganchos: best.ganchos || 0,
              cierre: best.cierre,
              geo: { cintas: best.trazos.map(x => x.pts), sangra: best.trazos.map(x => !!x.sangra),
                     // la holgura POR VERTICE de cada trazo (lo que `holguras` le permite

@@ -5227,6 +5227,315 @@ cauce 0,30, bloque 0,26, recinto 0,22, haz 0,12, travesía 0,10. De paso: con ca
 y los demás sin tocar la suma era 1,18 y el haz, último de la lista, no salía nunca.
 **La prueba de producción idéntica deja de valer desde aquí**, a propósito.
 
+### Sesión del 6 de diciembre — los motores frente a las familias de las referencias
+
+El autor: «falta muchísimo; idealmente los motores deberían poder dar las obras que
+realmente ha dibujado Chillida». El criterio pasa a ser de **capacidad**: para cada
+familia de referencias tiene que haber un motor cuya gramática la contenga. Sin calco.
+
+| Familia | Qué es | Motor | Falta |
+|---|---|---|---|
+| A · bloque denso | piezas gruesas encajadas, casi a eje con pasos oblicuos, contorno irregular | bloque, macizo | oblicuas y contorno libre en macizo; menos trozos en bloque |
+| B · pórtico | dos postes o marco abierto + nudo de bandas en medio | — | motor |
+| C · peine | línea fina en L con dientes hacia dentro | — | motor |
+| D · travesía | haz grueso que cruza el pliego y sale por los bordes | travesía (guion), cauce | cauce de borde a borde |
+| E · masa y marco | marco que sangra + rectángulos gruesos partidos por hilos | — | motor; dos grosores |
+| F · nudo de líneas | bandas finas, lazos que encierran vacíos, patas, cruces | cauce, a medias | banda fina, lazos, patas, cruces |
+| G · haz grabado | tres bandas en zigzag que salen por un borde | cauce | casi |
+
+**Vuelta 88 — cauce: ni pobre ni suelto.** `falta()` penaliza menos de cuatro trazos y la
+obra de un solo cauce; el primero manda (más bandas que los que nacen de él); 24
+candidatos por obra. Trazos en la hoja: 4–8.
+
+**Vuelta 89 — `nudo` (familia F), laboratorio.** El cauce con banda fina (0,036–0,05), pelo
+de un cuarto de banda, de tres a cinco cauces, cuerpo pequeño y subido en el papel, y
+**patas**: bandas que nacen de un tramo tendido de la mitad de abajo y bajan casi a plomo
+por blanco limpio. `solape.js` 0 de 240, `pelo.js` 0 por debajo de g. **A medias:** las
+patas salen en pocas obras (piden blanco limpio debajo) y, sin lazos que encierren vacío,
+el nudo se lee como haces sueltos más que como figura. Los lazos son la vuelta siguiente.
+
+**Vuelta 90 — el lazo.** Una banda da la vuelta a un vacío —polígono irregular de cinco a
+siete lados, no una caja— y muere a escuadra contra su propio primer lado, a un pelo; arranca
+con una cola y puede llevar una o dos compañeras por fuera, a tramos. El interior queda
+vedado (`vacios`): nadie entra. En `nudo` sale en tres de cada cuatro obras; en `cauce`, en
+una de cada tres. `solape.js` 0 de 360, `pelo.js` 0 por debajo de g. **Flojo:** el lazo no
+ordena el resto; los cauces siguen naciendo donde caen y la obra no gira alrededor de él.
+
+**Tres ejes de revisión que pide el autor** (11:54) y lo que dicen las referencias:
+
+*Relación entre trazos.* (a) acompañarse a un pelo un tramo y soltarse; (b) morir a escuadra
+contra un costado; (c) eles y úes anidadas; (d) la **continuación**: una banda acaba y otra
+sigue su misma línea tras un pelo —la banda partida por un corte—, que no tenemos; (e) el
+**corte común**: los cabos de un haz acaban alineados sobre una misma línea, recta u oblicua,
+y aquí acaban cada uno donde cae; (f) pasar por encima de otra, con su pelo alrededor.
+
+*Composición.* Un nudo que manda y extensiones que salen de él; asimetría; un empuje (una
+diagonal o un peso hacia un lado); denso en el centro y largo hacia fuera; de cuatro a
+nueve piezas con longitudes muy desiguales.
+
+*Relación con el papel.* Dos regímenes y casi nada en medio: **forma pequeña en mucho papel**
+(del 3 al 10 % del pliego, centro óptico por encima de la mitad, a un 40–45 % de la altura)
+o **forma que llena y sangra** (25–45 %, sale por dos a cuatro bordes con bandas a escuadra
+con el canto, nunca rozándolo). Lo nuestro vive justo en medio: 28–35 %, centrado, márgenes
+iguales. La forma suele ir a contrapelo del papel (apaisada en pliego vertical) y pesa
+arriba, con las patas hacia abajo.
+
+**Vuelta 91 — el papel.** Cada obra de `cauce` y `nudo` sortea su régimen una vez, con el dado
+de la obra: **pequeña** (todo encoge con el cuerpo —la misma obra más lejos—, centro a un
+40–46 % de la altura, a contrapelo del pliego), **llena** (el cauce entra por un borde y su
+último tramo sigue recto hasta salir por otro; la zona es el pliego menos dos anchuras, para
+que nada roce el canto) o **media**. Reparto: cauce 42 / 40 / 18; nudo 60 pequeña / 40 media.
+
+Medido en cien obras (cuadrado · vertical): cauce pequeña ocupa **0,08 · 0,07** del pliego con
+el centro a 0,43; llena **0,34 · 0,29**; nudo pequeña **0,05 · 0,045**. Es lo que piden las
+referencias (3–10 % y 25–45 %). `solape.js` 0 de 360, `pelo.js` 0 por debajo de g.
+Sin tocar: macizo, cercado y los tipos del paseo siguen en el régimen de en medio.
+
+**Vuelta 92 — el corte común y la continuación.** Dos relaciones entre trazos que faltaban.
+*Corte común:* los cabos de un haz ya no acaban cada uno donde cae; en seis de cada diez
+extremos los corta una misma línea que pasa por la espina, a escuadra con el haz o en
+diagonal (22–42°). *Continuación:* en algo menos de la mitad de las obras, una o dos bandas
+largas se parten por un pelo a escuadra en mitad de un tramo recto: dos piezas en la misma
+línea. `solape.js` 0 de 360; `pelo.js` 0 por debajo de g (mínimo 1,088 g).
+
+**Vuelta 93 — la obra gira alrededor de su nudo.** Los cauces que vienen después del primero
+nacen, cuatro de cada cinco veces, del haz que manda (o del lazo) y salen **hacia fuera** de
+su centro de masas, no hacia donde caiga. La razón entre el trazo más largo y el mediano
+apenas se mueve en cauce (1,75) y sube en nudo (de 1,89–2,04 a 2,02–2,31); lo que cambia es
+la lectura: en la hoja de nudo hay una figura con ramas, no haces repartidos.
+`pelo.js` 0 por debajo de g. **`solape.js` dio 1 de 360** al cerrar la vuelta (dos bandas casi
+paralelas pisándose junto a un codo) y se commiteó así por error; corregido en el commit
+siguiente con una **red** final: el trazo cuyo cuerpo —todo menos los 0,7 W de cada cabo—
+queda a menos de un pelo de otro se quita entero. Con la red, 0 de 720.
+
+**Vuelta 94 — la travesía pasa a ser gramática.** `travesia` deja el guion de una sola obra y
+usa el cauce: un haz grueso de dos o tres bandas que entra por un borde, quiebra de cuatro a
+siete veces y sale por otro, siempre en régimen «llena», más de una a tres **barras** a eje
+del pliego que nacen del costado del haz y van derechas al canto. El guion anterior queda
+como `travesiaGuion`, solo en el laboratorio. Doce seeds dan ya doce composiciones.
+`solape.js` 0 de 360 (cuadrado, apaisado, vertical); `pelo.js` 0 por debajo de g.
+**Flojo:** alguna barra queda como un muñón corto junto al canto; y el haz casi nunca dobla
+a escuadra a media obra, que es lo que hace el cartel de la referencia.
+
+**Vuelta 95 — `peine` (familia C), laboratorio.** Motor nuevo y corto, dentro de
+`tramarHebra`: una sola línea fina que hace esquina —dintel y poste, tres de cada cuatro
+veces con un tercer lado corto— y de dos a cuatro **dientes** por lado hacia dentro, cortos,
+desiguales, alguno con codo. Es una sola tinta: los dientes son `ramas` del mismo trazo, no
+piezas a un pelo. Cuatro orientaciones; el centro, por encima de la mitad del papel.
+`solape.js` 0 de 240. `pelo.js` no aplica (una sola pieza: no hay pelo que medir).
+**Aviso:** es la familia con menos margen entre «la gramática» y «la obra»: un dintel con
+dientes es casi toda la referencia. Que se publique o no es decisión del autor.
+
+**Vuelta 96 — `portico` (familia B), laboratorio.** Sobre la gramática del cauce, con espinas
+*fijas* en vez de sorteadas: un dintel con sus dos jambas (o dos postes), un **nudo** que va
+de jamba a jamba —haz de dos o tres bandas con dos o tres pasos en diagonal, que muere a un
+pelo contra las dos— y uno o dos mástiles que suben o bajan del nudo. Las jambas se cortan
+por debajo del nudo, a su medida. Papel: pequeña o media.
+`solape.js` 0 de 360; `pelo.js` 0 por debajo de g (mínimo 1,173 g).
+**Flojo:** la variante de dos postes sueltos casi no sale entera (uno de los dos se queda
+sin nadie a un pelo y la regla de un solo cuerpo lo quita); el mástil a veces flota entre
+el dintel y el nudo sin llegar a ninguno; y el nudo es siempre un haz paralelo, sin las
+piezas trabadas de la referencia.
+
+**Vuelta 97 — `masa` (familia E), laboratorio. Dos grosores.** Todo a eje y sin un quiebro:
+dos postes que bajan hasta sangrar, medios dinteles (o el marco entero saliendo del pliego,
+una de cada dos veces), un **travesaño** grueso que lo cruza y, en el centro, dos o tres
+**bloques** verticales de anchura y media a casi dos y media, a distinta altura. Los bloques
+parten el travesaño y el travesaño parte los postes: entre cada dos tintas, un pelo. Cada
+trazo lleva su anchura (`wk`): es el primer tipo donde la banda y la masa conviven.
+La geometría se calcula, no se recorta: aquí no hay `pon`.
+`solape.js` 0 de 720; `pelo.js` 0 por debajo de g. Tres ajustes hasta llegar ahí, medidos:
+los bloques se salían contra un poste cuando no cabían (18 de 360) y ahora se quitan o
+estrechan; su ladeo se comía el pelo entre dos de ellos (7 de 720) y se quita.
+**Aviso:** como el peine, esta familia tiene poco margen: marco, travesaño y bloques son la
+referencia entera. La variedad está en cuántos bloques, a qué altura y si sangra.
+
+**Vuelta 98 — el bloque denso (familia A): un intento fallido y `trabado`.**
+*Fallido:* `denso`, el cauce con banda gruesa y muchos cauces cortos. No se traba: sus cauces
+se guardan anchura y media unos de otros y la obra queda en piezas sueltas con blanco ancho
+entre ellas (5–7 trazos, ninguna masa). Retirado. De ese intento queda una relación nueva,
+**acompañar y soltarse**: un cauce puede nacer pegado al costado de otro, seguirlo a un pelo
+un tramo y soltarse hacia fuera (cauce 0,3; nudo 0,35).
+*Se queda:* **`trabado`**, sobre el paseo por celdas, que es el motor que garantiza el encaje.
+Es el `bloque` —silueta libre, rejilla cizallada por bandas, de ahí sus oblicuas— con las
+medidas del macizo: banda de 0,084–0,098, trozos de 6 a 12 celdas, tope de nueve piezas.
+En la hoja, de 6 a 9 piezas gruesas y largas, encajadas, con contorno irregular: es lo que
+`bloque` (quince o veinte trozos) y `macizo` (caja y a eje) no daban.
+`solape.js` 0 de 540 (trabado, cauce, nudo, travesía, pórtico); `pelo.js` 0 por debajo de g.
+
+**Vuelta 99 — el puente.** Una banda que pasa por encima de otras. No hizo falta tocar el
+pintor: el de halo borra un pelo alrededor de cada trazo antes de pintarlo, así que el que
+se pone el último corta a los de debajo. El puente nace sobre un tramo recto del haz que
+manda, lo cruza a escuadra (±14°) y sigue recto de 3 a 7 anchuras por cada lado; donde se
+acerca a otra banda lo hace a más de 65° de ella, y sus cabos acaban en blanco limpio.
+Nudo 0,6 · travesía 0,4 · cauce 0,3. `solape.js` cuenta 619 cruces legales en 720 obras.
+Dos versiones retiradas por el camino: a 55° dejaba astillas de la banda cortada, y con un
+codo al final su segundo tramo acababa corriendo pegado a otra (1 de 540, 1,94 W²).
+**Queda 1 de 720 con solape** (nudo apaisado, seed 3837834126, 0,25 W² entre dos bandas casi
+paralelas que no son el puente): **sin localizar**. `pelo.js` 0 por debajo de g.
+
+**Vuelta 99b — localizado.** No era el puente: eran las **compañeras del lazo**. Se sacaban
+de la paralela de la polilínea entera —cola, vuelta y cabo que cierra—, y esa paralela se
+cruza consigo misma justo en el cierre; `pon` recorta contra lo ya puesto pero no compara
+dos trozos de una misma pieza. Ahora salen de la vuelta sola (v0…vn). De paso, dos reglas
+más: en la red final un cabo solo puede acercarse a otra banda **de frente** (arrimarse de
+lado, casi paralelo, cuenta como solape), y el puente no cruza a menos de 2,6 W del cabo
+de la banda que corta (dejaba un muñón al otro lado). `solape.js` **0 de 960** (cauce, nudo,
+travesía y pórtico, tres formatos); `pelo.js` 0 por debajo de g.
+
+**Vuelta 100 — el papel, también en los tipos del paseo.** `trabado`, `macizo` y `cercado`
+sortean ya su régimen (pequeña 0,35–0,4 / media). Su geometría no sabe encoger —banda, pelo
+y caja van contra el lado corto—, así que la obra pequeña se hace **al pintar**: la figura
+entera pasa por una semejanza (factor 0,50–0,64) y su centro sube a un 40–46 % de la altura.
+Es la misma obra más lejos: el pelo encoge con ella, en proporción. No se aplica si algún
+trazo sangra. Medido en cien obras: trabado pequeña ocupa **0,12 · 0,10** del pliego
+(cuadrado · vertical) con el centro a 0,43; macizo **0,11 · 0,10**.
+`solape.js` 0 de 540; `pelo.js` 0 por debajo de g. Ojo: la batería mide la geometría, no el
+píxel encogido; en una pequeña a 760 px el pelo visible ronda los 3 px.
+**Sin hacer:** `bloque`, `recinto` y `haz` siguen solo en el régimen de en medio; y ninguno
+de los tipos del paseo tiene régimen «llena».
+
+**Vuelta 101 — el dado, por familias.** Con un motor por familia, el sorteo se reparte según
+lo que pesa cada una en las referencias, y los tipos que menos se les parecen bajan o salen:
+
+| tipo | antes | ahora | familia |
+|---|---|---|---|
+| nudo | — | 0,22 | F |
+| cauce | 0,30 | 0,16 | G, D |
+| travesía (gramática) | 0,10 | 0,14 | D |
+| trabado | — | 0,14 | A |
+| pórtico | — | 0,10 | B |
+| masa | — | 0,08 | E |
+| recinto | 0,22 | 0,05 | — |
+| peine | — | 0,04 | C |
+| cercado | — | 0,04 | — |
+| bloque | 0,26 | 0,03 | A, a medias |
+| haz, macizo, línea, travesiaGuion | 0,12 / 0 / 0 / 0 | 0 (laboratorio) | — |
+
+Con el dado nuevo, sin fijar tipo: `solape.js` 0 de 480 (cuadrado y apaisado), `pelo.js` 0
+por debajo de g. El lab abre todos los tipos sin errores.
+**Es una propuesta, no una decisión:** los pesos son del autor. En particular, peine, masa
+y pórtico entran al sorteo siendo las tres familias más pegadas a su referencia.
+
+**Hoja comparativa (13:25) y segunda tanda.** Referencias junto a cuatro salidas de su motor.
+Juicio propio: peine y masa, bien; trabado, travesía y cauce, a medias; pórtico, flojo; y
+**nudo, el más flojo siendo la familia más numerosa**: piezas cortas y sueltas donde la
+referencia tiene líneas largas que cierran lazos y sueltan patas.
+
+**Vuelta 102 — nudo, líneas largas y patas.** La espina principal da de 8 a 13 giros (eran
+5–9); los cauces bajan a 3–4 y ninguna pieza de un cauce mide menos de 6,5 W; lazo en el
+85 % de las obras; y las patas dejan de pedir lo imposible: tras veinte intentos aceptan
+nacer de cualquier altura y bajar con menos blanco alrededor. Medido en cien obras
+(cuadrado · vertical): con alguna pata **64 · 84** (antes salían en pocas); trazos de menos
+de 5 W por obra 0,35; largo máximo sobre mediana 2,06 · 2,32.
+`solape.js` 0 de 540; `pelo.js` 0 por debajo de g.
+**Sigue lejos:** las líneas de la referencia se enredan —pasan unas entre otras y vuelven—;
+aquí cada haz va a lo suyo y el conjunto se lee abierto, no anudado.
+
+**Vuelta 103 — el nudo trabado del pórtico, y un fallo de la red.** Cada banda del nudo se
+parte por un pelo y los cortes van alternados (una a un tercio, la siguiente a dos tercios):
+ya no es un haz que cruza de jamba a jamba, son brazos de una jamba metidos entre brazos de
+la otra. De dos a cuatro bandas y de uno a tres mástiles.
+Al mirarlo salió un fallo de la **red** (vuelta 93b): quitaba al trazo que *recibe* un
+choque —su cuerpo tiene cerca el cabo del otro— y con él la jamba derecha del pórtico de
+dos postes, que por eso «casi no salía entera» (vuelta 96). Dos arreglos: la red acepta el
+cabo ajeno que llega de frente, y un cabo solo cuenta como arrimado «de lado» si la otra
+banda queda a más de media anchura de su eje (la otra mitad de una banda partida está
+delante, no al lado). **Aun así en el pórtico seguía quitando piezas legítimas y no he
+encontrado por qué**; como su geometría es construida, ahí la red se salta.
+`solape.js` 0 de 720 en pórtico sin red, y 0 de 960 en cauce, nudo y travesía con ella;
+`pelo.js` 0 por debajo de g. **Abierto:** si la red quita de más en el pórtico, puede estar
+quitándolo en cauce y nudo sin que se note.
+
+**Vuelta 104 — la red, medida y apagada.** Instrumentada (`redQ`) y contada en ochenta obras
+por tipo: quitaba un trazo en 7 de 80 obras de cauce, 4 de 80 de nudo y 8 de 80 de travesía,
+siempre por la regla del cuerpo. Y sin ella: **0 solapes en 900 obras** (300 por tipo). O sea,
+no cazaba nada y se llevaba un trazo legítimo en una de cada diez o doce obras. Los solapes
+que la motivaron (vuelta 93) los arreglaron después las esquinas de la boca y las compañeras
+del lazo. Queda apagada tras `params.red`.
+Batería completa sin red: `solape.js` **0 de 1.440** (cauce, nudo, travesía y pórtico en
+sus formatos, más el dado por defecto); `pelo.js` 0 por debajo de g.
+Lección para el registro: una red que no se mide tapa su propio daño.
+
+**Vuelta 105 — la travesía dobla.** El haz da al menos un codo a escuadra: si a media obra
+la espina aún no ha doblado, dobla (`codoMin: 1`), y los codos pesan más en su sorteo
+(0,34, frente a 0,24 en cauce). En la hoja, el haz que solo ondulaba de un borde al de
+enfrente pasa a entrar por un canto y salir por el de al lado.
+**Flojo:** quedan barras sueltas —muñones que no llegan al haz o trozos que el puente dejó
+al otro lado—; y sigue sin haber dos haces que se crucen, que es lo que hace la referencia.
+**Lo que rompió y por qué:** al doblar dos veces, el cabo suelto de la banda de fuera —que
+gira «hacia fuera» y sigue solo— caía sobre un tramo anterior de su propia banda; `pon` lo
+mide contra las demás, no contra ella misma (1 solape en 720). Ahora el cabo se mide contra
+su banda y, si la pisa, no se suelta. De paso, cada banda se comprueba contra su espina
+antes de ponerla (un tramo corto tras un codo colapsa la paralela de dentro).
+**Batería:** solape 0 de 1200 (travesía ×3 formatos, cauce, nudo); pelo 0 por debajo de g en
+300. En el resto, 1 de 1560: un `trabado` (#909129824, 0,16 W² con el umbral en 0,15, a 10°)
+que esta vuelta no toca —es del motor de celdas— y que se ve ahora porque la muestra es
+mayor (260 por tipo). Queda apuntado para la vuelta del trabado.
+
+**Vuelta 106 — el colgado (tipo de laboratorio).** Un solo haz de dos o tres bandas que entra
+por un canto —el de arriba en dos de cada tres—, baja, sube y vuelve a salir; el resto del
+pliego es blanco. Es la familia del haz grabado en su forma más corta. La espina se
+construye (no se pasea): vértices alternos arriba y abajo, y cada vértice vivo se corta con
+un chaflán, dos quiebros en vez de un pico.
+**Lo que falló por el camino:** con el vértice en pico la paralela de fuera se bisela y la de
+dentro pierde su vértice; con chaflán corto, a la banda de dentro le quedaba un tramo de menos
+de media anchura, `sinCortos` le quitaba el vértice y `pon` la partía en muñones. Ahora el haz
+se comprueba entero antes de ponerlo (banda con espina, banda con banda, banda consigo misma,
+ningún tramo corto) y si no pasa se sortea otro.
+**Flojo:** esas comprobaciones empujan hacia la forma fácil: sale una U en la mayoría de las
+obras y la W —dos bajadas— en una de cada doce, y es la W la que tiene la referencia. El zigzag
+es poco hondo (centro a 0,31–0,33 de la altura, ocupación 9–10 % del pliego). Y cuando sale la
+W se parece mucho a la obra de referencia: no va al sorteo (prob 0) hasta que el autor lo vea.
+**Batería:** solape 0 de 1800 (colgado ×3 formatos, travesía, cauce, nudo, pórtico, defecto);
+pelo 0 por debajo de g en 300.
+
+**Vuelta 107 — el trabado, más a eje.** Las referencias del bloque denso son casi ortogonales,
+con algún paso oblicuo; el nuestro iba ladeado y en zigzag. Bajan el ladeo (0,06–0,16; era
+0,2–0,3) y el zigzag (3–9°; era 7–16°), una de cada tres piezas va recta, suben los huecos
+encerrados (1–3) y las piezas en T (`rama` 0,3). En la hoja se lee como bloque de piezas
+encajadas y no como manojo torcido.
+**Flojo:** sigue más abierto que las referencias, que casi no dejan blanco dentro del bloque;
+y 4 piezas de cada 7–8 son cortas (menos de 5 anchuras), donde la referencia tiene dos o tres
+largas que mandan.
+**El solape que quedaba** (#909129824, 0,16 W²): con los parámetros nuevos esa semilla da otra
+obra y no se repite, pero **no está explicado** — no se ha encontrado la causa, solo ha dejado
+de salir. **Batería:** solape 0 de 1200 (trabado ×3 formatos, 400 por formato); pelo 0 en 300.
+
+**Vuelta 108 — el colgado ya da la W.** Medido: los haces de dos y tres bajadas SÍ se
+construían (en 60 obras, 691 y 229 candidatos buenos frente a 520 de una bajada); era la
+selección entre candidatos la que se quedaba siempre con la U. El número de bajadas pasa a
+ser un dado de la obra, no del candidato —como el régimen de papel—, y solo se rebaja si
+ningún candidato lo consigue. En la hoja de doce: W, zigzags que mueren dentro cortados en
+diagonal, y U, repartidos. **Flojo:** sigue poco hondo (ocupación 9–10 %, centro a 0,31–0,33).
+**Batería:** solape 0 de 900 (colgado ×3 formatos); pelo 0 en 300. La nota de la vuelta 106
+sobre «una W de cada doce» queda superada por esta.
+
+**Vuelta 109 — el nudo se cruza.** Era el tipo más flojo frente a su familia: bandas que se
+arriman y nunca se enredan. El puente —la banda que se pone la última y corta a las de
+debajo— pasa de uno (o ninguno) a entre dos y cuatro por obra (`puentes: [2, 4]`), más largos
+(`puenteL: [4, 10]` anchuras por lado); cada uno cruza de frente lo que haya, puentes
+anteriores incluidos. En la hoja de doce hay cruces en casi todas.
+**Flojo:** el puente es una recta: se lee como un palo atravesado, y en las referencias las
+líneas que cruzan también quiebran. Con codo, la versión de la vuelta 99 acababa corriendo
+pegada a otra banda; queda sin resolver.
+**El verificador cambió, y hay que decirlo:** `solape.js` medía el ángulo de un solape en su
+centroide; si un trazo cruza a otro DOS veces, el centroide cae entre los dos cruces y cantaba
+0–3° en cruces limpios a 90° (4 de 1200). Ahora, si el centroide no está sobre la tinta
+solapada, mide en cada mancha y vale el peor ángulo. Comprobado contra la versión rota de la
+vuelta 105: sigue cantando sus 2 solapes de 720. **Batería:** solape 0 de 1200 (nudo ×3
+formatos, cauce, travesía); pelo 0 en 300.
+
+**Probado y revertido (travesía con cruce).** La referencia de la travesía son dos haces que
+se cruzan. Se probó darle a la travesía los puentes del nudo (`puentes: [1, 2]`, más largos):
+en la hoja de doce no aparece ni un cruce. Con bandas de esta anchura las condiciones del
+puente (cruzar a más de 65°, cabos en blanco limpio, lejos del cabo de la banda cruzada) no se
+cumplen casi nunca. No se ha dejado en el código. Lo que haría falta es otra cosa: un segundo
+HAZ que cruce al primero, con el corte banda a banda — no una banda suelta.
+**Batería de cierre de la sesión (vueltas 105–109):** `solape.js` 0 de 2972 en las 52
+configuraciones; `pelo.js` 0 por debajo de g en 1500. `mil.sh` entero (los demás detectores,
+con sus controles rotos) NO se ha corrido en esta sesión.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
