@@ -4142,6 +4142,7 @@
     const arco = pl => { const a = [0]; for (let i = 1; i < pl.length; i++) a.push(a[i - 1] + hypot(pl[i].x - pl[i - 1].x, pl[i].y - pl[i - 1].y)); return a; };
     const subPoli = (pl, s0, s1) => { const ac = arco(pl), en = sv => { let i = 0; while (i + 2 < pl.length && ac[i + 1] < sv) i++; const L = ac[i + 1] - ac[i] || 1e-9, u = clamp((sv - ac[i]) / L, 0, 1); return { x: pl[i].x + (pl[i + 1].x - pl[i].x) * u, y: pl[i].y + (pl[i + 1].y - pl[i].y) * u }; };
       const out = [en(s0)]; for (let i = 1; i < pl.length - 1; i++) if (ac[i] > s0 + 1e-6 && ac[i] < s1 - 1e-6) out.push({ x: pl[i].x, y: pl[i].y }); out.push(en(s1)); return out; };
+    let haces = 0; const puestos = new Set();
     if (O.cauce) {
       const zona = rr(O.zona), zw = S * zona * Math.pow(fw / S, 0.75) / 2, zh = S * zona * Math.pow(fh / S, 0.75) / 2;
       const zx = fw / 2 + rng.range(-1, 1) * (fw / 2 - zw) * 0.5, zy = fh / 2 + rng.range(-1, 1) * (fh / 2 - zh) * 0.5;   // el cuerpo no va centrado
@@ -4166,7 +4167,7 @@
           if (!hecho) break; }
         return pts.length >= 3 ? pts : null; };
       const nC = rng.int(O.cauces[0], O.cauces[1]);
-      for (let c = 0; c < nC; c++) { const nB = c === 0 ? rng.int(max(2, O.bandas[0]), O.bandas[1]) : rng.int(1, max(1, O.bandas[1] - 1)), media = (nB - 1) * D / 2 + W / 2;
+      for (let c = 0; c < nC; c++) { const nB = c === 0 ? rng.int(max(2, O.bandas[1] - 1), O.bandas[1]) : rng.int(O.bandas[0] > 2 ? 2 : 1, max(1, O.bandas[1] - 2)),   /* (el primero manda: lleva más bandas que los que nacen de él) */ media = (nB - 1) * D / 2 + W / 2;
         let sp = null;
         for (let intento = 0; intento < 30 && !sp; intento++) { let p0, h0, sale = false;
           if (c === 0 || !trazos.length) { const eje = rng.int(0, 3);
@@ -4188,7 +4189,8 @@
           if (s1 === L) { const a = pl[pl.length - 2], b = pl[pl.length - 1], hf = Math.atan2(b.y - a.y, b.x - a.x) / RAD;
             if (borde && nB > 1 && rng.bool(0.6)) { const lado = k === 0 ? -1 : 1, hh = hf + lado * (rng.bool(0.5) ? rng.range(84, 96) : rr(O.jog)), Lc = W * rng.range(2.5, 6.5); pl.push({ x: b.x + Math.cos(hh * RAD) * Lc, y: b.y + Math.sin(hh * RAD) * Lc }); }
             else if (rng.bool(0.5)) { const Lc = W * rng.range(0.8, 3.5); pl[pl.length - 1] = { x: b.x + Math.cos(hf * RAD) * Lc, y: b.y + Math.sin(hf * RAD) * Lc }; } }
-          pon(pl, 'hebra', W * 3); } }
+          const antes = trazos.length; pon(pl, 'hebra', W * (c === 0 ? 3 : 4)); if (trazos.length > antes) puestos.add(c); } }
+      haces = puestos.size;
       // LA BOCA A UN PELO: `pon` recorta por el eje, así que un cabo que choca contra el costado de otro se quedaba a
       // media anchura más el pelo. `rematar` lo lleva hasta el pelo y pone su último tramo a escuadra con ese costado.
       for (const t of trazos) for (const fin of [1, 0]) { const n = t.pts.length, a = fin ? t.pts[n - 1] : t.pts[0], b = fin ? t.pts[n - 2] : t.pts[1];
@@ -4767,7 +4769,7 @@
     const Ls = ctx.trazos.map(t => largoDe(t.pts) / S).sort((a, b) => a - b), lMed = Ls.length ? Ls[Ls.length >> 1] : 0;
     return { trazos: ctx.trazos, W, g, D, cerco: 0, patas: 0, masaN: 0, masa: med.ocupacion, objMasa: 0, mano: 1, ventanas: 0,
              pega: 1, recto: 0.6, vibF: 0, conc: 0, relleno: 1, relCount: { hebra: ctx.trazos.length }, vibra: false,
-             orto: false, travesia: TRAV, halo: ctx.halo, cierre: CIERRE_POR, rumbos: [0],
+             cauce: !!O.cauce, haces: O.cauce ? haces : 0, orto: false, travesia: TRAV, halo: ctx.halo, cierre: CIERRE_POR, rumbos: [0],
              modelo: 'hebra', pedidos: max(3, ctx.trazos.length), celdas: 0, cobertura: med.ocupacion, dbg: null, bordes: null, ladeo: 0, centros: 1,
              ojos: med.ojos, ocupacion: med.ocupacion, pasillos: pas.n, largoPas: pas.largo / W, vert, quiebros,
              largoMax: Ls.length ? Ls[Ls.length - 1] : 0, reparto: lMed > 0 ? Ls[Ls.length - 1] / lMed : 0,
@@ -5346,6 +5348,8 @@
     //    porque es un juicio sobre la obra terminada: de los siete candidatos se
     //    queda el que tiene un trazo que manda.
     if (c.trazos.length >= 3 && c.reparto < 1.5) f += (1.5 - c.reparto) * 0.9;
+    // 4b. (cauce) con menos de cuatro trazos la obra se lee pobre; y que haya más de un cauce (alguien que nazca de alguien)
+    if (c.cauce) { const mn = c.minTrazos || 4; if (c.trazos.length < mn) f += (mn - c.trazos.length) * 1.5; if (c.haces < (c.minHaces || 2)) f += 0.8; if (c.trazos.length > (c.maxTrazos || 9)) f += (c.trazos.length - (c.maxTrazos || 9)) * 0.5; }
     // 5. (macizo) el tope de trazos y la ventana que manda: de los candidatos se queda
     //    el que cabe en ocho piezas y tiene un vacío envuelto grande.
     if (c.tope) { if (c.trazos.length > c.tope) f += (c.trazos.length - c.tope) * 0.6; if (c.trazos.length < 5) f += (5 - c.trazos.length) * 0.8;
@@ -5389,7 +5393,7 @@
       // LA MATERIA (vuelta 85; `params.materia`, no `relleno`, que ya es el de esquina): cuánta materia lleva la caja se sortea una vez por obra, de aireada (0) a densa (1).
       // Antes todas salían igual de llenas: la caja se repartía entera menos una ventana de tamaño casi fijo.
       _relleno: params.materia != null && params.materia >= 0 ? +params.materia : dadoObra.range(0, 1) }) : params;
-    for (let i = 0; i < (PASEO[tipo] && PASEO[tipo].tope ? 24 : REINTENTOS); i++) {
+    for (let i = 0; i < ((PASEO[tipo] && PASEO[tipo].tope) || (HEBRA[tipo] && HEBRA[tipo].cauce) ? 24 : REINTENTOS); i++) {
       const r2 = new E.Rng((seed ^ (0x51E7 * (i + 1))) >>> 0);
       const N = params.trazos ? params.trazos : r2.int(t.n[0], t.n[1]);
       // EL MODELO: la retícula es la de los grabados y la de producción; el de

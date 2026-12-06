@@ -5227,6 +5227,26 @@ cauce 0,30, bloque 0,26, recinto 0,22, haz 0,12, travesía 0,10. De paso: con ca
 y los demás sin tocar la suma era 1,18 y el haz, último de la lista, no salía nunca.
 **La prueba de producción idéntica deja de valer desde aquí**, a propósito.
 
+### Sesión del 6 de diciembre — los motores frente a las familias de las referencias
+
+El autor: «falta muchísimo; idealmente los motores deberían poder dar las obras que
+realmente ha dibujado Chillida». El criterio pasa a ser de **capacidad**: para cada
+familia de referencias tiene que haber un motor cuya gramática la contenga. Sin calco.
+
+| Familia | Qué es | Motor | Falta |
+|---|---|---|---|
+| A · bloque denso | piezas gruesas encajadas, casi a eje con pasos oblicuos, contorno irregular | bloque, macizo | oblicuas y contorno libre en macizo; menos trozos en bloque |
+| B · pórtico | dos postes o marco abierto + nudo de bandas en medio | — | motor |
+| C · peine | línea fina en L con dientes hacia dentro | — | motor |
+| D · travesía | haz grueso que cruza el pliego y sale por los bordes | travesía (guion), cauce | cauce de borde a borde |
+| E · masa y marco | marco que sangra + rectángulos gruesos partidos por hilos | — | motor; dos grosores |
+| F · nudo de líneas | bandas finas, lazos que encierran vacíos, patas, cruces | cauce, a medias | banda fina, lazos, patas, cruces |
+| G · haz grabado | tres bandas en zigzag que salen por un borde | cauce | casi |
+
+**Vuelta 88 — cauce: ni pobre ni suelto.** `falta()` penaliza menos de cuatro trazos y la
+obra de un solo cauce; el primero manda (más bandas que los que nacen de él); 24
+candidatos por obra. Trazos en la hoja: 4–8.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
