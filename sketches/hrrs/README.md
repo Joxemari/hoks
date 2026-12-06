@@ -5490,6 +5490,18 @@ W se parece mucho a la obra de referencia: no va al sorteo (prob 0) hasta que el
 **Batería:** solape 0 de 1800 (colgado ×3 formatos, travesía, cauce, nudo, pórtico, defecto);
 pelo 0 por debajo de g en 300.
 
+**Vuelta 107 — el trabado, más a eje.** Las referencias del bloque denso son casi ortogonales,
+con algún paso oblicuo; el nuestro iba ladeado y en zigzag. Bajan el ladeo (0,06–0,16; era
+0,2–0,3) y el zigzag (3–9°; era 7–16°), una de cada tres piezas va recta, suben los huecos
+encerrados (1–3) y las piezas en T (`rama` 0,3). En la hoja se lee como bloque de piezas
+encajadas y no como manojo torcido.
+**Flojo:** sigue más abierto que las referencias, que casi no dejan blanco dentro del bloque;
+y 4 piezas de cada 7–8 son cortas (menos de 5 anchuras), donde la referencia tiene dos o tres
+largas que mandan.
+**El solape que quedaba** (#909129824, 0,16 W²): con los parámetros nuevos esa semilla da otra
+obra y no se repite, pero **no está explicado** — no se ha encontrado la causa, solo ha dejado
+de salir. **Batería:** solape 0 de 1200 (trabado ×3 formatos, 400 por formato); pelo 0 en 300.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
