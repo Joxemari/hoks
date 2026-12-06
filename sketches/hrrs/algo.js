@@ -3102,12 +3102,12 @@
     // que es el que garantiza el encaje. Es el `bloque` de siempre (silueta libre, rejilla cizallada por bandas: de ahí sus
     // oblicuas) con las medidas del macizo: banda gruesa, pocas piezas y largas, tope de nueve.
     trabado: { ancho: [0.084, 0.098], gam: [0.08, 0.11], celdas: [44, 60], cobertura: [0.36, 0.46], aspect: [0.95, 1.3],
-               racha: [2, 4], rachaE: [3, 6], trozo: [6, 12], lleno: 0.97, retira: 0.02, rama: 0.15, ventanas: [0, 2], hueco: true, bifurca: [1, 2], zigzag: [7, 16], zigzag2: [4, 10], zigCero: 0.06, cruza: 0, ladeo: [0.2, 0.3], tope: 9 },
+               racha: [2, 4], rachaE: [3, 6], trozo: [6, 12], lleno: 0.97, retira: 0.02, rama: 0.15, ventanas: [0, 2], hueco: true, bifurca: [1, 2], zigzag: [7, 16], zigzag2: [4, 10], zigCero: 0.06, cruza: 0, ladeo: [0.2, 0.3], tope: 9, papel: { pequena: 0.4, media: 0.6 } },
     // MACIZO (diciembre de 2026, solo laboratorio): el bloque con tres reglas más —
     // tope de trazos, una ventana que manda y contorno a eje—. Mismo paseo, mismos mandos.
     macizo: { ancho: [0.09, 0.104], gam: [0.07, 0.10], celdas: [40, 56], cobertura: [0.38, 0.48], aspect: [0.8, 1.5],
               racha: [2, 4], rachaE: [3, 5], trozo: [5, 10], lleno: 0.985, retira: 0, rama: 0, ventanas: [0, 1], hueco: true, bifurca: [1, 2],
-              cruza: 0, ladeo: [0.16, 0.26], caja: true, tope: 7, borde: 0, boca: 0.4, cabos: 0.7, mano: 2.5, deriva: 0.5, escuadra: [-2, 3] },   /* (sin zigzag: las bandas inclinadas del bloque metían escalones en diagonal y la caja dejaba de leerse a eje) */
+              cruza: 0, ladeo: [0.16, 0.26], caja: true, tope: 7, borde: 0, boca: 0.4, cabos: 0.7, mano: 2.5, deriva: 0.5, escuadra: [-2, 3], papel: { pequena: 0.35, media: 0.65 } },   /* (sin zigzag: las bandas inclinadas del bloque metían escalones en diagonal y la caja dejaba de leerse a eje) */
     haz:    { ancho: [0.065, 0.085], gam: [0.1, 0.14], celdas: [60, 80], cobertura: [0.28, 0.38], aspect: [0.95, 1.25],
               // (vuelta 60: el haz no tiene referencia propia, pero salía en una de cada seis obras del
               // sorteo con todo lo que se ha ido corrigiendo en los demás —a escuadra, tiradas largas
@@ -3131,7 +3131,7 @@
     // (Con las `zonas` del recinto el marco quedaba en mástil sobre una losa: sin vacío envuelto.)
     cercado:  { ancho: [0.058, 0.068], gam: [0.10, 0.14], celdas: [46, 64], cobertura: [0.24, 0.32], aspect: [0.9, 1.3],
                 racha: [5, 9], rachaE: [10, 18], trozo: [10, 16], lleno: 0.97, retira: 0, rama: 0, ventanas: [0, 0], hueco: true,
-                bifurca: [1, 2], borde: 0, marco: true, caja: true, tope: 10, pliego: 0.6, ladeo: [0.14, 0.22], ventanaMax: 0.32, deriva: 0.45, mano: 2 },   /* (sin `escuadra`: el marco va liso y el haz cizallado se le echaba encima: solape en 4 de 360) */
+                bifurca: [1, 2], borde: 0, marco: true, caja: true, tope: 10, pliego: 0.6, ladeo: [0.14, 0.22], ventanaMax: 0.32, deriva: 0.45, mano: 2, papel: { pequena: 0.35, media: 0.65 } },   /* (sin `escuadra`: el marco va liso y el haz cizallado se le echaba encima: solape en 4 de 360) */
     // TRAVESÍA (referencia 3), medida en su calco: tramos rectos de 5–14 anchuras y
     // quiebros de 25–55° encadenados, bifurcación a mitad de camino, y el margen del
     // pliego como salida o barrera. No es una rejilla ortogonal: es una rejilla de
@@ -5580,14 +5580,14 @@
     // LA BOCA Y LA DERIVA SE SORTEAN UNA VEZ POR OBRA, no por candidato: sorteadas dentro
     // de cada candidato, la selección se quedaba con el que tenía boca (no cargaba con la
     // penalización de la ventana) y salía en el 51–83 % pidiendo el 40.
-    const OH = HEBRA[tipo] && HEBRA[tipo].cauce ? HEBRA[tipo] : null, OP = PASEO[tipo] || OH || {}, dadoObra = (PASEO[tipo] && PASEO[tipo].tope) || OH ? new E.Rng((seed ^ 0xB0CA5) >>> 0) : null;
+    const OH = HEBRA[tipo] && HEBRA[tipo].cauce ? HEBRA[tipo] : null, OP = PASEO[tipo] || OH || {}, dadoObra = (PASEO[tipo] && (PASEO[tipo].tope || PASEO[tipo].papel)) || OH ? new E.Rng((seed ^ 0xB0CA5) >>> 0) : null;
     const paramsObra = dadoObra ? Object.assign({}, params, { _boca: dadoObra.bool(OP.boca || 0), _deriva: dadoObra.bool(OP.deriva || 0),
       // LA MATERIA (vuelta 85; `params.materia`, no `relleno`, que ya es el de esquina): cuánta materia lleva la caja se sortea una vez por obra, de aireada (0) a densa (1).
       // Antes todas salían igual de llenas: la caja se repartía entera menos una ventana de tamaño casi fijo.
       _relleno: params.materia != null && params.materia >= 0 ? +params.materia : dadoObra.range(0, 1),
       // EL PAPEL (vuelta 91): la obra es PEQUEÑA en mucho papel, o LLENA el pliego y sangra, y casi nunca lo de en medio.
       // Se sortea una vez por obra (si no, la selección se quedaba siempre con el mismo régimen).
-      _papel: params.papel || (OH && OH.papel ? dadoObra.weighted(Object.keys(OH.papel).map(n => ({ n, prob: OH.papel[n] }))).n : null),
+      _papel: params.papel || (OP.papel ? dadoObra.weighted(Object.keys(OP.papel).map(n => ({ n, prob: OP.papel[n] }))).n : null),
       _papelU: dadoObra.range(0, 1), _papelV: dadoObra.range(0, 1) }) : params;
     for (let i = 0; i < ((PASEO[tipo] && PASEO[tipo].tope) || (HEBRA[tipo] && HEBRA[tipo].cauce) ? 24 : REINTENTOS); i++) {
       const r2 = new E.Rng((seed ^ (0x51E7 * (i + 1))) >>> 0);
@@ -5700,8 +5700,17 @@
     const pintor = params.pintor || 'halo';
     const esquina = params.esquina != null ? params.esquina : ESQUINA;
     const manoSeed = (seed ^ 0x3A7D1) >>> 0, manoAmp = params.vibra != null ? params.vibra : 1, funde = params.funde != null ? params.funde : P_FUNDE;
+    // EL PAPEL EN LOS TIPOS DEL PASEO (vuelta 100). Su geometría no sabe encoger —la banda, el pelo y la caja van contra el
+    // lado corto—, así que la obra PEQUEÑA se hace al pintar: la figura entera, una semejanza (misma obra, más lejos),
+    // con el centro por encima de la mitad del papel. Solo si nada sangra: una obra que sale del pliego no se encoge.
+    let kPapelP = 1, cyPapel = null;
+    if (!OH && paramsObra._papel === 'pequena' && best.trazos.length && !best.trazos.some(x => x.sangra)) { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      for (const t of best.trazos) for (const pl of [t.pts].concat(t.ramas || [])) for (const q of pl) { x0 = min(x0, q.x); y0 = min(y0, q.y); x1 = max(x1, q.x); y1 = max(y1, q.y); }
+      const pu = paramsObra._papelU, pv = paramsObra._papelV; kPapelP = 0.5 + 0.14 * pu; const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, nx = fw * (0.5 + (pv - 0.5) * 0.14), ny = fh * (0.40 + 0.06 * pv); cyPapel = ny / fh;
+      ctx.save(); ctx.translate(ox + nx * S - kPapelP * (ox + cx * S), ny * S - kPapelP * cy * S); ctx.scale(kPapelP, kPapelP); }
     if (pintor === 'halo') pintarHalo(ctx, best.trazos, best.W, best.g, S, ox, rol.tinta, W, H, esquina, null, manoSeed, manoAmp, funde);
     else pintarCampo(ctx, best.trazos, best.W, best.g, best.relleno || 1, S, ox, rol.tinta, W, H, cruza);
+    if (kPapelP !== 1) ctx.restore();
 
     E.grain(ctx, W, H, colors, grainScale, E.unit(W, H, REF), seed);
 
@@ -5715,7 +5724,7 @@
              quiebros: best.quiebros, vibra: best.vibra, sangrados: best.sangrados,
              rel: best.relCount,
              anchoRel: best.W / min(fw, fh), gam: best.g / best.W,
-             ojos: best.ojos, ocupacion: best.ocupacion, esq: 0, reparto: best.reparto || 0, papel: best.papel || null, centroY: (() => { let y0 = 1e9, y1 = -1e9; for (const t of best.trazos) for (const q of t.pts) { y0 = min(y0, q.y); y1 = max(y1, q.y); } return (max(0, y0) + min(fh, y1)) / 2 / fh; })(), densidad: (() => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const t of best.trazos) for (const q of t.pts) { x0 = min(x0, q.x); y0 = min(y0, q.y); x1 = max(x1, q.x); y1 = max(y1, q.y); } const a = (x1 - x0 + best.W) * (y1 - y0 + best.W); return a > 0 ? best.ocupacion * fw * fh / a : 0; })(), materia: paramsObra._relleno != null ? paramsObra._relleno : null, tacos: best.trazos.filter(x => x.celdas === 2).length, boca: !!best.boca, ventana: best.ventanaFr || 0, ganchos: best.ganchos || 0,
+             ojos: best.ojos, ocupacion: best.ocupacion * kPapelP * kPapelP, esq: 0, reparto: best.reparto || 0, papel: best.papel || (kPapelP !== 1 ? 'pequena' : paramsObra._papel ? 'media' : null), centroY: cyPapel != null ? cyPapel : (() => { let y0 = 1e9, y1 = -1e9; for (const t of best.trazos) for (const q of t.pts) { y0 = min(y0, q.y); y1 = max(y1, q.y); } return (max(0, y0) + min(fh, y1)) / 2 / fh; })(), densidad: (() => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const t of best.trazos) for (const q of t.pts) { x0 = min(x0, q.x); y0 = min(y0, q.y); x1 = max(x1, q.x); y1 = max(y1, q.y); } const a = (x1 - x0 + best.W) * (y1 - y0 + best.W); return a > 0 ? best.ocupacion * fw * fh / a : 0; })(), materia: paramsObra._relleno != null ? paramsObra._relleno : null, tacos: best.trazos.filter(x => x.celdas === 2).length, boca: !!best.boca, ventana: best.ventanaFr || 0, ganchos: best.ganchos || 0,
              cierre: best.cierre,
              geo: { cintas: best.trazos.map(x => x.pts), sangra: best.trazos.map(x => !!x.sangra),
                     // la holgura POR VERTICE de cada trazo (lo que `holguras` le permite

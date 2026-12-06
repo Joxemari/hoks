@@ -5383,6 +5383,18 @@ lado, casi paralelo, cuenta como solape), y el puente no cruza a menos de 2,6 W 
 de la banda que corta (dejaba un muñón al otro lado). `solape.js` **0 de 960** (cauce, nudo,
 travesía y pórtico, tres formatos); `pelo.js` 0 por debajo de g.
 
+**Vuelta 100 — el papel, también en los tipos del paseo.** `trabado`, `macizo` y `cercado`
+sortean ya su régimen (pequeña 0,35–0,4 / media). Su geometría no sabe encoger —banda, pelo
+y caja van contra el lado corto—, así que la obra pequeña se hace **al pintar**: la figura
+entera pasa por una semejanza (factor 0,50–0,64) y su centro sube a un 40–46 % de la altura.
+Es la misma obra más lejos: el pelo encoge con ella, en proporción. No se aplica si algún
+trazo sangra. Medido en cien obras: trabado pequeña ocupa **0,12 · 0,10** del pliego
+(cuadrado · vertical) con el centro a 0,43; macizo **0,11 · 0,10**.
+`solape.js` 0 de 540; `pelo.js` 0 por debajo de g. Ojo: la batería mide la geometría, no el
+píxel encogido; en una pequeña a 760 px el pelo visible ronda los 3 px.
+**Sin hacer:** `bloque`, `recinto` y `haz` siguen solo en el régimen de en medio; y ninguno
+de los tipos del paseo tiene régimen «llena».
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
