@@ -5526,6 +5526,16 @@ solapada, mide en cada mancha y vale el peor ángulo. Comprobado contra la versi
 vuelta 105: sigue cantando sus 2 solapes de 720. **Batería:** solape 0 de 1200 (nudo ×3
 formatos, cauce, travesía); pelo 0 en 300.
 
+**Probado y revertido (travesía con cruce).** La referencia de la travesía son dos haces que
+se cruzan. Se probó darle a la travesía los puentes del nudo (`puentes: [1, 2]`, más largos):
+en la hoja de doce no aparece ni un cruce. Con bandas de esta anchura las condiciones del
+puente (cruzar a más de 65°, cabos en blanco limpio, lejos del cabo de la banda cruzada) no se
+cumplen casi nunca. No se ha dejado en el código. Lo que haría falta es otra cosa: un segundo
+HAZ que cruce al primero, con el corte banda a banda — no una banda suelta.
+**Batería de cierre de la sesión (vueltas 105–109):** `solape.js` 0 de 2972 en las 52
+configuraciones; `pelo.js` 0 por debajo de g en 1500. `mil.sh` entero (los demás detectores,
+con sus controles rotos) NO se ha corrido en esta sesión.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
