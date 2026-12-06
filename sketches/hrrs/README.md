@@ -5432,6 +5432,21 @@ de 5 W por obra 0,35; largo máximo sobre mediana 2,06 · 2,32.
 **Sigue lejos:** las líneas de la referencia se enredan —pasan unas entre otras y vuelven—;
 aquí cada haz va a lo suyo y el conjunto se lee abierto, no anudado.
 
+**Vuelta 103 — el nudo trabado del pórtico, y un fallo de la red.** Cada banda del nudo se
+parte por un pelo y los cortes van alternados (una a un tercio, la siguiente a dos tercios):
+ya no es un haz que cruza de jamba a jamba, son brazos de una jamba metidos entre brazos de
+la otra. De dos a cuatro bandas y de uno a tres mástiles.
+Al mirarlo salió un fallo de la **red** (vuelta 93b): quitaba al trazo que *recibe* un
+choque —su cuerpo tiene cerca el cabo del otro— y con él la jamba derecha del pórtico de
+dos postes, que por eso «casi no salía entera» (vuelta 96). Dos arreglos: la red acepta el
+cabo ajeno que llega de frente, y un cabo solo cuenta como arrimado «de lado» si la otra
+banda queda a más de media anchura de su eje (la otra mitad de una banda partida está
+delante, no al lado). **Aun así en el pórtico seguía quitando piezas legítimas y no he
+encontrado por qué**; como su geometría es construida, ahí la red se salta.
+`solape.js` 0 de 720 en pórtico sin red, y 0 de 960 en cauce, nudo y travesía con ella;
+`pelo.js` 0 por debajo de g. **Abierto:** si la red quita de más en el pórtico, puede estar
+quitándolo en cauce y nudo sin que se note.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

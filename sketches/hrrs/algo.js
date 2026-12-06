@@ -3963,7 +3963,7 @@
     cauce: { ancho: [0.062, 0.092], gam: [0.07, 0.11], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
              bandas: [2, 4], tramo: [2.4, 6], paso: [1.3, 2.8], jog: [28, 56], giros: [4, 8], cauces: [2, 3], zona: [0.72, 0.95], lazo: 0.3, companeras: [0, 1], acompana: 0.3, puente: 0.3, papel: { pequena: 0.42, llena: 0.40, media: 0.18 } },
     portico: { ancho: [0.046, 0.06], gam: [0.1, 0.16], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true, portico: true,
-               bandas: [2, 3], tramo: [2, 4], paso: [1.3, 2.6], jog: [35, 60], giros: [0, 0], cauces: [1, 1], zona: [0.5, 0.7], mastiles: [1, 2], lazo: 0, parte: 0.25,
+               bandas: [2, 4], tramo: [2, 4], paso: [1.3, 2.6], jog: [35, 60], giros: [0, 0], cauces: [1, 1], zona: [0.5, 0.7], mastiles: [1, 3], lazo: 0, parte: 0,
                papel: { pequena: 0.55, media: 0.45 }, minTrazos: 4, maxTrazos: 9, minHaces: 1 },
     masa: { ancho: [0.07, 0.092], gam: [0.07, 0.11], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], masa: true },
     peine: { ancho: [0.03, 0.042], gam: [0.2, 0.3], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], peine: true, caja: [0.5, 0.74], dientes: [2, 4] },
@@ -4276,7 +4276,7 @@
         { const yMax = max(...sp.map(q => q.y)) + (nBk - 1) * D / 2 + W * 0.5, bajo = () => min(yB, yMax + W * rng.range(1.6, 5));
           if (dintel) { const pl = [{ x: xL, y: bajo() }, { x: xL, y: yT }, { x: xR, y: yT }, { x: xR, y: bajo() }]; trazos.push({ pts: pl, segs: segsDe(pl), rel: 'hebra' }); }
           else for (const x of [xL, xR]) { const pl = [{ x, y: yT }, { x: x + rng.range(-0.3, 0.3) * W, y: zy }, { x, y: yB }]; trazos.push({ pts: pl, segs: segsDe(pl), rel: 'hebra' }); } }
-        fijas.push({ sp, n: nBk });
+        fijas.push({ sp, n: nBk, trabado: rng.bool(O.trabado != null ? O.trabado : 0.7) });
         const nM = rng.int(O.mastiles[0], O.mastiles[1]);
         for (let k = 0; k < nM; k++) { const i = 2 * rng.int(0, (sp.length - 2) >> 1), a = sp[i], b = sp[i + 1]; if (!b || abs(b.x - a.x) < W * 3) continue;
           const x = a.x + (b.x - a.x) * rng.range(0.3, 0.7), sube = k === 0 || rng.bool(0.6), yFin = sube ? yT : yB, sgy = sube ? -1 : 1, alto = abs(yFin - a.y), dxm = (rng.bool(0.5) ? 1 : -1) * W * rng.range(0.9, 2), hm = abs(dxm) / Math.tan(rr(O.jog) * RAD), y1 = a.y + sgy * alto * rng.range(0.3, 0.6);
@@ -4330,7 +4330,13 @@
           if (s1 === L && !cortado1 && !fija) { const a = pl[pl.length - 2], b = pl[pl.length - 1], hf = Math.atan2(b.y - a.y, b.x - a.x) / RAD;
             if (borde && nB > 1 && rng.bool(0.6)) { const lado = k === 0 ? -1 : 1, hh = hf + lado * (rng.bool(0.5) ? rng.range(84, 96) : rr(O.jog)), Lc = W * rng.range(2.5, 6.5); pl.push({ x: b.x + Math.cos(hh * RAD) * Lc, y: b.y + Math.sin(hh * RAD) * Lc }); }
             else if (rng.bool(0.5)) { const Lc = W * rng.range(0.8, 3.5); pl[pl.length - 1] = { x: b.x + Math.cos(hf * RAD) * Lc, y: b.y + Math.sin(hf * RAD) * Lc }; } }
-          const antes = trazos.length; pon(pl, 'hebra', W * (O.minL || (c === 0 ? 3 : 4))); if (trazos.length > antes) { puestos.add(c); if (c === 0 && !lazos) for (let q = antes; q < trazos.length; q++) trazos[q].principal = true; } } }
+          const antes = trazos.length;
+          // EL NUDO TRABADO (vuelta 103, pórtico): cada banda del nudo se parte por un pelo, y los cortes van ALTERNADOS —una
+          // a un tercio, la siguiente a dos tercios—. Deja de ser un haz que cruza de jamba a jamba: son brazos que salen de
+          // una jamba y brazos que salen de la otra, metidos unos entre otros.
+          if (fija && fija.trabado && nB > 1) { const acp = arco(pl), Lp = acp[acp.length - 1], sc = Lp * ((k % 2 ? 0.64 : 0.36) + rng.range(-0.07, 0.07));
+            pon(subPoli(pl, 0, sc - g / 2), 'hebra', W * 2); pon(subPoli(pl, sc + g / 2, Lp), 'hebra', W * 2); }
+          else pon(pl, 'hebra', W * (O.minL || (c === 0 ? 3 : 4))); if (trazos.length > antes) { puestos.add(c); if (c === 0 && !lazos) for (let q = antes; q < trazos.length; q++) trazos[q].principal = true; } } }
       haces = puestos.size;
       // LAS BARRAS (travesía): bandas a eje del pliego —horizontales o verticales, sin quiebro— que nacen del costado del
       // haz y van derechas hasta salir por el canto. Son lo único de la obra que no quiebra, y por eso la atan al papel.
@@ -4370,11 +4376,21 @@
         t.segs = segsDe(t.pts); }
       // LA RED: tras rematar bocas y retirar esquinas, ningún trazo puede tener su CUERPO (todo menos los últimos 0,7 W de
       // cada cabo, que son los que chocan) a menos de un pelo de otro. El que lo tenga, y llegó después, se quita entero.
-      for (let k = trazos.length - 1; k >= 1; k--) { const t = trazos[k], ms = muestrear(t.pts, W / 6), n = ms.length, m0 = Math.ceil(0.7 * 6);
-        let mal = false; for (let i = m0; i < n - m0 && !mal; i++) if (distA(ms[i].x, ms[i].y, t) < D * 0.96) mal = true;
+      if (!params.sinRed && !O.portico) for (let k = trazos.length - 1; k >= 1; k--) { const t = trazos[k], ms = muestrear(t.pts, W / 6), n = ms.length, m0 = Math.ceil(0.7 * 6);
+        // (El cuerpo de un trazo SÍ puede tener cerca el CABO de otro que choca contra él de frente: es la junta. Sin esta
+        // salvedad la red quitaba al que recibe el choque —la jamba del pórtico, el haz del que nace otro—.)
+        const junta = (p, ux, uy) => { for (const t2 of trazos) { if (t2 === t) continue; const m2 = t2.pts.length; for (let j = 0; j + 1 < m2; j++) { const a = t2.pts[j], b = t2.pts[j + 1], d = pointSegDist(p.x, p.y, a.x, a.y, b.x, b.y); if (d >= D * 0.96) continue;
+              const lx = b.x - a.x, ly = b.y - a.y, lm = hypot(lx, ly) || 1e-9, deFrente = abs(ux * lx + uy * ly) / lm < 0.72, A0 = t2.pts[0], B0 = t2.pts[m2 - 1], e0 = hypot(p.x - A0.x, p.y - A0.y) < W * 0.5 + g * 1.4 + W * 0.3, e1 = hypot(p.x - B0.x, p.y - B0.y) < W * 0.5 + g * 1.4 + W * 0.3;   /* (cerca de un CABO del otro, sea cual sea su último tramo: `rematar` le añade uno corto) */
+              if (!(deFrente && (e0 || e1))) return true; } } return false; };
+        let mal = false; for (let i = m0; i < n - m0 && !mal; i++) { const dx = ms[i + 1].x - ms[i - 1].x, dy = ms[i + 1].y - ms[i - 1].y, dm = hypot(dx, dy) || 1e-9; if (junta(ms[i], dx / dm, dy / dm)) mal = true; }
         // …y en los cabos solo vale acercarse DE FRENTE: un cabo que llega casi paralelo a otra banda y se le arrima de lado
         // no es un choque, es un solape pequeño (1 de 720, 0,25 W², a 4°).
-        for (const i of [1, 2, 3, n - 4, n - 3, n - 2]) { if (mal || i < 1 || i > n - 2) continue; const dx = ms[i + 1].x - ms[i - 1].x, dy = ms[i + 1].y - ms[i - 1].y, dm = hypot(dx, dy) || 1e-9; if (cercaDe(ms[i].x, ms[i].y, dx / dm, dy / dm, t).lat < D * 0.96) mal = true; }
+        // (Y «de lado» es de lado: la otra mitad de una banda partida está casi paralela y a un pelo, pero DELANTE, en la misma
+        // línea; contarla borraba las continuaciones y los nudos trabados. Solo cuenta lo que queda a más de media anchura del eje.)
+        for (const i of [1, 2, 3, n - 4, n - 3, n - 2]) { if (mal || i < 1 || i > n - 2) continue; const p = ms[i], dx = ms[i + 1].x - ms[i - 1].x, dy = ms[i + 1].y - ms[i - 1].y, dm = hypot(dx, dy) || 1e-9, ux = dx / dm, uy = dy / dm;
+          for (const t2 of trazos) { if (t2 === t || mal) continue; for (const sg of t2.segs) { const lx = sg[2] - sg[0], ly = sg[3] - sg[1], lm = hypot(lx, ly) || 1e-9; if (abs(ux * lx + uy * ly) / lm < 0.7) continue;
+              const tt = clamp(((p.x - sg[0]) * lx + (p.y - sg[1]) * ly) / (lm * lm), 0, 1), cx = sg[0] + lx * tt, cy = sg[1] + ly * tt, vx = cx - p.x, vy = cy - p.y;
+              if (hypot(vx, vy) < D * 0.96 && abs(vx * uy - vy * ux) > W * 0.5) { mal = true; break; } } } }
         if (mal) trazos.splice(k, 1); }
       // UN SOLO CUERPO: lo que no queda a un pelo de nadie se quita (trozos que el recorte dejó sueltos, o un cauce
       // que no llegó a nacer del costado de otro). Se queda el grupo que más tinta lleva.
