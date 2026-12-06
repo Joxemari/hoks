@@ -3951,7 +3951,7 @@
     // una obra concreta) queda en `travesiaGuion`, solo para el laboratorio.
     travesia: { ancho: [0.086, 0.112], gam: [0.06, 0.09], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
                 bandas: [2, 3], tramo: [2.1, 4.4], paso: [1.4, 2.8], jog: [28, 55], giros: [4, 7], cauces: [1, 2], zona: [1, 1], lazo: 0, companeras: [0, 0],
-                papel: { llena: 1 }, barras: [1, 3], corte: 0.35, parte: 0.3, puente: 0.4, minTrazos: 4, maxTrazos: 8, minHaces: 1 },
+                papel: { llena: 1 }, barras: [1, 3], corte: 0.35, parte: 0.3, puente: 0.4, codoMin: 1, pJog: 0.5, pCodo: 0.34, minTrazos: 4, maxTrazos: 8, minHaces: 1 },
     travesiaGuion: { ancho: [0.086, 0.1], gam: [0.065, 0.085], cuerpo: [1, 1], alto: [1, 1],
                 haces: [1, 2], hebras: [1, 3], jog: [25, 55], recto: [1, 3], quiebro: [1, 2.2], marco: false, travesia: true, barra: 0.7,
                 racha: [4, 7], lleno: [0.30, 0.40] },
@@ -4226,7 +4226,7 @@
       const enZona = (x, y, m) => abs(x - zx) < zw + m && abs(y - zy) < zh + m;
       const lejos = (x, y, r) => distA(x, y) >= r;
       // la espina: desde p0 con rumbo h (grados), tramos rectos y quiebros; `media` es media anchura del haz
-      const espina = (p0, h0, media, sale) => { const pts = [p0]; let h = h0, x = p0.x, y = p0.y; const nG = rng.int(O.giros[0], O.giros[1]);
+      const espina = (p0, h0, media, sale) => { const pts = [p0]; let h = h0, x = p0.x, y = p0.y, codos = 0; const nG = rng.int(O.giros[0], O.giros[1]);
         const libre = (ax, ay, bx, by, desde) => { const n = max(2, Math.ceil(hypot(bx - ax, by - ay) / (W / 3)));
           for (let m = 1; m <= n; m++) { const qx = ax + (bx - ax) * m / n, qy = ay + (by - ay) * m / n;
             if (!enZona(qx, qy, 0) && !(sale && pts.length === 1)) return false; if (vacios.length && vacios.some(f => f({ x: qx, y: qy }))) return false;   /* (solo el primer tramo viene de fuera: con el pliego entero por zona la espina se iba a rozar los bordes) */
@@ -4236,9 +4236,10 @@
         const avanza = (L, desde) => { const bx = x + Math.cos(h * RAD) * L, by = y + Math.sin(h * RAD) * L; if (!libre(x, y, bx, by, desde)) return false; x = bx; y = by; pts.push({ x, y }); return true; };
         if (!avanza(W * rr(O.tramo), media + D * 2.2)) { if (!avanza(W * 2.2, media + D * 2.2)) return null; }
         for (let k = 0; k < nG; k++) { let hecho = false;
-          for (let prueba = 0; prueba < 6 && !hecho; prueba++) { const hA = h, xA = x, yA = y, nA = pts.length, sg = rng.bool(0.5) ? 1 : -1, r = rng.range(0, 1);
+          for (let prueba = 0; prueba < 6 && !hecho; prueba++) { const hA = h, xA = x, yA = y, nA = pts.length, sg = rng.bool(0.5) ? 1 : -1, r0 = rng.range(0, 1), pJ = O.pJog != null ? O.pJog : 0.62,
+              r = O.codoMin && codos < O.codoMin && k >= (nG >> 1) - 1 && prueba < 4 ? pJ + 0.001 : r0;   // (travesía: si a media obra el haz aún no ha doblado a escuadra, dobla)
             if (r < (O.pJog != null ? O.pJog : 0.62)) { const a = sg * rr(O.jog); h = hA + a; if (avanza(W * rr(O.paso), 0)) { h = hA + (rng.bool(0.8) ? 0 : sg * rng.range(84, 96)); if (avanza(W * rr(O.tramo), 0)) hecho = true; } }   // el paso en diagonal y de vuelta al rumbo
-            else if (r < (O.pJog != null ? O.pJog : 0.62) + (O.pCodo != null ? O.pCodo : 0.24)) { h = hA + sg * rng.range(84, 96); if (avanza(W * rr(O.tramo), 0)) hecho = true; }                                                                        // el codo
+            else if (r < (O.pJog != null ? O.pJog : 0.62) + (O.pCodo != null ? O.pCodo : 0.24)) { h = hA + sg * rng.range(84, 96); if (avanza(W * rr(O.tramo), 0)) { hecho = true; codos++; } }                                                           // el codo
             else { h = hA + sg * rr(O.jog); if (avanza(W * rr(O.tramo), 0)) hecho = true; }                                                                                             // cambia de rumbo y se queda
             if (!hecho) { h = hA; x = xA; y = yA; pts.length = nA; } }
           if (!hecho) break; }
@@ -4310,6 +4311,14 @@
           if (sp && papel === 'llena' && c === 0) { const a = sp[sp.length - 2], b = sp[sp.length - 1], m = hypot(b.x - a.x, b.y - a.y) || 1e-9, ux = (b.x - a.x) / m, uy = (b.y - a.y) / m;
             if (max(abs(ux), abs(uy)) > 0.82) { let s2 = 0, ok = true; while (dentroH(b.x + ux * s2, b.y + uy * s2, W * 1.6) && s2 < S * 1.6) { s2 += W / 3; if (s2 > W * 2 && distA(b.x + ux * s2, b.y + uy * s2) < media + D * 1.6) { ok = false; break; } }
               if (ok) sp[sp.length - 1] = { x: b.x + ux * s2, y: b.y + uy * s2 }; else sp = null; } else sp = null; } }
+        // EL HAZ SANO (vuelta 105): tras un codo, si el tramo siguiente es corto para el ancho del haz, la paralela de dentro
+        // se colapsa y `paralela` devuelve un último tramo sin sentido, que acaba metido en otra banda del mismo haz (1 de 720
+        // en travesía). Se mide cada banda contra su espina antes de poner ninguna: ni más cerca que su distancia, ni más lejos
+        // que la punta de un inglete a escuadra. Si no, el haz no se pone.
+        if (sp && !fija && nB > 1) { let sano = true;
+          for (let k = 0; k < nB && sano; k++) { const d = abs((k - (nB - 1) / 2) * D); if (d < 1e-9) continue; const pl = paralela(sp, (k - (nB - 1) / 2) * D); if (!pl || pl.length < 2) { sano = false; break; }
+            for (const q of muestrear(pl, W / 4)) { let dmin = Infinity; for (let j = 0; j + 1 < sp.length; j++) dmin = min(dmin, pointSegDist(q.x, q.y, sp[j].x, sp[j].y, sp[j + 1].x, sp[j + 1].y)); if (dmin < d * 0.97 || dmin > d * 1.55 + W * 0.05) { sano = false; break; } } }
+          if (!sano) sp = null; }
         if (!sp) continue;
         const orden = []; for (let k = 0; k < nB; k++) orden.push(k);
         // EL CORTE COMÚN (vuelta 92): los cabos de un haz no acaban cada uno donde cae: los corta una misma línea, a
@@ -4327,9 +4336,14 @@
           const c0 = corte0 ? cruceCon(pl, corte0) : null, c1 = corte1 ? cruceCon(pl, corte1) : null, cortado1 = c1 != null && c1 > (c0 != null ? c0 : s0) + W * 3;
           pl = subPoli(pl, c0 != null ? c0 : s0, cortado1 ? c1 : s1); if (pl.length < 2) continue;
           // el cabo: la banda de fuera se suelta del haz —a escuadra o en diagonal— y sigue sola; las de dentro alargan una pata
-          if (s1 === L && !cortado1 && !fija) { const a = pl[pl.length - 2], b = pl[pl.length - 1], hf = Math.atan2(b.y - a.y, b.x - a.x) / RAD;
+          if (s1 === L && !cortado1 && !fija) { const nPl = pl.length, a = pl[pl.length - 2], b = pl[pl.length - 1], hf = Math.atan2(b.y - a.y, b.x - a.x) / RAD;
             if (borde && nB > 1 && rng.bool(0.6)) { const lado = k === 0 ? -1 : 1, hh = hf + lado * (rng.bool(0.5) ? rng.range(84, 96) : rr(O.jog)), Lc = W * rng.range(2.5, 6.5); pl.push({ x: b.x + Math.cos(hh * RAD) * Lc, y: b.y + Math.sin(hh * RAD) * Lc }); }
-            else if (rng.bool(0.5)) { const Lc = W * rng.range(0.8, 3.5); pl[pl.length - 1] = { x: b.x + Math.cos(hf * RAD) * Lc, y: b.y + Math.sin(hf * RAD) * Lc }; } }
+            else if (rng.bool(0.5)) { const Lc = W * rng.range(0.8, 3.5); pl[pl.length - 1] = { x: b.x + Math.cos(hf * RAD) * Lc, y: b.y + Math.sin(hf * RAD) * Lc }; }
+            // (vuelta 105) el cabo suelto no puede volver sobre su propia banda: `pon` lo mide contra las demás, no contra
+            // ella misma, y con un haz que ha doblado dos veces el "hacia fuera" del cabo cae sobre un tramo anterior.
+            { const e = pl[pl.length - 1], Le = hypot(e.x - b.x, e.y - b.y) || 1e-9; let pisa = false;
+              for (let sv = D * 1.2; sv <= Le && !pisa; sv += W / 4) { const qx = b.x + (e.x - b.x) * sv / Le, qy = b.y + (e.y - b.y) * sv / Le; for (let j = 0; j + 1 < nPl - 1; j++) if (pointSegDist(qx, qy, pl[j].x, pl[j].y, pl[j + 1].x, pl[j + 1].y) < D * 1.05) { pisa = true; break; } }
+              if (pisa) { pl.length = nPl; pl[nPl - 1] = b; } } }
           const antes = trazos.length;
           // EL NUDO TRABADO (vuelta 103, pórtico): cada banda del nudo se parte por un pelo, y los cortes van ALTERNADOS —una
           // a un tercio, la siguiente a dos tercios—. Deja de ser un haz que cruza de jamba a jamba: son brazos que salen de

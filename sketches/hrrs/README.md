@@ -5457,6 +5457,22 @@ Batería completa sin red: `solape.js` **0 de 1.440** (cauce, nudo, travesía y 
 sus formatos, más el dado por defecto); `pelo.js` 0 por debajo de g.
 Lección para el registro: una red que no se mide tapa su propio daño.
 
+**Vuelta 105 — la travesía dobla.** El haz da al menos un codo a escuadra: si a media obra
+la espina aún no ha doblado, dobla (`codoMin: 1`), y los codos pesan más en su sorteo
+(0,34, frente a 0,24 en cauce). En la hoja, el haz que solo ondulaba de un borde al de
+enfrente pasa a entrar por un canto y salir por el de al lado.
+**Flojo:** quedan barras sueltas —muñones que no llegan al haz o trozos que el puente dejó
+al otro lado—; y sigue sin haber dos haces que se crucen, que es lo que hace la referencia.
+**Lo que rompió y por qué:** al doblar dos veces, el cabo suelto de la banda de fuera —que
+gira «hacia fuera» y sigue solo— caía sobre un tramo anterior de su propia banda; `pon` lo
+mide contra las demás, no contra ella misma (1 solape en 720). Ahora el cabo se mide contra
+su banda y, si la pisa, no se suelta. De paso, cada banda se comprueba contra su espina
+antes de ponerla (un tramo corto tras un codo colapsa la paralela de dentro).
+**Batería:** solape 0 de 1200 (travesía ×3 formatos, cauce, nudo); pelo 0 por debajo de g en
+300. En el resto, 1 de 1560: un `trabado` (#909129824, 0,16 W² con el umbral en 0,15, a 10°)
+que esta vuelta no toca —es del motor de celdas— y que se ve ahora porque la muestra es
+mayor (260 por tipo). Queda apuntado para la vuelta del trabado.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
