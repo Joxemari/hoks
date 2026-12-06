@@ -473,6 +473,7 @@
     masa:    { prob: 0.08, n: [7, 10], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     trabado: { prob: 0.14, n: [7, 10], cerco: [0, 1], w: {}, ejes: {}, reja: {}, libre: {} },
     peine:   { prob: 0.04, n: [1, 1], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
+    colgado: { prob: 0, n: [2, 4], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     nudo:    { prob: 0.22, n: [6, 13], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     linea:   { prob: 0, n: [5, 7], cerco: [1, 1], w: {}, ejes: {}, reja: {}, libre: {} },
     haz:     { prob: 0, n: [5, 8], cerco: [0, 3],
@@ -3966,6 +3967,12 @@
                bandas: [2, 4], tramo: [2, 4], paso: [1.3, 2.6], jog: [35, 60], giros: [0, 0], cauces: [1, 1], zona: [0.5, 0.7], mastiles: [1, 3], lazo: 0, parte: 0,
                papel: { pequena: 0.55, media: 0.45 }, minTrazos: 4, maxTrazos: 9, minHaces: 1 },
     masa: { ancho: [0.07, 0.092], gam: [0.07, 0.11], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], masa: true },
+    // EL COLGADO (vuelta 106, lab): un solo haz de dos o tres bandas que entra por un canto —casi siempre el de arriba—,
+    // baja y sube en zigzag de quiebro vivo y vuelve a salir por el mismo canto (o muere dentro, cortado en diagonal).
+    // Nada más: el resto del pliego es blanco. Es la familia del haz grabado en su forma más corta.
+    colgado: { ancho: [0.046, 0.066], gam: [0.08, 0.12], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true, colgado: true,
+               bandas: [2, 3], tramo: [2, 4], paso: [1.3, 2.6], jog: [35, 60], giros: [0, 0], cauces: [1, 1], zona: [0.5, 0.7], lazo: 0, parte: 0, puente: 0,
+               bajos: [1, 3], fondo: [0.24, 0.44], vano: [0.6, 0.9], muere: 0.3, papel: { media: 1 }, minTrazos: 2, maxTrazos: 5, minHaces: 1 },
     peine: { ancho: [0.03, 0.042], gam: [0.2, 0.3], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], peine: true, caja: [0.5, 0.74], dientes: [2, 4] },
     // NUDO (vuelta 89; familia F de las referencias): el cauce con banda FINA. Más cauces, más quiebros, el pelo ancho
     // (un tercio de la banda), el cuerpo pequeño en el papel y PATAS: bandas que bajan del nudo y acaban en el blanco.
@@ -4282,7 +4289,35 @@
         for (let k = 0; k < nM; k++) { const i = 2 * rng.int(0, (sp.length - 2) >> 1), a = sp[i], b = sp[i + 1]; if (!b || abs(b.x - a.x) < W * 3) continue;
           const x = a.x + (b.x - a.x) * rng.range(0.3, 0.7), sube = k === 0 || rng.bool(0.6), yFin = sube ? yT : yB, sgy = sube ? -1 : 1, alto = abs(yFin - a.y), dxm = (rng.bool(0.5) ? 1 : -1) * W * rng.range(0.9, 2), hm = abs(dxm) / Math.tan(rr(O.jog) * RAD), y1 = a.y + sgy * alto * rng.range(0.3, 0.6);
           fijas.push({ sp: [{ x, y: a.y }, { x, y: y1 }, { x: x + dxm, y: y1 + sgy * hm }, { x: x + dxm, y: yFin }], n: rng.bool(0.3) ? 2 : 1 }); } }
-      const nC = O.portico ? fijas.length : rng.int(O.cauces[0], O.cauces[1]) - lazos;
+      if (O.colgado) { const r = rng.range(0, 1), lado = r < 0.64 ? 0 : r < 0.76 ? 1 : r < 0.88 ? 2 : 3, horiz = lado === 0 || lado === 3, A = horiz ? fw : fh, P = horiz ? fh : fw;   // 0 arriba · 1 izquierda · 2 derecha · 3 abajo
+        const aXY = (u, v) => lado === 0 ? { x: u, y: v } : lado === 3 ? { x: u, y: fh - v } : lado === 1 ? { x: v, y: u } : { x: fw - v, y: u };
+        const nLow0 = rng.int(O.bajos[0], O.bajos[1]), nBk0 = rng.bool(0.65) ? O.bandas[0] : rng.int(O.bandas[0], O.bandas[1]);
+        for (let intento = 0; intento < 48 && !fijas.length; intento++) { const nBk = intento < 36 ? nBk0 : O.bandas[0], nLow = max(1, nLow0 - ((intento / 12) | 0)), muere = rng.bool(O.muere), nV = 2 * nLow + (muere ? 0 : 1);
+          const span = min(A * rr(O.vano), A * 0.9), u0 = rng.range(0.05 * A, 0.95 * A - span), paso = span / max(1, nV - 1), fuera = -(W * 1.2 + nBk * D), sp = [];
+          if (paso < nBk * D * 1.25) continue;
+          for (let i = 0; i < nV; i++) { const cabo = i === 0 || (!muere && i === nV - 1), u = u0 + paso * (i + (cabo ? 0 : rng.range(-0.15, 0.15))), v = i % 2 ? P * rr(O.fondo) : cabo || rng.bool(0.5) ? fuera : P * rng.range(0.03, 0.1);
+            // (la pierna no baja recta: a media altura da un paso de lado, como las del grabado)
+            if (i > 0 && rng.bool(0.5) && hypot(u - sp[sp.length - 1].u, v - sp[sp.length - 1].v) > W * 9) { const q = sp[sp.length - 1], tA = rng.range(0.35, 0.6), dl = (rng.bool(0.5) ? 1 : -1) * W * rng.range(0.5, 1.1); sp.push({ u: q.u + (u - q.u) * tA + dl, v: q.v + (v - q.v) * tA }); }
+            sp.push({ u, v }); }
+          // EL QUIEBRO, NO LA PUNTA: un vértice vivo de más de 80° no se dibuja en pico —la paralela de fuera se bisela y la de
+          // dentro pierde su vértice—: se corta con un chaflán corto, dos quiebros en vez de uno, como los dobla la mano.
+          const pl0 = sp.map(q => aXY(q.u, q.v)), pl = [pl0[0]];
+          for (let i = 1; i + 1 < pl0.length; i++) { const a = pl0[i - 1], b = pl0[i], c = pl0[i + 1], l1 = hypot(b.x - a.x, b.y - a.y), l2 = hypot(c.x - b.x, c.y - b.y), cs = ((b.x - a.x) * (c.x - b.x) + (b.y - a.y) * (c.y - b.y)) / (l1 * l2 || 1e-9);
+            if (cs > 0.17) { pl.push(b); continue; } const ch = min(l1 * 0.42, l2 * 0.42, ((nBk - 1) * D * 0.95 + W * rng.range(0.9, 1.6)) / (2 * Math.sqrt(max(0.05, (1 + cs) / 2))));   /* (el chaflán, medido en la espina, tiene que dejarle tramo a la banda de dentro) */
+            pl.push({ x: b.x - (b.x - a.x) / l1 * ch, y: b.y - (b.y - a.y) / l1 * ch }, { x: b.x + (c.x - b.x) / l2 * ch, y: b.y + (c.y - b.y) / l2 * ch }); }
+          pl.push(pl0[pl0.length - 1]); let sano = true;
+          for (let k = 0; k < nBk && sano; k++) { const d = (k - (nBk - 1) / 2) * D; if (abs(d) < 1e-9) continue; const pk = paralela(pl, d); if (!pk || pk.length < 2) { sano = false; break; }
+            for (const q of muestrear(pk, W / 4)) { let dmin = Infinity; for (let j = 0; j + 1 < pl.length; j++) dmin = min(dmin, pointSegDist(q.x, q.y, pl[j].x, pl[j].y, pl[j + 1].x, pl[j + 1].y)); if (dmin < abs(d) * 0.97) { sano = false; break; } } }
+          // y banda con banda: dos vecinas del haz no pueden arrimarse en ningún punto (si no, `pon` parte la de dentro en muñones)
+          if (sano) { const ps = []; for (let k = 0; k < nBk; k++) { const d = (k - (nBk - 1) / 2) * D; ps.push(abs(d) < 1e-9 ? pl : paralela(pl, d)); }
+            for (let k = 0; k + 1 < nBk && sano; k++) for (const [A2, B2] of [[ps[k], ps[k + 1]], [ps[k + 1], ps[k]]]) { if (!sano) break; for (const q of muestrear(A2, W / 4)) { let dmin = Infinity; for (let j = 0; j + 1 < B2.length; j++) dmin = min(dmin, pointSegDist(q.x, q.y, B2[j].x, B2[j].y, B2[j + 1].x, B2[j + 1].y)); if (dmin < D * 0.985) { sano = false; break; } } }
+            // (y ningún tramo de ninguna banda por debajo de 0,55 W: `sinCortos` le quitaría el vértice y la banda atajaría el quiebro)
+            for (let k = 0; k < nBk && sano; k++) for (let j = 0; j + 1 < ps[k].length; j++) if (hypot(ps[k][j + 1].x - ps[k][j].x, ps[k][j + 1].y - ps[k][j].y) < W * 0.55) { sano = false; break; }
+            // ni una banda consigo misma: dos piernas vecinas del zigzag guardan al menos un pelo ancho entre sus tintas
+            for (let k = 0; k < nBk && sano; k++) { const P2 = ps[k], ms = muestrear(P2, W / 3), ac = []; let acc = 0; for (let j = 0; j < ms.length; j++) { if (j) acc += hypot(ms[j].x - ms[j - 1].x, ms[j].y - ms[j - 1].y); ac.push(acc); }
+              for (let i = 0; i < ms.length && sano; i++) for (let j = i + 1; j < ms.length; j++) if (ac[j] - ac[i] > D * 3.2 && hypot(ms[i].x - ms[j].x, ms[i].y - ms[j].y) < D * 1.06) { sano = false; break; } } }
+          if (sano) fijas.push({ sp: pl, n: nBk, corte1: muere }); } }
+      const nC = O.portico || O.colgado ? fijas.length : rng.int(O.cauces[0], O.cauces[1]) - lazos;
       for (let c = 0; c < nC; c++) { const fija = fijas[c] || null; const nB = fija ? fija.n : c === 0 ? rng.int(max(2, O.bandas[1] - 1), O.bandas[1]) : rng.int(O.bandas[0] > 2 ? 2 : 1, max(1, O.bandas[1] - 2)),   /* (el primero manda: lleva más bandas que los que nacen de él) */ media = (nB - 1) * D / 2 + W / 2;
         let sp = fija ? fija.sp : null;
         for (let intento = 0; intento < 30 && !sp; intento++) { let p0, h0, sale = false;
@@ -4329,7 +4364,7 @@
         const cruceCon = (pl, ln) => { let mejor = null; const ac = arco(pl); for (let i = 0; i + 1 < pl.length; i++) { const a = pl[i], b = pl[i + 1], rx = b.x - a.x, ry = b.y - a.y, den = rx * ln.dy - ry * ln.dx; if (abs(den) < 1e-9) continue;
             const t = ((ln.x - a.x) * ln.dy - (ln.y - a.y) * ln.dx) / den; if (t < 0 || t > 1) continue; const px = a.x + rx * t, py = a.y + ry * t, d = hypot(px - ln.x, py - ln.y); if (d > media * 2 + D) continue; if (!mejor || d < mejor.d) mejor = { d, s: ac[i] + hypot(rx, ry) * t }; } return mejor ? mejor.s : null; };
         const corte0 = !fija && nB > 1 && !(papel === 'llena' && c === 0) && rng.bool(O.corte != null ? O.corte : 0.6) ? lineaEn(LS * rng.range(0.02, 0.2)) : null;
-        const corte1 = !fija && nB > 1 && rng.bool(O.corte != null ? O.corte : 0.6) ? lineaEn(LS * rng.range(0.8, 0.98)) : null;
+        const corte1 = fija && fija.corte1 ? lineaEn(LS * rng.range(0.9, 0.97)) : !fija && nB > 1 && rng.bool(O.corte != null ? O.corte : 0.6) ? lineaEn(LS * rng.range(0.8, 0.98)) : null;
         for (const k of orden) { const d = (k - (nB - 1) / 2) * D; let pl = d === 0 ? sp.map(q => ({ x: q.x, y: q.y })) : paralela(sp, d); if (!pl || pl.length < 2) continue;
           const ac = arco(pl), L = ac[ac.length - 1], borde = k === 0 || k === nB - 1;
           const s0 = fija || (papel === 'llena' && c === 0) || (c === 0 && rng.bool(0.55)) ? 0 : L * rng.range(0, 0.22), s1 = fija || (papel === 'llena' && c === 0 && rng.bool(0.75)) || rng.bool(0.5) ? L : L * rng.range(0.7, 1);

@@ -5473,6 +5473,23 @@ antes de ponerla (un tramo corto tras un codo colapsa la paralela de dentro).
 que esta vuelta no toca —es del motor de celdas— y que se ve ahora porque la muestra es
 mayor (260 por tipo). Queda apuntado para la vuelta del trabado.
 
+**Vuelta 106 — el colgado (tipo de laboratorio).** Un solo haz de dos o tres bandas que entra
+por un canto —el de arriba en dos de cada tres—, baja, sube y vuelve a salir; el resto del
+pliego es blanco. Es la familia del haz grabado en su forma más corta. La espina se
+construye (no se pasea): vértices alternos arriba y abajo, y cada vértice vivo se corta con
+un chaflán, dos quiebros en vez de un pico.
+**Lo que falló por el camino:** con el vértice en pico la paralela de fuera se bisela y la de
+dentro pierde su vértice; con chaflán corto, a la banda de dentro le quedaba un tramo de menos
+de media anchura, `sinCortos` le quitaba el vértice y `pon` la partía en muñones. Ahora el haz
+se comprueba entero antes de ponerlo (banda con espina, banda con banda, banda consigo misma,
+ningún tramo corto) y si no pasa se sortea otro.
+**Flojo:** esas comprobaciones empujan hacia la forma fácil: sale una U en la mayoría de las
+obras y la W —dos bajadas— en una de cada doce, y es la W la que tiene la referencia. El zigzag
+es poco hondo (centro a 0,31–0,33 de la altura, ocupación 9–10 % del pliego). Y cuando sale la
+W se parece mucho a la obra de referencia: no va al sorteo (prob 0) hasta que el autor lo vea.
+**Batería:** solape 0 de 1800 (colgado ×3 formatos, travesía, cauce, nudo, pórtico, defecto);
+pelo 0 por debajo de g en 300.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
