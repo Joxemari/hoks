@@ -3966,8 +3966,8 @@
     // otro, con BARRAS a eje del pliego que van del haz al canto. El guion anterior (la ele, el relevo, las barras de
     // una obra concreta) queda en `travesiaGuion`, solo para el laboratorio.
     travesia: { ancho: [0.086, 0.112], gam: [0.06, 0.09], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
-                bandas: [2, 3], tramo: [2.1, 4.4], paso: [1.4, 2.8], jog: [28, 55], giros: [4, 7], cauces: [1, 2], zona: [1, 1], lazo: 0, companeras: [0, 0],
-                papel: { llena: 1 }, barras: [1, 3], corte: 0.35, parte: 0.3, puente: 0.4, codoMin: 1, pJog: 0.5, pCodo: 0.34, minTrazos: 4, maxTrazos: 8, minHaces: 1 },
+                bandas: [2, 3], tramo: [2.1, 4.4], paso: [1.4, 2.8], jog: [28, 55], giros: [4, 7], cauces: [3, 3], brazos: true, zona: [1, 1], lazo: 0, companeras: [0, 0],
+                papel: { llena: 1 }, barras: [0, 1], corte: 0.35, parte: 0.2, puente: 0, pJog: 0.72, pCodo: 0.1, minTrazos: 4, maxTrazos: 8, minHaces: 1 },
     travesiaGuion: { ancho: [0.086, 0.1], gam: [0.065, 0.085], cuerpo: [1, 1], alto: [1, 1],
                 haces: [1, 2], hebras: [1, 3], jog: [25, 55], recto: [1, 3], quiebro: [1, 2.2], marco: false, travesia: true, barra: 0.7,
                 racha: [4, 7], lleno: [0.30, 0.40] },
@@ -4346,8 +4346,9 @@
             for (let k = 0; k < nBk && sano; k++) { const P2 = ps[k], ms = muestrear(P2, W / 3), ac = []; let acc = 0; for (let j = 0; j < ms.length; j++) { if (j) acc += hypot(ms[j].x - ms[j - 1].x, ms[j].y - ms[j - 1].y); ac.push(acc); }
               for (let i = 0; i < ms.length && sano; i++) for (let j = i + 1; j < ms.length; j++) if (ac[j] - ac[i] > D * 3.2 && hypot(ms[i].x - ms[j].x, ms[i].y - ms[j].y) < D * 1.06) { sano = false; break; } } }
           if (sano) fijas.push({ sp: pl, n: nBk, corte1: muere }); } }
+      const ladoBr = O.brazos ? (rng.bool(0.5) ? 1 : -1) : 1;
       const nC = O.portico || O.colgado ? fijas.length : rng.int(O.cauces[0], O.cauces[1]) - lazos;
-      for (let c = 0; c < nC; c++) { const fija = fijas[c] || null; const nB = fija ? fija.n : c === 0 ? rng.int(max(2, O.bandas[1] - 1), O.bandas[1]) : rng.int(O.bandas[0] > 2 ? 2 : 1, max(1, O.bandas[1] - 2)),   /* (el primero manda: lleva más bandas que los que nacen de él) */ media = (nB - 1) * D / 2 + W / 2;
+      for (let c = 0; c < nC; c++) { const fija = fijas[c] || null; const nB = fija ? fija.n : c === 0 ? rng.int(max(2, O.bandas[1] - 1), O.bandas[1]) : O.brazos && c <= 2 ? 2 : rng.int(O.bandas[0] > 2 ? 2 : 1, max(1, O.bandas[1] - 2)),   /* (el primero manda: lleva más bandas que los que nacen de él) */ media = (nB - 1) * D / 2 + W / 2;
         let sp = fija ? fija.sp : null;
         for (let intento = 0; intento < 30 && !sp; intento++) { let p0, h0, sale = false;
           if (!trazos.length) { const eje = O.ejeH != null ? (rng.bool(O.ejeH) ? (rng.bool(0.5) ? 0 : 2) : (rng.bool(0.5) ? 1 : 3)) : rng.int(0, 3);   /* (`ejeH`: cuánto tira la obra a tumbada — vuelta 112) */
@@ -4364,6 +4365,13 @@
             let gx = 0, gy = 0, gn = 0; for (const q of (prin.length ? prin : trazos)) for (const v of q.pts) { gx += v.x; gy += v.y; gn++; } gx /= gn; gy /= gn;
             const nx = -(b.y - a.y) / m, ny = (b.x - a.x) / m, sg = (p0.x - gx) * nx + (p0.y - gy) * ny >= 0 ? 1 : -1;
             h0 = Math.atan2(b.y - a.y, b.x - a.x) / RAD + sg * rng.range(86, 94); sale = papel !== 'pequena' && rng.bool(0.35);
+            // LOS BRAZOS (vuelta 115, travesía): en la referencia el segundo haz no nace donde caiga: son DOS brazos que llegan
+            // al haz que manda uno por cada lado y a distinta altura —se lee como un haz que lo cruza, partido y corrido—, y
+            // los dos van hasta el canto. El brazo nace de la banda de FUERA de ese lado (si no, cortaría el haz por dentro).
+            if (O.brazos && prin.length && c <= 2) { const r0 = prin[0], ar = arco(r0.pts), Lr = ar[ar.length - 1], svb = Lr * (c === 1 ? rng.range(0.28, 0.48) : rng.range(0.52, 0.72)); let ib = 0; while (ib + 2 < r0.pts.length && ar[ib + 1] < svb) ib++;
+              const a2 = r0.pts[ib], b2 = r0.pts[ib + 1], m2 = hypot(b2.x - a2.x, b2.y - a2.y) || 1e-9, u2 = (svb - ar[ib]) / m2, pr = { x: a2.x + (b2.x - a2.x) * u2, y: a2.y + (b2.y - a2.y) * u2 }, lado = (c === 1 ? 1 : -1) * ladoBr, nbx = -(b2.y - a2.y) / m2 * lado, nby = (b2.x - a2.x) / m2 * lado;
+              let mejor = -Infinity, pm = pr; for (const q of prin) for (const sgm of q.segs) { const dx = sgm[2] - sgm[0], dy = sgm[3] - sgm[1], l2 = dx * dx + dy * dy || 1e-9, tt = max(0, min(1, ((pr.x - sgm[0]) * dx + (pr.y - sgm[1]) * dy) / l2)), qx = sgm[0] + dx * tt, qy = sgm[1] + dy * tt, dd = hypot(qx - pr.x, qy - pr.y); if (dd > D * 4) continue; const pj = (qx - pr.x) * nbx + (qy - pr.y) * nby; if (pj > mejor) { mejor = pj; pm = { x: qx, y: qy }; } }
+              p0 = pm; h0 = Math.atan2(nby, nbx) / RAD + rng.range(-8, 8); sale = true; }
             // ACOMPAÑAR Y SOLTARSE (vuelta 98): en vez de nacer a escuadra, el cauce nace PEGADO al costado de otro: lo sigue a un
             // pelo un tramo —es su paralela— y luego se suelta hacia fuera y sigue por su cuenta. Es la relación que más se repite
             // en el bloque denso: eles anidadas, piezas trabadas.

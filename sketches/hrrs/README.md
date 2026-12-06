@@ -5636,6 +5636,21 @@ escuadra); en la referencia unos están abiertos y otros comparten pared. Falta 
 cruza por dentro de un lazo. Y como `colgado`, se parece a su referencia: **no entra en el sorteo**.
 **Batería:** solape 0 de 1200 (lazos ×3 formatos, nudo, nudo-v); pelo 0 por debajo de g en 240.
 
+**Vuelta 115 — la travesía con brazos.** Su referencia son dos haces que se cruzan; el puente
+suelto ya falló (vuelta 109). Mirándola de cerca el «cruce» no es un haz encima de otro: el
+segundo haz LLEGA al primero por un lado y SALE por el otro a distinta altura. Eso es lo que
+hace ahora `brazos`: tras el haz que manda, dos brazos —haces de dos bandas— nacen de su banda
+de fuera, uno por cada costado y en distinto punto de su largo, y van hasta el canto.
+Y se deshace la escuadra forzada de la vuelta 105, que iba contra la referencia (tabla de la
+vuelta 110): `pCodo` 0,1 y `pJog` 0,72 — el haz quiebra en oblicuo y vuelve.
+Medido: quiebros a escuadra 23 % (eran 40 %), entre 20 y 50° el 60 %; 2,1 quiebros por trazo
+(1,7); mediana de largo 7,1 anchuras (6,9; referencia 10–20: **no se ha movido**).
+**Flojo:** en bastantes obras un brazo queda corto o se lee como pieza suelta y no como haz que
+cruza; no hay ninguna obra en que las bandas de los dos haces se entretejan en el centro, que
+es lo que da su nudo a la referencia. Y el recorte de la travesía gruesa (banda muy ancha,
+esquina interior roma) sigue sin motor propio.
+**Batería:** solape 0 de 1080 (travesía ×3 formatos); pelo 0 por debajo de g en 180.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
