@@ -5577,6 +5577,28 @@ Medido después: 8,6 piezas, mediana 5,3 anchuras (era 4,5), 2,5 quiebros por pi
 de la referencia, que es casi un rectángulo con dientes; un 13 % de piezas de menos de 3 anchuras.
 **Batería:** solape 0 de 1200 (trabado ×3 formatos); pelo 0 por debajo de g en 300.
 
+**Vuelta 112 — orientación (medida) y el nudo que quiebra.** Segundo encargo del autor:
+«ojo a la orientación y curvaturas». `mide.py` saca ahora el eje principal de la tinta de cada
+obra (tumbada / en diagonal / de pie / redonda) y cuánto de alargada es. En pliego vertical:
+
+| Motor | tumbada / diagonal / de pie / redonda | Referencia, a ojo |
+| --- | --- | --- |
+| `trabado` | 21 / 20 / 11 / 48 | redonda (bloque casi cuadrado) — bien, podría serlo más |
+| `portico` | **75 / 1 / 0 / 24** | **de pie** (dos jambas altas, nudo a media altura) — al revés |
+| `nudo` | 8 / 27 / 47 / 18 | tumbada o en diagonal, con patas que bajan — al revés, y es que las patas pesan en la medida |
+| `travesia` | 4 / 25 / 63 / 8 | cruz: redonda |
+| `colgado` | 43 / 33 / 11 / 13 | tumbada, arriba — bien |
+
+**El nudo** (lo segundo más lejos en la tabla de la vuelta 110): tramos más cortos (1,8–4,4
+anchuras, eran 3–7,5) y más giros (13–21), el primer haz tumbado cuatro de cada cinco veces
+(`ejeH`), y las patas ya no son un palo: bajan en dos a cuatro tramos con un paso de lado, y
+todas mueren en la misma línea de suelo (la primera la fija). Medido: 3,3 quiebros por trazo
+(eran 2,1), el 67 % entre 20 y 50°.
+**Flojo, medido:** la referencia quiebra 5–10 veces por trazo; estamos en 3,3. La mediana de
+largo no se ha movido (11 anchuras; referencia 15–40): `pon` parte los trazos largos al chocar.
+La orientación tampoco: 53 % de pie. Y los puentes siguen siendo rectas.
+**Batería:** solape 0 de 900 (nudo ×3 formatos); pelo 0 por debajo de g en 150.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

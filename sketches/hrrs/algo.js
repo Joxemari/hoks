@@ -3977,7 +3977,7 @@
     // NUDO (vuelta 89; familia F de las referencias): el cauce con banda FINA. Más cauces, más quiebros, el pelo ancho
     // (un tercio de la banda), el cuerpo pequeño en el papel y PATAS: bandas que bajan del nudo y acaban en el blanco.
     nudo:  { ancho: [0.036, 0.05], gam: [0.2, 0.3], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
-             bandas: [2, 3], tramo: [3, 7.5], paso: [1.5, 3.4], jog: [25, 58], giros: [8, 13], cauces: [3, 4], zona: [0.6, 0.78], patas: [2, 3], arriba: 0.1, minTrazos: 6, maxTrazos: 12, minHaces: 3, minL: 6.5, lazo: 0.85, companeras: [1, 2], acompana: 0.35, puente: 0.6, puentes: [2, 4], puenteL: [4, 10], papel: { pequena: 0.6, media: 0.4 } },
+             bandas: [2, 3], tramo: [1.8, 4.4], paso: [1.2, 2.6], jog: [22, 50], giros: [13, 21], cauces: [3, 4], zona: [0.6, 0.78], patas: [2, 3], ejeH: 0.8, arriba: 0.1, minTrazos: 6, maxTrazos: 12, minHaces: 3, minL: 6.5, lazo: 0.85, companeras: [1, 2], acompana: 0.35, puente: 0.6, puentes: [2, 4], puenteL: [4, 10], papel: { pequena: 0.6, media: 0.4 } },
   };
   // la paralela de una polilínea a distancia d (positiva: a la izquierda del avance),
   // con las esquinas VIVAS (inglete) y sin los bucles que deja el lado de dentro
@@ -4321,7 +4321,7 @@
       for (let c = 0; c < nC; c++) { const fija = fijas[c] || null; const nB = fija ? fija.n : c === 0 ? rng.int(max(2, O.bandas[1] - 1), O.bandas[1]) : rng.int(O.bandas[0] > 2 ? 2 : 1, max(1, O.bandas[1] - 2)),   /* (el primero manda: lleva más bandas que los que nacen de él) */ media = (nB - 1) * D / 2 + W / 2;
         let sp = fija ? fija.sp : null;
         for (let intento = 0; intento < 30 && !sp; intento++) { let p0, h0, sale = false;
-          if (!trazos.length) { const eje = rng.int(0, 3);
+          if (!trazos.length) { const eje = O.ejeH != null ? (rng.bool(O.ejeH) ? (rng.bool(0.5) ? 0 : 2) : (rng.bool(0.5) ? 1 : 3)) : rng.int(0, 3);   /* (`ejeH`: cuánto tira la obra a tumbada — vuelta 112) */
             if (papel === 'llena' || (papel !== 'pequena' && rng.bool(0.4))) { sale = true; const u = rng.range(0.25, 0.75); p0 = eje === 0 ? { x: -W * 1.5, y: fh * u } : eje === 1 ? { x: fw * u, y: -W * 1.5 } : eje === 2 ? { x: fw + W * 1.5, y: fh * u } : { x: fw * u, y: fh + W * 1.5 }; }   // entra por un borde
             else { const u = rng.range(-0.6, 0.6); p0 = eje === 0 ? { x: zx - zw, y: zy + zh * u } : eje === 1 ? { x: zx + zw * u, y: zy - zh } : eje === 2 ? { x: zx + zw, y: zy + zh * u } : { x: zx + zw * u, y: zy + zh }; }
             h0 = eje * 90 + rng.range(-5, 5); }
@@ -4399,15 +4399,18 @@
           const antes = trazos.length; pon([p0, { x: p0.x + vx * s2, y: p0.y + vy * s2 }], 'hebra', W * 3.5); if (trazos.length > antes) hechas++; } }
       // LAS PATAS: del nudo bajan bandas que acaban en el blanco. Nacen del costado de una banda de la mitad de abajo, bajan
       // casi a plomo con un paso en diagonal a media altura, y `pon` les recorta la boca. Solo cuenta el trozo que nace arriba.
-      if (O.patas && trazos.length) { const nP = rng.int(O.patas[0], O.patas[1]); let hechas = 0;
+      if (O.patas && trazos.length) { const nP = rng.int(O.patas[0], O.patas[1]); let hechas = 0, ySuelo = null;
         for (let intento = 0; intento < 40 && hechas < nP; intento++) { const t = trazos[rng.int(0, trazos.length - 1)], i = rng.int(0, t.pts.length - 2), a = t.pts[i], b = t.pts[i + 1], u = rng.range(0.15, 0.85);
           const p0 = { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u }; if (p0.y < zy - zh * (intento > 20 ? 1 : 0.2)) continue; if (abs(b.y - a.y) > abs(b.x - a.x) * 1.2) continue;   // de un tramo tendido, no de uno que ya baja (y de la mitad de abajo, mientras se pueda)
-          const L = W * rng.range(8, 16), h1 = 90 + rng.range(-7, 7), sg = rng.bool(0.5) ? 1 : -1, pl = [p0]; let x = p0.x, y = p0.y;
+          // (vuelta 112) LAS PATAS LLEGAN A UN MISMO SUELO y bajan quebrando, como las de la referencia: la primera fija la línea,
+          // las demás ajustan su largo para morir en ella; cada pata son dos a cuatro tramos con un paso de lado entre ellos.
+          const L0 = W * rng.range(8, 16), L = ySuelo != null && ySuelo - p0.y > W * 5 ? (ySuelo - p0.y) + W * rng.range(-0.4, 0.4) : L0, h1 = 90 + rng.range(-7, 7), sg = rng.bool(0.5) ? 1 : -1, pl = [p0]; let x = p0.x, y = p0.y;
           const va = (h, l) => { x += Math.cos(h * RAD) * l; y += Math.sin(h * RAD) * l; pl.push({ x, y }); };
-          va(h1, L * rng.range(0.3, 0.5)); if (rng.bool(0.7)) va(h1 + sg * rng.range(25, 45), W * rng.range(1.5, 3)); va(h1 + rng.range(-5, 5), L * rng.range(0.35, 0.55));
+          { const nTr = rng.int(2, 4), yFin = p0.y + L; let sgk = sg; for (let k = 0; k < nTr; k++) { const queda = yFin - y, lk = k === nTr - 1 ? queda : queda * rng.range(0.8, 1.2) / (nTr - k); if (lk < W * 1.2) break; va(h1 + rng.range(-6, 6), lk / Math.cos(7 * RAD));
+            if (k < nTr - 1 && rng.bool(0.8)) { va(h1 + sgk * rng.range(28, 48), W * rng.range(1.2, 2.4)); sgk = rng.bool(0.7) ? -sgk : sgk; } } }
           if (y > fh - W * 2) continue;
           const ms = muestrear(pl, W / 3); if (ms.some(q => hypot(q.x - p0.x, q.y - p0.y) > D * 1.8 && distA(q.x, q.y) < D * (intento > 20 ? 1.3 : 2.2))) continue;   // baja por blanco limpio
-          const antes = trazos.length; pon(pl, 'hebra', W * 5); if (trazos.length > antes) hechas++; } patasN = hechas; }
+          const antes = trazos.length; pon(pl, 'hebra', W * 5); if (trazos.length > antes) { hechas++; if (ySuelo == null) ySuelo = y; } } patasN = hechas; }
       // LA BOCA A UN PELO: `pon` recorta por el eje, así que un cabo que choca contra el costado de otro se quedaba a
       // media anchura más el pelo. `rematar` lo lleva hasta el pelo y pone su último tramo a escuadra con ese costado.
       for (const t of trazos) for (const fin of [1, 0]) { const n = t.pts.length, a = fin ? t.pts[n - 1] : t.pts[0], b = fin ? t.pts[n - 2] : t.pts[1];
