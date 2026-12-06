@@ -56,6 +56,16 @@ const CONFIGS = [
   { n: 'hebra-blo',  fmt: 'square',     p: { modelo: 'hebra', tipo: 'bloque' } },
   { n: 'hebra-blo-h',fmt: 'horizontal', p: { modelo: 'hebra', tipo: 'bloque' } },
   { n: 'hebra-tra-h',fmt: 'horizontal', p: { modelo: 'hebra', tipo: 'travesia' } },
+  // EL MACIZO y LA LINEA (diciembre de 2026): variantes de laboratorio, prob 0. No son
+  // produccion; se miden igual, porque la regla del pelo no distingue.
+  { n: 'macizo',     fmt: 'square',     p: { tipo: 'macizo' } },
+  { n: 'macizo-h',   fmt: 'horizontal', p: { tipo: 'macizo' } },
+  { n: 'cercado',    fmt: 'square',     p: { tipo: 'cercado' } },
+  { n: 'cercado-h',  fmt: 'horizontal', p: { tipo: 'cercado' } },
+  { n: 'macizo-v',   fmt: 'vertical',   p: { tipo: 'macizo' } },
+  { n: 'cercado-v',  fmt: 'vertical',   p: { tipo: 'cercado' } },
+  { n: 'linea',      fmt: 'square',     p: { tipo: 'linea' } },
+  { n: 'linea-h',    fmt: 'horizontal', p: { tipo: 'linea' } },
 ];
 
 function configs(only) {

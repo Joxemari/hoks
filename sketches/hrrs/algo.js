@@ -463,6 +463,7 @@
                        relleno: [1.6, 2.2], pega: [0.9, 1.0], recto: [0.5, 0.8], travesia: 0, patas: 0.9 },
                reja: { n: [6, 9], ancho: [0.038, 0.052], zona: [0.55, 0.70], pega: 0.95, recto: 0.8, cruza: 0, largo: [0.6, 1.5], giros: 3, giro: 6, sangra: false, lado: 0.3, marco: true, mano: [0.4, 0.9], ventanas: [0, 1] },
                libre: { n: [12, 18], ancho: [0.025, 0.035], zona: [0.42, 0.55], pega: 0.92, largo: [15, 40], ang: [60, 100], paso: [2.0, 5.0], alterna: 0.6, cruza: 0, sangra: false, lado: 0.3, marco: true, cobertura: [0.07, 0.14], companias: [0.7, 1.0] } },
+    cercado: { prob: 0, n: [7, 9], cerco: [3, 4], w: {}, ejes: {}, reja: {}, libre: {} },
     macizo:  { prob: 0, n: [6, 8], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     // LÍNEA: solo en el laboratorio (prob 0: no entra en el dado de producción; y va
     // antes del último para que el resto del dado quede exactamente como estaba)
@@ -3091,9 +3092,9 @@
               racha: [1, 3], rachaE: [2, 4], trozo: [5, 11], lleno: 0.97, retira: 0.02, rama: 0.4, ventanas: [1, 3], hueco: true, bifurca: [2, 4], zigzag: [7, 16], zigzag2: [4, 10], zigCero: 0.06, cruza: 0.4, ladeo: [0.2, 0.3] },
     // MACIZO (diciembre de 2026, solo laboratorio): el bloque con tres reglas más —
     // tope de trazos, una ventana que manda y contorno a eje—. Mismo paseo, mismos mandos.
-    macizo: { ancho: [0.078, 0.094], gam: [0.08, 0.11], celdas: [40, 52], cobertura: [0.36, 0.46], aspect: [1.0, 1.3],
-              racha: [2, 4], rachaE: [3, 5], trozo: [8, 14], lleno: 0.985, retira: 0.02, rama: 0.25, ventanas: [1, 2], hueco: false, bifurca: [1, 2],
-              zigzag: [2, 6], zigzag2: [2, 5], zigCero: 0.45, cruza: 0, ladeo: [0.08, 0.16], caja: true, tope: 8, borde: 0 },
+    macizo: { ancho: [0.09, 0.104], gam: [0.07, 0.10], celdas: [40, 56], cobertura: [0.38, 0.48], aspect: [0.8, 1.5],
+              racha: [2, 4], rachaE: [3, 5], trozo: [5, 10], lleno: 0.985, retira: 0, rama: 0, ventanas: [0, 1], hueco: true, bifurca: [1, 2],
+              cruza: 0, ladeo: [0.16, 0.26], caja: true, tope: 7, borde: 0, boca: 0.4, cabos: 0.7, mano: 2.5, deriva: 0.5 },   /* (sin zigzag: las bandas inclinadas del bloque metían escalones en diagonal y la caja dejaba de leerse a eje) */
     haz:    { ancho: [0.065, 0.085], gam: [0.1, 0.14], celdas: [60, 80], cobertura: [0.28, 0.38], aspect: [0.95, 1.25],
               // (vuelta 60: el haz no tiene referencia propia, pero salía en una de cada seis obras del
               // sorteo con todo lo que se ha ido corrigiendo en los demás —a escuadra, tiradas largas
@@ -3111,6 +3112,13 @@
     recinto:  { ancho: [0.031, 0.038], gam: [0.13, 0.17], celdas: [150, 200], cobertura: [0.07, 0.11], aspect: [0.85, 1.1],
                 racha: [1, 3], rachaE: [10, 18], trozo: [7, 14], lleno: 0.93, retira: 0.02, rama: 0.15, ventanas: [0, 1], hueco: true, zonas: true, zigzag: [20, 30], zigAlto: [2, 3], zigCero: 0.1, zigzag2: [5, 12],   /* (vuelta 58; el autor: la barra «puede ir inclinada, aunque si toca el borde del cuadro o sale o paraleliza con el borde». Las horizontales se inclinan por bandas en todo el recinto, barra incluida, sin la rampa que comprimía las filas y daba solapes.) */
                 bifurca: [1, 3], borde: 0, marco: true, ladeo: [0.22, 0.34] },
+    // CERCADO (diciembre de 2026, solo laboratorio): el recinto con las reglas del macizo —
+    // banda más gruesa, menos piezas y más largas, sin zigzag ni celdas sueltas—. Mismo
+    // marco y un vacío tallado dentro, grande: el marco rodea la caja y el recinto es lo que encierra.
+    // (Con las `zonas` del recinto el marco quedaba en mástil sobre una losa: sin vacío envuelto.)
+    cercado:  { ancho: [0.058, 0.068], gam: [0.10, 0.14], celdas: [46, 64], cobertura: [0.24, 0.32], aspect: [0.9, 1.3],
+                racha: [5, 9], rachaE: [10, 18], trozo: [10, 16], lleno: 0.97, retira: 0, rama: 0, ventanas: [0, 0], hueco: true,
+                bifurca: [1, 2], borde: 0, marco: true, caja: true, tope: 10, pliego: 0.6, ladeo: [0.14, 0.22], ventanaMax: 0.32, deriva: 0.45, mano: 2 },
     // TRAVESÍA (referencia 3), medida en su calco: tramos rectos de 5–14 anchuras y
     // quiebros de 25–55° encadenados, bifurcación a mitad de camino, y el margen del
     // pliego como salida o barrera. No es una rejilla ortogonal: es una rejilla de
@@ -3134,6 +3142,10 @@
     const TRAV = !!(O.travesia || O.oblicua);   // la gramática de la travesía (pliego entero, bordes, pocos trazos largos)
     const S = min(fw, fh), rr = v => rng.range(v[0], v[1]);
     let W = params.ancho ? S * W_MAX * params.ancho : S * rr(O.ancho);
+    // el cercado crece con el pliego: en apaisado se quedaba del tamaño del cuadrado inscrito (0,24 del papel).
+    // Solo en apaisado: en vertical, con la banda más ancha, dos tintas llegaban a pisarse (2 de 240).
+    // Crecen a la vez la caja y la banda, para que sea la misma obra más grande y no una con más piezas.
+    const kPliego = O.pliego && fw > fh ? Math.pow(fw * fh / (S * S), O.pliego) : 1; W *= Math.sqrt(kPliego);
     const gam = params.canal ? params.canal : rr(O.gam);
     let g = W * gam, P = W + g;
     const nCel = params.trazos ? params.trazos * 6 : rng.int(O.celdas[0], O.celdas[1]);
@@ -3142,7 +3154,7 @@
     // 1. la silueta: un blob de radios suavizados, más ancho que alto, que cabe en el pliego
     const nR = rng.int(9, 12), base = []; for (let i = 0; i < nR; i++) base.push(rng.range(0.55, 1.45));
     const sm = base.map((v, i) => (base[(i + nR - 1) % nR] + 2 * v + base[(i + 1) % nR]) / 4);
-    const aspect = rr(O.aspect) * (fw > fh ? 1.1 : fw < fh ? 0.9 : 1), areaObj = cob * S * S / 0.62;
+    const aspect = rr(O.aspect) * (O.caja ? (fw > fh ? 1.25 : fw < fh ? 0.68 : 1) : (fw > fh ? 1.1 : fw < fh ? 0.9 : 1)), areaObj   /* (la caja sigue al pliego: en vertical se componía casi cuadrada y no usaba la altura) */ = cob * S * S * kPliego / 0.62;
     let a0 = 0; for (let i = 0; i < nR; i++) a0 += 0.5 * sm[i] * sm[(i + 1) % nR] * Math.sin(2 * Math.PI / nR) * aspect;
     const R0 = Math.sqrt(areaObj / a0);
     const cx = fw / 2 + rng.range(-0.04, 0.04) * S, cy = fh / 2 + rng.range(-0.04, 0.04) * S, rot0 = rng.range(-0.25, 0.25);
@@ -3170,6 +3182,16 @@
         else if (lado === 2) salientes.push({ x0: bx0 + (bx1 - bx0) * u - ancho / 2, x1: bx0 + (bx1 - bx0) * u + ancho / 2, y0: by1 - P, y1: by1 + largo });
         else if (lado === 1) salientes.push({ x0: bx1 - P, x1: bx1 + largo, y0: by0 + (by1 - by0) * u - ancho / 2, y1: by0 + (by1 - by0) * u + ancho / 2 });
         else salientes.push({ x0: bx0 - largo, x1: bx0 + P, y0: by0 + (by1 - by0) * u - ancho / 2, y1: by0 + (by1 - by0) * u + ancho / 2 }); } }
+    if (O.caja) { const bx0 = sil[0].x, bx1 = sil[1].x, by0 = sil[0].y, by1 = sil[2].y;
+      const rectLado = (lado, ancho, largo, u, fuera) => { const a = fuera ? -largo : -P, b = fuera ? P : largo;
+        return lado === 0 ? { x0: bx0 + (bx1 - bx0) * u - ancho / 2, x1: bx0 + (bx1 - bx0) * u + ancho / 2, y0: by0 + a, y1: by0 + b }
+             : lado === 2 ? { x0: bx0 + (bx1 - bx0) * u - ancho / 2, x1: bx0 + (bx1 - bx0) * u + ancho / 2, y0: by1 - b, y1: by1 - a }
+             : lado === 1 ? { x0: bx1 - b, x1: bx1 - a, y0: by0 + (by1 - by0) * u - ancho / 2, y1: by0 + (by1 - by0) * u + ancho / 2 }
+             : { x0: bx0 + a, x1: bx0 + b, y0: by0 + (by1 - by0) * u - ancho / 2, y1: by0 + (by1 - by0) * u + ancho / 2 }; };
+      const lm = rng.int(0, 3);
+      if (rng.bool(0.6)) bahias.push(rectLado(lm, P * rng.range(1.1, 2.6), P * rng.range(1.2, 2.4), rng.bool(0.5) ? rng.range(0.05, 0.25) : rng.range(0.3, 0.7), false));   // la muesca: en una esquina o en mitad del lado
+      const nSal = O.cabos ? (rng.bool(O.cabos) ? (rng.bool(0.4) ? 2 : 1) : 0) : (rng.bool(0.45) ? 1 : 0), l0 = rng.int(1, 3);
+      for (let k = 0; k < nSal; k++) salientes.push(rectLado((lm + l0 + k * 2) % 4, P * rng.range(1.0, 1.2), P * rng.range(O.cabos ? 2.2 : 1.6, O.cabos ? 4.6 : 3.2), k ? rng.range(0.05, 0.3) : rng.range(0.55, 0.95), true)); }          // la pieza que sale
     const enRect = (r, x, y) => x >= r.x0 && x <= r.x1 && y >= r.y0 && y <= r.y1;
     { let A = 0; for (let i = 0; i < sil.length; i++) { const a = sil[i], b = sil[(i + 1) % sil.length]; A += a.x * b.y - b.x * a.y; } A = abs(A) / 2;
       // si en la silueta caben menos celdas de las pedidas, la anchura baja hasta que quepan
@@ -3289,6 +3311,35 @@
     // ventana no es un cuadrado de celdas que sobra: tiene forma propia —un rectángulo
     // largo de 1×3 a 2×5, o una ele de dos brazos— y se apoya en el núcleo por un
     // lado, para que la espina y el nudo la bordeen y la cierren.
+    // LA VENTANA DEL MACIZO se talla antes de repartir las piezas, y es un vacío ENVUELTO:
+    // un rectángulo de celdas con su anillo entero alrededor, para que lo cierre la tinta
+    // y no quede en bahía. Elegirla entre candidatos (primer intento) solo la daba en la
+    // mitad de las obras.
+    let ventanaCaja = 0, bocaCaja = false;
+    if (O.caja && !O.zonas && params.ventanas !== 0) { const cand = [];
+      const vMax = O.ventanaMax || 0.2, tams = [[5, 4], [4, 5], [4, 4], [3, 5], [5, 3], [3, 4], [4, 3], [3, 3], [2, 4], [4, 2], [2, 3], [3, 2], [2, 2]].filter(([w, h]) => w * h <= cells.size * vMax);
+      for (const [w, h] of tams) { for (const c of cells.values()) { let ok = true;
+          for (let a = -1; a <= w && ok; a++) for (let b = -1; b <= h && ok; b++) if (!cells.has(key(c.i + a, c.j + b))) ok = false;
+          if (ok) cand.push([c, w, h]); }
+        if (cand.length >= 2) break; }
+      if (cand.length) { const [c, w, h] = cand[rng.int(0, cand.length - 1)];
+        for (let a = 0; a < w; a++) for (let b = 0; b < h; b++) cells.delete(key(c.i + a, c.j + b)); ventanaCaja = w * h;
+        // LA BOCA (vuelta 75): en parte de las obras el vacío de dentro sale al papel por un
+        // pasillo de una celda, recto, hasta el canto más cercano. El recinto deja de ser un
+        // ojo cerrado y pasa a ser un sitio con entrada. Solo sin marco (el cercado tiene el suyo).
+        if (!O.marco && (params._boca != null ? params._boca : rng.bool(O.boca || 0))) { const lados = [];
+          for (const [di, dj] of DIRS) { const i0 = di > 0 ? c.i + w : di < 0 ? c.i - 1 : c.i + rng.int(0, w - 1), j0 = dj > 0 ? c.j + h : dj < 0 ? c.j - 1 : c.j + rng.int(0, h - 1);
+            let n = 0; while (cells.has(key(i0 + di * n, j0 + dj * n)) && n < 12) n++; if (n >= 1 && n <= 3) lados.push([i0, j0, di, dj, n]); }
+          if (lados.length) { lados.sort((a, b) => a[4] - b[4]); const [i0, j0, di, dj, n] = lados[rng.int(0, min(1, lados.length - 1))];
+            for (let k = 0; k < n; k++) cells.delete(key(i0 + di * k, j0 + dj * k)); bocaCaja = true; } } } }
+    // LA DERIVA (vuelta 77): la masa no pesa igual en toda la caja. Por el lado abierto se
+    // deshace en dedos: de cada dos filas se quita una, en el último tercio, y lo que queda
+    // son patas de una celda con una celda de aire entre ellas. Denso a un lado, peine al otro.
+    let derivaCaja = 0;
+    if (O.caja && O.deriva && (params._deriva != null ? params._deriva : rng.bool(O.deriva))) { const hondo = rng.range(0.6, 0.74), par = rng.int(0, 1);
+      for (const [k, c] of [...cells.entries()]) { const t = ladoAb.ax === 'i' ? c.j : c.i;
+        if (O.marco && !interior(c)) continue;   // con marco, la deriva no se come ni el marco ni el anillo del vacío: peina solo el haz
+        if (abierto01(c) > hondo && ((t % 2) + 2) % 2 === par) { cells.delete(k); derivaCaja++; } } }
     const formas = ['barra', 'ele', 'barra', 'rect'];
     for (let v = 0; v < nV; v++) { let ints = [...cells.values()].filter(interior); if (ints.length < 4) break;
       ints = ints.filter(c => abierto01(c) > 0.4 && dN(c) >= 2 && dN(c) <= 4); if (ints.length < 2) ints = [...cells.values()].filter(c => interior(c) && dN(c) >= 2); if (ints.length < 2) break;
@@ -3442,7 +3493,7 @@
       let cand = [...cells.values()].filter(c => !c.used); if (!cand.length) break;
       if (1 - cand.length / cells.size >= O.lleno) break;
       // y se para antes si lo que queda libre es poco denso: los huecos se dejan lejos de los centros
-      if (!O.marco && paseos.length >= 4 && max(...cand.map(densidad)) < 0.25) break;
+      if (!O.marco && !O.caja && paseos.length >= 4 && max(...cand.map(densidad)) < 0.25) break;   // (el macizo reparte la caja entera: el anillo de la ventana tiene que cerrarse)
       if (TRAV && paseos.length >= (params.trazos || rng.int(4, 6))) break;
       const espina = paseos.length === 0, nudo = !espina && paseos.length <= 3 && !O.marco;
       if (espina && TRAV) { const sal = Object.keys(bordes).filter(b => bordes[b] === 'sale');
@@ -3546,6 +3597,47 @@
         if (!hecho) { const a = piezas[par[0]].length >= piezas[par[1]].length ? par[0] : par[1], A = piezas[a];
           if (A.length >= 6) { const h = A.length >> 1, B = A.splice(h); B.pi = A.pi; piezas.splice(a + 1, 0, B); sinArreglo.clear(); hecho = true; } }
         if (!hecho) sinArreglo.add(min(par[0], par[1]) + ',' + max(par[0], par[1])); } }
+    // EL MACIZO NO DEJA CELDAS SUELTAS: la celda que el paseo no alcanzó, o que quedó sola
+    // al cortar, se la queda la pieza cuyo cabo la toca. Sueltas se retiraban, y cada una
+    // era un boquete en el anillo de la ventana o en el contorno.
+    if (O.caja) { const en = new Set(); for (const pz of piezas) if (pz.length > 1) for (const c of pz) en.add(key(c.i, c.j));
+      let sueltas = [...cells.values()].filter(c => !en.has(key(c.i, c.j)));
+      for (let pasada = 0; pasada < 6 && sueltas.length; pasada++) { const resto = [];
+        for (const c of sueltas) { let puesto = false;
+          // dos pasadas por celda: primero solo a la pieza donde no hace gancho (no toca a
+          // ninguna otra celda suya salvo el cabo); si no hay, a la que sea antes que dejar el boquete
+          const toca = (pz, sal) => pz.some(q => q !== sal && abs(q.i - c.i) + abs(q.j - c.j) === 1);
+          for (const estricto of [true, false]) { if (puesto) break;
+          // antes de enganchar a la fuerza: la celda se lleva el cabo de una pieza larga y
+          // hacen entre las dos un taco de dos celdas. Una pieza más, ningún gancho.
+          if (!estricto) for (const pz of piezas) { if (pz.length < 3 || pz.marco) continue;   /* (umbral 3 y no 5: medido sobre 300 candidatos, con 5 quedaban 82 enganches a la fuerza y 78 ganchos; con 4, 54; con 3, ninguno) */ const a = pz[0], z = pz[pz.length - 1];
+            const fin = abs(z.i - c.i) + abs(z.j - c.j) === 1 ? pz.pop() : abs(a.i - c.i) + abs(a.j - c.j) === 1 ? pz.shift() : null;
+            if (fin) { const nu = [fin, c]; nu.pi = pz.pi; piezas.push(nu); puesto = true; break; } }
+          if (puesto) break;
+          for (const pz of piezas) { if (pz.length < 2 || pz.marco) continue; const a = pz[0], z = pz[pz.length - 1];
+            if (abs(z.i - c.i) + abs(z.j - c.j) === 1 && !(estricto && toca(pz, z))) { pz.push(c); puesto = true; break; }
+            if (abs(a.i - c.i) + abs(a.j - c.j) === 1 && !(estricto && toca(pz, a))) { pz.unshift(c); puesto = true; break; } } }
+          if (puesto) { c.used = true; en.add(key(c.i, c.j)); } else resto.push(c); }
+        if (resto.length === sueltas.length) break; sueltas = resto; }
+      for (let k = piezas.length - 1; k >= 0; k--) if (piezas[k].length <= 1) piezas.splice(k, 1); }
+    // EL TACO SE FUNDE (vuelta 83): una pieza de dos celdas se lee como ladrillo. Si uno de
+    // sus cabos toca el cabo de otra pieza y, unidas, la segunda celda no roza a ninguna otra
+    // de esa pieza (no hace gancho ni pliegue), pasan a ser una sola. Medido antes: 89 de
+    // cien obras de macizo tenían algún taco, 1,4 de media.
+    if (O.caja) { const ady = (p, q) => abs(p.i - q.i) + abs(p.j - q.j) === 1;
+      for (let vuelta = 0; vuelta < 12; vuelta++) { let hecho = false;
+        for (let a = 0; a < piezas.length && !hecho; a++) { const T = piezas[a]; if (T.length !== 2 || T.marco) continue;
+          for (let b = 0; b < piezas.length && !hecho; b++) { const B = piezas[b]; if (b === a || B.marco || B.length < 2 || B.length > 10) continue;
+            for (const [t0, t1] of [[T[0], T[1]], [T[1], T[0]]]) { if (hecho) break;
+              for (const fin of [true, false]) { const cabo = fin ? B[B.length - 1] : B[0];
+                if (!ady(t0, cabo)) continue;
+                if (B.some(q => q !== cabo && (ady(q, t0) || ady(q, t1))) || ady(t1, cabo)) continue;
+                if (fin) B.push(t0, t1); else B.unshift(t1, t0); piezas.splice(a, 1); hecho = true; break; } } } }
+        if (!hecho) break; } }
+    // EL GANCHO: una pieza que dobla sobre sí misma en una sola celda (cuatro celdas en
+    // cuadro). En banda gorda la rajita que deja se lee como muesca, no como pelo. Se cuenta
+    // siempre; el macizo además lo evita al absorber (ver `engancha`).
+    let ganchos = 0; for (const pz of piezas) { let g = false; for (let k = 3; k < pz.length && !g; k++) if (abs(pz[k].i - pz[k - 3].i) + abs(pz[k].j - pz[k - 3].j) === 1) g = true; if (g) ganchos++; }
     const dbg = { paseos: paseos.map(p => p.map(c => [c.i, c.j])), piezas: piezas.map(p => p.map(c => [c.i, c.j])) };
     // retirar: poco, y más en el lado abierto (dosificado: el cuerpo no se rompe)
     let vivas = piezas.filter(pz => { if (pz.length <= 1) return false; const ab = pz.reduce((a, c) => a + abierto01(c), 0) / pz.length, dm = pz.reduce((a, c) => a + dN(c), 0) / pz.length;
@@ -3706,7 +3798,11 @@
       // MÁRGENES IGUALES (el autor): entre dos trazos paralelizados el margen nunca es
       // desigual. El giro por pieza y el desvío por vértice abrían las vecinas en cuña,
       // así que se van: la mano es solo el campo común, que curva a las dos juntas.
-      let pts = ejeDe(pz); const rot = 0;
+      let pts = ejeDe(pz);
+      // LA MANO POR PIEZA (vuelta 76, solo con `mano`): cada pieza gira un pelo sobre su centro,
+      // lo justo para que su cabo no se coma más de medio canal. Dos piezas vecinas dejan de
+      // ser paralelas exactas: el ángulo entre ellas ya no es 90, es 88–93.
+      const rot = O.mano ? rng.range(-1, 1) * min(O.mano * RAD, 0.5 * g / max(P, pz.length * P / 2)) : 0;
       const cen = pts.reduce((a, q) => ({ x: a.x + q.x / pts.length, y: a.y + q.y / pts.length }), { x: 0, y: 0 });
       pts = densa(giraYdesvia(pts, rot, cen.x, cen.y), !!pz.marco && !zig);   // (con zigzag el marco se deforma con la rejilla: por encima de la zona sigue recto, porque ahí el zigzag vale cero)
       const ramas = (pz.ramas || []).map(rc => densa(giraYdesvia(ejeDe(rc, true), rot, cen.x, cen.y)));
@@ -3771,7 +3867,7 @@
              orto: true, travesia: false, halo: ctx.halo, cierre: CIERRE_POR, rumbos: [th / RAD],
              // la travesía pide tres piezas al menos: con una o dos la hoja está vacía, y
              // `falta` elige otro intento
-             tope: O.tope || 0,
+             ganchos, deriva: O.marco ? 0 : derivaCaja, boca: bocaCaja,   /* (con marco la deriva no abre la ventana, así que no exime de cerrarla) */ tope: O.tope || 0, ventanaFr: ventanaCaja * P * P / (fw * fh),
              modelo: 'paseo', pedidos: TRAV ? max(3, ctx.trazos.length) : ctx.trazos.length, celdas: cells.size, cobertura: cob, dbg, bordes, ladeo, centros: centros.length,
              ojos: med.ojos, ocupacion: med.ocupacion, pasillos: pas.n, largoPas: pas.largo / W, vert, quiebros,
              largoMax: Ls.length ? Ls[Ls.length - 1] : 0, reparto: lMed > 0 ? Ls[Ls.length - 1] / lMed : 0,
@@ -5161,7 +5257,12 @@
     //    el que cabe en ocho piezas y tiene un vacío envuelto grande.
     if (c.tope) { if (c.trazos.length > c.tope) f += (c.trazos.length - c.tope) * 0.6; if (c.trazos.length < 5) f += (5 - c.trazos.length) * 0.8;
       const oj = (c.ojos || []).map(o => typeof o === 'number' ? o : (o.area || o.a || 0)), mayor = oj.length ? max(...oj) : 0, suma = oj.reduce((a, b) => a + b, 0);
-      if (!oj.length) f += 1.5; else if (mayor < suma * 0.5) f += (0.5 - mayor / suma) * 2; }
+      if (!c.ventanaFr || c.boca || c.deriva) { /* el vacío lo trae el tipo (cercado): no se pide ojo */ } else if (!oj.length) f += 1.5; else if (mayor < suma * 0.5) f += (0.5 - mayor / suma) * 2;
+      // la ventana tallada tiene que haber quedado ENVUELTA: si el anillo no se cerró, el
+      // vacío sale al papel y deja de ser ojo. Y la masa no puede quedarse en los huesos.
+      if (c.ventanaFr && !c.boca && !c.deriva && mayor < c.ventanaFr * 0.55) f += 1.4;
+      if (c.ocupacion < 0.2) f += (0.2 - c.ocupacion) * 12;
+      f += (c.ganchos || 0) * 0.35; }
     return f;
   }
 
@@ -5187,7 +5288,12 @@
     const tipo = params.tipo || rng.weighted(TIPO_NAMES.map(n => ({ n, prob: TIPOS[n].prob }))).n;
     const t = TIPOS[tipo];
     let best = null, bestF = Infinity;
-    for (let i = 0; i < (tipo === 'macizo' ? 24 : REINTENTOS); i++) {
+    // LA BOCA Y LA DERIVA SE SORTEAN UNA VEZ POR OBRA, no por candidato: sorteadas dentro
+    // de cada candidato, la selección se quedaba con el que tenía boca (no cargaba con la
+    // penalización de la ventana) y salía en el 51–83 % pidiendo el 40.
+    const OP = PASEO[tipo], dadoObra = OP && OP.tope ? new E.Rng((seed ^ 0xB0CA5) >>> 0) : null;
+    const paramsObra = dadoObra ? Object.assign({}, params, { _boca: dadoObra.bool(OP.boca || 0), _deriva: dadoObra.bool(OP.deriva || 0) }) : params;
+    for (let i = 0; i < (PASEO[tipo] && PASEO[tipo].tope ? 24 : REINTENTOS); i++) {
       const r2 = new E.Rng((seed ^ (0x51E7 * (i + 1))) >>> 0);
       const N = params.trazos ? params.trazos : r2.int(t.n[0], t.n[1]);
       // EL MODELO: la retícula es la de los grabados y la de producción; el de
@@ -5201,7 +5307,7 @@
       const r3 = new E.Rng((seed ^ (0x51E7 * (i + 1))) >>> 0);
       const c0 = modelo === 'linea' ? tramarLinea(r3, fw, fh, tipo, params) : null;
       if (modelo === 'linea' && !c0) continue;
-      const c = c0 ? c0 : modelo === 'paseo' ? tramarPaseo(r3, fw, fh, tipo, params)
+      const c = c0 ? c0 : modelo === 'paseo' ? tramarPaseo(r3, fw, fh, tipo, paramsObra)
               : modelo === 'hebra' ? tramarHebra(r3, fw, fh, tipo, params)
               : modelo === 'calco' ? tramarCalco(r3, fw, fh, tipo, params)
               : modelo === 'libre' ? tramarLibre(r3, fw, fh, tipo, params)
@@ -5313,7 +5419,7 @@
              quiebros: best.quiebros, vibra: best.vibra, sangrados: best.sangrados,
              rel: best.relCount,
              anchoRel: best.W / min(fw, fh), gam: best.g / best.W,
-             ojos: best.ojos, ocupacion: best.ocupacion, esq: 0,
+             ojos: best.ojos, ocupacion: best.ocupacion, esq: 0, tacos: best.trazos.filter(x => x.celdas === 2).length, boca: !!best.boca, ventana: best.ventanaFr || 0, ganchos: best.ganchos || 0,
              cierre: best.cierre,
              geo: { cintas: best.trazos.map(x => x.pts), sangra: best.trazos.map(x => !!x.sangra),
                     // la holgura POR VERTICE de cada trazo (lo que `holguras` le permite

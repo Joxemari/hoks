@@ -4884,6 +4884,284 @@ trazo, 79 % (antes 76; calco 96). `cabos.js`: pegados de costado 0 %, juntas con
 2 %. Ficha: 5 · 3 · 4. Núcleo mayor 18 % (calco 34): sin cambio.
 Solape 0 de 300, pelo 0 por debajo de g, batería N=220 como antes.
 
+### Sexagésima sexta vuelta — el macizo: el bloque, con el mapa de la obra entera delante
+
+Diciembre de 2026. Con dieciséis referencias sobre la mesa y un mapa de la obra gráfica
+completa, el diagnóstico de `bloque`, `haz` y `recinto` fue uno solo: salen como el
+mismo aparejo de codos cortos (9–15 trazos, la masa ladeada unos 10°, el blanco
+repartido en 10–19 rendijas, el contorno deshilachado). Lo que las xilografías macizas
+tienen y el motor no: **pocas piezas grandes, contorno a eje, y un vacío envuelto que
+manda**.
+
+`macizo` es el `bloque` con eso, sobre el mismo `tramarPaseo`. **Solo laboratorio**
+(`prob: 0`; va antes del último tipo para que el dado de producción quede exactamente
+igual: 48 de 48 obras idénticas al píxel contra la vuelta 65).
+
+- **Contorno a eje** (`caja`): la silueta es la caja y la rejilla gira lo que el pulso,
+  ±1,5°, en vez de hasta 8°. Con una **muesca** (0,6) y a veces un **saliente** (0,45).
+- **Menos piezas, más largas**: 40–56 celdas (el bloque, 90–120), trozo 8–14.
+- **La ventana se talla antes de repartir**: un rectángulo de celdas con su anillo
+  entero alrededor. Primero se intentó elegirla entre candidatos y solo salía en la
+  mitad de las obras; construida, sale en todas.
+- **El tope es criterio, no corte**: cortar el paseo al llegar a ocho dejaba la caja a
+  medias y la masa arrinconada. Ahora la caja se reparte entera y `falta()` elige,
+  entre 24 candidatos del mismo seed, el que cabe en ocho piezas. Lo pintado se recentra.
+
+Medido: 12 de 12 con ocho trazos o menos y ventana. `solape.js` 0 de 160, `pelo.js`
+0 por debajo de g (mínimo 1,12 g), en `macizo` y `macizo-h`.
+
+`linea` (`tramarLinea`) es un boceto de la subfamilia abierta escrito aparte: un
+recinto, seguidores a un pelo y bocas. Queda sin desarrollar; el trabajo va sobre la
+base.
+
+### Sexagésima séptima y octava vueltas — el macizo se cierra
+
+- **El anillo se cierra.** El paseo ya no se para por densidad dentro de la caja, y las
+  **celdas sueltas** —las que el paseo no alcanzó o quedaron solas al cortar— se las queda
+  la pieza cuyo cabo las toca. Antes se retiraban y cada una era un boquete en el anillo
+  de la ventana o en el contorno.
+- **Sin zigzag.** Las bandas inclinadas que el macizo heredaba del bloque metían escalones
+  en diagonal; en apaisado la caja dejaba de leerse a eje.
+- **Sin ramas** (`rama: 0`) y `retira: 0`. La ventana ocupa como mucho un quinto de las celdas.
+- `falta()` penaliza la ventana tallada que no queda envuelta y la masa por debajo del 20 %.
+
+Hoja de 12 en cuadrado y en apaisado: caja entera, a eje, 5–10 trazos (22 de 24 con ocho
+o menos). `solape.js` 0 de 200, `pelo.js` 0 por debajo de g (mínimo 1,12 g). Producción
+idéntica al píxel, 48 de 48.
+
+### Sexagésima novena vuelta — el cercado: el recinto, con las reglas del macizo
+
+`cercado` es al `recinto` lo que `macizo` al `bloque`: mismo `tramarPaseo`, **solo
+laboratorio** (`prob: 0`).
+
+- Primer intento, con las `zonas` del recinto: banda más gruesa, sin zigzag ni celdas
+  sueltas. Salía limpio y a eje, pero **sin recinto**: el marco quedaba en mástil sobre
+  una losa y no había vacío envuelto. Retirado.
+- Lo que queda: **sin `zonas`**. El marco rodea la caja (la rama del marco en U que ya
+  existía) y dentro se talla la ventana del macizo, grande (`ventanaMax: 0,32` de las
+  celdas, hasta 5×4). El recinto es lo que el marco encierra, y el resto de la caja es
+  el haz.
+- Banda 0,046–0,058 (el recinto, 0,031–0,038), 70–96 celdas (150–200), trozo 8–14.
+
+Hoja de 12: marco, vacío y haz se leen en las doce. **El tope de nueve no se cumple**:
+7–13 trazos (con banda más fina la caja pide más piezas). `solape.js` 0 de 200 y
+`pelo.js` 0 por debajo de g (mínimo 1,11 g) entre `cercado`, `cercado-h`, `macizo` y
+`macizo-h`. Producción idéntica, 48 de 48.
+
+### Septuagésima vuelta — medido sobre cien, y la travesía mirada sin tocar
+
+`render` devuelve ahora `ventana` (la fracción del pliego que ocupa la ventana tallada;
+0 si el tipo no talla). Con eso y `ojos`, cien seeds por formato (una ventana cuenta como
+cerrada si el ojo mayor mide al menos el 55 % de lo tallado):
+
+| tipo | formato | ventana cerrada | trazos (p10 · mediana · p90 · máx) | con ocho o menos | ocupación |
+|---|---|---|---|---|---|
+| macizo | cuadrado | 99 de 100 | 6 · 8 · 9 · 9 | 90 | 0,38 |
+| macizo | apaisado | 100 de 100 | 6 · 8 · 9 · 10 | 87 | 0,32 |
+| cercado | cuadrado | 99 de 100 | 8 · 9 · 11 · 11 | 21 | 0,25 |
+| cercado | apaisado | 99 de 100 | 8 · 9 · 11 · 12 | 19 | 0,19 |
+
+Lo que dicen: la ventana está resuelta; el tope de ocho del macizo se cumple en nueve de
+cada diez; **el de nueve del cercado no** (la mediana ya es nueve), y en apaisado el
+cercado se queda pequeño en el pliego (0,19).
+
+**La travesía, sin tocar.** Hoja de 12 de la de producción: más variada de lo que daban
+seis seeds, pero con tres cosas que se repiten —la columna que baja de arriba con una o
+dos barras a escuadra, el haz en diagonal, y un hueco en estrella en el nudo— y un trazo
+suelto sin compañía en 3 de 12. No se ha cambiado nada: es el tipo más trabajado, es
+producción, y es también el que más cerca queda de una obra concreta.
+
+### Septuagésima primera vuelta — el cercado engorda, y los dos tipos entran en el harness
+
+- **Cercado**: banda 0,058–0,068 (antes 0,046–0,058) y cobertura 0,24–0,32. `celdas` no
+  manda en los tipos con marco —el número de celdas sale de la banda y del área—, así que
+  bajar `celdas` no cambió nada (medido: idéntico). El tope pasa a diez, que es lo que
+  da: mediana 9 en cuadrado y 10 en apaisado, p90 10–11, máximo 12; ocupación 0,31 y
+  0,25; ventana cerrada 99 y 100 de 100.
+- **El harness** ofrece `macizo` y `cercado` en el selector de tipo, marcados «lab».
+- Vistos a color con las paletas reales: se sostienen como obra. **Un defecto a la
+  vista**: dentro de algunas piezas gordas queda una rajita corta —el pliegue de una
+  pieza que vuelve sobre sí misma una sola celda—, que a este grosor se lee como una
+  muesca y no como un pelo. Sin tocar todavía.
+
+`solape.js` 0 de 200, `pelo.js` 0 por debajo de g. Producción idéntica, 48 de 48.
+
+### Septuagésima segunda vuelta — el gancho
+
+A color se veía una rajita corta dentro de algunas piezas gordas. Es un **gancho**: la
+pieza dobla sobre sí misma en una sola celda (cuatro celdas en cuadro). `render` devuelve
+ahora `ganchos` y se cuenta en todos los tipos: **el bloque de producción tiene 0 en 200
+obras**, así que los ganchos los metía la absorción de celdas sueltas del macizo.
+
+- Al absorber, la celda va primero a la pieza donde **no** hace gancho.
+- Si no hay, se lleva el cabo de una pieza larga y forman un **taco de dos celdas**
+  (una pieza más, ningún gancho). Solo en último caso se engancha.
+- `falta()` penaliza cada gancho.
+
+Obras con gancho, de cien (cuadrado · apaisado): cercado 52 · 67 → **20 · 33**; macizo
+23 · 33 → **25 · 21**. O sea: mejora clara en el cercado, y **en el macizo no** —lo que
+queda no viene de la absorción a la fuerza y está sin localizar—. Ventana cerrada 99–100
+de 100 en los cuatro. `solape.js` 0 de 200, `pelo.js` 0 por debajo de g. Producción
+idéntica, 48 de 48.
+
+**En vertical** (primera hoja): los dos tipos funcionan pero componen una caja casi
+cuadrada en un pliego alto; no usan la altura.
+
+### Septuagésima tercera vuelta — la caja sigue al pliego
+
+Con `caja`, la proporción de la masa se multiplica por 0,68 en vertical y 1,25 en apaisado
+(los demás tipos siguen con 0,9 y 1,1). En vertical las dos variantes componían una caja
+casi cuadrada en un pliego alto; ahora salen cajas altas. La batería mide también
+`macizo-v` y `cercado-v`: `solape.js` 0 de 240, `pelo.js` 0 por debajo de g. Producción
+idéntica, 48 de 48.
+
+### Septuagésima cuarta vuelta — el macizo, más gordo
+
+Hipótesis: el negro tiene que pesar; menos piezas y más gordas. Banda 0,09–0,104 (antes
+0,078–0,094; por encima de `W_MAX`, que es lo medido en las seis referencias: aquí es
+decisión, no medida), cobertura 0,38–0,48, trozo 5–10, tope 7.
+
+Cien seeds: trazos 6 · 7 · 7 · 8 en cuadrado (todas con ocho o menos) y 6 · 7 · 8 · 10 en
+apaisado (94). Ventana cerrada 100 de 100. Ganchos 22 y 28 de cien, sin cambio. En la
+hoja las piezas pasan a ser pocas y grandes y la ventana manda de verdad. `solape.js`
+0 de 240, `pelo.js` 0 por debajo de g. Producción idéntica. **Se queda.**
+
+### Septuagésima quinta vuelta — la boca y los cabos
+
+Hipótesis: el macizo se leía como laberinto cerrado. El vacío envuelto manda, pero
+también tiene que poder comunicarse con el papel, y la masa tiene que soltar algún cabo.
+
+- **La boca** (`boca: 0,4`): tras tallar la ventana, en parte de las obras se abre un
+  pasillo recto de una celda de ancho desde la ventana hasta el canto más cercano (a tres
+  celdas como mucho). El recinto pasa de ojo cerrado a sitio con entrada. `render`
+  devuelve `boca`; `falta()` no le pide ojo envuelto a la obra que la tiene.
+- **Los cabos** (`cabos: 0,7`): uno o dos salientes, más largos (2,2–4,6 pasos).
+
+Cien seeds: con boca 62 (cuadrado) y 51 (apaisado) —**más del 40 % pedido**: la selección
+entre candidatos favorece al que tiene boca, porque no carga con la penalización de la
+ventana; sin corregir—; de las que no, ventana cerrada todas menos una. Trazos 6 · 7 · 7
+· 8. Ganchos 25 y 19 de cien. En la hoja dejan de ser cajas: salen formas en C, en E y en
+te, con entrada. `solape.js` 0 de 240, `pelo.js` 0 por debajo de g. Producción idéntica.
+**Se queda.**
+
+### Septuagésima sexta vuelta — la mano por pieza
+
+Hipótesis: el ángulo entre dos piezas no debe ser 90 exactos. Dos mandos:
+
+- `mano: 2,5` — cada pieza gira sobre su centro hasta 2,5°, **acotado a que su cabo no se
+  coma más de medio canal** (en una pieza larga el giro real queda por debajo de 1°).
+  `rot` estaba fijado a 0 en todo el paseo; sigue en 0 para los demás tipos.
+- `ladeo` del macizo de 0,08–0,16 a 0,16–0,26: es el campo que ya curvaba la rejilla y
+  mueve a las vecinas juntas, así que no toca el canal.
+
+En la hoja el cambio es **pequeño**: filos algo arqueados y canales que dejan de ser
+paralelas exactas. No llega a 88–93°; con el pelo a 0,07–0,10 de la anchura no hay sitio
+para más sin comerse el canal. Se queda porque no estropea nada. `solape.js` 0 de 159,
+`pelo.js` 0 por debajo de g (mínimo 1,12 g). Producción idéntica.
+
+### Septuagésima séptima vuelta — la deriva, y el dado que se tiraba de más
+
+Hipótesis: la masa no puede pesar igual en toda la caja; por un lado tiene que deshacerse.
+
+- **La deriva** (`deriva: 0,5`): por el lado abierto, en el último tercio de la caja, se
+  quita una fila de cada dos. Quedan dedos de una celda con una celda de aire: denso a
+  un lado, peine al otro.
+- **El sesgo de la boca, corregido.** La boca y la deriva se sorteaban dentro de cada
+  candidato, y `falta()` se quedaba con el que tenía boca porque no cargaba con la
+  penalización de la ventana: pidiendo 0,4 salía en el 51–62 %, y con la deriva en el
+  68–83 %. Ahora se sortean **una vez por obra** (un `Rng` propio sembrado con la seed)
+  y los 24 candidatos compiten con la misma consigna. Con boca: 42 y 43 de cien.
+
+Cien seeds: trazos 5 · 7 · 7 · 8 (cuadrado) y 6 · 7 · 8 · 9 (apaisado). Ganchos 33 y 16
+de cien: **en cuadrado suben** (de 24), sin explicación todavía. En la hoja es donde más
+cambia el carácter: aparecen patas, peines y formas abiertas junto a las cerradas.
+`solape.js` 0 de 240, `pelo.js` 0 por debajo de g. Producción idéntica. **Se queda.**
+
+### Septuagésima octava vuelta — el gancho, localizado
+
+Instrumentando una copia del algoritmo (fuera del repo) sobre 300 candidatos de macizo:
+**0 ganchos antes de absorber celdas sueltas, 78 después, y 82 enganches a la fuerza.**
+Todos los ganchos salían de ahí: cuando la celda suelta no cabía en ninguna pieza sin
+doblarla, y ninguna pieza llegaba a cinco celdas para cederle el cabo, se enganchaba de
+todos modos. El umbral para ceder el cabo baja de cinco a tres celdas: con cuatro
+quedaban 54 ganchos; con tres, ninguno.
+
+Cien seeds: **0 obras con gancho** en macizo y en cercado, cuadrado y apaisado. Trazos
+del macizo 5 · 7 · 7 · 8, sin subir. `solape.js` 0 de 240, `pelo.js` 0 por debajo de g.
+Producción idéntica.
+
+### Septuagésima novena vuelta — el umbral, retirado
+
+Hipótesis: un tipo que use el papel como eje —bandas a eje que salen por los cantos, un
+vacío enorme y un nudo pequeño— se puede sacar del macizo con `borde: 1`.
+
+No. Lo que sale es el macizo desplazado hacia un canto: sigue siendo un bloque con
+ventana, solo que descentrado, y en la mayoría de las obras ni siquiera llega al borde.
+No es otra subfamilia. **Retirado sin commitear código.** El tipo «marco» sigue sin
+existir; pide un modelo propio (bandas que atraviesan el pliego entero), no un ajuste
+del paseo en caja.
+
+### Octogésima vuelta — el haz del cercado
+
+Hipótesis: el haz interior del cercado era un laberinto menudo que chocaba con el marco.
+`racha` de 2–4 a 5–9 (las piezas del haz corren más antes de girar), `deriva: 0,45` (el
+peine del macizo: el haz se suelta en patas por el lado abierto), `mano: 2` y algo más de
+`ladeo`.
+
+Cien seeds: trazos 7 · 9 · 10 · 11 (cuadrado) y 9 · 10 · 11 · 12 (apaisado), sin cambio;
+ventana cerrada 63 y 66 de cien (el resto son las que la deriva abre, a propósito);
+ganchos 0. En la hoja el haz pasa de greca a tramos largos, y un tercio de las obras
+queda abierto, con patas. `solape.js` 0 de 240, `pelo.js` 0 por debajo de g. Producción
+idéntica. **Se queda.**
+
+### Octogésima primera y segunda vueltas — puestos al lado de producción, y el marco a salvo
+
+Hoja comparativa a color: `bloque` y `recinto` de producción junto a `macizo` y `cercado`,
+cinco seeds cada uno. Al lado, el macizo y el cercado pesan, van a eje y tienen un vacío
+que manda; el bloque y el recinto se leen como aparejo menudo y ladeado.
+
+Lo que la hoja enseñó de malo, y su arreglo: en el cercado **la deriva se comía el marco**
+(una obra de cinco quedaba en barras sueltas, sin recinto). Ahora, con marco, la deriva
+solo peina celdas interiores: ni el marco ni el anillo del vacío. Y como ya no abre la
+ventana, tampoco exime de cerrarla en `falta()`.
+
+Cien seeds de cercado: ventana cerrada 99 de 100 en los dos formatos (con la deriva de la
+vuelta 80 había bajado a 63–66), trazos 7 · 9 · 10 · 11 y 9 · 10 · 11 · 12, ganchos 0.
+`solape.js` 0 de 240, `pelo.js` 0 por debajo de g. Producción idéntica.
+
+**Lo que seguía flojo** (ver la vuelta 83): obras de macizo sin vacío a la vista, tacos
+de dos celdas, y el cercado pequeño en apaisado (0,24).
+
+### Octogésima tercera vuelta — el taco se funde
+
+`render` devuelve `tacos` (piezas de dos celdas). Medido antes: 89 de cien obras de
+macizo en cuadrado tenían alguno (141 en total) y 73 en apaisado (115). Se leen como
+ladrillos. Ahora un taco cuyo cabo toca el cabo de otra pieza se funde con ella si, al
+unirse, no roza ninguna otra celda suya (ni gancho ni pliegue), y la pieza no pasa de
+doce celdas.
+
+Después: 69 obras (100 tacos) y 62 (87). **Baja un tercio, no desaparece**: lo que queda
+son sobre todo los dedos de la deriva, que miden dos celdas a propósito. Obras de macizo
+**sin vacío a la vista** (ni ventana cerrada ni boca): 20 y 22 de cien; son las que la
+deriva abre, y se leen como peine, no como losa. Sin tocar. Trazos, ventana y ganchos,
+igual. `solape.js` 0 de 240, `pelo.js` 0 por debajo de g. Producción idéntica.
+
+### Octogésima cuarta vuelta — el cercado crece con el pliego apaisado
+
+El cercado se dimensionaba contra el lado corto, así que en apaisado se quedaba del
+tamaño del cuadrado inscrito: 0,24 del papel frente a 0,28 en cuadrado. Ahora
+(`pliego: 0.6`) la caja y la banda crecen a la vez con el área del pliego: es la misma
+obra más grande, no una con más piezas. Ocupación en apaisado **0,28**; ventana cerrada
+100 de cien; trazos mediana 10 (igual); ganchos 0.
+
+**Solo en apaisado.** Aplicado también en vertical, dos tintas llegaban a pisarse en
+2 obras de 240 (antes 0): se quita ahí y el vertical queda como estaba. Con el cambio
+acotado, `solape.js` 0 de 480 en cercado apaisado y vertical, 0 de 240 en la batería
+completa; `pelo.js` 0 por debajo de g. Producción idéntica.
+
+**Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
+repositorio público.
+
 ## Lo que queda abierto
 
 - **El reparto de tamaños de los ojos no está verificado.** Es el criterio de
