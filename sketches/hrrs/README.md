@@ -5247,6 +5247,13 @@ familia de referencias tiene que haber un motor cuya gramática la contenga. Sin
 obra de un solo cauce; el primero manda (más bandas que los que nacen de él); 24
 candidatos por obra. Trazos en la hoja: 4–8.
 
+**Vuelta 89 — `nudo` (familia F), laboratorio.** El cauce con banda fina (0,036–0,05), pelo
+de un cuarto de banda, de tres a cinco cauces, cuerpo pequeño y subido en el papel, y
+**patas**: bandas que nacen de un tramo tendido de la mitad de abajo y bajan casi a plomo
+por blanco limpio. `solape.js` 0 de 240, `pelo.js` 0 por debajo de g. **A medias:** las
+patas salen en pocas obras (piden blanco limpio debajo) y, sin lazos que encierren vacío,
+el nudo se lee como haces sueltos más que como figura. Los lazos son la vuelta siguiente.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

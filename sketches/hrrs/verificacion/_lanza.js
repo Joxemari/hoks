@@ -67,6 +67,9 @@ const CONFIGS = [
   { n: 'cauce',      fmt: 'square',     p: { tipo: 'cauce' } },
   { n: 'cauce-h',    fmt: 'horizontal', p: { tipo: 'cauce' } },
   { n: 'cauce-v',    fmt: 'vertical',   p: { tipo: 'cauce' } },
+  { n: 'nudo',       fmt: 'square',     p: { tipo: 'nudo' } },
+  { n: 'nudo-h',     fmt: 'horizontal', p: { tipo: 'nudo' } },
+  { n: 'nudo-v',     fmt: 'vertical',   p: { tipo: 'nudo' } },
   { n: 'linea',      fmt: 'square',     p: { tipo: 'linea' } },
   { n: 'linea-h',    fmt: 'horizontal', p: { tipo: 'linea' } },
 ];
