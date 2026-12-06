@@ -3944,11 +3944,11 @@
     // piezas y largas, con cabos que se sueltan del haz y acaban en el blanco o salen del pliego. No es un guion
     // de una obra (la travesía lo es: su ele, su relevo, sus barras): es una gramática.
     cauce: { ancho: [0.062, 0.092], gam: [0.07, 0.11], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
-             bandas: [2, 4], tramo: [2.4, 6], paso: [1.3, 2.8], jog: [28, 56], giros: [4, 8], cauces: [2, 3], zona: [0.72, 0.95] },
+             bandas: [2, 4], tramo: [2.4, 6], paso: [1.3, 2.8], jog: [28, 56], giros: [4, 8], cauces: [2, 3], zona: [0.72, 0.95], lazo: 0.3, companeras: [0, 1] },
     // NUDO (vuelta 89; familia F de las referencias): el cauce con banda FINA. Más cauces, más quiebros, el pelo ancho
     // (un tercio de la banda), el cuerpo pequeño en el papel y PATAS: bandas que bajan del nudo y acaban en el blanco.
     nudo:  { ancho: [0.036, 0.05], gam: [0.2, 0.3], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
-             bandas: [2, 4], tramo: [3, 7.5], paso: [1.5, 3.4], jog: [25, 58], giros: [5, 9], cauces: [3, 5], zona: [0.56, 0.74], patas: [2, 4], arriba: 0.1, minTrazos: 7, maxTrazos: 14, minHaces: 3 },
+             bandas: [2, 4], tramo: [3, 7.5], paso: [1.5, 3.4], jog: [25, 58], giros: [5, 9], cauces: [3, 5], zona: [0.56, 0.74], patas: [2, 4], arriba: 0.1, minTrazos: 7, maxTrazos: 14, minHaces: 3, lazo: 0.75, companeras: [1, 2] },
   };
   // la paralela de una polilínea a distancia d (positiva: a la izquierda del avance),
   // con las esquinas VIVAS (inglete) y sin los bucles que deja el lado de dentro
@@ -4157,7 +4157,7 @@
       const espina = (p0, h0, media, sale) => { const pts = [p0]; let h = h0, x = p0.x, y = p0.y; const nG = rng.int(O.giros[0], O.giros[1]);
         const libre = (ax, ay, bx, by, desde) => { const n = max(2, Math.ceil(hypot(bx - ax, by - ay) / (W / 3)));
           for (let m = 1; m <= n; m++) { const qx = ax + (bx - ax) * m / n, qy = ay + (by - ay) * m / n;
-            if (!enZona(qx, qy, 0) && !(sale && pts.length === 1)) return false;   /* (solo el primer tramo viene de fuera: con el pliego entero por zona la espina se iba a rozar los bordes) */
+            if (!enZona(qx, qy, 0) && !(sale && pts.length === 1)) return false; if (vacios.length && vacios.some(f => f({ x: qx, y: qy }))) return false;   /* (solo el primer tramo viene de fuera: con el pliego entero por zona la espina se iba a rozar los bordes) */
             if (hypot(qx - p0.x, qy - p0.y) > desde && !lejos(qx, qy, media + D * 1.6)) return false;
             for (let i = 0; i + 3 < pts.length; i++) if (pointSegDist(qx, qy, pts[i].x, pts[i].y, pts[i + 1].x, pts[i + 1].y) < 2 * media + D * 1.5) return false; }   /* (los dos tramos anteriores no cuentan: tras un paso en diagonal el de antes queda a un paso, y la espina moría en su primer quiebro) */
           return true; };
@@ -4171,11 +4171,32 @@
             if (!hecho) { h = hA; x = xA; y = yA; pts.length = nA; } }
           if (!hecho) break; }
         return pts.length >= 3 ? pts : null; };
-      const nC = rng.int(O.cauces[0], O.cauces[1]);
+      // EL LAZO (vuelta 90): una banda que da la vuelta a un vacío y vuelve a morir contra su propio arranque, a un pelo.
+      // Es un polígono irregular de cinco a siete lados —no una caja—: el vacío encerrado tiene la forma que le deja la
+      // mano. Arranca con una cola que viene de fuera y puede llevar compañeras por fuera, a tramos. Nadie entra en él.
+      let lazos = 0;
+      if (O.lazo && rng.bool(O.lazo)) for (let intento = 0; intento < 12 && !lazos; intento++) {
+        const nV = rng.int(5, 7), rx = zw * rng.range(0.36, 0.6), ry = zh * rng.range(0.32, 0.56), cxL = zx + rng.range(-0.3, 0.3) * zw, cyL = zy + rng.range(-0.3, 0.3) * zh, a0 = rng.range(0, 360), sent = rng.bool(0.5) ? 1 : -1, vs = [];
+        for (let k = 0; k < nV; k++) { const an = (a0 + sent * (k + rng.range(-0.28, 0.28)) * 360 / nV) * RAD, rad = rng.range(0.74, 1.16); vs.push({ x: cxL + Math.cos(an) * rx * rad, y: cyL + Math.sin(an) * ry * rad }); }
+        let corto = false; for (let k = 0; k + 1 < nV; k++) if (hypot(vs[k + 1].x - vs[k].x, vs[k + 1].y - vs[k].y) < W * 2.6) corto = true; if (corto) continue;
+        const v0 = vs[0], v1 = vs[1], vn = vs[nV - 1], m01 = hypot(v1.x - v0.x, v1.y - v0.y), ux = (v1.x - v0.x) / m01, uy = (v1.y - v0.y) / m01;
+        const tu = ((vn.x - v0.x) * ux + (vn.y - v0.y) * uy) / m01; if (tu < 0.18 || tu > 0.85) continue;                       // el cabo cae a escuadra sobre el primer lado
+        const T = { x: v0.x + ux * m01 * tu, y: v0.y + uy * m01 * tu }, dT = hypot(T.x - vn.x, T.y - vn.y); if (dT < W * 2.6) continue;
+        const fin = { x: T.x - (T.x - vn.x) / dT * (W / 2 + g * 1.05), y: T.y - (T.y - vn.y) / dT * (W / 2 + g * 1.05) }, Lc = W * rng.range(1.5, 6), cola = { x: v0.x - ux * Lc, y: v0.y - uy * Lc };
+        const pl = [cola, ...vs, fin], poli = [...vs, T];
+        if (pl.some(q => !dentroH(q.x, q.y, -W))) continue;
+        const dentro = q => { let c = false; for (let i = 0, j = poli.length - 1; i < poli.length; j = i++) { const a = poli[i], b = poli[j]; if ((a.y > q.y) !== (b.y > q.y) && q.x < (b.x - a.x) * (q.y - a.y) / (b.y - a.y) + a.x) c = !c; } return c; };
+        trazos.push({ pts: pl, segs: segsDe(pl), rel: 'hebra', lazo: true }); lazos = 1; puestos.add('lazo');
+        // las compañeras, por fuera: la paralela del lado que no mira al centro, a tramos
+        const cen = { x: cxL, y: cyL }, pA = paralela(pl, D), pB = paralela(pl, -D), fuera = pA && pA.length > 2 && hypot(pA[2].x - cen.x, pA[2].y - cen.y) > hypot(pB[2].x - cen.x, pB[2].y - cen.y) ? 1 : -1;
+        const nComp = rng.int(O.companeras ? O.companeras[0] : 0, O.companeras ? O.companeras[1] : 2);
+        for (let k = 1; k <= nComp; k++) { const pk = paralela(pl, fuera * D * k); if (!pk || pk.length < 3) continue; const ac = arco(pk), L = ac[ac.length - 1], largo = L * rng.range(0.3, 0.62), s0 = rng.range(0, L - largo); pon(subPoli(pk, s0, s0 + largo), 'hebra', W * 4); }
+        vacios.push(dentro); }
+      const nC = rng.int(O.cauces[0], O.cauces[1]) - lazos;
       for (let c = 0; c < nC; c++) { const nB = c === 0 ? rng.int(max(2, O.bandas[1] - 1), O.bandas[1]) : rng.int(O.bandas[0] > 2 ? 2 : 1, max(1, O.bandas[1] - 2)),   /* (el primero manda: lleva más bandas que los que nacen de él) */ media = (nB - 1) * D / 2 + W / 2;
         let sp = null;
         for (let intento = 0; intento < 30 && !sp; intento++) { let p0, h0, sale = false;
-          if (c === 0 || !trazos.length) { const eje = rng.int(0, 3);
+          if (!trazos.length) { const eje = rng.int(0, 3);
             if (rng.bool(0.4)) { sale = true; const u = rng.range(0.25, 0.75); p0 = eje === 0 ? { x: -W * 1.5, y: fh * u } : eje === 1 ? { x: fw * u, y: -W * 1.5 } : eje === 2 ? { x: fw + W * 1.5, y: fh * u } : { x: fw * u, y: fh + W * 1.5 }; }   // entra por un borde
             else { const u = rng.range(-0.6, 0.6); p0 = eje === 0 ? { x: zx - zw, y: zy + zh * u } : eje === 1 ? { x: zx + zw * u, y: zy - zh } : eje === 2 ? { x: zx + zw, y: zy + zh * u } : { x: zx + zw * u, y: zy + zh }; }
             h0 = eje * 90 + rng.range(-5, 5); }

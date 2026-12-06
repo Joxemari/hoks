@@ -5254,6 +5254,32 @@ por blanco limpio. `solape.js` 0 de 240, `pelo.js` 0 por debajo de g. **A medias
 patas salen en pocas obras (piden blanco limpio debajo) y, sin lazos que encierren vacío,
 el nudo se lee como haces sueltos más que como figura. Los lazos son la vuelta siguiente.
 
+**Vuelta 90 — el lazo.** Una banda da la vuelta a un vacío —polígono irregular de cinco a
+siete lados, no una caja— y muere a escuadra contra su propio primer lado, a un pelo; arranca
+con una cola y puede llevar una o dos compañeras por fuera, a tramos. El interior queda
+vedado (`vacios`): nadie entra. En `nudo` sale en tres de cada cuatro obras; en `cauce`, en
+una de cada tres. `solape.js` 0 de 360, `pelo.js` 0 por debajo de g. **Flojo:** el lazo no
+ordena el resto; los cauces siguen naciendo donde caen y la obra no gira alrededor de él.
+
+**Tres ejes de revisión que pide el autor** (11:54) y lo que dicen las referencias:
+
+*Relación entre trazos.* (a) acompañarse a un pelo un tramo y soltarse; (b) morir a escuadra
+contra un costado; (c) eles y úes anidadas; (d) la **continuación**: una banda acaba y otra
+sigue su misma línea tras un pelo —la banda partida por un corte—, que no tenemos; (e) el
+**corte común**: los cabos de un haz acaban alineados sobre una misma línea, recta u oblicua,
+y aquí acaban cada uno donde cae; (f) pasar por encima de otra, con su pelo alrededor.
+
+*Composición.* Un nudo que manda y extensiones que salen de él; asimetría; un empuje (una
+diagonal o un peso hacia un lado); denso en el centro y largo hacia fuera; de cuatro a
+nueve piezas con longitudes muy desiguales.
+
+*Relación con el papel.* Dos regímenes y casi nada en medio: **forma pequeña en mucho papel**
+(del 3 al 10 % del pliego, centro óptico por encima de la mitad, a un 40–45 % de la altura)
+o **forma que llena y sangra** (25–45 %, sale por dos a cuatro bordes con bandas a escuadra
+con el canto, nunca rozándolo). Lo nuestro vive justo en medio: 28–35 %, centrado, márgenes
+iguales. La forma suele ir a contrapelo del papel (apaisada en pliego vertical) y pesa
+arriba, con las patas hacia abajo.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
