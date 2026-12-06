@@ -5502,6 +5502,15 @@ largas que mandan.
 obra y no se repite, pero **no está explicado** — no se ha encontrado la causa, solo ha dejado
 de salir. **Batería:** solape 0 de 1200 (trabado ×3 formatos, 400 por formato); pelo 0 en 300.
 
+**Vuelta 108 — el colgado ya da la W.** Medido: los haces de dos y tres bajadas SÍ se
+construían (en 60 obras, 691 y 229 candidatos buenos frente a 520 de una bajada); era la
+selección entre candidatos la que se quedaba siempre con la U. El número de bajadas pasa a
+ser un dado de la obra, no del candidato —como el régimen de papel—, y solo se rebaja si
+ningún candidato lo consigue. En la hoja de doce: W, zigzags que mueren dentro cortados en
+diagonal, y U, repartidos. **Flojo:** sigue poco hondo (ocupación 9–10 %, centro a 0,31–0,33).
+**Batería:** solape 0 de 900 (colgado ×3 formatos); pelo 0 en 300. La nota de la vuelta 106
+sobre «una W de cada doce» queda superada por esta.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

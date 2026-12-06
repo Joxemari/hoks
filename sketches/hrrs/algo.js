@@ -4291,8 +4291,8 @@
           fijas.push({ sp: [{ x, y: a.y }, { x, y: y1 }, { x: x + dxm, y: y1 + sgy * hm }, { x: x + dxm, y: yFin }], n: rng.bool(0.3) ? 2 : 1 }); } }
       if (O.colgado) { const r = rng.range(0, 1), lado = r < 0.64 ? 0 : r < 0.76 ? 1 : r < 0.88 ? 2 : 3, horiz = lado === 0 || lado === 3, A = horiz ? fw : fh, P = horiz ? fh : fw;   // 0 arriba · 1 izquierda · 2 derecha · 3 abajo
         const aXY = (u, v) => lado === 0 ? { x: u, y: v } : lado === 3 ? { x: u, y: fh - v } : lado === 1 ? { x: v, y: u } : { x: fw - v, y: u };
-        const nLow0 = rng.int(O.bajos[0], O.bajos[1]), nBk0 = rng.bool(0.65) ? O.bandas[0] : rng.int(O.bandas[0], O.bandas[1]);
-        for (let intento = 0; intento < 48 && !fijas.length; intento++) { const nBk = intento < 36 ? nBk0 : O.bandas[0], nLow = max(1, nLow0 - ((intento / 12) | 0)), muere = rng.bool(O.muere), nV = 2 * nLow + (muere ? 0 : 1);
+        const nLowR = rng.int(O.bajos[0], O.bajos[1]), nLow0 = pU != null ? min(O.bajos[1], O.bajos[0] + Math.floor(pU * (O.bajos[1] - O.bajos[0] + 1))) : nLowR,   /* (cuántas bajadas: dado de la OBRA, no del candidato; si no, la selección se quedaba siempre con la U) */ nBk0 = rng.bool(0.65) ? O.bandas[0] : rng.int(O.bandas[0], O.bandas[1]);
+        for (let intento = 0; intento < 48 && !fijas.length; intento++) { const nBk = intento < 36 ? nBk0 : O.bandas[0], nLow = max(1, nLow0 - (intento < 30 ? 0 : ((intento - 18) / 12) | 0)), muere = rng.bool(O.muere), nV = 2 * nLow + (muere ? 0 : 1);
           const span = min(A * rr(O.vano), A * 0.9), u0 = rng.range(0.05 * A, 0.95 * A - span), paso = span / max(1, nV - 1), fuera = -(W * 1.2 + nBk * D), sp = [];
           if (paso < nBk * D * 1.25) continue;
           for (let i = 0; i < nV; i++) { const cabo = i === 0 || (!muere && i === nV - 1), u = u0 + paso * (i + (cabo ? 0 : rng.range(-0.15, 0.15))), v = i % 2 ? P * rr(O.fondo) : cabo || rng.bool(0.5) ? fuera : P * rng.range(0.03, 0.1);
