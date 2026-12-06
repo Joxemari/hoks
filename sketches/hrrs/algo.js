@@ -3978,7 +3978,7 @@
     // de una obra (la travesía lo es: su ele, su relevo, sus barras): es una gramática.
     cauce: { ancho: [0.062, 0.092], gam: [0.07, 0.11], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
              bandas: [2, 4], tramo: [2.4, 6], paso: [1.3, 2.8], jog: [28, 56], giros: [4, 8], cauces: [2, 3], zona: [0.72, 0.95], lazo: 0.3, companeras: [0, 1], acompana: 0.3, puente: 0.3, papel: { pequena: 0.42, llena: 0.40, media: 0.18 } },
-    portico: { ancho: [0.046, 0.06], gam: [0.1, 0.16], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true, portico: true,
+    portico: { ancho: [0.046, 0.06], gam: [0.1, 0.16], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true, portico: true, escuadraP: 0.5, esbelto: [0.74, 0.92],
                bandas: [2, 4], tramo: [2, 4], paso: [1.3, 2.6], jog: [35, 60], giros: [0, 0], cauces: [1, 1], zona: [0.5, 0.7], mastiles: [1, 3], lazo: 0, parte: 0,
                papel: { pequena: 0.55, media: 0.45 }, minTrazos: 4, maxTrazos: 9, minHaces: 1 },
     masa: { ancho: [0.07, 0.092], gam: [0.07, 0.11], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], masa: true },
@@ -4305,9 +4305,13 @@
       // NUDO: un haz que va de poste a poste quebrando en diagonal y muere a un pelo contra los dos. Del nudo sube (o baja)
       // algún mástil hasta el canto de la plancha. Todo lo demás es vacío: el de arriba y el de abajo, que el nudo separa.
       const fijas = [];
-      if (O.portico) { const xL = zx - zw, xR = zx + zw, yT = zy - zh, yB = zy + zh, dintel = rng.bool(O.dintel != null ? O.dintel : 0.5);
+      if (O.portico) { const esb = O.esbelto ? rr(O.esbelto) : 1, xL = zx - zw * esb, xR = zx + zw * esb, yT = zy - min(zh / esb, fh / 2 - W * 1.5 - abs(zy - fh / 2)), yB = zy + min(zh / esb, fh / 2 - W * 1.5 - abs(zy - fh / 2)),   /* (`esbelto`: el pórtico de pie, más alto que ancho) */ dintel = rng.bool(O.dintel != null ? O.dintel : 0.5);
         const nBk = rng.int(O.bandas[0], O.bandas[1]), yk = zy + zh * rng.range(-0.25, 0.3), nJ = rng.int(2, 3), sp = [{ x: xL, y: yk }]; let y = yk;
-        for (let k = 1; k <= nJ; k++) { const xm = xL + (xR - xL) * (k + rng.range(-0.22, 0.22)) / (nJ + 1), dy = (rng.bool(0.5) ? 1 : -1) * W * rng.range(1.3, 2.8), dx = abs(dy) / Math.tan(rr(O.jog) * RAD);
+        // EL NUDO A ESCUADRA (vuelta 116): en la referencia principal del pórtico el haz entre jambas no baja en oblicuo: hace
+        // un meandro de escalones a 90°, y al partirlo quedan piezas en C y en S trabadas. La mitad de las obras lo llevan así
+        // (`escuadraP`); la otra mitad, el cheurón de siempre, que es el de la segunda referencia.
+        const aEsc = rng.bool(O.escuadraP || 0);
+        for (let k = 1; k <= nJ; k++) { const xm = xL + (xR - xL) * (k + rng.range(-0.22, 0.22)) / (nJ + 1), dy = (rng.bool(0.5) ? 1 : -1) * (aEsc ? (nBk - 1) * D + W * rng.range(1.3, 2.4) : W * rng.range(1.3, 2.8)), dx = aEsc ? W * rng.range(-0.25, 0.25) : abs(dy) / Math.tan(rr(O.jog) * RAD);
           if (abs(y + dy - zy) > zh * 0.55) continue; sp.push({ x: xm - dx / 2, y }, { x: xm + dx / 2, y: y + dy }); y += dy; }
         sp.push({ x: xR, y });
         { const yMax = max(...sp.map(q => q.y)) + (nBk - 1) * D / 2 + W * 0.5, bajo = () => min(yB, yMax + W * rng.range(1.6, 5));

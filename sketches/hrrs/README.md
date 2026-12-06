@@ -5651,6 +5651,17 @@ es lo que da su nudo a la referencia. Y el recorte de la travesía gruesa (banda
 esquina interior roma) sigue sin motor propio.
 **Batería:** solape 0 de 1080 (travesía ×3 formatos); pelo 0 por debajo de g en 180.
 
+**Vuelta 116 — el pórtico, de pie y con el nudo a escuadra.** Dos distancias medidas (vueltas
+110 y 112): solo el 16 % de los quiebros a escuadra, cuando en su referencia principal el haz
+entre jambas es un meandro de escalones a 90° que, partido, deja piezas en C y en S; y la obra
+salía tumbada en el 75 %. Ahora la mitad de las obras llevan el nudo a escuadra (`escuadraP`
+0,5; la otra mitad, el cheurón, que es el de la segunda referencia) y el marco es más alto que
+ancho (`esbelto` 0,74–0,92). Medido en vertical: quiebros a escuadra 34 %; orientación 26 %
+tumbada, 16 % de pie, 57 % redonda (era 75 / 0 / 24).
+**Flojo:** el mástil sigue naciendo donde cae y a veces flota; con nudo a escuadra y dintel,
+alguna obra queda muy cerca de la referencia principal. **Batería:** solape 0 de 1080
+(pórtico ×3 formatos); pelo 0 por debajo de g en 180.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
