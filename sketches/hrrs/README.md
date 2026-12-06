@@ -5280,6 +5280,17 @@ con el canto, nunca rozándolo). Lo nuestro vive justo en medio: 28–35 %, cent
 iguales. La forma suele ir a contrapelo del papel (apaisada en pliego vertical) y pesa
 arriba, con las patas hacia abajo.
 
+**Vuelta 91 — el papel.** Cada obra de `cauce` y `nudo` sortea su régimen una vez, con el dado
+de la obra: **pequeña** (todo encoge con el cuerpo —la misma obra más lejos—, centro a un
+40–46 % de la altura, a contrapelo del pliego), **llena** (el cauce entra por un borde y su
+último tramo sigue recto hasta salir por otro; la zona es el pliego menos dos anchuras, para
+que nada roce el canto) o **media**. Reparto: cauce 42 / 40 / 18; nudo 60 pequeña / 40 media.
+
+Medido en cien obras (cuadrado · vertical): cauce pequeña ocupa **0,08 · 0,07** del pliego con
+el centro a 0,43; llena **0,34 · 0,29**; nudo pequeña **0,05 · 0,045**. Es lo que piden las
+referencias (3–10 % y 25–45 %). `solape.js` 0 de 360, `pelo.js` 0 por debajo de g.
+Sin tocar: macizo, cercado y los tipos del paseo siguen en el régimen de en medio.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

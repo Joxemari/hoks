@@ -3944,11 +3944,11 @@
     // piezas y largas, con cabos que se sueltan del haz y acaban en el blanco o salen del pliego. No es un guion
     // de una obra (la travesía lo es: su ele, su relevo, sus barras): es una gramática.
     cauce: { ancho: [0.062, 0.092], gam: [0.07, 0.11], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
-             bandas: [2, 4], tramo: [2.4, 6], paso: [1.3, 2.8], jog: [28, 56], giros: [4, 8], cauces: [2, 3], zona: [0.72, 0.95], lazo: 0.3, companeras: [0, 1] },
+             bandas: [2, 4], tramo: [2.4, 6], paso: [1.3, 2.8], jog: [28, 56], giros: [4, 8], cauces: [2, 3], zona: [0.72, 0.95], lazo: 0.3, companeras: [0, 1], papel: { pequena: 0.42, llena: 0.40, media: 0.18 } },
     // NUDO (vuelta 89; familia F de las referencias): el cauce con banda FINA. Más cauces, más quiebros, el pelo ancho
     // (un tercio de la banda), el cuerpo pequeño en el papel y PATAS: bandas que bajan del nudo y acaban en el blanco.
     nudo:  { ancho: [0.036, 0.05], gam: [0.2, 0.3], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
-             bandas: [2, 4], tramo: [3, 7.5], paso: [1.5, 3.4], jog: [25, 58], giros: [5, 9], cauces: [3, 5], zona: [0.56, 0.74], patas: [2, 4], arriba: 0.1, minTrazos: 7, maxTrazos: 14, minHaces: 3, lazo: 0.75, companeras: [1, 2] },
+             bandas: [2, 4], tramo: [3, 7.5], paso: [1.5, 3.4], jog: [25, 58], giros: [5, 9], cauces: [3, 5], zona: [0.56, 0.74], patas: [2, 4], arriba: 0.1, minTrazos: 7, maxTrazos: 14, minHaces: 3, lazo: 0.75, companeras: [1, 2], papel: { pequena: 0.6, media: 0.4 } },
   };
   // la paralela de una polilínea a distancia d (positiva: a la izquierda del avance),
   // con las esquinas VIVAS (inglete) y sin los bucles que deja el lado de dentro
@@ -4007,7 +4007,9 @@
   function tramarHebra(rng, fw, fh, tipo, params) {
     const O = HEBRA[tipo] || HEBRA.recinto, TRAV = !!O.travesia, BL = !!O.bloque;
     const S = min(fw, fh), rr = v => rng.range(v[0], v[1]);
-    const W = params.ancho ? S * W_MAX * params.ancho : S * rr(O.ancho);
+    const papel = O.cauce ? (params._papel || 'media') : null, pU = params._papelU != null ? params._papelU : 0.5, pV = params._papelV != null ? params._papelV : 0.5;
+    const kPapel = papel === 'pequena' ? 0.46 + 0.16 * pU : papel === 'llena' ? 1.08 : 1;   // en la pequeña todo encoge con el cuerpo: es la misma obra más lejos
+    const W = (params.ancho ? S * W_MAX * params.ancho : S * rr(O.ancho)) * kPapel;
     const g = W * (params.canal ? params.canal : rr(O.gam)), D = W + g, quiero = W / 2 + g;
     const trazos = [];   // lo ya puesto: { pts, segs, rel }
     // LAS ZONAS VACÍAS (vuelta 43): predicados sobre un punto; `recortar` no deja que ningún
@@ -4149,8 +4151,12 @@
       const out = [en(s0)]; for (let i = 1; i < pl.length - 1; i++) if (ac[i] > s0 + 1e-6 && ac[i] < s1 - 1e-6) out.push({ x: pl[i].x, y: pl[i].y }); out.push(en(s1)); return out; };
     let haces = 0; const puestos = new Set();
     if (O.cauce) {
-      const zona = rr(O.zona), zw = S * zona * Math.pow(fw / S, 0.75) / 2, zh = S * zona * Math.pow(fh / S, 0.75) / 2;
-      const zx = fw / 2 + rng.range(-1, 1) * (fw / 2 - zw) * 0.5, zy = fh / 2 + rng.range(-1, 1) * (fh / 2 - zh) * 0.5 - (O.arriba || 0) * fh;   // el cuerpo no va centrado
+      const zona0 = rr(O.zona), zona = papel === 'pequena' ? 0.34 + 0.14 * pU : zona0;
+      let zw = S * zona * Math.pow(fw / S, 0.75) / 2, zh = S * zona * Math.pow(fh / S, 0.75) / 2;
+      if (papel === 'pequena') { const k = rng.range(1.05, 1.35); if (fh > fw) { zw *= k; zh /= k; } else if (fw > fh) { zh *= 1.1; zw /= 1.1; } }   // a contrapelo del papel
+      if (papel === 'llena') { zw = fw / 2 - W * 2.2; zh = fh / 2 - W * 2.2; }
+      const zx0 = fw / 2 + rng.range(-1, 1) * (fw / 2 - zw) * 0.5, zy0 = fh / 2 + rng.range(-1, 1) * (fh / 2 - zh) * 0.5 - (O.arriba || 0) * fh;
+      const zx = papel === 'pequena' ? fw * (0.5 + (pV - 0.5) * 0.16) : papel === 'llena' ? fw / 2 : zx0, zy = papel === 'pequena' ? fh * (0.40 + 0.06 * pV) : papel === 'llena' ? fh / 2 : zy0;   // la pequeña, con el centro por encima de la mitad   // el cuerpo no va centrado
       const enZona = (x, y, m) => abs(x - zx) < zw + m && abs(y - zy) < zh + m;
       const lejos = (x, y, r) => distA(x, y) >= r;
       // la espina: desde p0 con rumbo h (grados), tramos rectos y quiebros; `media` es media anchura del haz
@@ -4197,19 +4203,23 @@
         let sp = null;
         for (let intento = 0; intento < 30 && !sp; intento++) { let p0, h0, sale = false;
           if (!trazos.length) { const eje = rng.int(0, 3);
-            if (rng.bool(0.4)) { sale = true; const u = rng.range(0.25, 0.75); p0 = eje === 0 ? { x: -W * 1.5, y: fh * u } : eje === 1 ? { x: fw * u, y: -W * 1.5 } : eje === 2 ? { x: fw + W * 1.5, y: fh * u } : { x: fw * u, y: fh + W * 1.5 }; }   // entra por un borde
+            if (papel === 'llena' || (papel !== 'pequena' && rng.bool(0.4))) { sale = true; const u = rng.range(0.25, 0.75); p0 = eje === 0 ? { x: -W * 1.5, y: fh * u } : eje === 1 ? { x: fw * u, y: -W * 1.5 } : eje === 2 ? { x: fw + W * 1.5, y: fh * u } : { x: fw * u, y: fh + W * 1.5 }; }   // entra por un borde
             else { const u = rng.range(-0.6, 0.6); p0 = eje === 0 ? { x: zx - zw, y: zy + zh * u } : eje === 1 ? { x: zx + zw * u, y: zy - zh } : eje === 2 ? { x: zx + zw, y: zy + zh * u } : { x: zx + zw * u, y: zy + zh }; }
             h0 = eje * 90 + rng.range(-5, 5); }
           else { // nace del costado de una banda ya puesta, a escuadra: `pon` le recorta la boca a un pelo
             const t = trazos[rng.int(0, trazos.length - 1)], ac = arco(t.pts), L = ac[ac.length - 1], sv = L * rng.range(0.2, 0.8); let i = 0; while (i + 2 < t.pts.length && ac[i + 1] < sv) i++;
             const a = t.pts[i], b = t.pts[i + 1], m = hypot(b.x - a.x, b.y - a.y) || 1e-9, u = (sv - ac[i]) / m, sg = rng.bool(0.5) ? 1 : -1;
             p0 = { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u }; h0 = Math.atan2(b.y - a.y, b.x - a.x) / RAD + sg * rng.range(86, 94); sale = rng.bool(0.35); }
-          sp = espina(p0, h0, media, sale); }
+          sp = espina(p0, h0, media, sale);
+          // LLENA: el cauce no acaba dentro; su último tramo sigue recto hasta salir del pliego, si va hacia un canto de frente
+          if (sp && papel === 'llena' && c === 0) { const a = sp[sp.length - 2], b = sp[sp.length - 1], m = hypot(b.x - a.x, b.y - a.y) || 1e-9, ux = (b.x - a.x) / m, uy = (b.y - a.y) / m;
+            if (max(abs(ux), abs(uy)) > 0.82) { let s2 = 0, ok = true; while (dentroH(b.x + ux * s2, b.y + uy * s2, W * 1.6) && s2 < S * 1.6) { s2 += W / 3; if (s2 > W * 2 && distA(b.x + ux * s2, b.y + uy * s2) < media + D * 1.6) { ok = false; break; } }
+              if (ok) sp[sp.length - 1] = { x: b.x + ux * s2, y: b.y + uy * s2 }; else sp = null; } else sp = null; } }
         if (!sp) continue;
         const orden = []; for (let k = 0; k < nB; k++) orden.push(k); 
         for (const k of orden) { const d = (k - (nB - 1) / 2) * D; let pl = d === 0 ? sp.map(q => ({ x: q.x, y: q.y })) : paralela(sp, d); if (!pl || pl.length < 2) continue;
           const ac = arco(pl), L = ac[ac.length - 1], borde = k === 0 || k === nB - 1;
-          const s0 = c === 0 && rng.bool(0.55) ? 0 : L * rng.range(0, 0.22), s1 = rng.bool(0.5) ? L : L * rng.range(0.7, 1);
+          const s0 = (papel === 'llena' && c === 0) || (c === 0 && rng.bool(0.55)) ? 0 : L * rng.range(0, 0.22), s1 = (papel === 'llena' && c === 0 && rng.bool(0.75)) || rng.bool(0.5) ? L : L * rng.range(0.7, 1);
           pl = subPoli(pl, s0, s1); if (pl.length < 2) continue;
           // el cabo: la banda de fuera se suelta del haz —a escuadra o en diagonal— y sigue sola; las de dentro alargan una pata
           if (s1 === L) { const a = pl[pl.length - 2], b = pl[pl.length - 1], hf = Math.atan2(b.y - a.y, b.x - a.x) / RAD;
@@ -4806,7 +4816,7 @@
     const Ls = ctx.trazos.map(t => largoDe(t.pts) / S).sort((a, b) => a - b), lMed = Ls.length ? Ls[Ls.length >> 1] : 0;
     return { trazos: ctx.trazos, W, g, D, cerco: 0, patas: 0, masaN: 0, masa: med.ocupacion, objMasa: 0, mano: 1, ventanas: 0,
              pega: 1, recto: 0.6, vibF: 0, conc: 0, relleno: 1, relCount: { hebra: ctx.trazos.length }, vibra: false,
-             cauce: !!O.cauce, haces: O.cauce ? haces : 0, minTrazos: O.minTrazos || 0, maxTrazos: O.maxTrazos || 0, minHaces: O.minHaces || 0, orto: false, travesia: TRAV, halo: ctx.halo, cierre: CIERRE_POR, rumbos: [0],
+             cauce: !!O.cauce, papel, haces: O.cauce ? haces : 0, minTrazos: O.minTrazos || 0, maxTrazos: O.maxTrazos || 0, minHaces: O.minHaces || 0, orto: false, travesia: TRAV, halo: ctx.halo, cierre: CIERRE_POR, rumbos: [0],
              modelo: 'hebra', pedidos: max(3, ctx.trazos.length), celdas: 0, cobertura: med.ocupacion, dbg: null, bordes: null, ladeo: 0, centros: 1,
              ojos: med.ojos, ocupacion: med.ocupacion, pasillos: pas.n, largoPas: pas.largo / W, vert, quiebros,
              largoMax: Ls.length ? Ls[Ls.length - 1] : 0, reparto: lMed > 0 ? Ls[Ls.length - 1] / lMed : 0,
@@ -5425,11 +5435,15 @@
     // LA BOCA Y LA DERIVA SE SORTEAN UNA VEZ POR OBRA, no por candidato: sorteadas dentro
     // de cada candidato, la selección se quedaba con el que tenía boca (no cargaba con la
     // penalización de la ventana) y salía en el 51–83 % pidiendo el 40.
-    const OP = PASEO[tipo], dadoObra = OP && OP.tope ? new E.Rng((seed ^ 0xB0CA5) >>> 0) : null;
+    const OH = HEBRA[tipo] && HEBRA[tipo].cauce ? HEBRA[tipo] : null, OP = PASEO[tipo] || OH || {}, dadoObra = (PASEO[tipo] && PASEO[tipo].tope) || OH ? new E.Rng((seed ^ 0xB0CA5) >>> 0) : null;
     const paramsObra = dadoObra ? Object.assign({}, params, { _boca: dadoObra.bool(OP.boca || 0), _deriva: dadoObra.bool(OP.deriva || 0),
       // LA MATERIA (vuelta 85; `params.materia`, no `relleno`, que ya es el de esquina): cuánta materia lleva la caja se sortea una vez por obra, de aireada (0) a densa (1).
       // Antes todas salían igual de llenas: la caja se repartía entera menos una ventana de tamaño casi fijo.
-      _relleno: params.materia != null && params.materia >= 0 ? +params.materia : dadoObra.range(0, 1) }) : params;
+      _relleno: params.materia != null && params.materia >= 0 ? +params.materia : dadoObra.range(0, 1),
+      // EL PAPEL (vuelta 91): la obra es PEQUEÑA en mucho papel, o LLENA el pliego y sangra, y casi nunca lo de en medio.
+      // Se sortea una vez por obra (si no, la selección se quedaba siempre con el mismo régimen).
+      _papel: params.papel || (OH && OH.papel ? dadoObra.weighted(Object.keys(OH.papel).map(n => ({ n, prob: OH.papel[n] }))).n : null),
+      _papelU: dadoObra.range(0, 1), _papelV: dadoObra.range(0, 1) }) : params;
     for (let i = 0; i < ((PASEO[tipo] && PASEO[tipo].tope) || (HEBRA[tipo] && HEBRA[tipo].cauce) ? 24 : REINTENTOS); i++) {
       const r2 = new E.Rng((seed ^ (0x51E7 * (i + 1))) >>> 0);
       const N = params.trazos ? params.trazos : r2.int(t.n[0], t.n[1]);
@@ -5445,7 +5459,7 @@
       const c0 = modelo === 'linea' ? tramarLinea(r3, fw, fh, tipo, params) : null;
       if (modelo === 'linea' && !c0) continue;
       const c = c0 ? c0 : modelo === 'paseo' ? tramarPaseo(r3, fw, fh, tipo, paramsObra)
-              : modelo === 'hebra' ? tramarHebra(r3, fw, fh, tipo, params)
+              : modelo === 'hebra' ? tramarHebra(r3, fw, fh, tipo, paramsObra)
               : modelo === 'calco' ? tramarCalco(r3, fw, fh, tipo, params)
               : modelo === 'libre' ? tramarLibre(r3, fw, fh, tipo, params)
               : modelo === 'reja' ? tramarReja(r3, fw, fh, tipo, params)
@@ -5556,7 +5570,7 @@
              quiebros: best.quiebros, vibra: best.vibra, sangrados: best.sangrados,
              rel: best.relCount,
              anchoRel: best.W / min(fw, fh), gam: best.g / best.W,
-             ojos: best.ojos, ocupacion: best.ocupacion, esq: 0, densidad: (() => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const t of best.trazos) for (const q of t.pts) { x0 = min(x0, q.x); y0 = min(y0, q.y); x1 = max(x1, q.x); y1 = max(y1, q.y); } const a = (x1 - x0 + best.W) * (y1 - y0 + best.W); return a > 0 ? best.ocupacion * fw * fh / a : 0; })(), materia: paramsObra._relleno != null ? paramsObra._relleno : null, tacos: best.trazos.filter(x => x.celdas === 2).length, boca: !!best.boca, ventana: best.ventanaFr || 0, ganchos: best.ganchos || 0,
+             ojos: best.ojos, ocupacion: best.ocupacion, esq: 0, papel: best.papel || null, centroY: (() => { let y0 = 1e9, y1 = -1e9; for (const t of best.trazos) for (const q of t.pts) { y0 = min(y0, q.y); y1 = max(y1, q.y); } return (max(0, y0) + min(fh, y1)) / 2 / fh; })(), densidad: (() => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const t of best.trazos) for (const q of t.pts) { x0 = min(x0, q.x); y0 = min(y0, q.y); x1 = max(x1, q.x); y1 = max(y1, q.y); } const a = (x1 - x0 + best.W) * (y1 - y0 + best.W); return a > 0 ? best.ocupacion * fw * fh / a : 0; })(), materia: paramsObra._relleno != null ? paramsObra._relleno : null, tacos: best.trazos.filter(x => x.celdas === 2).length, boca: !!best.boca, ventana: best.ventanaFr || 0, ganchos: best.ganchos || 0,
              cierre: best.cierre,
              geo: { cintas: best.trazos.map(x => x.pts), sangra: best.trazos.map(x => !!x.sangra),
                     // la holgura POR VERTICE de cada trazo (lo que `holguras` le permite
