@@ -5536,6 +5536,29 @@ HAZ que cruce al primero, con el corte banda a banda — no una banda suelta.
 configuraciones; `pelo.js` 0 por debajo de g en 1500. `mil.sh` entero (los demás detectores,
 con sus controles rotos) NO se ha corrido en esta sesión.
 
+**Vuelta 110 — medir antes de tocar: longitud, ángulos y composición.** Encargo del autor
+(«ojo a la longitud de los trazos también, ángulos y composición»). `mide.py` (fuera del repo,
+lee `geo.cintas`) saca por tipo, sobre 120 obras: longitud de trazo en anchuras W, reparto de
+direcciones (cuánto va a eje, a 15°, a 30°, a 45°), ángulo de los quiebros, y dónde cae la obra.
+La columna «referencia» es lectura A OJO de las obras de la familia, no medida: vale el orden
+de magnitud, no la cifra.
+
+| Familia → motor | Longitud (W) ref / motor | Quiebros por trazo ref / motor | Ángulos ref / motor | Composición ref / motor |
+| --- | --- | --- | --- | --- |
+| Bloque → `trabado` | 8–20, casi ninguno corto / **mediana 4,5; 12 % < 3 W** | 2–4 a escuadra / 2,3 (la mitad son temblor < 20°) | a eje con ladeo de mano, algún paso a 30–40° / 85 % a eje | bloque compacto que NO toca el canto / **toca en el 73 %** |
+| Pórtico → `portico` | jambas > 12, piezas del nudo 4–8 / mediana 6,8, p90 27 | 2–3 / 1,3 | nudo a ESCUADRA (o en cheurón a 40–50° en la otra) / **solo 16 % a escuadra, 82 % entre 20 y 80°** | H simétrica, nudo a media altura / centro a 0,46 |
+| Peine → `peine` | una de ~30 con dientes de 1,5–2,5 / 34 | — | a eje / a eje | arriba y a un lado, mucho blanco / 13 % del pliego |
+| Travesía → `travesia` | 10–20, todas llegan al canto / **mediana 6,9, p90 14** | 3–5 / 1,7 | pasos oblicuos de 30–50° que vuelven; casi ninguna escuadra / **40 % a escuadra** | dos haces que se cruzan en el centro, sangran por los cuatro lados / un haz, toca siempre |
+| Masa → `masa` | marco largo, bloques cortos / 3,9 | 0 / 0,2 | a eje / a eje | — |
+| Nudo → `nudo` | **15–40**, línea fina / mediana 10,9 | **5–10, un quiebro cada 3–5 W** / 2,1 | quiebros de 20–45° / 45 % entre 20 y 50° (bien) | masa centrada, patas a una línea de suelo, blanco alrededor / toca el canto en el 29 % |
+| Haz → `cauce`, `colgado` | 10–20 / 8,8 y 20 | 3–4 / 1,7 y 3,8 | quiebros de 50–70° / colgado 74 % en 50–80° (bien) | colgado del canto de arriba, pequeño / colgado centro a 0,33 |
+
+**Lo que dice la tabla, por orden de distancia:** (1) el `trabado` tiene los trazos a la mitad de
+largo y se sale del pliego; (2) al `nudo` le faltan quiebros —la línea de la referencia no va
+recta más de cuatro anchuras— y largo; (3) el `portico` no tiene el nudo a escuadra de su
+referencia principal; (4) la `travesia` es corta, y la escuadra forzada de la vuelta 105 va
+contra su referencia, que quiebra en oblicuo: se revisa. Ese es el orden de la noche.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
