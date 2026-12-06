@@ -31,8 +31,21 @@
   //                grande ni ningún mediano, pasa el mediano que más cerca estuvo.
   //   INK_OVER   — la tinta se mide contra lo que de verdad tiene debajo (suelo,
   //                degradado y cuadrados ya pintados), no solo contra el suelo plano.
+  //   SNAP       — los cantos de los cuadrados caen en píxeles enteros. En un
+  //                pliego DIN el paso del retículo no es entero y dos cuadrados
+  //                vecinos dejaban entre los dos una línea de un píxel.
+  // Evaluadas sobre 600 seeds y hojas de contactos (ver verificacion/README.md):
+  //   STRUCT_MIN admite true (todos los campos) o 'pocos' (solo hojas de uno o
+  //   dos campos: en un mosaico de seis la estructura ya la dan los vecinos y
+  //   forzarla cambia cuatro de cada diez piezas sin que se note).
+  //   INK_OVER admite true (el umbral del sistema, 0,08) o 'suave' (INK_SOFT):
+  //   solo lo que de verdad no se ve. Con 0,08 se recolorea también el tono
+  //   sobre tono que sí se lee —un cuadrado sobre su propio color—, que es de
+  //   lo mejor que hace la transparencia en esta obra.
   const STRUCT_MIN = false;
   const INK_OVER   = false;
+  const INK_SOFT   = 0.05;  // ×0,61 de opacidad = 0,03 de salto en el píxel: por debajo no hay borde
+  const SNAP       = false;
 
   // ── Entrada principal ───────────────────────────────────────────────────────
   // opts: { palettes, locked, lockedIdx, params:{ grainScale, threshold, rectAlpha } }
@@ -43,8 +56,11 @@
     const grainScale = params.grainScale == null ? 1 : params.grainScale;
     const threshold  = params.threshold  == null ? THRESHOLD  : params.threshold;
     const rectAlpha  = params.rectAlpha  == null ? RECT_ALPHA : params.rectAlpha;
-    const structMin  = params.structMin  == null ? STRUCT_MIN : !!params.structMin;
-    const inkOver    = params.inkOver    == null ? INK_OVER   : !!params.inkOver;
+    const structMinP = params.structMin  == null ? STRUCT_MIN : params.structMin;
+    const inkOverP   = params.inkOver    == null ? INK_OVER   : params.inkOver;
+    const inkOver    = !!inkOverP && inkOverP !== 'off';
+    const inkMin     = inkOverP === 'suave' ? INK_SOFT : E.INK_MIN;
+    const snap       = params.snap == null ? SNAP : (!!params.snap && params.snap !== 'off');
     const rng = new E.Rng(seed);
 
     // Paleta: fijada manualmente o elegida por peso (consume 1 tirada del rng).
@@ -143,6 +159,7 @@
     // mediano quedan pequeños sueltos y la regla no se ve: pasa el mediano que más
     // cerca estuvo del umbral. No tira dados: usa las tiradas que ya había, así
     // que una seed que ya enseñaba su estructura sale idéntica al píxel.
+    const structMin = structMinP === 'pocos' ? cols * rows <= 2 : (!!structMinP && structMinP !== 'off');
     if (structMin) {
       for (let f = 0; f * PER < toDraw.length; f++) {
         const b = f * PER;
@@ -198,7 +215,7 @@
         let pick = null, best = sq.color;
         for (let k = 0; k < colors.length && !pick; k++) {
           const c = colors[(start + k) % colors.length];
-          if (worst(c) > E.INK_MIN) pick = c;
+          if (worst(c) > inkMin) pick = c;
           else if (worst(c) > worst(best)) best = c;
         }
         sq.color = pick || best;                       // los descendientes ya miden contra este
@@ -210,7 +227,11 @@
       if (!toDraw[i]) continue;
       const [r, g, b] = E.hexToRgb(squares[i].color);
       ctx.fillStyle = `rgba(${r},${g},${b},${rectAlpha})`;
-      ctx.fillRect(ox + squares[i].x, oy + squares[i].y, squares[i].size, squares[i].size);
+      const x0 = ox + squares[i].x, y0 = oy + squares[i].y, sz = squares[i].size;
+      if (snap) {
+        const X0 = Math.round(x0), Y0 = Math.round(y0);
+        ctx.fillRect(X0, Y0, Math.round(x0 + sz) - X0, Math.round(y0 + sz) - Y0);
+      } else ctx.fillRect(x0, y0, sz, sz);
     }
 
     // 4. Grano (los defaults del engine a escala 1 son los números del original).
