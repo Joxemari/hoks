@@ -5303,7 +5303,10 @@ nacen, cuatro de cada cinco veces, del haz que manda (o del lazo) y salen **haci
 su centro de masas, no hacia donde caiga. La razón entre el trazo más largo y el mediano
 apenas se mueve en cauce (1,75) y sube en nudo (de 1,89–2,04 a 2,02–2,31); lo que cambia es
 la lectura: en la hoja de nudo hay una figura con ramas, no haces repartidos.
-`solape.js` 0 de 360, `pelo.js` 0 por debajo de g.
+`pelo.js` 0 por debajo de g. **`solape.js` dio 1 de 360** al cerrar la vuelta (dos bandas casi
+paralelas pisándose junto a un codo) y se commiteó así por error; corregido en el commit
+siguiente con una **red** final: el trazo cuyo cuerpo —todo menos los 0,7 W de cada cabo—
+queda a menos de un pelo de otro se quita entero. Con la red, 0 de 720.
 
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.

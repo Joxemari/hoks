@@ -4269,6 +4269,10 @@
           if (distA(a.x - uy * W / 2, a.y + ux * W / 2, t) >= lim && distA(a.x + uy * W / 2, a.y - ux * W / 2, t) >= lim) break;
           if (m > W * 0.3) { const q = { x: a.x - ux * W / 8, y: a.y - uy * W / 8 }; if (fin) t.pts[n - 1] = q; else t.pts[0] = q; } else if (n > 2) { if (fin) t.pts.pop(); else t.pts.shift(); } else break; }
         t.segs = segsDe(t.pts); }
+      // LA RED: tras rematar bocas y retirar esquinas, ningún trazo puede tener su CUERPO (todo menos los últimos 0,7 W de
+      // cada cabo, que son los que chocan) a menos de un pelo de otro. El que lo tenga, y llegó después, se quita entero.
+      for (let k = trazos.length - 1; k >= 1; k--) { const t = trazos[k], ms = muestrear(t.pts, W / 6), n = ms.length, m0 = Math.ceil(0.7 * 6);
+        let mal = false; for (let i = m0; i < n - m0 && !mal; i++) if (distA(ms[i].x, ms[i].y, t) < D * 0.96) mal = true; if (mal) trazos.splice(k, 1); }
       // UN SOLO CUERPO: lo que no queda a un pelo de nadie se quita (trozos que el recorte dejó sueltos, o un cauce
       // que no llegó a nacer del costado de otro). Se queda el grupo que más tinta lleva.
       { const n = trazos.length, grupo = new Array(n).fill(-1); let ng = 0;
