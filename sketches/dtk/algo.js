@@ -23,10 +23,26 @@
   const THRESHOLD = 0.8;   // probabilidad de que un círculo exista (composition <= threshold dibuja)
   const REF = 600;          // lado corto de referencia (calibra el grano)
   const BG_GRADIENT = 30;   // % de degradado cuando el fondo va en 'auto' (el resto, plano)
+  const GRID_STREAM = 0x6D1D0C7A;   // stream aparte del re-sorteo de n (params.gridMin)
 
   // ── Entrada principal ───────────────────────────────────────────────────────
-  // opts: { palettes, locked, lockedIdx, params:{ grainScale, grid, threshold } }
+  // opts: { palettes, locked, lockedIdx, params:{ grainScale, grid, threshold,
+  //         gridMin, inkMesh, gap } }
   // grid (lab): fuerza n (1–7); 0/ausente = aleatorio como producción.
+  //
+  // Tres correcciones APAGADAS por defecto (diciembre de 2026, ver
+  // verificacion/README.md). Sin ellas el render es el de siempre, píxel a píxel;
+  // con ellas, la pieza que no tenía el defecto sale idéntica y solo cambia la que
+  // lo tenía — el stream del rng no se mueve en ninguna de las tres.
+  //   gridMin (1–7, defecto 1): la rejilla más pequeña que puede salir. Si la
+  //     tirada cae por debajo, n se vuelve a sortear entre gridMin y 7 en un
+  //     stream aparte; el reparto queda uniforme en ese tramo.
+  //   inkMesh (bool): sobre degradado de verdad, la tinta de cada círculo se mide
+  //     contra el suelo que tiene debajo ESE círculo (centro y cuatro puntos del
+  //     disco), no contra nada. Misma tirada, mismo salto que pickInk.
+  //   gap (bool): la rejilla llena deja un hueco — no pasa la celda que más lejos
+  //     estuvo del umbral. Es el espejo de «siempre deja una marca»: sin ausencia
+  //     no hay lectura, hay un patrón.
   function render(ctx, W, H, seed, opts) {
     opts = opts || {};
     const params = opts.params || {};
@@ -44,18 +60,26 @@
     // 'solid'. Se sortea en su propio stream, así la composición no se entera.
     const rngBg = new E.Rng(seed ^ 0xDEADBEEF);
     let ground = null;                               // el suelo, cuando es un color y no un degradado
+    let corners = null;                              // las cuatro esquinas, cuando es un degradado
     if (E.pickBg(seed, params, BG_GRADIENT) === 'solid') {
       ground = colors[rngBg.int(0, colors.length - 1)];
       ctx.fillStyle = ground;
       ctx.fillRect(0, 0, W, H);
     } else {
-      ground = E.meshGround(E.drawMeshGradient(ctx, W, H, colors, rngBg));
+      corners = E.drawMeshGradient(ctx, W, H, colors, rngBg);
+      ground = E.meshGround(corners);
     }
+    // Degradado de verdad: no hay UN suelo, hay el que le toca a cada círculo.
+    const meshInk = !!params.inkMesh && corners && !ground;
 
     // 2. Rejilla — n de 1 a 7, celda cuadrada, con el aire del sistema alrededor.
     //    Antes iba a hueso contra el borde: era la única de la casa sin margen,
     //    y con las demás retiradas del papel no leía como la misma serie.
-    const n = params.grid ? params.grid : rng.int(1, 7);
+    let n = params.grid ? params.grid : rng.int(1, 7);
+    const gridMin = Math.max(1, Math.min(7, parseInt(params.gridMin, 10) || 1));
+    if (!params.grid && n < gridMin) {
+      n = gridMin + Math.floor(E.hash01((seed ^ GRID_STREAM) >>> 0) * (8 - gridMin));
+    }
     const G = E.fieldGrid(W, H, n, params);
     const { pitch, cols, rows, ox: offsetX, oy: offsetY } = G;
     const size = pitch / 1.1;                        // 10% de aire entre círculos
@@ -79,10 +103,15 @@
     // entonces la celda que más cerca estuvo. El sistema cede antes que dejar de
     // hablar, igual que PLLS cede al colocar.
     let mi = 0, mj = 0, mv = Infinity, said = false;
+    let xi = -1, xj = -1, xv = -Infinity, passed = 0;
     for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
-      if (chance[i][j] <= threshold) said = true;
+      if (chance[i][j] <= threshold) { said = true; passed++; }
       if (chance[i][j] < mv) { mv = chance[i][j]; mi = i; mj = j; }
+      if (chance[i][j] > xv) { xv = chance[i][j]; xi = i; xj = j; }
     }
+    // Y lo contrario (params.gap): si pasan TODAS, calla la que más lejos estuvo.
+    // Por debajo de cuatro celdas no hay hueco que dejar: sería quedarse en una marca.
+    const gap = !!params.gap && passed === cols * rows && cols * rows >= 4;
 
     // 3. Círculos.
     ctx.save();
@@ -93,8 +122,17 @@
         if (chance[i][j] <= threshold || (!said && i === mi && j === mj)) {
           const x = (i + 0.5) * pitch;
           const y = (j + 0.5) * pitch;
+          // El hueco gasta su tirada de color igual: así los demás círculos
+          // conservan el suyo y la pieza es la misma con un círculo menos.
+          if (gap && i === xi && j === xj) { rng.next(); continue; }
           // Tinta que se vea: un círculo del color del suelo no es un círculo.
-          ctx.fillStyle = E.pickInk(rng, colors, ground);
+          let under = ground;
+          if (meshInk) {
+            const r = size * 0.3, X = offsetX + x, Y = offsetY + y;
+            under = [[0, 0], [-r, -r], [r, -r], [-r, r], [r, r]].map(d =>
+              E.meshAt(corners, (X + d[0]) / (W - 1), (Y + d[1]) / (H - 1)));
+          }
+          ctx.fillStyle = E.pickInk(rng, colors, under);
           ctx.beginPath();
           ctx.arc(x, y, size / 2, 0, Math.PI * 2);
           ctx.fill();
