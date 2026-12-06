@@ -5326,6 +5326,17 @@ piezas a un pelo. Cuatro orientaciones; el centro, por encima de la mitad del pa
 **Aviso:** es la familia con menos margen entre «la gramática» y «la obra»: un dintel con
 dientes es casi toda la referencia. Que se publique o no es decisión del autor.
 
+**Vuelta 96 — `portico` (familia B), laboratorio.** Sobre la gramática del cauce, con espinas
+*fijas* en vez de sorteadas: un dintel con sus dos jambas (o dos postes), un **nudo** que va
+de jamba a jamba —haz de dos o tres bandas con dos o tres pasos en diagonal, que muere a un
+pelo contra las dos— y uno o dos mástiles que suben o bajan del nudo. Las jambas se cortan
+por debajo del nudo, a su medida. Papel: pequeña o media.
+`solape.js` 0 de 360; `pelo.js` 0 por debajo de g (mínimo 1,173 g).
+**Flojo:** la variante de dos postes sueltos casi no sale entera (uno de los dos se queda
+sin nadie a un pelo y la regla de un solo cuerpo lo quita); el mástil a veces flota entre
+el dintel y el nudo sin llegar a ninguno; y el nudo es siempre un haz paralelo, sin las
+piezas trabadas de la referencia.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

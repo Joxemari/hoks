@@ -469,6 +469,7 @@
     // antes del último para que el resto del dado quede exactamente como estaba)
     cauce:   { prob: 0.30, n: [4, 9], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     travesiaGuion: { prob: 0, n: [4, 6], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
+    portico: { prob: 0, n: [4, 9], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     peine:   { prob: 0, n: [1, 1], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     nudo:    { prob: 0, n: [6, 13], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     linea:   { prob: 0, n: [5, 7], cerco: [1, 1], w: {}, ejes: {}, reja: {}, libre: {} },
@@ -3953,6 +3954,9 @@
     // de una obra (la travesía lo es: su ele, su relevo, sus barras): es una gramática.
     cauce: { ancho: [0.062, 0.092], gam: [0.07, 0.11], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
              bandas: [2, 4], tramo: [2.4, 6], paso: [1.3, 2.8], jog: [28, 56], giros: [4, 8], cauces: [2, 3], zona: [0.72, 0.95], lazo: 0.3, companeras: [0, 1], papel: { pequena: 0.42, llena: 0.40, media: 0.18 } },
+    portico: { ancho: [0.046, 0.06], gam: [0.1, 0.16], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true, portico: true,
+               bandas: [2, 3], tramo: [2, 4], paso: [1.3, 2.6], jog: [35, 60], giros: [0, 0], cauces: [1, 1], zona: [0.5, 0.7], mastiles: [1, 2], lazo: 0, parte: 0.25,
+               papel: { pequena: 0.55, media: 0.45 }, minTrazos: 4, maxTrazos: 9, minHaces: 1 },
     peine: { ancho: [0.03, 0.042], gam: [0.2, 0.3], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], peine: true, caja: [0.5, 0.74], dientes: [2, 4] },
     // NUDO (vuelta 89; familia F de las referencias): el cauce con banda FINA. Más cauces, más quiebros, el pelo ancho
     // (un tercio de la banda), el cuerpo pequeño en el papel y PATAS: bandas que bajan del nudo y acaban en el blanco.
@@ -4224,9 +4228,26 @@
         const nComp = rng.int(O.companeras ? O.companeras[0] : 0, O.companeras ? O.companeras[1] : 2);
         for (let k = 1; k <= nComp; k++) { const pk = paralela(pl, fuera * D * k); if (!pk || pk.length < 3) continue; const ac = arco(pk), L = ac[ac.length - 1], largo = L * rng.range(0.3, 0.62), s0 = rng.range(0, L - largo); pon(subPoli(pk, s0, s0 + largo), 'hebra', W * 4); }
         vacios.push(dentro); }
-      const nC = rng.int(O.cauces[0], O.cauces[1]) - lazos;
-      for (let c = 0; c < nC; c++) { const nB = c === 0 ? rng.int(max(2, O.bandas[1] - 1), O.bandas[1]) : rng.int(O.bandas[0] > 2 ? 2 : 1, max(1, O.bandas[1] - 2)),   /* (el primero manda: lleva más bandas que los que nacen de él) */ media = (nB - 1) * D / 2 + W / 2;
-        let sp = null;
+      // EL PÓRTICO (vuelta 96; familia B de las referencias): dos postes —o un dintel con sus dos jambas— y, entre ellos, un
+      // NUDO: un haz que va de poste a poste quebrando en diagonal y muere a un pelo contra los dos. Del nudo sube (o baja)
+      // algún mástil hasta el canto de la plancha. Todo lo demás es vacío: el de arriba y el de abajo, que el nudo separa.
+      const fijas = [];
+      if (O.portico) { const xL = zx - zw, xR = zx + zw, yT = zy - zh, yB = zy + zh, dintel = rng.bool(O.dintel != null ? O.dintel : 0.5);
+        const nBk = rng.int(O.bandas[0], O.bandas[1]), yk = zy + zh * rng.range(-0.25, 0.3), nJ = rng.int(2, 3), sp = [{ x: xL, y: yk }]; let y = yk;
+        for (let k = 1; k <= nJ; k++) { const xm = xL + (xR - xL) * (k + rng.range(-0.22, 0.22)) / (nJ + 1), dy = (rng.bool(0.5) ? 1 : -1) * W * rng.range(1.3, 2.8), dx = abs(dy) / Math.tan(rr(O.jog) * RAD);
+          if (abs(y + dy - zy) > zh * 0.55) continue; sp.push({ x: xm - dx / 2, y }, { x: xm + dx / 2, y: y + dy }); y += dy; }
+        sp.push({ x: xR, y });
+        { const yMax = max(...sp.map(q => q.y)) + (nBk - 1) * D / 2 + W * 0.5, bajo = () => min(yB, yMax + W * rng.range(1.6, 5));
+          if (dintel) { const pl = [{ x: xL, y: bajo() }, { x: xL, y: yT }, { x: xR, y: yT }, { x: xR, y: bajo() }]; trazos.push({ pts: pl, segs: segsDe(pl), rel: 'hebra' }); }
+          else for (const x of [xL, xR]) { const pl = [{ x, y: yT }, { x: x + rng.range(-0.3, 0.3) * W, y: zy }, { x, y: yB }]; trazos.push({ pts: pl, segs: segsDe(pl), rel: 'hebra' }); } }
+        fijas.push({ sp, n: nBk });
+        const nM = rng.int(O.mastiles[0], O.mastiles[1]);
+        for (let k = 0; k < nM; k++) { const i = 2 * rng.int(0, (sp.length - 2) >> 1), a = sp[i], b = sp[i + 1]; if (!b || abs(b.x - a.x) < W * 3) continue;
+          const x = a.x + (b.x - a.x) * rng.range(0.3, 0.7), sube = k === 0 || rng.bool(0.6), yFin = sube ? yT : yB, sgy = sube ? -1 : 1, alto = abs(yFin - a.y), dxm = (rng.bool(0.5) ? 1 : -1) * W * rng.range(0.9, 2), hm = abs(dxm) / Math.tan(rr(O.jog) * RAD), y1 = a.y + sgy * alto * rng.range(0.3, 0.6);
+          fijas.push({ sp: [{ x, y: a.y }, { x, y: y1 }, { x: x + dxm, y: y1 + sgy * hm }, { x: x + dxm, y: yFin }], n: rng.bool(0.3) ? 2 : 1 }); } }
+      const nC = O.portico ? fijas.length : rng.int(O.cauces[0], O.cauces[1]) - lazos;
+      for (let c = 0; c < nC; c++) { const fija = fijas[c] || null; const nB = fija ? fija.n : c === 0 ? rng.int(max(2, O.bandas[1] - 1), O.bandas[1]) : rng.int(O.bandas[0] > 2 ? 2 : 1, max(1, O.bandas[1] - 2)),   /* (el primero manda: lleva más bandas que los que nacen de él) */ media = (nB - 1) * D / 2 + W / 2;
+        let sp = fija ? fija.sp : null;
         for (let intento = 0; intento < 30 && !sp; intento++) { let p0, h0, sale = false;
           if (!trazos.length) { const eje = rng.int(0, 3);
             if (papel === 'llena' || (papel !== 'pequena' && rng.bool(0.4))) { sale = true; const u = rng.range(0.25, 0.75); p0 = eje === 0 ? { x: -W * 1.5, y: fh * u } : eje === 1 ? { x: fw * u, y: -W * 1.5 } : eje === 2 ? { x: fw + W * 1.5, y: fh * u } : { x: fw * u, y: fh + W * 1.5 }; }   // entra por un borde
@@ -4256,15 +4277,15 @@
           return { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u, dx: Math.cos(th), dy: Math.sin(th) }; };
         const cruceCon = (pl, ln) => { let mejor = null; const ac = arco(pl); for (let i = 0; i + 1 < pl.length; i++) { const a = pl[i], b = pl[i + 1], rx = b.x - a.x, ry = b.y - a.y, den = rx * ln.dy - ry * ln.dx; if (abs(den) < 1e-9) continue;
             const t = ((ln.x - a.x) * ln.dy - (ln.y - a.y) * ln.dx) / den; if (t < 0 || t > 1) continue; const px = a.x + rx * t, py = a.y + ry * t, d = hypot(px - ln.x, py - ln.y); if (d > media * 2 + D) continue; if (!mejor || d < mejor.d) mejor = { d, s: ac[i] + hypot(rx, ry) * t }; } return mejor ? mejor.s : null; };
-        const corte0 = nB > 1 && !(papel === 'llena' && c === 0) && rng.bool(O.corte != null ? O.corte : 0.6) ? lineaEn(LS * rng.range(0.02, 0.2)) : null;
-        const corte1 = nB > 1 && rng.bool(O.corte != null ? O.corte : 0.6) ? lineaEn(LS * rng.range(0.8, 0.98)) : null;
+        const corte0 = !fija && nB > 1 && !(papel === 'llena' && c === 0) && rng.bool(O.corte != null ? O.corte : 0.6) ? lineaEn(LS * rng.range(0.02, 0.2)) : null;
+        const corte1 = !fija && nB > 1 && rng.bool(O.corte != null ? O.corte : 0.6) ? lineaEn(LS * rng.range(0.8, 0.98)) : null;
         for (const k of orden) { const d = (k - (nB - 1) / 2) * D; let pl = d === 0 ? sp.map(q => ({ x: q.x, y: q.y })) : paralela(sp, d); if (!pl || pl.length < 2) continue;
           const ac = arco(pl), L = ac[ac.length - 1], borde = k === 0 || k === nB - 1;
-          const s0 = (papel === 'llena' && c === 0) || (c === 0 && rng.bool(0.55)) ? 0 : L * rng.range(0, 0.22), s1 = (papel === 'llena' && c === 0 && rng.bool(0.75)) || rng.bool(0.5) ? L : L * rng.range(0.7, 1);
+          const s0 = fija || (papel === 'llena' && c === 0) || (c === 0 && rng.bool(0.55)) ? 0 : L * rng.range(0, 0.22), s1 = fija || (papel === 'llena' && c === 0 && rng.bool(0.75)) || rng.bool(0.5) ? L : L * rng.range(0.7, 1);
           const c0 = corte0 ? cruceCon(pl, corte0) : null, c1 = corte1 ? cruceCon(pl, corte1) : null, cortado1 = c1 != null && c1 > (c0 != null ? c0 : s0) + W * 3;
           pl = subPoli(pl, c0 != null ? c0 : s0, cortado1 ? c1 : s1); if (pl.length < 2) continue;
           // el cabo: la banda de fuera se suelta del haz —a escuadra o en diagonal— y sigue sola; las de dentro alargan una pata
-          if (s1 === L && !cortado1) { const a = pl[pl.length - 2], b = pl[pl.length - 1], hf = Math.atan2(b.y - a.y, b.x - a.x) / RAD;
+          if (s1 === L && !cortado1 && !fija) { const a = pl[pl.length - 2], b = pl[pl.length - 1], hf = Math.atan2(b.y - a.y, b.x - a.x) / RAD;
             if (borde && nB > 1 && rng.bool(0.6)) { const lado = k === 0 ? -1 : 1, hh = hf + lado * (rng.bool(0.5) ? rng.range(84, 96) : rr(O.jog)), Lc = W * rng.range(2.5, 6.5); pl.push({ x: b.x + Math.cos(hh * RAD) * Lc, y: b.y + Math.sin(hh * RAD) * Lc }); }
             else if (rng.bool(0.5)) { const Lc = W * rng.range(0.8, 3.5); pl[pl.length - 1] = { x: b.x + Math.cos(hf * RAD) * Lc, y: b.y + Math.sin(hf * RAD) * Lc }; } }
           const antes = trazos.length; pon(pl, 'hebra', W * (c === 0 ? 3 : 4)); if (trazos.length > antes) { puestos.add(c); if (c === 0 && !lazos) for (let q = antes; q < trazos.length; q++) trazos[q].principal = true; } } }
