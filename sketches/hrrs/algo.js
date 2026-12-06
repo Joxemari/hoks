@@ -4260,9 +4260,9 @@
         const dentro = q => { let c = false; for (let i = 0, j = poli.length - 1; i < poli.length; j = i++) { const a = poli[i], b = poli[j]; if ((a.y > q.y) !== (b.y > q.y) && q.x < (b.x - a.x) * (q.y - a.y) / (b.y - a.y) + a.x) c = !c; } return c; };
         trazos.push({ pts: pl, segs: segsDe(pl), rel: 'hebra', lazo: true, principal: true }); lazos = 1; puestos.add('lazo');
         // las compañeras, por fuera: la paralela del lado que no mira al centro, a tramos
-        const cen = { x: cxL, y: cyL }, pA = paralela(pl, D), pB = paralela(pl, -D), fuera = pA && pA.length > 2 && hypot(pA[2].x - cen.x, pA[2].y - cen.y) > hypot(pB[2].x - cen.x, pB[2].y - cen.y) ? 1 : -1;
+        const cen = { x: cxL, y: cyL }, pA = paralela(vs, D), pB = paralela(vs, -D),   /* (las compañeras siguen la vuelta v0…vn, sin la cola ni el cabo que cierra: la paralela de la polilínea entera se cruzaba consigo misma en el cierre y `pon` no compara dos trozos de una misma pieza) */ fuera = pA && pA.length > 2 && hypot(pA[2].x - cen.x, pA[2].y - cen.y) > hypot(pB[2].x - cen.x, pB[2].y - cen.y) ? 1 : -1;
         const nComp = rng.int(O.companeras ? O.companeras[0] : 0, O.companeras ? O.companeras[1] : 2);
-        for (let k = 1; k <= nComp; k++) { const pk = paralela(pl, fuera * D * k); if (!pk || pk.length < 3) continue; const ac = arco(pk), L = ac[ac.length - 1], largo = L * rng.range(0.3, 0.62), s0 = rng.range(0, L - largo); pon(subPoli(pk, s0, s0 + largo), 'hebra', W * 4); }
+        for (let k = 1; k <= nComp; k++) { const pk = paralela(vs, fuera * D * k); if (!pk || pk.length < 3) continue; const ac = arco(pk), L = ac[ac.length - 1], largo = L * rng.range(0.3, 0.62), s0 = rng.range(0, L - largo); pon(subPoli(pk, s0, s0 + largo), 'hebra', W * 4); }
         vacios.push(dentro); }
       // EL PÓRTICO (vuelta 96; familia B de las referencias): dos postes —o un dintel con sus dos jambas— y, entre ellos, un
       // NUDO: un haz que va de poste a poste quebrando en diagonal y muere a un pelo contra los dos. Del nudo sube (o baja)
@@ -4371,7 +4371,11 @@
       // LA RED: tras rematar bocas y retirar esquinas, ningún trazo puede tener su CUERPO (todo menos los últimos 0,7 W de
       // cada cabo, que son los que chocan) a menos de un pelo de otro. El que lo tenga, y llegó después, se quita entero.
       for (let k = trazos.length - 1; k >= 1; k--) { const t = trazos[k], ms = muestrear(t.pts, W / 6), n = ms.length, m0 = Math.ceil(0.7 * 6);
-        let mal = false; for (let i = m0; i < n - m0 && !mal; i++) if (distA(ms[i].x, ms[i].y, t) < D * 0.96) mal = true; if (mal) trazos.splice(k, 1); }
+        let mal = false; for (let i = m0; i < n - m0 && !mal; i++) if (distA(ms[i].x, ms[i].y, t) < D * 0.96) mal = true;
+        // …y en los cabos solo vale acercarse DE FRENTE: un cabo que llega casi paralelo a otra banda y se le arrima de lado
+        // no es un choque, es un solape pequeño (1 de 720, 0,25 W², a 4°).
+        for (const i of [1, 2, 3, n - 4, n - 3, n - 2]) { if (mal || i < 1 || i > n - 2) continue; const dx = ms[i + 1].x - ms[i - 1].x, dy = ms[i + 1].y - ms[i - 1].y, dm = hypot(dx, dy) || 1e-9; if (cercaDe(ms[i].x, ms[i].y, dx / dm, dy / dm, t).lat < D * 0.96) mal = true; }
+        if (mal) trazos.splice(k, 1); }
       // UN SOLO CUERPO: lo que no queda a un pelo de nadie se quita (trozos que el recorte dejó sueltos, o un cauce
       // que no llegó a nacer del costado de otro). Se queda el grupo que más tinta lleva.
       { const n = trazos.length, grupo = new Array(n).fill(-1); let ng = 0;
@@ -4390,7 +4394,8 @@
           for (let q = 0; q < n && ok; q++) { const p = ms[q], dx = q + 1 < n ? ms[q + 1].x - p.x : p.x - ms[q - 1].x, dy = q + 1 < n ? ms[q + 1].y - p.y : p.y - ms[q - 1].y, dm = hypot(dx, dy) || 1e-9, cabo = q < 5 || q >= n - 5;
             for (const t2 of trazos) for (const sg of t2.segs) { const d = pointSegDist(p.x, p.y, sg[0], sg[1], sg[2], sg[3]); if (d > D * (cabo ? 1.5 : 1.3)) continue;   /* (recto y sin codo: con codo, su segundo tramo acababa corriendo pegado a otro) */
               const lx = sg[2] - sg[0], ly = sg[3] - sg[1], c = abs(dx * lx + dy * ly) / (dm * (hypot(lx, ly) || 1e-9)); if (cabo || c > 0.42) { ok = false; break; } } }   /* (a 55° dejaba astillas de la banda cortada junto al puente: se pide 65°) */
-          if (!ok) continue; for (const t2 of trazos) if (t2.segs.some(sg => segsDe(pl).some(s2 => !!corteDe(sg, s2)))) cruces++;
+          if (!ok) continue; for (const t2 of trazos) if (t2.segs.some(sg => segsDe(pl).some(s2 => !!corteDe(sg, s2)))) { cruces++; for (const e of [t2.pts[0], t2.pts[t2.pts.length - 1]]) if (pointSegDist(e.x, e.y, A.x, A.y, B.x, B.y) < W * 2.6) ok = false; }   // no junto al cabo de la que cruza: dejaba un muñón al otro lado
+          if (!ok) continue;
           if (cruces < 1 || cruces > 4) continue; trazos.push({ pts: pl, segs: segsDe(pl), rel: 'hebra', puente: true }); hecho = true; } }
       // LA CONTINUACIÓN (vuelta 92): una banda larga partida por un pelo a escuadra. Son dos piezas en la misma línea: una
       // acaba y la otra sigue. Se quita del eje un tramo del tamaño del pelo, en mitad de un tramo recto y lejos de los codos.

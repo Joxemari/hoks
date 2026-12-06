@@ -5374,6 +5374,15 @@ codo al final su segundo tramo acababa corriendo pegado a otra (1 de 540, 1,94 W
 **Queda 1 de 720 con solape** (nudo apaisado, seed 3837834126, 0,25 W² entre dos bandas casi
 paralelas que no son el puente): **sin localizar**. `pelo.js` 0 por debajo de g.
 
+**Vuelta 99b — localizado.** No era el puente: eran las **compañeras del lazo**. Se sacaban
+de la paralela de la polilínea entera —cola, vuelta y cabo que cierra—, y esa paralela se
+cruza consigo misma justo en el cierre; `pon` recorta contra lo ya puesto pero no compara
+dos trozos de una misma pieza. Ahora salen de la vuelta sola (v0…vn). De paso, dos reglas
+más: en la red final un cabo solo puede acercarse a otra banda **de frente** (arrimarse de
+lado, casi paralelo, cuenta como solape), y el puente no cruza a menos de 2,6 W del cabo
+de la banda que corta (dejaba un muñón al otro lado). `solape.js` **0 de 960** (cauce, nudo,
+travesía y pórtico, tres formatos); `pelo.js` 0 por debajo de g.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
