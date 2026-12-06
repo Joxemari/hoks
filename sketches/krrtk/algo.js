@@ -242,7 +242,14 @@
     const minSize = squares.reduce((m, sq) => Math.min(m, sq.size), a0);
     const depthLevel = Math.max(1, Math.round(Math.log2(a0 / Math.max(minSize, 1))));
     const coveragePct = Math.round((drawCount / Math.max(1, squares.length)) * 100);
+    // Lo que de verdad hay en el papel, para que los rasgos no lo supongan:
+    // qué tamaños se han pintado (la subdivisión llega siempre a dos niveles,
+    // pero lo que se VE depende de la tirada) y qué fondo y qué grano lleva.
+    const sizes = new Set();
+    for (let i = 0; i < squares.length; i++) if (toDraw[i]) sizes.add(i % PER === 0 ? 0 : i % PER <= 3 ? 1 : 2);
+    const bg = corners && !E.meshGround(corners) ? 'gradient' : 'solid';
     return { pal, squares: squares.length, drawCount, depthLevel, coveragePct,
+             sizes: sizes.size, bg, grain: grainScale > 0,
              fields: cols * rows, air: cols * rows > 1 ? 'Tight' : 'Wide' };
   }
 
@@ -260,10 +267,15 @@
     return {
       list: [
         { key: 'Palette',  val: res.pal.name, colors: res.pal.colors, rarity: palR },
-        { key: 'Depth',    val: res.depthLevel + ' levels', rarity: depthR },
+        // Antes decía siempre «2 levels»: la profundidad de la regla, que no varía.
+        // Ahora cuenta los tamaños que se ven (1–3). La rareza no se toca.
+        { key: 'Depth',    val: (res.sizes || res.depthLevel) + (res.sizes === 1 ? ' size' : ' sizes') + ' painted', rarity: depthR },
         { key: 'Air',      val: (res.air || 'Wide') + (res.fields > 1 ? ' · ' + res.fields + ' fields' : ''), rarity: 'common' },
-        { key: 'Coverage', val: coverageLabel + ' · ' + res.coveragePct + '%', rarity: coverageR },
-        { key: 'Texture',  val: 'Grain + Gradient', rarity: 'rare' },
+        // El número es cuadrados pintados sobre posibles, no superficie: se dice así.
+        { key: 'Coverage', val: coverageLabel + ' · ' + res.drawCount + '/' + res.squares + ' squares', rarity: coverageR },
+        // Antes decía «Grain + Gradient · rare» también con fondo plano y sin grano.
+        { key: 'Texture',  val: (res.grain === false ? 'No grain' : 'Grain') + ' + ' + (res.bg === 'gradient' ? 'Gradient' : 'Solid'),
+          rarity: res.bg === 'gradient' ? 'uncommon' : 'common' },
       ],
       overall,
     };
