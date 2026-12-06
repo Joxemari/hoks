@@ -3118,7 +3118,7 @@
     // que es el que garantiza el encaje. Es el `bloque` de siempre (silueta libre, rejilla cizallada por bandas: de ahí sus
     // oblicuas) con las medidas del macizo: banda gruesa, pocas piezas y largas, tope de nueve.
     trabado: { ancho: [0.07, 0.084], gam: [0.08, 0.11], celdas: [58, 78], cobertura: [0.36, 0.46], aspect: [0.95, 1.3],
-               racha: [2, 4], rachaE: [3, 6], trozo: [6, 12], lleno: 0.97, retira: 0.02, rama: 0.3, ventanas: [1, 3], hueco: true, bifurca: [1, 2], zigzag: [3, 9], zigzag2: [2, 6], zigCero: 0.3, cruza: 0, ladeo: [0.06, 0.16], tope: 9, dentro: true, papel: { pequena: 0.4, media: 0.6 } },
+               racha: [2, 4], rachaE: [3, 6], trozo: [6, 12], lleno: 0.97, retira: 0.02, rama: 0.3, ventanas: [1, 3], hueco: true, bifurca: [1, 2], zigzag: [3, 9], zigzag2: [2, 6], zigCero: 0.3, cruza: 0, ladeo: [0.06, 0.16], tope: 9, dentro: true, anchoVar: [0.62, 1], gubia: true, papel: { pequena: 0.4, media: 0.6 } },
     // MACIZO (diciembre de 2026, solo laboratorio): el bloque con tres reglas más —
     // tope de trazos, una ventana que manda y contorno a eje—. Mismo paseo, mismos mandos.
     macizo: { ancho: [0.09, 0.104], gam: [0.07, 0.10], celdas: [40, 56], cobertura: [0.38, 0.48], aspect: [0.8, 1.5],
@@ -3854,7 +3854,7 @@
       const fuera = pts.some(q => q.x < 0 || q.y < 0 || q.x > fw || q.y > fh);
       // GROSOR HOMOGÉNEO (el autor): sin gubia —la deriva de anchura abría cuñas entre
       // paralelas— y ±2 % por pieza
-      ctx.trazos.push({ pts, segs: segsDe(pts), ramas, W: W * rng.range(0.98, 1.02), rel: pz === vivas[0] ? 'espina' : 'paseo', sangra: fuera, gubia: params.gubia ? gubiaDe(rng, ctx) : null, fin: 'paseo', celdas: pz.length, cruza: !!pz.cruza, marco: !!pz.marco });
+      ctx.trazos.push({ pts, segs: segsDe(pts), ramas, W: W * (O.anchoVar ? O.anchoVar[0] + (O.anchoVar[1] - O.anchoVar[0]) * Math.sqrt(rng.range(0, 1)) : rng.range(0.98, 1.02)),   /* (`anchoVar`, vuelta 117: piezas de distinto ancho, SIEMPRE hacia abajo — la pieza fina deja más blanco a sus lados, nunca menos) */ rel: pz === vivas[0] ? 'espina' : 'paseo', sangra: fuera, gubia: params.gubia || O.gubia ? gubiaDe(rng, ctx) : null, fin: 'paseo', celdas: pz.length, cruza: !!pz.cruza, marco: !!pz.marco });
     }
     // EL MACIZO SE RECENTRA: lo pintado, no la caja prevista, es lo que se pone en el centro
     // del pliego (las ventanas y las celdas que no se llenan lo descentraban).

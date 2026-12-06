@@ -5662,6 +5662,17 @@ tumbada, 16 % de pie, 57 % redonda (era 75 / 0 / 24).
 alguna obra queda muy cerca de la referencia principal. **Batería:** solape 0 de 1080
 (pórtico ×3 formatos); pelo 0 por debajo de g en 180.
 
+**Vuelta 117 — el trabado, con piezas de distinto ancho.** Punto 2 de la lista de curvaturas
+(vuelta 113): en el bloque de referencia la anchura va de 1 a 1,6 entre piezas y cambia a lo
+largo de cada una; las nuestras eran todas iguales (±2 %). `anchoVar: [0.62, 1]` da a cada
+pieza su ancho —siempre hacia abajo: la fina deja MÁS blanco a sus lados, así que los canales
+dejan de ser todos un pelo y aparecen los blancos anchos de la referencia— y `gubia` (ya
+existía, apagada en este motor) lo hace variar dentro de la pieza.
+**Flojo:** el contorno sigue sin ser el casi-rectángulo con dientes de la referencia; hay
+obras donde dos o tres piezas quedan como barras sueltas alrededor del bloque.
+**Batería:** solape 0 de 600 (trabado ×3 formatos; es más lento con más celdas y la muestra
+es la mitad que otras vueltas); pelo 0 por debajo de g en 180 (mínimo 1,16 g).
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
