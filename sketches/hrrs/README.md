@@ -5599,6 +5599,28 @@ largo no se ha movido (11 anchuras; referencia 15–40): `pon` parte los trazos 
 La orientación tampoco: 53 % de pie. Y los puentes siguen siendo rectas.
 **Batería:** solape 0 de 900 (nudo ×3 formatos); pelo 0 por debajo de g en 150.
 
+**Vuelta 113 — la comba.** Ampliadas tres referencias al lado de una obra nuestra (el autor,
+al verlas: «esos tres ejemplos son muy buenas referencias» — el bloque denso, el recorte de la
+travesía gruesa y el nudo de lazos; son las que mandan desde ahora), lo que separa en curvatura:
+1. el canto no solo tiembla, se COMBA entero a lo largo de cinco u ocho anchuras;
+2. la anchura cambia a lo largo del trazo y entre trazos (en el bloque, de 1 a 1,6);
+3. en la travesía gruesa las esquinas de dentro van romas; en el bloque, vivas;
+4. en el nudo las líneas doblan suave en unos vértices y en seco en otros.
+Lo que ya había: temblor, facetas y gubia (anchura que varía, siempre hacia abajo), todo de
+amplitud pequeña; la esquina es viva por decisión del autor (`ESQUINA = 0`) y **no se ha tocado**.
+Lo nuevo es el punto 1: **un alabeo lento del plano** (`COMBA` 0,14 anchuras como tope, onda de
+12–22 anchuras), el mismo campo para toda la obra, aplicado a lo ya construido —cada punto de
+cada polígono, banda y halo—. La amplitud es un dado de la obra: muchas casi a regla, pocas
+muy combadas. `params.comba` la escala (0 la apaga).
+**Lo que falló antes de acertar:** sumarla al desplazamiento de cada canto rompía los encuentros
+en T (el costado se movía y el cabo no). Y `solape.js` daba 48 falsos de 1537 porque pinta
+trazo a trazo con otra semilla, así que cada trazo llevaba otra comba: ahora recibe la semilla
+de la obra (`combaSeed`). El alabeo encoge el pelo lo que valga su gradiente (1 de 780 a
+0,985 g): el halo lo compensa.
+**Sin hacer de esta lista:** 2 (más anchura variable), 3 y 4 — las esquinas romas chocan con una
+decisión anterior del autor y se le preguntan.
+**Batería:** solape 0 de 2050 en las 52 configuraciones; pelo 0 por debajo de g en 780 (mínimo 1,05 g).
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

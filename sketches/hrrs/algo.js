@@ -1067,6 +1067,7 @@
   // halo no corta y las dos tintas se funden. Es lo que delata la mano aunque el
   // dibujo esté bien, y lo que delataba al ordenador cuando el pelo era perfecto.
   const MANO_VIB = 0.03;                   // × W
+  const COMBA = 0.14;                      // × W · tope de la comba (vuelta 113): un alabeo LENTO del plano, de 12–22 anchuras de onda
   const FACETA = 0.045;                    // × W · cuánto se desvía cada nudo del filo (cada filo por su cuenta)
   const FACETA_L = [0.8, 2.4];             // × W · distancia entre nudos
   const MANO_ONDA = [2.0, 4.0];            // × W
@@ -1234,10 +1235,23 @@
     for (let q of out) { let area = 0; for (let k = 0; k < q.length; k++) { const a2 = q[k], b2 = q[(k + 1) % q.length]; area += a2.x * b2.y - b2.x * a2.y; } if (area < 0) q.reverse(); }
     return out;
   }
-  function pintarHalo(ctx, trazos, Wf, gf, S, ox, tinta, Wpx, Hpx, esquina, etiquetas, manoSeed, manoAmp, pFunde) {
+  function pintarHalo(ctx, trazos, Wf, gf, S, ox, tinta, Wpx, Hpx, esquina, etiquetas, manoSeed, manoAmp, pFunde, combaAmp, combaSeed) {
     const capa = document.createElement('canvas'); capa.width = Wpx; capa.height = Hpx;
     const c = capa.getContext('2d');
-    const poly = (quads) => { c.beginPath(); for (const q of quads) { c.moveTo(q[0].x, q[0].y); for (let i = 1; i < q.length; i++) c.lineTo(q[i].x, q[i].y); c.closePath(); } c.fill(); };
+    // LA COMBA (vuelta 113; el autor: «ojo a la orientación y curvaturas»). En las referencias el canto de una banda no
+    // solo tiembla: se COMBA, entero, a lo largo de cinco u ocho anchuras, y con él el trazo. Es un alabeo del PLANO —un
+    // campo vectorial lento, el mismo para toda la obra— que se aplica a lo ya construido: a cada punto de cada polígono,
+    // banda y halo por igual. Así se mueven juntos el canto, el cabo, la esquina y el pelo; lo único que cambia entre dos
+    // tintas vecinas es el gradiente del campo (≤ 7 %), no su amplitud. (El primer intento, sumarla al desplazamiento de
+    // cada canto, rompía los encuentros en T —el costado se movía y el cabo no—: 98 solapes de 2050.)
+    // La amplitud es un dado de la obra (muchas casi a regla, pocas muy combadas); su Rng es aparte: no mueve la mano.
+    let cb = null;
+    if (manoSeed != null && (combaAmp != null ? combaAmp : 1) > 0) { const Wp = Wf * S, rc = new E.Rng(((combaSeed != null ? combaSeed : manoSeed) ^ 0xC0B4) >>> 0)   /* (`combaSeed`: quien pinta trazo a trazo con otra mano —solape.js— pasa aquí la semilla de la OBRA, para que la comba sea la misma) */, kc = () => 6.2832 / (rc.range(12, 22) * Wp) * (rc.bool(0.5) ? 1 : -1), u = rc.range(0, 1), a0 = (combaAmp != null ? combaAmp : 1) * COMBA * Wp * (0.15 + 0.85 * u * u);
+      cb = { ax: a0 * rc.range(0.6, 1), ay: a0 * rc.range(0.6, 1), k1: kc(), k2: kc(), k3: kc(), k4: kc(), f1: rc.range(0, 6.2832), f2: rc.range(0, 6.2832) }; }
+    // (el alabeo encoge el pelo lo que valga su gradiente: el halo lo compensa — pelo.js: 1 de 780 a 0,985 g sin esto)
+    const cbSl = cb ? Math.max(cb.ax, cb.ay) * Math.max(Math.abs(cb.k1), Math.abs(cb.k2), Math.abs(cb.k3), Math.abs(cb.k4)) * 1.5 : 0;
+    const wx = (x, y) => cb ? x + cb.ax * Math.sin(x * cb.k1 + y * cb.k2 + cb.f1) : x, wy = (x, y) => cb ? y + cb.ay * Math.sin(x * cb.k3 + y * cb.k4 + cb.f2) : y;
+    const poly = (quads) => { c.beginPath(); for (const q of quads) { c.moveTo(wx(q[0].x, q[0].y), wy(q[0].x, q[0].y)); for (let i = 1; i < q.length; i++) c.lineTo(wx(q[i].x, q[i].y), wy(q[i].x, q[i].y)); c.closePath(); } c.fill(); };
     const esq = esquina != null ? esquina : ESQUINA, paso = Wf * S / 6, gpx = gf * S;
     // la mano sale de su propio Rng, sembrado aparte: la composición no cambia con ella
     const rm = manoSeed != null ? new E.Rng(manoSeed >>> 0) : null;
@@ -1264,7 +1278,7 @@
         // (el halo corta el canal MÁS 0,35 px: es holgura de trama —el antialias y la
         // cuña con mano pueden asomar décimas de píxel— para que «el pelo nunca mide
         // menos de g» se cumpla también sobre el píxel y no solo sobre el polígono)
-        const h = bandaHalo(eje, Wt, tr.gubia, paso, gpx + 0.35, mano, 0, tr.caboHalo != null ? tr.caboHalo * gpx + 0.35 : null, caras), b = bandaHalo(eje, Wt, tr.gubia, paso, 0, mano, esq, 0, caras);
+        const h = bandaHalo(eje, Wt, tr.gubia, paso, gpx * (1 + cbSl) + 0.35, mano, 0, tr.caboHalo != null ? tr.caboHalo * gpx * (1 + cbSl) + 0.35 : null, caras), b = bandaHalo(eje, Wt, tr.gubia, paso, 0, mano, esq, 0, caras);
         if (h && b) { halos.push(...h); bandas.push(...b); }
       });
       if (!halos.length) return;
@@ -1289,7 +1303,7 @@
     if (geo.pintor === 'halo') {
       const trazos = geo.cintas.map((pts, k) => ({ pts, gubia: geo.gubia ? geo.gubia[k] : null, W: geo.anchos ? geo.anchos[k] || undefined : undefined, ramas: geo.ramas ? geo.ramas[k] : null, caboHalo: geo.caboHalo ? geo.caboHalo[k] : null, caras: geo.caras ? geo.caras[k] : null }));
       const et = new Int32Array(Wpx * Hpx);
-      pintarHalo(null, trazos, geo.W, geo.g, geo.S, geo.ox, '#000', Wpx, Hpx, geo.esquina, et, geo.manoSeed, geo.manoAmp, geo.funde);
+      pintarHalo(null, trazos, geo.W, geo.g, geo.S, geo.ox, '#000', Wpx, Hpx, geo.esquina, et, geo.manoSeed, geo.manoAmp, geo.funde, geo.combaAmp);
       return et;
     }
     const trazos = geo.cintas.map((pts, k) => ({ pts, gubia: geo.gubia ? geo.gubia[k] : null, W: geo.anchos ? geo.anchos[k] || undefined : undefined }));
@@ -5771,7 +5785,7 @@
       }
     const pintor = params.pintor || 'halo';
     const esquina = params.esquina != null ? params.esquina : ESQUINA;
-    const manoSeed = (seed ^ 0x3A7D1) >>> 0, manoAmp = params.vibra != null ? params.vibra : 1, funde = params.funde != null ? params.funde : P_FUNDE;
+    const manoSeed = (seed ^ 0x3A7D1) >>> 0, manoAmp = params.vibra != null ? params.vibra : 1, combaAmp = params.comba != null ? params.comba : 1, funde = params.funde != null ? params.funde : P_FUNDE;
     // EL PAPEL EN LOS TIPOS DEL PASEO (vuelta 100). Su geometría no sabe encoger —la banda, el pelo y la caja van contra el
     // lado corto—, así que la obra PEQUEÑA se hace al pintar: la figura entera, una semejanza (misma obra, más lejos),
     // con el centro por encima de la mitad del papel. Solo si nada sangra: una obra que sale del pliego no se encoge.
@@ -5784,7 +5798,7 @@
         nx = max(mg + bw * kPapelP / 2, min(fw - mg - bw * kPapelP / 2, nx)); ny = max(mg + bh * kPapelP / 2, min(fh - mg - bh * kPapelP / 2, ny)); }
       cyPapel = ny / fh;
       ctx.save(); ctx.translate(ox + nx * S - kPapelP * (ox + cx * S), ny * S - kPapelP * cy * S); ctx.scale(kPapelP, kPapelP); }
-    if (pintor === 'halo') pintarHalo(ctx, best.trazos, best.W, best.g, S, ox, rol.tinta, W, H, esquina, null, manoSeed, manoAmp, funde);
+    if (pintor === 'halo') pintarHalo(ctx, best.trazos, best.W, best.g, S, ox, rol.tinta, W, H, esquina, null, manoSeed, manoAmp, funde, combaAmp);
     else pintarCampo(ctx, best.trazos, best.W, best.g, best.relleno || 1, S, ox, rol.tinta, W, H, cruza);
     if (kPapelP !== 1) ctx.restore();
 
@@ -5816,7 +5830,7 @@
                     gubia: best.trazos.map(x => x.gubia || 0), fin: best.trazos.map(x => x.fin || null), debajo,
                     // la anchura propia de cada trazo (el calco las tiene distintas); null = la de la obra
                     anchos: best.trazos.map(x => x.W || null),
-                    pintor, esquina, manoSeed, manoAmp, funde, dbg: best.dbg || null, celdas: best.celdas, bordes: best.bordes || null,
+                    pintor, esquina, manoSeed, manoAmp, combaAmp, funde, dbg: best.dbg || null, celdas: best.celdas, bordes: best.bordes || null,
                     ramas: best.trazos.map(x => x.ramas || null), caboHalo: best.trazos.map(x => x.caboHalo != null ? x.caboHalo : null), caras: best.trazos.map(x => x.caras || null),
                     cierre: best.cierre, rumbos: best.rumbos,
                     // el halo de ESTA obra. Lo mira `canal.js`: la regla vieja -ningun

@@ -39,7 +39,7 @@ function medir({ seed, fmt, params, base }) {
   for (let k = 0; k < n; k++) {
     const tr = { pts: g.cintas[k], gubia: g.gubia ? g.gubia[k] : null, W: g.anchos ? g.anchos[k] || undefined : undefined, ramas: g.ramas ? g.ramas[k] : null };
     et.fill(0);
-    HOKS.HRRS.pintarHalo(null, [tr], g.W, 0, g.S, g.ox, '#000', W, H, g.esquina, et, (g.manoSeed || 0) + k * 7919, g.manoAmp);
+    HOKS.HRRS.pintarHalo(null, [tr], g.W, 0, g.S, g.ox, '#000', W, H, g.esquina, et, (g.manoSeed || 0) + k * 7919, g.manoAmp, undefined, g.combaAmp, g.manoSeed || 0);
     for (let i = 0; i < W * H; i++) if (et[i]) { if (cuenta[i] === 0) { primero[i] = k; } else { const a = primero[i], key = a * 4096 + k; const o = pares.get(key) || { px: 0, sx: 0, sy: 0, pts: [] }; o.px++; o.sx += i % W; o.sy += (i / W) | 0; if (o.px % 23 === 1) o.pts.push([i % W, (i / W) | 0]); pares.set(key, o); } cuenta[i]++; }
   }
   // el angulo entre los dos trazos en el punto del solape: el tramo de cada uno mas
