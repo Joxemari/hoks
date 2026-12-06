@@ -5621,6 +5621,21 @@ de la obra (`combaSeed`). El alabeo encoge el pelo lo que valga su gradiente (1 
 decisión anterior del autor y se le preguntan.
 **Batería:** solape 0 de 2050 en las 52 configuraciones; pelo 0 por debajo de g en 780 (mínimo 1,05 g).
 
+**Vuelta 114 — los lazos (tipo de laboratorio).** Contra la tercera de las referencias que
+mandan, el nudo de lazos, el `nudo` no llega por construcción: tiene un lazo, patas y puentes;
+la referencia tiene dos o tres lazos encadenados en diagonal, línea fina, y cada lazo lleva
+su compañera paralela a un pelo ANCHO (el par de líneas), con cabos que no cierran. Tipo nuevo
+`lazos`, sobre la misma gramática: `lazosN: [2, 3]` encadena los lazos a lo largo de una
+diagonal sorteada —cada uno se arrima al anterior hasta donde quepa—, banda 0,022–0,030, pelo
+de 0,5–0,8 anchuras, sin patas ni puentes, y uno o dos haces sueltos que salen del cuerpo.
+Las compañeras esperan a que estén todos los lazos (si no, le quitaban el sitio al siguiente).
+Medido (vertical): mediana de trazo 13 anchuras, 3,1 quiebros por trazo, orientación en
+diagonal en el 48 % y tumbada en el 20 % (la referencia: diagonal).
+**Flojo:** los lazos son todos del mismo corte (polígono de 5–7 lados con un cabo que cierra a
+escuadra); en la referencia unos están abiertos y otros comparten pared. Falta la línea que
+cruza por dentro de un lazo. Y como `colgado`, se parece a su referencia: **no entra en el sorteo**.
+**Batería:** solape 0 de 1200 (lazos ×3 formatos, nudo, nudo-v); pelo 0 por debajo de g en 240.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

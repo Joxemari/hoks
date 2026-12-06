@@ -474,6 +474,7 @@
     trabado: { prob: 0.14, n: [7, 10], cerco: [0, 1], w: {}, ejes: {}, reja: {}, libre: {} },
     peine:   { prob: 0.04, n: [1, 1], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     colgado: { prob: 0, n: [2, 4], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
+    lazos:   { prob: 0, n: [5, 12], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     nudo:    { prob: 0.22, n: [6, 13], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     linea:   { prob: 0, n: [5, 7], cerco: [1, 1], w: {}, ejes: {}, reja: {}, libre: {} },
     haz:     { prob: 0, n: [5, 8], cerco: [0, 3],
@@ -3992,6 +3993,10 @@
     // (un tercio de la banda), el cuerpo pequeño en el papel y PATAS: bandas que bajan del nudo y acaban en el blanco.
     nudo:  { ancho: [0.036, 0.05], gam: [0.2, 0.3], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
              bandas: [2, 3], tramo: [1.8, 4.4], paso: [1.2, 2.6], jog: [22, 50], giros: [13, 21], cauces: [3, 4], zona: [0.6, 0.78], patas: [2, 3], ejeH: 0.8, arriba: 0.1, minTrazos: 6, maxTrazos: 12, minHaces: 3, minL: 6.5, lazo: 0.85, companeras: [1, 2], acompana: 0.35, puente: 0.6, puentes: [2, 4], puenteL: [4, 10], papel: { pequena: 0.6, media: 0.4 } },
+    // LOS LAZOS (vuelta 114, lab): el nudo de lazos de la referencia. Línea fina, dos o tres lazos encadenados en diagonal,
+    // cada uno con su compañera paralela a un pelo ancho (el par de líneas), cabos sueltos, sin patas ni puentes.
+    lazos: { ancho: [0.022, 0.03], gam: [0.5, 0.8], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
+             bandas: [2, 2], tramo: [2.2, 5], paso: [1.2, 2.6], jog: [22, 50], giros: [6, 11], cauces: [3, 4], zona: [0.78, 0.92], arriba: 0.07, minTrazos: 5, maxTrazos: 12, minHaces: 1, minL: 5, lazo: 1, lazosN: [2, 3], companeras: [1, 2], acompana: 0.5, puente: 0, papel: { media: 1 } },
   };
   // la paralela de una polilínea a distancia d (positiva: a la izquierda del avance),
   // con las esquinas VIVAS (inglete) y sin los bucles que deja el lado de dentro
@@ -4269,8 +4274,15 @@
       // Es un polígono irregular de cinco a siete lados —no una caja—: el vacío encerrado tiene la forma que le deja la
       // mano. Arranca con una cola que viene de fuera y puede llevar compañeras por fuera, a tramos. Nadie entra en él.
       let lazos = 0;
-      if (O.lazo && rng.bool(O.lazo)) for (let intento = 0; intento < 12 && !lazos; intento++) {
-        const nV = rng.int(5, 7), rx = zw * rng.range(0.36, 0.6), ry = zh * rng.range(0.32, 0.56), cxL = zx + rng.range(-0.3, 0.3) * zw, cyL = zy + rng.range(-0.3, 0.3) * zh, a0 = rng.range(0, 360), sent = rng.bool(0.5) ? 1 : -1, vs = [];
+      // LAZOS ENCADENADOS (vuelta 114, tipo `lazos`): la referencia del nudo de lazos no tiene un lazo sino dos o tres,
+      // polígonos irregulares puestos uno junto a otro a lo largo de una diagonal. `lazosN` dice cuántos; cada uno nace
+      // pegado al anterior (se arrima hasta donde quepa) y es algo menor. Sin `lazosN` todo sigue como estaba.
+      const nLz = O.lazosN ? rng.int(O.lazosN[0], O.lazosN[1]) : 1, ejeLz = O.lazosN ? (rng.bool(0.5) ? 1 : -1) * rng.range(22, 48) * RAD : 0, sLz = O.lazosN && rng.bool(0.5) ? -1 : 1; let prevLz = null; const compLz = [];
+      if (O.lazo && rng.bool(O.lazo)) for (let li = 0; li < nLz; li++) { let hechoLz = false, nLejos = 0; for (let intento = 0; intento < (O.lazosN ? 160 : 12) && !hechoLz; intento++) {
+        const nV = rng.int(5, 7), escLz = O.lazosN ? (nLz > 2 ? 0.74 : 0.9) * (li ? rng.range(0.7, 1) : 1) : 1, rx = zw * rng.range(0.36, 0.6) * escLz, ry = zh * rng.range(0.32, 0.56) * escLz, cx0 = zx + rng.range(-0.3, 0.3) * zw, cy0 = zy + rng.range(-0.3, 0.3) * zh, a0 = rng.range(0, 360), sent = rng.bool(0.5) ? 1 : -1, vs = [];
+        let cxL = cx0, cyL = cy0;
+        if (O.lazosN) { const ux0 = Math.cos(ejeLz) * sLz, uy0 = Math.sin(ejeLz); if (!prevLz) { cxL = zx - ux0 * zw * 0.55 + rng.range(-0.08, 0.08) * zw; cyL = zy - uy0 * zh * 0.55 + rng.range(-0.08, 0.08) * zh; }
+          else { const sep = (prevLz.r + (rx + ry) / 2) * (0.8 + 0.05 * nLejos), des = rng.range(-0.25, 0.25); cxL = prevLz.x + (ux0 - uy0 * des) * sep; cyL = prevLz.y + (uy0 + ux0 * des) * sep; } }
         for (let k = 0; k < nV; k++) { const an = (a0 + sent * (k + rng.range(-0.28, 0.28)) * 360 / nV) * RAD, rad = rng.range(0.74, 1.16); vs.push({ x: cxL + Math.cos(an) * rx * rad, y: cyL + Math.sin(an) * ry * rad }); }
         let corto = false; for (let k = 0; k + 1 < nV; k++) if (hypot(vs[k + 1].x - vs[k].x, vs[k + 1].y - vs[k].y) < W * 2.6) corto = true; if (corto) continue;
         const v0 = vs[0], v1 = vs[1], vn = vs[nV - 1], m01 = hypot(v1.x - v0.x, v1.y - v0.y), ux = (v1.x - v0.x) / m01, uy = (v1.y - v0.y) / m01;
@@ -4280,12 +4292,15 @@
         const pl = [cola, ...vs, fin], poli = [...vs, T];
         if (pl.some(q => !dentroH(q.x, q.y, -W))) continue;
         const dentro = q => { let c = false; for (let i = 0, j = poli.length - 1; i < poli.length; j = i++) { const a = poli[i], b = poli[j]; if ((a.y > q.y) !== (b.y > q.y) && q.x < (b.x - a.x) * (q.y - a.y) / (b.y - a.y) + a.x) c = !c; } return c; };
-        trazos.push({ pts: pl, segs: segsDe(pl), rel: 'hebra', lazo: true, principal: true }); lazos = 1; puestos.add('lazo');
+        if (li > 0 && muestrear(pl, W / 2).some(q => distA(q.x, q.y) < D * 1.05)) { nLejos++; continue; }   // el lazo siguiente, en blanco limpio (se arrima intento a intento)
+        trazos.push({ pts: pl, segs: segsDe(pl), rel: 'hebra', lazo: true, principal: true }); lazos++; hechoLz = true; prevLz = { x: cxL, y: cyL, r: (rx + ry) / 2 }; puestos.add('lazo');
         // las compañeras, por fuera: la paralela del lado que no mira al centro, a tramos
         const cen = { x: cxL, y: cyL }, pA = paralela(vs, D), pB = paralela(vs, -D),   /* (las compañeras siguen la vuelta v0…vn, sin la cola ni el cabo que cierra: la paralela de la polilínea entera se cruzaba consigo misma en el cierre y `pon` no compara dos trozos de una misma pieza) */ fuera = pA && pA.length > 2 && hypot(pA[2].x - cen.x, pA[2].y - cen.y) > hypot(pB[2].x - cen.x, pB[2].y - cen.y) ? 1 : -1;
         const nComp = rng.int(O.companeras ? O.companeras[0] : 0, O.companeras ? O.companeras[1] : 2);
-        for (let k = 1; k <= nComp; k++) { const pk = paralela(vs, fuera * D * k); if (!pk || pk.length < 3) continue; const ac = arco(pk), L = ac[ac.length - 1], largo = L * rng.range(0.3, 0.62), s0 = rng.range(0, L - largo); pon(subPoli(pk, s0, s0 + largo), 'hebra', W * 4); }
-        vacios.push(dentro); }
+        { const haz = () => { for (let k = 1; k <= nComp; k++) { const pk = paralela(vs, fuera * D * k); if (!pk || pk.length < 3) continue; const ac = arco(pk), L = ac[ac.length - 1], largo = L * rng.range(0.3, 0.62), s0 = rng.range(0, L - largo); pon(subPoli(pk, s0, s0 + largo), 'hebra', W * 4); } };
+          if (O.lazosN) compLz.push(haz); else haz(); }   // (con varios lazos las compañeras esperan a que estén todos: si no, le quitan el sitio al siguiente)
+        vacios.push(dentro); } if (!hechoLz) break; }
+      for (const f of compLz) f();
       // EL PÓRTICO (vuelta 96; familia B de las referencias): dos postes —o un dintel con sus dos jambas— y, entre ellos, un
       // NUDO: un haz que va de poste a poste quebrando en diagonal y muere a un pelo contra los dos. Del nudo sube (o baja)
       // algún mástil hasta el canto de la plancha. Todo lo demás es vacío: el de arriba y el de abajo, que el nudo separa.
