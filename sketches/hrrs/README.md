@@ -5925,6 +5925,31 @@ fondo en degradado (20 de 1.160: no hay un color de fondo que restar) ni lo cont
 declara sangrar y no llega—, que no se ve. Del bloque `obra` quedan sin control garabatos, pizcas y
 muestrario. No se toca el algoritmo.
 
+**Vuelta 140 — el bloque por CORTE (`corte`, solo laboratorio).** Revisando las hojas de comparación con el
+autor (7 de diciembre, mañana), el juicio de la noche era generoso: las familias estaban lejos de sus
+referencias, y la causa no era de parámetros sino de construcción. Los motores ponen piezas una a una y
+descartan las que chocan; eso da siempre un reparto de piezas con aire. El bloque denso de la
+referencia está hecho al revés: es una masa que se CORTA, y la línea blanca es la incisión entre dos
+piezas, no el hueco entre dos barras.
+`corte` reutiliza la silueta y la rejilla de `trabado`, pero cambia el reparto: en vez de pasear y
+trocear lo andado, reparte TODAS las celdas libres en caminos de 4–8 celdas vecinas que doblan tras
+dos o tres en línea (40 repartos por candidato; se queda el que deja menos celdas sueltas, menos
+piezas rectas y menos cortas). Dos reglas que salieron de mirar las hojas: **una pieza no se toca a sí
+misma** (sin espirales ni us cerradas sobre su propio brazo: el hueco de una u lo llena otra pieza, que
+es lo que la traba) y **el contorno se muerde** (la caja pierde 2–5 celdas de esquina). Banda más gruesa
+que en `trabado` (0,10–0,122), canal de pelo.
+**Juicio frente a la referencia (hoja `62_corte_compara`, no está en el repo):** mucho más cerca que
+`trabado` —se lee masa cortada, piezas en ele, ese y u que se traban—. **Lejos todavía en:** el
+contorno sigue siendo casi un rectángulo (la referencia tiene cabos que salen del bloque, como dientes,
+y entrantes hondos); hay menos piezas y más gruesas que en la referencia; ninguna pieza va en oblicuo
+ni con quiebros cortos.
+**Batería** (`corte` ×3 formatos): solape 0 de 450; auto-pisado 0 de 210 (antes de las dos reglas,
+2 de 150); pelo 0 por debajo de g en 60; canto 0 de 120; determinismo 9 de 9.
+**`canto.js` corregido de paso:** tomaba como papel el color más frecuente de todo el lienzo; con un
+bloque grueso en régimen «media» la tinta cubre más que el papel y daba falso positivo. Ahora el papel
+es el color más frecuente del propio anillo del borde. Sano 0 de 610 en la mezcla; control `mudo`
+sigue disparando (63 de 244).
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

@@ -465,6 +465,7 @@
                libre: { n: [12, 18], ancho: [0.025, 0.035], zona: [0.42, 0.55], pega: 0.92, largo: [15, 40], ang: [60, 100], paso: [2.0, 5.0], alterna: 0.6, cruza: 0, sangra: false, lado: 0.3, marco: true, cobertura: [0.07, 0.14], companias: [0.7, 1.0] } },
     cercado: { prob: 0.04, n: [7, 9], cerco: [3, 4], w: {}, ejes: {}, reja: {}, libre: {} },
     macizo:  { prob: 0, n: [6, 8], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
+    corte:   { prob: 0, n: [7, 10], cerco: [0, 1], w: {}, ejes: {}, reja: {}, libre: {} },   // (solo laboratorio: el bloque por CORTE, vuelta 140)
     // LÍNEA: solo en el laboratorio (prob 0: no entra en el dado de producción; y va
     // antes del último para que el resto del dado quede exactamente como estaba)
     cauce:   { prob: 0.16, n: [4, 9], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
@@ -3120,6 +3121,12 @@
     // oblicuas) con las medidas del macizo: banda gruesa, pocas piezas y largas, tope de nueve.
     trabado: { ancho: [0.07, 0.084], gam: [0.08, 0.11], celdas: [58, 78], cobertura: [0.36, 0.46], aspect: [0.95, 1.3],
                racha: [2, 4], rachaE: [3, 6], trozo: [6, 12], lleno: 0.985, retira: 0, rama: 0.3, ventanas: [1, 3], hueco: true, bifurca: [1, 2], cruza: 0, ladeo: [0.06, 0.16], caja: true, aspectoFijo: true, materiaMin: 0.55, ventanaMax: 0.055, borde: 0, boca: 0.5, cabos: 0.8, mano: 2.5, deriva: 0.5, escuadra: [-2, 3], tope: 11, dentro: true, anchoVar: [0.62, 1], gubia: true, papel: { pequena: 0.4, media: 0.6 } },
+    // CORTE (7 de diciembre de 2026, solo laboratorio). El bloque denso NO es un reparto de barras: es una masa que se
+    // CORTA. El paseo de siempre camina la silueta y luego trocea lo andado, y de ahí salen barras rectas con aire entre
+    // ellas. Aquí la silueta se reparte entera en pocas piezas LARGAS Y DOBLADAS (`cortar`): cada pieza es una ele, una
+    // ese o una u; la línea blanca es la incisión entre dos piezas, no un hueco. Banda gruesa, canal de pelo, pocas celdas.
+    corte: { ancho: [0.1, 0.122], gam: [0.045, 0.07], celdas: [30, 44], cobertura: [0.36, 0.46], aspect: [0.9, 1.25],
+             racha: [2, 4], rachaE: [3, 6], trozo: [6, 12], lleno: 0.985, retira: 0, rama: 0, ventanas: [0, 2], hueco: true, bifurca: [1, 2], cruza: 0, ladeo: [0.06, 0.16], caja: true, aspectoFijo: true, materiaMin: 0.55, ventanaMax: 0.05, borde: 0, boca: 0.7, cabos: 0.9, mano: 2.5, deriva: 0, escuadra: [-2, 3], tope: 12, dentro: true, anchoVar: [0.92, 1], gubia: true, corte: true, largoC: [4, 8], muerde: [2, 5], papel: { pequena: 0.4, media: 0.6 } },
     // MACIZO (diciembre de 2026, solo laboratorio): el bloque con tres reglas más —
     // tope de trazos, una ventana que manda y contorno a eje—. Mismo paseo, mismos mandos.
     macizo: { ancho: [0.09, 0.104], gam: [0.07, 0.10], celdas: [40, 56], cobertura: [0.38, 0.48], aspect: [0.8, 1.5],
@@ -3466,6 +3473,36 @@
     const libre = (i, j) => { const c = cells.get(key(i, j)); return c && !c.used; };
     const grados = c => DIRS.reduce((n, [di, dj]) => n + (libre(c.i + di, c.j + dj) ? 1 : 0), 0);
     const paseos = []; let guard = 0;
+    // EL CORTE (vuelta 140). Reparte TODAS las celdas libres en caminos de celdas vecinas, sin trocear después.
+    // Cada camino empieza en la celda con menos salidas (una esquina, un fondo de saco) y avanza a la vecina con menos
+    // salidas —así no deja celdas huérfanas detrás—, con un sesgo: tras dos o tres celdas en línea, DOBLA si puede.
+    // Se hacen 40 repartos y se queda el que deja menos celdas sueltas, menos piezas rectas y menos piezas cortas.
+    if (O.corte) {
+      // EL CONTORNO A MORDISCOS: antes de repartir, la caja pierde de dos a cinco celdas de esquina (una celda con dos
+      // salidas o menos). La referencia no es un rectángulo: le faltan esquinas y le sobran cabos.
+      if (O.muerde) { let nM = rng.int(O.muerde[0], O.muerde[1]); for (let m = 0; m < 40 && nM > 0; m++) { const esq = [...cells.values()].filter(c => !c.used && grados(c) <= 2); if (!esq.length) break;
+          const c = esq[rng.int(0, esq.length - 1)]; c.used = true; c.mordida = true; nM--; } }
+      const todas = [...cells.values()].filter(c => !c.used); let mejor = null, mejorF = Infinity;
+      for (let intento = 0; intento < 40; intento++) { const usada = new Set(), k2 = c => key(c.i, c.j), lib = (i, j) => { const c = cells.get(key(i, j)); return c && !c.used && !usada.has(key(i, j)) ? c : null; };
+        const gr = c => DIRS.reduce((n, [di, dj]) => n + (lib(c.i + di, c.j + dj) ? 1 : 0), 0), caminos = [];
+        for (;;) { const rest = todas.filter(c => !usada.has(k2(c))); if (!rest.length) break;
+          let gmin = 9; for (const c of rest) gmin = min(gmin, gr(c)); const ini = rest.filter(c => gr(c) === gmin), c0 = ini[rng.int(0, ini.length - 1)];
+          const cam = [c0]; usada.add(k2(c0)); const obj = rng.int(O.largoC[0], O.largoC[1]); let dir = null, racha = 1, giro = rng.int(2, 3);
+          while (cam.length < obj) { const u = cam[cam.length - 1], ops = DIRS.map(([di, dj]) => ({ di, dj, c: lib(u.i + di, u.j + dj) })).filter(o => o.c && !cam.slice(0, -1).some(q => abs(q.i - o.c.i) + abs(q.j - o.c.j) === 1)); if (!ops.length) break;   /* (una pieza no se toca a sí misma: sin espirales ni us cerradas sobre su propio brazo; el hueco de una u lo llena OTRA pieza, que es lo que la traba) */
+            let best = null, bs = Infinity; for (const o of ops) { usada.add(k2(o.c)); const g2 = gr(o.c); usada.delete(k2(o.c)); const sigue = dir && o.di === dir[0] && o.dj === dir[1];
+              const sc = g2 + (sigue ? (racha >= giro ? 1.6 : -0.4) : (dir && racha < 2 ? 1.2 : 0)) + rng.range(0, 0.9); if (sc < bs) { bs = sc; best = o; } }
+            const sigue = dir && best.di === dir[0] && best.dj === dir[1]; if (sigue) racha++; else { racha = 1; giro = rng.int(2, 3); } dir = [best.di, best.dj]; cam.push(best.c); usada.add(k2(best.c)); }
+          caminos.push(cam); }
+        // las celdas sueltas se cuelgan del cabo de una pieza vecina si lo hay
+        for (let n = caminos.length - 1; n >= 0; n--) { const cam = caminos[n]; if (cam.length > 1) continue; const c = cam[0];
+          for (const o of caminos) { if (o === cam || o.length < 2 || o.length >= O.largoC[1] + 2) continue; const a0 = o[0], a1 = o[o.length - 1];
+            const toca = (q0, ex) => o.some(q => q !== ex && abs(q.i - q0.i) + abs(q.j - q0.j) === 1);   /* (la celda colgada tampoco puede tocar la pieza más que por su cabo) */
+            if (abs(a1.i - c.i) + abs(a1.j - c.j) === 1 && !toca(c, a1)) { o.push(c); caminos.splice(n, 1); break; } if (abs(a0.i - c.i) + abs(a0.j - c.j) === 1 && !toca(c, a0)) { o.unshift(c); caminos.splice(n, 1); break; } } }
+        const codos = cam => { let n = 0; for (let k = 1; k + 1 < cam.length; k++) if (cam[k - 1].i !== cam[k + 1].i && cam[k - 1].j !== cam[k + 1].j) n++; return n; };
+        let f = 0; for (const cam of caminos) { if (cam.length === 1) f += 3; else if (cam.length === 2) f += 1.6; else if (cam.length === 3) f += 0.5; if (cam.length >= 4 && codos(cam) === 0) f += 1.2; }
+        f += abs(caminos.length - todas.length / 5.2) * 0.25;
+        if (f < mejorF) { mejorF = f; mejor = caminos.map(cam => cam.slice()); } }
+      for (const cam of mejor || []) { if (cam.length < 2) continue; for (const c of cam) c.used = true; cam.corte = true; paseos.push(cam); } }
     let abierto = null, hazLado = rng.bool(0.5) ? 1 : -1, ultimoHaz = null;
     if (O.marco) {
       // EL MARCO: las celdas del borde de la rejilla por tres lados, en orden, como un
@@ -3604,7 +3641,7 @@
     const piezas = [], t0 = O.trozo[0], t1 = O.trozo[1];
     const esCodo = (path, k) => k > 0 && k < path.length - 1 && path[k - 1].i !== path[k + 1].i && path[k - 1].j !== path[k + 1].j;
     let medianas = 0;
-    paseos.forEach((path, pi) => { if (path.marco) { piezas.push(path); return; } let i = 0; while (i < path.length) {
+    paseos.forEach((path, pi) => { if (path.marco) { piezas.push(path); return; } if (path.corte) { path.pi = pi; piezas.push(path); return; } let i = 0; while (i < path.length) {
       const dMed = path.reduce((a, c) => a + dN(c), 0) / path.length;
       // TAMAÑOS DESIGUALES (el autor: «las piezas son parecidas de tamaño»): la espina
       // entera (hasta 18 celdas), una o dos medianas de 7–10, y el resto cortas de 2–4

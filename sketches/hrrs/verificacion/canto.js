@@ -6,7 +6,7 @@
  * el bloque (`dentro`), y contra la anchura nominal: daba falsos positivos y su control no disparaba
  * (vuelta 137). Aquí se pinta la obra de verdad y se mira el anillo de un píxel del borde del lienzo:
  * si ningún trazo declara que sangra (`geo.sangra`), en ese anillo no puede haber tinta.
- * El fondo es el color más frecuente del lienzo (el grano va a cero y el suelo es plano); tinta es lo
+ * El fondo es el color más frecuente del anillo del borde (el grano va a cero y el suelo es plano); tinta es lo
  * que se aparta de él más de 40 en algún canal. Se cantan más de 3 píxeles (el antialias de un filo
  * que pasa a medio píxel del canto no cuenta).
  * No mide lo contrario (un trazo que declara sangrar y no llega): eso es contabilidad, no se ve.
@@ -25,7 +25,11 @@ function medir({ seed, fmt, params, base }) {
   const res = HOKS.HRRS.render(ctx, d.W, d.H, seed, {
     palettes: HOKS.normalizePalettes(HOKS.DEFAULTS), params: Object.assign({}, params, { grainScale: 0 }) });
   const im = ctx.getImageData(0, 0, d.W, d.H).data, cnt = new Map();
-  for (let y = 0; y < d.H; y += 7) for (let x = 0; x < d.W; x += 7) { const i = (y * d.W + x) * 4, k = (im[i] << 16) | (im[i + 1] << 8) | im[i + 2]; cnt.set(k, (cnt.get(k) || 0) + 1); }
+  // el papel es el color que más sale EN EL PROPIO ANILLO del borde, no en todo el lienzo: con un bloque grueso en
+  // régimen «media» la tinta cubre más lienzo que el papel y el modo global era la tinta (falso positivo, vuelta 140).
+  // Un anillo entero de tinta solo lo da una obra que sangra por los cuatro cantos, y esa lo declara.
+  const anillo = []; for (let x = 0; x < d.W; x++) anillo.push([x, 0], [x, d.H - 1]); for (let y = 1; y < d.H - 1; y++) anillo.push([0, y], [d.W - 1, y]);
+  for (const [x, y] of anillo) { const i = (y * d.W + x) * 4, k = (im[i] << 16) | (im[i + 1] << 8) | im[i + 2]; cnt.set(k, (cnt.get(k) || 0) + 1); }
   let bg = 0, mx = -1; for (const [k, v] of cnt) if (v > mx) { mx = v; bg = k; }
   const br = bg >> 16, bgG = (bg >> 8) & 255, bb = bg & 255;
   const tinta = (x, y) => { const i = (y * d.W + x) * 4; return Math.abs(im[i] - br) > 40 || Math.abs(im[i + 1] - bgG) > 40 || Math.abs(im[i + 2] - bb) > 40; };
