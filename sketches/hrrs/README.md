@@ -5746,6 +5746,12 @@ hicieron porque la referencia que él señaló las tiene. Es un parámetro (`anc
 regla sigue en pie, se quita.
 **Batería:** solape 0 de 540 (trabado ×3 formatos); pelo 0 por debajo de g en 150.
 
+**Vuelta 122 — proporción del trabado y peso del detalle.** Dos ajustes tras mirar la hoja:
+el bloque del `trabado` deja de seguir al pliego (`aspectoFijo`: en vertical ya no se estira
+de pie; sale más ancho que alto y arriba, como la referencia — de pie baja del 48 % al 8 %), y
+la banda del `detalle` baja a 0,098–0,132 (en cuadrado alguna obra era casi toda negra).
+**Batería:** solape 0 de 300 (trabado ×3) y 0 de 900 (detalle ×3); pelo 0 por debajo de g en 180.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
