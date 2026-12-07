@@ -6261,6 +6261,11 @@ cartel (1,5) el filo temblaba cada banda. Ahora `vibra` 0,5 y cabos a escuadra. 
 ingletes vivos por la regla del autor (`ESQUINA = 0`, «las esquinas son vivas, nunca curvas»): no se toca sin preguntarle. (Redondear el
 eje rompía además la distancia común: 91,9 → 88,3 %.)
 
+**Vuelta 160 — el codo de `bucle`, el del original.** De cerca, en el original el lado de fuera de un codo grande es un bisel
+(un corte recto, del orden de la anchura) y el de dentro es vivo. Lo medido manda sobre la regla general de esquinas vivas (el autor:
+«prima la obra y el criterio de Chillida»): `bucle` trae `esquina: 1` —bisel entero por fuera, sin tocar el eje—, así que la distancia
+común no se mueve (92,4 %). Las demás clases siguen con `ESQUINA = 0`.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

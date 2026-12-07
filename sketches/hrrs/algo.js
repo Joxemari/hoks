@@ -4087,7 +4087,7 @@
     // vibra 0,5 (vuelta 159; el autor: «incluso el acabado de la línea, el trazo»). Visto de cerca contra el original al mismo tamaño de banda:
     // sus filos son RECTOS y tranquilos —la irregularidad es la del grabado, no la del borde—, la anchura casi constante y los cabos limpios;
     // con la mano del cartel (1,5) el filo temblaba cada banda. La del lazo es mucho menor.
-    bucle: { vibra: 0.5, ancho: [0.02, 0.026], gam: [0.32, 0.5], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
+    bucle: { vibra: 0.5, esquina: 1, ancho: [0.02, 0.026], gam: [0.32, 0.5], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
              bandas: [1, 1], tramo: [2, 4], paso: [1.2, 2.6], jog: [22, 50], giros: [4, 6], cauces: [0, 0], zona: [0.7, 0.9], arriba: 0.07, minTrazos: 5, maxTrazos: 14, minHaces: 0, minL: 3,   /* (minTrazos 5: de los 24 candidatos gana uno con todas sus celdas y el «7»; con 3 ganaban cadenas de dos celdas) */
              lazo: 0, companeras: [0, 0], acompana: 0, puente: 0, bucle: true, celdasB: [3, 4], papel: { media: 1 } },
     // EL TEJIDO (vuelta 143, solo laboratorio): el nudo de líneas por construcción. La referencia es una TRAMA, no un reparto:
@@ -6261,7 +6261,7 @@
         if (toca) { debajo[k].push(j); cruza.add(j * 4096 + k); }
       }
     const pintor = params.pintor || 'halo';
-    const esquina = params.esquina != null ? params.esquina : ESQUINA;
+    const esquina = params.esquina != null ? params.esquina : (OP && OP.esquina != null ? OP.esquina : ESQUINA);   // (un tipo puede traer su codo: `bucle`, medido en el original)
     const manoSeed = (seed ^ 0x3A7D1) >>> 0, manoAmp = params.vibra != null ? params.vibra : (OP && OP.vibra != null ? OP.vibra : 1),   /* (un tipo puede traer su propia mano: `gesto`, la medida en el cartel) */ combaAmp = params.comba != null ? params.comba : 1, funde = params.funde != null ? params.funde : P_FUNDE;
     // EL PAPEL EN LOS TIPOS DEL PASEO (vuelta 100). Su geometría no sabe encoger —la banda, el pelo y la caja van contra el
     // lado corto—, así que la obra PEQUEÑA se hace al pintar: la figura entera, una semejanza (misma obra, más lejos),
