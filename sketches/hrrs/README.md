@@ -6266,6 +6266,16 @@ eje rompía además la distancia común: 91,9 → 88,3 %.)
 «prima la obra y el criterio de Chillida»): `bucle` trae `esquina: 1` —bisel entero por fuera, sin tocar el eje—, así que la distancia
 común no se mueve (92,4 %). Las demás clases siguen con `ESQUINA = 0`.
 
+**Vuelta 161 — `bucle` llega más cerca del largo del original.** Con contadores dentro del crecimiento se vio por qué el nudo se paraba en
+124 bandas de las 229 del original. Cuatro cambios:
+- **Tamaño en bandas.** El nudo del original mide 23 × 11 bandas de semieje; el nuestro, 18,5 × 9. Ahora se mide en bandas, y se encoge solo si no cabe en el pliego.
+- **Solo la paralela que cabe.** De la paralela se queda el tramo seguido más largo que no choca. Antes se perdían 40 000 de 63 000 intentos.
+- **Cauce.** El rumbo tiende al eje del nudo: 7 de cada 10 veces, cuando se aparta más de 35°.
+- **Trazos largos, sin migas.** Un trazo nuevo nace con 12 bandas o más, y los restos de menos de 5 se quitan.
+
+Resultado: unas 162 bandas de largo y la densidad del original (0,32 frente a 0,34). La distancia común se queda en 91,7 %. Sigue faltando
+lo principal: **las celdas** (1 de media; el original tiene 5).
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
