@@ -5879,8 +5879,10 @@ de abajo o de un costado; la única referencia de la familia cuelga del de arrib
 **Batería:** solape 0 de 600; auto-pisado 0 de 150; pelo 0 por debajo de g en 120.
 **Los «escapados», mirados (26 de 1.160):** en los tipos de hebra son cabos sangrados que siguen más
 allá del sangrado declarado, FUERA del pliego: no se ven ni se imprimen; es contabilidad, no defecto.
-Los cinco de `trabado` no los explico (el volcado de una de esas obras da todo dentro, con margen);
-queda sin resolver.
+Los cinco de `trabado`, explicados después: `obra.js` lee la geometría ANTES de que el pintado
+centre y encoja el bloque en el pliego (`dentro` es una transformación del lienzo, con un margen del
+7 % del lado corto); en esa geometría sin centrar una pieza roza el canto por un píxel, en el papel
+no. Es el detector, que no ve la transformación: falso positivo, y otra razón para rehacer ese bloque.
 
 **Vuelta 136 — en el nudo, nadie suelto.** El `nudo` es el tipo que más pesa en el dado (0,22) y el
 más flojo contra su referencia: una dispersión de piezas, no una maraña. Juicio nuevo (`junto`): se
