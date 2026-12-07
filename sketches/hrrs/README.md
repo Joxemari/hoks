@@ -5901,6 +5901,19 @@ del nudo necesita una vuelta de construcción propia que esta noche no he sabido
 **Batería:** solape 0 de 1.000 (nudo ×3 formatos + mezcla del dado ×2); auto-pisado 0 de 600; pelo 0
 por debajo de g en 150.
 
+**Vuelta 138 — la travesía: el brazo va recto.** Lo que la vuelta 130 dejó sin resolver era de
+construcción: los dos brazos que cruzan el haz se trazaban con los mismos giros que él (cuatro a
+siete) y se leían como otra pieza que deambula. Ahora el brazo lleva de cero a dos quiebros
+(`girosBrazo`): es una barra de dos bandas que llega al haz por un lado y sale por el otro. En la
+hoja de doce el haz manda con claridad y en cinco se lee el cruce. **Flojo:** una de doce sigue
+saliendo de piezas repartidas; los brazos no siempre llegan al canto.
+**Probado y revertido esta vuelta (no está en el código):** en el `nudo`, la cadena de lazos de la
+vuelta 133 (más cruces, pero pierde las patas y la vertical) y el puente de dos (la gemela casi nunca
+pasa el examen de cruce). **Medido y dejado como está:** el nudo pone poca tinta (mediana 6,6 % del
+pliego, mínimo 1,7 %); es el régimen «pequeña en mucho papel», pedido, no un defecto.
+**Batería:** solape 0 de 1.000 (travesía ×3 formatos + mezcla del dado ×2); auto-pisado 0 de 600;
+pelo 0 por debajo de g en 150.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
