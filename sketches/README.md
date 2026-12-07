@@ -393,7 +393,8 @@ Mirar doce y quedarte con dos **es** el trabajo, así que apartar una pieza es u
 gesto de aquí: el `+` sobre cualquier miniatura del grid de obras, o `a`
 en vista única. Va al lote abierto, que eliges en el panel.
 
-Un lote guarda **recetas** —`{obra, seed, params, palSel}`—, no imágenes. Como
+Un lote guarda **recetas** —`{obra, seed, params, palSel}` y la paleta con que
+se apartó, `{palName, palId, palColors}`—, no imágenes. Como
 el algoritmo es determinista la receta *es* la pieza: pesa bytes, se reabre tal
 cual estaba (clic en la miniatura del lote) y se exporta a cualquier resolución,
 incluida la de impresión. Los píxeles se fabrican al exportar.
@@ -402,9 +403,14 @@ Un lote puede **mezclar obras**: es una idea (una serie, una expo), no una
 carpeta de familia. Vive en `data/batches.json`, commiteado con el token de
 admin, así que sobrevive al navegador.
 
-Si una paleta guardada como *aleatoria* deja de resolverse igual —porque la
-lista de paletas cambió—, la miniatura sale **marcada en rojo**: la receta ya no
-reproduce lo que viste. Es deriva, no un error.
+**La pieza va con su paleta.** En automático la seed sortea la paleta entre las
+que hay hoy, y ese sorteo cambia con la fecha y con la lista: el 7 de diciembre
+de 2026, 7 de 20 piezas apartadas ya salían con otra. Por eso al apartar se
+guarda la paleta entera y desde entonces la pieza se pinta con ella, también al
+publicar. La miniatura sale **marcada en rojo** solo si esa paleta ya no se
+puede recuperar (se apartó solo con el nombre y la paleta desapareció de
+`palettes.json`): entonces sale la del sorteo de hoy. La regla de antes es
+`PAL_FROM = 'draw'` en `_batch.js`.
 
 Los sliders son de exploración: producción usa siempre los defaults.
 

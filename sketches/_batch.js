@@ -1,6 +1,7 @@
 /* hoks · lotes — la selección vive en el laboratorio.
  *
- * Un lote es una lista de RECETAS, no de imágenes: { work, seed, params, palSel }.
+ * Un lote es una lista de RECETAS, no de imágenes: { work, seed, params, palSel,
+ * palName, palId, palColors } — la pieza va con la paleta con que se apartó.
  * Como el algoritmo es determinista, la receta *es* la pieza — pesa bytes, se
  * reabre tal cual estaba y se regenera a cualquier resolución, incluida la de
  * impresión. Los píxeles se fabrican al exportar, no al guardar.
@@ -141,9 +142,57 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
   }
 
   // ── Receta → imagen ────────────────────────────────────────────────────────
-  // Una paleta "auto" la elige el RNG entre las que había al capturar. Si la
-  // lista cambia, la pieza cambia: por eso se guarda el nombre resuelto y se
-  // marca la deriva en vez de fingir que la receta sigue valiendo.
+  // La pieza apartada va con su paleta. El automático es para producir y mirar:
+  // la seed sortea la paleta entre las que hay HOY, y ese sorteo cambia solo con
+  // la fecha (el peso por antigüedad, ver _engine.js) o con la lista. Al apartar,
+  // lo que se elige es lo que se vio, así que el lote guarda la paleta entera
+  // —nombre, id y colores— y desde entonces la pieza se pinta con ella: en la
+  // tira, en la vista del lote, en la impresión, en las cartelas y al publicar.
+  // Es lo mismo que hace tools/rerender.mjs con una obra publicada: la lista
+  // [esa paleta]. Si salió sola, el sorteo gasta la misma tirada que entonces y
+  // devuelve la misma; si estaba fijada, no gasta ninguna. El resto del azar no
+  // se mueve, así que la composición es la de siempre.
+  // Medido el 7 de diciembre de 2026: de 20 piezas apartadas en automático y sin
+  // publicar, 7 ya salían con otra paleta. Repetido el sorteo con la fecha en que
+  // se apartaron, las 20 recuperaban la suya: no era la receta, era el reloj.
+  // PAL_FROM = 'draw' es la regla de antes, al píxel: se vuelve a sortear cada vez
+  // y solo se avisa de la deriva.
+  const PAL_FROM = 'seen';
+  // La paleta con la que se apartó: la guardada en la pieza o, en las apartadas
+  // antes de que se guardara, la de ese nombre en la lista (por nombre, no por
+  // posición: la posición cambia si se reordena palettes.json).
+  function seenPalette(r, palettes) {
+    if (r.palColors && r.palColors.length) return { id: r.palId, name: r.palName, colors: r.palColors };
+    if (r.palName) { const p = (palettes || []).find(p => p.name === r.palName); if (p) return { id: p.id, name: p.name, colors: p.colors }; }
+    return null;
+  }
+  // ¿Se apartó con una paleta que ya no se puede recuperar? Entonces se pinta con
+  // el sorteo de hoy (o la posición fijada) y la miniatura sale en rojo.
+  function lostPalette(r, palettes, from) {
+    return (from || PAL_FROM) === 'seen' && !!r.palName && !seenPalette(r, palettes);
+  }
+  function palOptsFor(r, palettes, from) {
+    const auto = r.palSel === 'auto' || r.palSel == null;
+    const seen = (from || PAL_FROM) === 'seen' ? seenPalette(r, palettes) : null;
+    if (seen) return { palettes: [{ ...seen, prob: 1 }], locked: !auto, lockedIdx: 0 };
+    return auto ? { palettes } : { palettes, locked: true, lockedIdx: r.palSel };
+  }
+  // Al apartar: la pieza se lleva su paleta. Los harnesses ya mandan el nombre
+  // de la que salió (palName); aquí se le añaden id y colores desde la misma
+  // lista con que se pintó. Vale para todas las familias sin tocar su harness.
+  function withPalette(r, palettes) {
+    if (!r || !r.palName || (r.palColors && r.palColors.length)) return r;
+    const p = (palettes || []).find(p => p.name === r.palName);
+    return p ? { ...r, palId: p.id, palColors: p.colors.slice() } : r;
+  }
+  // El aviso en rojo de la tira y de la vista del lote. Con 'seen' solo hay
+  // problema si la paleta con que se apartó ya no se puede recuperar; con 'draw'
+  // (la regla de antes) avisa de la deriva del sorteo.
+  function palWarning(it, res, palettes) {
+    if (!res || !res.pal || !it.palName) return '';
+    if (PAL_FROM === 'seen') return lostPalette(it, palettes) ? `se apartó con ${it.palName}, que ya no está: sale ${res.pal.name}` : '';
+    return res.pal.name !== it.palName ? `deriva: era ${it.palName}, ahora ${res.pal.name}` : '';
+  }
   // La proporción es parte de la receta: la misma seed en vertical no es un
   // recorte de la cuadrada, es otra composición. Todo render parte de aquí.
   // Un lote puede mezclar familias —un capítulo de Instagram es eso: una pieza de
@@ -172,11 +221,11 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
   function dimsFor(r, shortSide) {
     return global.HOKS.fmtDims(r.format || 'square', shortSide);
   }
-  function renderRecipe(ctx, w, h, r, palettes) {
+  // from: 'seen' | 'draw' — solo para comprobar la regla de antes; sin él, PAL_FROM.
+  function renderRecipe(ctx, w, h, r, palettes, from) {
     const W = global.HOKS && global.HOKS[String(r.work || '').toUpperCase()];
     if (!W) return null;
-    const o = (r.palSel === 'auto' || r.palSel == null)
-      ? { palettes } : { palettes, locked: true, lockedIdx: r.palSel };
+    const o = palOptsFor(r, palettes, from);
     try { return W.render(ctx, w, h, r.seed >>> 0, { ...o, params: r.params || {} }); }
     catch (e) { return null; }
   }
@@ -334,11 +383,12 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
         const c = document.createElement('canvas');
         const d = dimsFor(it, 64); c.width = d.W; c.height = d.H;
         const res = renderRecipe(c.getContext('2d'), d.W, d.H, it, palettes);
-        if (res && it.palName && res.pal && res.pal.name !== it.palName) {
+        const warn = palWarning(it, res, palettes);
+        if (warn) {
           wrap.classList.add('drift');
-          wrap.title = `#${it.seed} · ${it.work.toUpperCase()} · deriva: era ${it.palName}, ahora ${res.pal.name}`;
+          wrap.title = `#${it.seed} · ${it.work.toUpperCase()} · ${warn}`;
         } else {
-          wrap.title = `#${it.seed} · ${it.work.toUpperCase()}` + (it.published ? ' · publicada' : '');
+          wrap.title = `#${it.seed} · ${it.work.toUpperCase()}` + (res && res.pal ? ' · ' + res.pal.name : '') + (it.published ? ' · publicada' : '');
         }
         if (it.published) wrap.classList.add('pub');
         c.onclick = () => { location.href = '../' + it.work + '/?seed=' + (it.seed >>> 0); };
@@ -357,7 +407,7 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
     function addTo(id, seed) {
       const b = batches.find(v => v.id === id && v.status !== 'closed');
       if (!b) { toast('Sin lote abierto'); return false; }
-      const r = opts.getRecipe(seed);
+      const r = withPalette(opts.getRecipe(seed), opts.getPalettes ? opts.getPalettes() : []);
       if (!r) return false;
       if (b.items.some(it => it.work === r.work && it.seed === r.seed)) { toast('Ya estaba en ' + b.name); return false; }
       b.items.push({ ...r, addedAt: Date.now() });
@@ -469,8 +519,7 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
     // Las cartelas del lote. Una obra sin su hoja no está lista para colgar, y
     // hacerlas de una en una desde la vista única es contar las piezas dos
     // veces. La miniatura se pinta aquí desde la misma receta, y la paleta es la
-    // que SALIÓ en ese render — si hubo deriva, manda el píxel, igual que al
-    // publicar.
+    // que SALIÓ en ese render: la de la pieza apartada, la misma que se publica.
     async function downloadCartelas() {
       const b = openBatch(); if (!b || !b.items.length) return;
       const sheet = $('hb-res').value;
@@ -525,8 +574,8 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
           const m = entryFor(it, palettes, code);
           if (!m) continue;
           made.push({ it, m });
-          // La paleta que va al índice es la que ha salido en ESTE render, no la
-          // que tuviera la receta: si hubo deriva, manda el píxel publicado.
+          // La paleta que va al índice es la que ha salido en ESTE render: con
+          // PAL_FROM 'seen', la de la pieza apartada. Manda el píxel publicado.
           if (m.res.pal) usage.push({ family: work, seed: it.seed >>> 0, savedAt: m.entry.savedAt,
                                       paletteId: m.res.pal.id, paletteName: m.res.pal.name });
         }
@@ -578,11 +627,11 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
         const d = dimsFor(it, 300);
         const c = document.createElement('canvas'); c.width = d.W; c.height = d.H;
         const res = renderRecipe(c.getContext('2d'), d.W, d.H, it, palettes);
-        const drift = res && it.palName && res.pal && res.pal.name !== it.palName;
+        const warn = palWarning(it, res, palettes);
         const cap = document.createElement('figcaption');
-        cap.textContent = `${it.work.toUpperCase()} #${it.seed}` +
-          (it.published ? ' · publicada' : '') + (drift ? ' · ⚠ deriva' : '');
-        if (drift) cap.style.color = '#c0392b';
+        cap.textContent = `${it.work.toUpperCase()} #${it.seed}` + (res && res.pal ? ' · ' + res.pal.name : '') +
+          (it.published ? ' · publicada' : '') + (warn ? ' · ⚠ ' + warn : '');
+        if (warn) cap.style.color = '#c0392b';
         c.style.cursor = 'pointer';
         c.title = 'Abrir esta receta en su laboratorio';
         c.onclick = () => { location.href = '../' + it.work + '/?seed=' + (it.seed >>> 0); };
@@ -641,5 +690,5 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
              get open() { return openBatch(); } };
   }
 
-  global.HOKSBATCH = { mount, renderRecipe, entryFor, codeOf };
+  global.HOKSBATCH = { mount, renderRecipe, entryFor, codeOf, withPalette, seenPalette, PAL_FROM };
 })(typeof window !== 'undefined' ? window : globalThis);

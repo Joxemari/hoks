@@ -23,7 +23,14 @@
         },
         "palSel": "auto",
         "palName": "Splash",
-        "addedAt": 1793657944989
+        "addedAt": 1793657944989,
+        "palId": 9,
+        "palColors": [
+          "#32312e",
+          "#795330",
+          "#c7ae82",
+          "#f5f2e3"
+        ]
       },
       {
         "work": "krrtk",
@@ -43,7 +50,14 @@
         },
         "palSel": "auto",
         "palName": "Marble",
-        "addedAt": 1793657947027
+        "addedAt": 1793657947027,
+        "palId": 6,
+        "palColors": [
+          "#218ad4",
+          "#76df55",
+          "#0b1435",
+          "#ffffff"
+        ]
       },
       {
         "work": "krrtk",
@@ -63,7 +77,18 @@
         },
         "palSel": "auto",
         "palName": "Base",
-        "addedAt": 1793657997989
+        "addedAt": 1793657997989,
+        "palId": 23,
+        "palColors": [
+          "#f0f0f0",
+          "#8c8c8c",
+          "#0f0f0f",
+          "#0863d3",
+          "#f5d216",
+          "#f43809",
+          "#08b233",
+          "#9913bf"
+        ]
       },
       {
         "work": "krrtk",
@@ -83,7 +108,12 @@
         },
         "palSel": "auto",
         "palName": "Science",
-        "addedAt": 1794087305696
+        "addedAt": 1794087305696,
+        "palId": 1,
+        "palColors": [
+          "#ffe819",
+          "#000000"
+        ]
       },
       {
         "work": "krrtk",
@@ -103,7 +133,13 @@
         },
         "palSel": "auto",
         "palName": "Meta",
-        "addedAt": 1794087307320
+        "addedAt": 1794087307320,
+        "palId": 8,
+        "palColors": [
+          "#226699",
+          "#dd2e44",
+          "#ffcc4d"
+        ]
       },
       {
         "work": "krrtk",
@@ -123,7 +159,15 @@
         },
         "palSel": "auto",
         "palName": "Escape",
-        "addedAt": 1794087314800
+        "addedAt": 1794087314800,
+        "palId": 14,
+        "palColors": [
+          "#f3e17e",
+          "#dd483c",
+          "#4b8a5f",
+          "#0d150b",
+          "#faf8e2"
+        ]
       },
       {
         "work": "krrtk",
@@ -143,7 +187,15 @@
         },
         "palSel": "auto",
         "palName": "Escape",
-        "addedAt": 1794087318426
+        "addedAt": 1794087318426,
+        "palId": 14,
+        "palColors": [
+          "#f3e17e",
+          "#dd483c",
+          "#4b8a5f",
+          "#0d150b",
+          "#faf8e2"
+        ]
       },
       {
         "work": "krrtk",
@@ -163,7 +215,16 @@
         },
         "palSel": "auto",
         "palName": "Troll",
-        "addedAt": 1794087325851
+        "addedAt": 1794087325851,
+        "palId": 7,
+        "palColors": [
+          "#294984",
+          "#6ca0a7",
+          "#ffc789",
+          "#df5f50",
+          "#5a3034",
+          "#fff1dd"
+        ]
       },
       {
         "work": "plls",
@@ -198,7 +259,15 @@
         },
         "palSel": "auto",
         "palName": "Paint",
-        "addedAt": 1794088701868
+        "addedAt": 1794088701868,
+        "palId": 3,
+        "palColors": [
+          "#b30000",
+          "#e6cf00",
+          "#1283b3",
+          "#fafafa",
+          "#0a0a0a"
+        ]
       },
       {
         "work": "krrtk",
@@ -218,7 +287,14 @@
         },
         "palSel": "auto",
         "palName": "Play",
-        "addedAt": 1794158460573
+        "addedAt": 1794158460573,
+        "palId": 15,
+        "palColors": [
+          "#e20404",
+          "#fcd202",
+          "#ffffff",
+          "#000000"
+        ]
       },
       {
         "work": "krrtk",
@@ -238,7 +314,14 @@
         },
         "palSel": "auto",
         "palName": "Play",
-        "addedAt": 1794158483747
+        "addedAt": 1794158483747,
+        "palId": 15,
+        "palColors": [
+          "#e20404",
+          "#fcd202",
+          "#ffffff",
+          "#000000"
+        ]
       },
       {
         "work": "krrtk",
@@ -258,7 +341,14 @@
         },
         "palSel": "auto",
         "palName": "Splash",
-        "addedAt": 1794158488215
+        "addedAt": 1794158488215,
+        "palId": 9,
+        "palColors": [
+          "#32312e",
+          "#795330",
+          "#c7ae82",
+          "#f5f2e3"
+        ]
       },
       {
         "work": "krrtk",
@@ -278,7 +368,14 @@
         },
         "palSel": "auto",
         "palName": "Marble",
-        "addedAt": 1794158489692
+        "addedAt": 1794158489692,
+        "palId": 6,
+        "palColors": [
+          "#218ad4",
+          "#76df55",
+          "#0b1435",
+          "#ffffff"
+        ]
       },
       {
         "work": "krrtk",
@@ -298,7 +395,22 @@
         },
         "palSel": "auto",
         "palName": "Ten",
-        "addedAt": 1794158494109
+        "addedAt": 1794158494109,
+        "palId": 24,
+        "palColors": [
+          "#fffbe6",
+          "#050505",
+          "#abcd5e",
+          "#29ac9f",
+          "#14976b",
+          "#b3dce0",
+          "#62b6de",
+          "#2b67af",
+          "#f589a3",
+          "#ef562f",
+          "#fc8405",
+          "#f9d531"
+        ]
       },
       {
         "work": "krrtk",
@@ -318,7 +430,16 @@
         },
         "palSel": "auto",
         "palName": "Poet",
-        "addedAt": 1794158496044
+        "addedAt": 1794158496044,
+        "palId": 28,
+        "palColors": [
+          "#f4f3ed",
+          "#efc807",
+          "#ed5d53",
+          "#e2dbb5",
+          "#45291c",
+          "#080b0f"
+        ]
       },
       {
         "work": "krrtk",
@@ -341,7 +462,14 @@
         },
         "palSel": "auto",
         "palName": "Marble",
-        "addedAt": 1796673422598
+        "addedAt": 1796673422598,
+        "palId": 6,
+        "palColors": [
+          "#218ad4",
+          "#76df55",
+          "#0b1435",
+          "#ffffff"
+        ]
       }
     ]
   },
@@ -368,7 +496,12 @@
         },
         "palSel": "auto",
         "palName": "Hoks",
-        "addedAt": 1787499274179
+        "addedAt": 1787499274179,
+        "palId": 101,
+        "palColors": [
+          "#dcff32",
+          "#000ef7"
+        ]
       },
       {
         "work": "dtkrt",
@@ -387,7 +520,13 @@
         },
         "palSel": 3,
         "palName": "Morning",
-        "addedAt": 1787501010400
+        "addedAt": 1787501010400,
+        "palId": 4,
+        "palColors": [
+          "#ffd919",
+          "#262104",
+          "#fffbe6"
+        ]
       },
       {
         "work": "dtkrt",
@@ -406,7 +545,15 @@
         },
         "palSel": "auto",
         "palName": "North",
-        "addedAt": 1787502293214
+        "addedAt": 1787502293214,
+        "palId": 17,
+        "palColors": [
+          "#dc060e",
+          "#ffd400",
+          "#0064b0",
+          "#001a5b",
+          "#ffffff"
+        ]
       },
       {
         "work": "dtkrt",
@@ -425,7 +572,15 @@
         },
         "palSel": "auto",
         "palName": "Wheel",
-        "addedAt": 1787502301464
+        "addedAt": 1787502301464,
+        "palId": 19,
+        "palColors": [
+          "#ffe140",
+          "#ffa922",
+          "#1bc0c6",
+          "#2484ae",
+          "#134e6e"
+        ]
       },
       {
         "work": "dtkrt",
@@ -444,7 +599,15 @@
         },
         "palSel": "auto",
         "palName": "Light",
-        "addedAt": 1787502308481
+        "addedAt": 1787502308481,
+        "palId": 13,
+        "palColors": [
+          "#00b2b4",
+          "#fdd35b",
+          "#3b4696",
+          "#f4737d",
+          "#333333"
+        ]
       }
     ],
     "editorial": {
@@ -485,7 +648,15 @@
         "palSel": "auto",
         "palName": "Escape",
         "addedAt": 1793638158731,
-        "published": true
+        "published": true,
+        "palId": 14,
+        "palColors": [
+          "#f3e17e",
+          "#dd483c",
+          "#4b8a5f",
+          "#0d150b",
+          "#faf8e2"
+        ]
       },
       {
         "work": "dtkrt",
@@ -505,7 +676,15 @@
         "palSel": "auto",
         "palName": "Mondrian",
         "addedAt": 1793638158836,
-        "published": true
+        "published": true,
+        "palId": 2,
+        "palColors": [
+          "#0a0a0a",
+          "#f7f3f2",
+          "#0077e1",
+          "#f5d216",
+          "#fc3503"
+        ]
       },
       {
         "work": "dtkrt",
@@ -525,7 +704,16 @@
         "palSel": "auto",
         "palName": "Poet",
         "addedAt": 1793638158920,
-        "published": true
+        "published": true,
+        "palId": 28,
+        "palColors": [
+          "#f4f3ed",
+          "#efc807",
+          "#ed5d53",
+          "#e2dbb5",
+          "#45291c",
+          "#080b0f"
+        ]
       },
       {
         "work": "dtkrt",
@@ -545,7 +733,14 @@
         "palSel": "auto",
         "palName": "Commit",
         "addedAt": 1793638159030,
-        "published": true
+        "published": true,
+        "palId": 18,
+        "palColors": [
+          "#563d7c",
+          "#0096d8",
+          "#f4e361",
+          "#f24679"
+        ]
       },
       {
         "work": "dtkrt",
@@ -565,7 +760,15 @@
         "palSel": "auto",
         "palName": "Mondrian",
         "addedAt": 1793638159122,
-        "published": true
+        "published": true,
+        "palId": 2,
+        "palColors": [
+          "#0a0a0a",
+          "#f7f3f2",
+          "#0077e1",
+          "#f5d216",
+          "#fc3503"
+        ]
       },
       {
         "work": "dtkrt",
@@ -585,7 +788,12 @@
         "palSel": "auto",
         "palName": "Hoks",
         "addedAt": 1793638159213,
-        "published": true
+        "published": true,
+        "palId": 101,
+        "palColors": [
+          "#dcff32",
+          "#000ef7"
+        ]
       },
       {
         "work": "dtkrt",
@@ -605,7 +813,14 @@
         "palSel": "auto",
         "palName": "Edit",
         "addedAt": 1793638159369,
-        "published": true
+        "published": true,
+        "palId": 20,
+        "palColors": [
+          "#1c1c1c",
+          "#f47a9d",
+          "#f4ea7a",
+          "#f2f2f2"
+        ]
       },
       {
         "work": "dtkrt",
@@ -625,7 +840,17 @@
         "palSel": "auto",
         "palName": "Podcast",
         "addedAt": 1793638159506,
-        "published": true
+        "published": true,
+        "palId": 30,
+        "palColors": [
+          "#584594",
+          "#e488b7",
+          "#d74c41",
+          "#f0d235",
+          "#36ad63",
+          "#69bcea",
+          "#fdfdfd"
+        ]
       },
       {
         "work": "dtkrt",
@@ -645,7 +870,14 @@
         "palSel": "auto",
         "palName": "Play",
         "addedAt": 1793638159567,
-        "published": true
+        "published": true,
+        "palId": 15,
+        "palColors": [
+          "#e20404",
+          "#fcd202",
+          "#ffffff",
+          "#000000"
+        ]
       }
     ]
   },
@@ -678,7 +910,12 @@
         "palSel": "auto",
         "palName": "Her",
         "addedAt": 1793638162145,
-        "published": true
+        "published": true,
+        "palId": 11,
+        "palColors": [
+          "#cd1440",
+          "#fafafa"
+        ]
       },
       {
         "work": "trzs",
@@ -703,7 +940,15 @@
         "palSel": "auto",
         "palName": "Mondrian",
         "addedAt": 1793638162532,
-        "published": true
+        "published": true,
+        "palId": 2,
+        "palColors": [
+          "#0a0a0a",
+          "#f7f3f2",
+          "#0077e1",
+          "#f5d216",
+          "#fc3503"
+        ]
       },
       {
         "work": "trzs",
@@ -728,7 +973,17 @@
         "palSel": "auto",
         "palName": "Slussen",
         "addedAt": 1793638162676,
-        "published": true
+        "published": true,
+        "palId": 27,
+        "palColors": [
+          "#fafafa",
+          "#f398c3",
+          "#f44e24",
+          "#f4d730",
+          "#23b247",
+          "#2a76d3",
+          "#0a0a0a"
+        ]
       },
       {
         "work": "trzs",
@@ -753,7 +1008,12 @@
         "palSel": "auto",
         "palName": "Hoks",
         "addedAt": 1793638163773,
-        "published": true
+        "published": true,
+        "palId": 101,
+        "palColors": [
+          "#dcff32",
+          "#000ef7"
+        ]
       },
       {
         "work": "trzs",
@@ -778,7 +1038,17 @@
         "palSel": "auto",
         "palName": "Podcast",
         "addedAt": 1793638164143,
-        "published": true
+        "published": true,
+        "palId": 30,
+        "palColors": [
+          "#584594",
+          "#e488b7",
+          "#d74c41",
+          "#f0d235",
+          "#36ad63",
+          "#69bcea",
+          "#fdfdfd"
+        ]
       },
       {
         "work": "trzs",
@@ -803,7 +1073,22 @@
         "palSel": "auto",
         "palName": "Ten",
         "addedAt": 1793638164788,
-        "published": true
+        "published": true,
+        "palId": 24,
+        "palColors": [
+          "#fffbe6",
+          "#050505",
+          "#abcd5e",
+          "#29ac9f",
+          "#14976b",
+          "#b3dce0",
+          "#62b6de",
+          "#2b67af",
+          "#f589a3",
+          "#ef562f",
+          "#fc8405",
+          "#f9d531"
+        ]
       },
       {
         "work": "trzs",
@@ -828,7 +1113,14 @@
         "palSel": "auto",
         "palName": "Play",
         "addedAt": 1793638165133,
-        "published": true
+        "published": true,
+        "palId": 15,
+        "palColors": [
+          "#e20404",
+          "#fcd202",
+          "#ffffff",
+          "#000000"
+        ]
       }
     ]
   },
@@ -849,7 +1141,16 @@
         "palSel": 27,
         "palName": "Poet",
         "addedAt": 1793647542805,
-        "published": true
+        "published": true,
+        "palId": 28,
+        "palColors": [
+          "#f4f3ed",
+          "#efc807",
+          "#ed5d53",
+          "#e2dbb5",
+          "#45291c",
+          "#080b0f"
+        ]
       },
       {
         "work": "trzs",
@@ -862,7 +1163,16 @@
         "palSel": 27,
         "palName": "Poet",
         "addedAt": 1793647545007,
-        "published": true
+        "published": true,
+        "palId": 28,
+        "palColors": [
+          "#f4f3ed",
+          "#efc807",
+          "#ed5d53",
+          "#e2dbb5",
+          "#45291c",
+          "#080b0f"
+        ]
       },
       {
         "work": "plls",
@@ -875,7 +1185,16 @@
         "palSel": 27,
         "palName": "Poet",
         "addedAt": 1793647545807,
-        "published": true
+        "published": true,
+        "palId": 28,
+        "palColors": [
+          "#f4f3ed",
+          "#efc807",
+          "#ed5d53",
+          "#e2dbb5",
+          "#45291c",
+          "#080b0f"
+        ]
       },
       {
         "work": "krrtk",
@@ -888,7 +1207,16 @@
         "palSel": 27,
         "palName": "Poet",
         "addedAt": 1793647546402,
-        "published": true
+        "published": true,
+        "palId": 28,
+        "palColors": [
+          "#f4f3ed",
+          "#efc807",
+          "#ed5d53",
+          "#e2dbb5",
+          "#45291c",
+          "#080b0f"
+        ]
       }
     ]
   },
@@ -909,7 +1237,15 @@
         "palSel": 1,
         "palName": "Mondrian",
         "addedAt": 1793722367079,
-        "published": true
+        "published": true,
+        "palId": 2,
+        "palColors": [
+          "#0a0a0a",
+          "#f7f3f2",
+          "#0077e1",
+          "#f5d216",
+          "#fc3503"
+        ]
       },
       {
         "work": "trzs",
@@ -922,7 +1258,15 @@
         "palSel": 1,
         "palName": "Mondrian",
         "addedAt": 1793722369363,
-        "published": true
+        "published": true,
+        "palId": 2,
+        "palColors": [
+          "#0a0a0a",
+          "#f7f3f2",
+          "#0077e1",
+          "#f5d216",
+          "#fc3503"
+        ]
       },
       {
         "work": "plls",
@@ -935,7 +1279,15 @@
         "palSel": 1,
         "palName": "Mondrian",
         "addedAt": 1793722370088,
-        "published": true
+        "published": true,
+        "palId": 2,
+        "palColors": [
+          "#0a0a0a",
+          "#f7f3f2",
+          "#0077e1",
+          "#f5d216",
+          "#fc3503"
+        ]
       },
       {
         "work": "krrtk",
@@ -948,7 +1300,15 @@
         "palSel": 1,
         "palName": "Mondrian",
         "addedAt": 1793722370574,
-        "published": true
+        "published": true,
+        "palId": 2,
+        "palColors": [
+          "#0a0a0a",
+          "#f7f3f2",
+          "#0077e1",
+          "#f5d216",
+          "#fc3503"
+        ]
       }
     ]
   }
