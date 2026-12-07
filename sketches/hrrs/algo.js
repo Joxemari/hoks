@@ -3119,7 +3119,7 @@
     // que es el que garantiza el encaje. Es el `bloque` de siempre (silueta libre, rejilla cizallada por bandas: de ahí sus
     // oblicuas) con las medidas del macizo: banda gruesa, pocas piezas y largas, tope de nueve.
     trabado: { ancho: [0.07, 0.084], gam: [0.08, 0.11], celdas: [58, 78], cobertura: [0.36, 0.46], aspect: [0.95, 1.3],
-               racha: [2, 4], rachaE: [3, 6], trozo: [6, 12], lleno: 0.97, retira: 0.02, rama: 0.3, ventanas: [1, 3], hueco: true, bifurca: [1, 2], zigzag: [3, 9], zigzag2: [2, 6], zigCero: 0.3, cruza: 0, ladeo: [0.06, 0.16], tope: 9, dentro: true, anchoVar: [0.62, 1], gubia: true, papel: { pequena: 0.4, media: 0.6 } },
+               racha: [2, 4], rachaE: [3, 6], trozo: [6, 12], lleno: 0.985, retira: 0, rama: 0.3, ventanas: [1, 3], hueco: true, bifurca: [1, 2], cruza: 0, ladeo: [0.06, 0.16], caja: true, ventanaMax: 0.055, borde: 0, boca: 0.5, cabos: 0.8, mano: 2.5, deriva: 0.5, escuadra: [-2, 3], tope: 11, dentro: true, anchoVar: [0.62, 1], gubia: true, papel: { pequena: 0.4, media: 0.6 } },
     // MACIZO (diciembre de 2026, solo laboratorio): el bloque con tres reglas más —
     // tope de trazos, una ventana que manda y contorno a eje—. Mismo paseo, mismos mandos.
     macizo: { ancho: [0.09, 0.104], gam: [0.07, 0.10], celdas: [40, 56], cobertura: [0.38, 0.48], aspect: [0.8, 1.5],

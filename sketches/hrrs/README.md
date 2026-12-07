@@ -5725,6 +5725,27 @@ orientación sale de pie en el 64 % en pliego vertical, y la referencia es un ha
 baja. Se parece a su referencia: **no entra en el sorteo**.
 **Batería:** solape 0 de 1200 (detalle ×3 formatos, cauce); pelo 0 por debajo de g en 240.
 
+**Vuelta 121 — el trabado, sobre la caja del macizo.** Hoja de comparación con las tres
+referencias que mandan en primera fila: el `lazos` y el `detalle` se leen como familia de las
+suyas; el `trabado` no — salía desparramado y abierto donde el bloque de referencia es un
+rectángulo compacto, casi lleno, con dientes. Quien sí tiene ese contorno es un tipo anterior,
+el `macizo` (la caja repartida entera), que fallaba por lo contrario: banda gruesa, pocas
+piezas, todas iguales. El `trabado` pasa a construirse sobre la caja (`caja: true`, se reparte
+entera, sin retirar piezas) conservando lo suyo: banda fina, 58–78 celdas, piezas de distinto
+ancho, ramas en T, entero dentro del pliego. La ventana de la caja se achica (`ventanaMax`
+0,055: con la del macizo se leía como un marco, no como un bloque).
+Medido (vertical): 11 piezas (eran 8,6), mediana 6,3 anchuras (5,3), 69 % de quiebros a
+escuadra, ocupación 55 % de su caja.
+**Lo que se pierde, y hay que decirlo:** el paso oblicuo. La caja no admite zigzag (el macizo
+lo documenta: metía escalones en diagonal), así que el 99 % va a eje; el bloque de referencia
+tiene dos o tres pasos a 30–40°. Y en pliego vertical el bloque sale de pie en el 48 %, cuando
+la referencia es más ancha que alta.
+**Contradicción a resolver por el autor:** una nota antigua de este motor dice «grosor
+homogéneo» como regla suya; las piezas de distinto ancho (vuelta 117) la contradicen, y se
+hicieron porque la referencia que él señaló las tiene. Es un parámetro (`anchoVar`): si la
+regla sigue en pie, se quita.
+**Batería:** solape 0 de 540 (trabado ×3 formatos); pelo 0 por debajo de g en 150.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
