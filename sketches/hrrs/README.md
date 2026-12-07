@@ -6290,6 +6290,14 @@ ondulaban: 1 celda de media. Ahora `celdas: true`:
 Celdas: de 1,3 a 3,1 de media (original, 5). Distancia común: 91,9 %. Cabos: 81 % mueren contra otro y 10 % libres (original, 56 % y 19 %).
 La batería sale limpia.
 
+**Vuelta 163 — vuelta atrás en `bucle`, por medida.** El autor: «hubo iteraciones mucho mejores previamente». Se renderizaron las 12 mismas
+seeds de cada versión (154 a 162) y se midieron con el mismo método que el original. La medida que separa es el **largo de cada trazo**.
+El original son 8 trazos de mediana 25 bandas, todos de más de 17. La 154 daba trazos de 26 bandas de mediana, con un 80 % de más de 17.
+De la 155 a la 162, crecer por paralelas los troceó en piezas de 10–14 bandas, y la obra se leyó como garabato (155–161) o como esquema
+(162), aunque la media de medidas subiera. Se vuelve a la construcción de la 154 y se conserva el acabado: mano 0,5, cabos a escuadra y
+codo biselado. Distancia común: 95,5 %. Queda por cerrar: el 49 % de los cabos queda libre (original, 19 %), porque cada celda se queda
+con la boca abierta.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
