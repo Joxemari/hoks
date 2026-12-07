@@ -39,8 +39,9 @@ no carga `nav.js`**, así que cada harness define sus propios tokens `:root`
   sola a sangre y se recoge sobre el papel con su sello y la pregunta; la tesis
   —code proposes, geometry translates, matter negotiates, con las frases del
   About— se escribe y se decodifica al bajar y se deshace al subir; luego la
-  **sala** (hoja de contactos con obras dibujadas en vivo), los capítulos y el
-  pie. El texto sale del About: no se escribe narrativa nueva aquí. El sonido
+  **sala** (hoja de contactos con obras dibujadas en vivo), el juego de palabras y el
+  pie. Sin sección de paletas ni capítulos: o todas o ninguna, y las paletas
+  ya tienen su página. El texto sale del About: no se escribe narrativa nueva aquí. El sonido
   (`hall-loop.wav` y el clic de teclado) arranca **apagado**: suena solo si el
   visitante pulsa *Sound*. No carga obra
   guardada: todo sale de los `sketches/<slug>/algo.js`. **El catálogo lo pone

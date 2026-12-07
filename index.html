@@ -181,14 +181,6 @@
   .sec{padding:14vh 7vw 6vh}
   .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:20px; flex-wrap:wrap; border-bottom:1px solid var(--ink); padding-bottom:14px; margin-bottom:4px}
   .sec-head h2{font-family:var(--geo); font-weight:700; text-transform:uppercase; font-size:clamp(30px,4.6vw,64px); line-height:.95}
-  .chap{display:grid; grid-template-columns:64px 180px minmax(0,1fr) 150px; gap:18px; align-items:center; padding:18px 0; border-bottom:1px solid var(--line)}
-  .chap .n{font-family:var(--mono); font-size:12px; color:var(--mut)}
-  .chap .pn{font-family:var(--geo); font-weight:700; font-size:24px}
-  .chap .sw{display:flex; height:34px} .chap .sw span{flex:1}
-  .chap .st{font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-align:right; color:var(--mut)}
-  .chap.now .st{color:var(--blue)}
-  .chap.now .st::before{content:''; display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--blue); margin-right:8px; vertical-align:1px}
-  .chap.later{opacity:.45}
 
   /* ── 5 · la gramática, compuesta por una seed ── */
   .kin{position:relative; height:88vh; margin:6vh 7vw 0; cursor:pointer; border-top:1px solid var(--ink)}
@@ -206,8 +198,6 @@
     .fam{grid-template-columns:34px minmax(0,1fr) 24px; gap:10px}
     .fam .ds,.fam .yr,.fam canvas{display:none}
     #idx{padding:2vh 16px}
-    .chap{grid-template-columns:34px minmax(0,1fr) 100px}
-    .chap .sw{grid-column:1 / -1; order:4; height:22px}
     .kin{margin:6vh 16px 0; height:78vh}
     .kin-cap{padding:14px 16px 40px}
     footer{padding:40px 16px}
@@ -246,7 +236,7 @@
     <canvas id="heroCv" role="img" aria-label="DTKRT, seed 2950288811, palette Poet"></canvas>
     <div class="lockup" id="lockup"><div class="logo-mark" role="img" aria-label="hoks"></div><div class="enter">scroll <b>&#9662;</b></div></div>
     <div id="heroFrame"></div>
-    <div class="hero-seal" id="heroSeal" data-build="type" data-prog="seal">randomSeed(2950288811) · DTKRT · 1/1 <b>· Poet · chapter 01</b></div>
+    <div class="hero-seal" id="heroSeal" data-build="type" data-prog="seal">randomSeed(2950288811) · DTKRT · 1/1 <b>· Poet</b></div>
     <div class="hero-q" id="heroQ" data-build="type" data-prog="q">where does the work reside — in the artifact, in the system, or in the passage between them?</div>
   </div>
 </section>
@@ -283,12 +273,6 @@
   <ol id="idx"></ol>
 </section>
 
-<!-- 4 · capítulos: una paleta, cuatro sistemas -->
-<section class="sec" aria-label="Chapters">
-  <div class="sec-head" data-build="rule"><h2 data-build="type">chapters</h2><span class="lbl" style="color:var(--mut)">one palette · four systems</span></div>
-  <div id="chaps"></div>
-</section>
-
 <!-- 5 · la gramática, compuesta por una seed. Clic: otra seed. -->
 <div class="kin" id="kin" tabindex="0" role="button" aria-label="Recompose the words with a new seed"></div>
 <div class="kin-cap"><span id="kinSeed">randomSeed(—)</span><span>click to execute again</span></div>
@@ -313,7 +297,6 @@
   // La obra del capítulo en curso: la misma pieza publicada y en Instagram.
   var HERO = { fam:'DTKRT', seed:2950288811, fmt:'square', pal:'Poet' };
   var ORDER = ['dtkrt','trzs','plls','krrtk'];   // la fila del perfil: retícula, línea, cápsula, campo
-  var CHAPTERS = [['Poet',''],['Mondrian',''],['Escape',''],['Tango',''],['Troll',''],['Daily','']];   // un capítulo es una paleta: sin fechas
   var EM = {plls:'💊',krrtk:'🟥',dtk:'🟥',dtkrt:'🔵',eclps:'🌑',trzs:'🪢',bzrs:'〰️'};
   var SHORT = { dtkrt:'one lattice, read twice — presence and belonging', trzs:'one continuous ribbon, crossing what it already wrote',
     plls:'a capsule is a distance between two points, given a thickness', krrtk:'a square divides, and divides again', eclps:'two disks, one ground' };
@@ -451,7 +434,7 @@
     w.style.gridTemplateColumns='repeat('+cols+',1fr)';
     var ts=[]; for(var i=0;i<count;i++){ var f=document.createElement('figure'); f.className='tile'; var c=document.createElement('canvas'); c.width=c.height=150; f.appendChild(c); f._c=c;
       (function(t){ t.addEventListener('click', function(){ if(t._w) location.href=workHref(t._w); }); })(f); w.appendChild(f); ts.push(f); }
-    frame.appendChild(w); hlbl.textContent='chapter 01 · '+(HALLPAL.chapter?HALLPAL.chapter.name:'');
+    frame.appendChild(w); hlbl.textContent=(HALLPAL.chapter?HALLPAL.chapter.name:'');
     requestAnimationFrame(function(){
       var fr=frame.getBoundingClientRect();
       ts.forEach(function(t){ var r=t.getBoundingClientRect(); t._x=r.left-fr.left+r.width/2; t._y=r.top-fr.top+r.height/2; t._c0=-1e9; t._c1=-1e9; });
@@ -470,8 +453,8 @@
         if(!REDUCED && !pulse && now>=restUntil){ var mode=SEQ[pcount%SEQ.length]; pcount++;
           if((mode==='brand'&&(!HALLPAL.brand||!BRAND_FAM.length))||(mode==='next'&&!HALLPAL.next)) mode='family';
           pulse={ox:Math.random()*W, oy:Math.random()*Hh, b:[now,now+GAP], mode:mode, fam:randHallFam()};
-          hlbl.textContent = mode==='brand' ? 'hoks · acid on blue' : mode==='next' ? 'chapter 02 · '+HALLPAL.next.name
-            : 'chapter 01 · '+(HALLPAL.chapter?HALLPAL.chapter.name:'')+' · '+pulse.fam;
+          hlbl.textContent = mode==='brand' ? 'hoks · acid on blue' : mode==='next' ? HALLPAL.next.name
+            : (HALLPAL.chapter?HALLPAL.chapter.name:'')+' · '+pulse.fam;
           pulseAccent(); setTimeout(pulseAccent, GAP); }
         if(pulse){ var done=true;
           for(var bi=0;bi<pulse.b.length;bi++){ var rad=(now-pulse.b[bi])*speed; if(rad<0){done=false;continue;} if(rad<=maxR+BAND) done=false;
@@ -502,10 +485,6 @@
   }
 
   // ── 4 · capítulos ─────────────────────────────────────────────────────
-  function chapters(byName){ var host=document.getElementById('chaps');
-    CHAPTERS.forEach(function(c,i){ var p=byName(c[0]); if(!p) return; var row=document.createElement('div'); row.className='chap'; row.setAttribute('data-build','rule');
-      row.innerHTML='<span class="n">['+String(i+1).padStart(2,'0')+']</span><span class="pn" data-build="type">'+c[0]+'</span><span class="sw" data-build="box">'+p.colors.map(function(x){ return '<span style="background:'+x+'"></span>'; }).join('')+'</span><span class="st">'+c[1]+'</span>';
-      host.appendChild(row); }); }
 
   // ── 5 · la gramática, compuesta por una seed ─────────────────────────
   function kinetic(){
@@ -627,7 +606,7 @@
     var norm=function(n){ var p=byName(n); return p ? Object.assign({}, p, {prob:1}) : null; };
     HALLPAL={ chapter:norm(HERO.pal), brand:norm('Hoks'), next:norm('Mondrian') };
     if(H[HERO.fam] && PAL){ hero(PAL); thesis(PAL); }
-    index(cat, PAL); chapters(byName); kinetic(); build();
+    index(cat, PAL); kinetic(); build();
     if(hallVisible) contact();
   })();
 })();
