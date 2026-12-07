@@ -3999,7 +3999,7 @@
     // NUDO (vuelta 89; familia F de las referencias): el cauce con banda FINA. Más cauces, más quiebros, el pelo ancho
     // (un tercio de la banda), el cuerpo pequeño en el papel y PATAS: bandas que bajan del nudo y acaban en el blanco.
     nudo:  { ancho: [0.036, 0.05], gam: [0.2, 0.3], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
-             bandas: [2, 3], tramo: [1.8, 4.4], paso: [1.2, 2.6], jog: [22, 50], giros: [13, 21], cauces: [3, 4], zona: [0.6, 0.78], patas: [2, 3], ejeH: 0.8, arriba: 0.1, minTrazos: 6, maxTrazos: 12, minHaces: 3, minL: 6.5, lazo: 0.85, companeras: [1, 2], acompana: 0.35, puente: 0.6, puentes: [2, 4], puenteL: [3, 7], puenteQ: 0.75, papel: { pequena: 0.6, media: 0.4 } },
+             bandas: [2, 3], tramo: [1.8, 4.4], paso: [1.2, 2.6], jog: [22, 50], giros: [13, 21], cauces: [4, 5], pares: 0.6, zona: [0.6, 0.78], patas: [2, 3], ejeH: 0.8, arriba: 0.1, minTrazos: 6, maxTrazos: 12, minHaces: 3, minL: 6.5, lazo: 0.85, companeras: [1, 2], acompana: 0.35, puente: 0.6, puentes: [2, 4], puenteL: [3, 7], puenteQ: 0.75, papel: { pequena: 0.6, media: 0.4 } },
     // LOS LAZOS (vuelta 114, lab): el nudo de lazos de la referencia. Línea fina, dos o tres lazos encadenados en diagonal,
     // cada uno con su compañera paralela a un pelo ancho (el par de líneas), cabos sueltos, sin patas ni puentes.
     lazos: { ancho: [0.019, 0.027], gam: [0.5, 0.8], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
@@ -4377,7 +4377,7 @@
           if (sano) fijas.push({ sp: pl, n: nBk, corte1: muere }); } }
       const ladoBr = O.brazos ? (rng.bool(0.5) ? 1 : -1) : 1;
       const nC = O.portico || O.colgado ? fijas.length : rng.int(O.cauces[0], O.cauces[1]) - lazos;
-      for (let c = 0; c < nC; c++) { const fija = fijas[c] || null; const nB = fija ? fija.n : c === 0 ? rng.int(max(2, O.bandas[1] - 1), O.bandas[1]) : O.brazos && c <= 2 ? 2 : rng.int(O.bandas[0] > 2 ? 2 : 1, max(1, O.bandas[1] - 2)),   /* (el primero manda: lleva más bandas que los que nacen de él) */ media = (nB - 1) * D / 2 + W / 2;
+      for (let c = 0; c < nC; c++) { const fija = fijas[c] || null; const nB = fija ? fija.n : c === 0 ? rng.int(max(2, O.bandas[1] - 1), O.bandas[1]) : O.brazos && c <= 2 ? 2 : O.pares && rng.bool(O.pares) ? 2 : rng.int(O.bandas[0] > 2 ? 2 : 1, max(1, O.bandas[1] - 2)),   /* (`pares`, vuelta 129: los haces que nacen después también van de dos en dos) */   /* (el primero manda: lleva más bandas que los que nacen de él) */ media = (nB - 1) * D / 2 + W / 2;
         let sp = fija ? fija.sp : null;
         for (let intento = 0; intento < 30 && !sp; intento++) { let p0, h0, sale = false;
           if (!trazos.length) { const eje = O.ejeH != null ? (rng.bool(O.ejeH) ? (rng.bool(0.5) ? 0 : 2) : (rng.bool(0.5) ? 1 : 3)) : rng.int(0, 3);   /* (`ejeH`: cuánto tira la obra a tumbada — vuelta 112) */

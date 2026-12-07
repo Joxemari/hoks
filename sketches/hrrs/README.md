@@ -5812,6 +5812,14 @@ referencia. Está en el sorteo con peso 0,14 desde antes de esta noche; si el au
 tratarlo como a `peine` y `masa` (los que salen muy cerca de su referencia), es su decisión.
 **Batería:** solape 0 de 300 (trabado ×3) y 0 de 900 (detalle ×3); pelo 0 por debajo de g en 160.
 
+**Vuelta 129 — el nudo, más denso y de dos en dos.** En la hoja de comparación el `nudo` se
+leía ralo frente a su referencia, que es una maraña de PAREJAS de líneas. Un haz más por obra
+(`cauces` 4–5) y los que nacen después del principal van de dos en dos seis de cada diez veces
+(`pares`). Medido (vertical): 7,7 trazos (7,3), 3,3 quiebros por trazo; el largo no se mueve.
+**Flojo:** sigue sin haber un centro donde las parejas se entretejan —se arriman, se cortan a
+un pelo, alguna cruza—; la referencia concentra cuatro o cinco cruces en un punto.
+**Batería:** solape 0 de 900 (nudo ×3 formatos); pelo 0 por debajo de g en 150.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
