@@ -6118,6 +6118,25 @@ por debajo de g, canto 0 de 30, determinismo 12 de 12 a tres resoluciones, trazo
 **Sigue mal:** el marco (barra de arriba a todo lo ancho, línea fina de arriba abajo, barra de abajo) hace una puerta; en el cartel
 las barras salen del haz hacia el canto y no veo la línea fina. Pendiente de que lo confirme el autor.
 
+**Vuelta 149 — la travesía, con la gramática del cartel (`gesto`).** El autor: todos los trazos salen del marco (el pliego) menos
+uno, el del centro; todos se relacionan, también las barras, en perpendicular; hay un solo solape, la vertical que cruza la barra de
+arriba; y «haz el trazo del centro, luego los puntos paralelizados, y a eso le salen puntos no paralelizados: con eso vas
+construyendo todo». Antes de tocar el motor se comprobó con el propio cartel (estudio fuera del repo, la imagen es de terceros):
+separado en sus siete bandas por los pelos blancos, medidas sus distancias al centro —el rojo va a 27–29 px del centro casi todo su
+recorrido, con bandas de 25— y reconstruido desde el centro por paralelas a D y unos pocos puntos propios: ~20 puntos a mano y
+todo lo demás derivado coincide en un 85 % de la tinta. El motor hace ahora eso mismo: el CENTRO (un quiebro decidido, o dos, y un
+brazo que tuerce y ondula; libre por los dos cabos); FUERA (el centro a D, entero; arriba hasta morir contra la barra, abajo hasta
+el canto); DENTRO (el centro a D por el otro lado, solo arriba; cruza la barra, que se parte a un pelo; abajo se separa: de lado,
+arriba en oblicuo, al canto); el TERCERO (paralela del brazo de dentro que se encuentra con el centro a D y baja con él; luego se
+separa hasta el canto); y las barras, que mueren de frente contra lo que encuentran. Proporciones del cartel; espejo la mitad de
+las veces. Se van el corchete y la línea fina (el autor: «no es nada del cuadro»).
+**Medido** (30 obras ×3): a la distancia común 86 % de los puntos juntos; trazos sueltos 6 de 204; solape 0 de 90; auto-pisado 0
+de 60; pelo 0 por debajo de g; canto 0 de 30; determinismo 9 de 9 a tres resoluciones.
+**Lo que separa aún la reconstrucción del cartel** (mirado ampliado, por orden de peso): (1) solo el filo que se relaciona es
+paralelo; el filo libre va por su cuenta, y la anchura varía 21–28 px mientras el pelo no; (2) las esquinas de fuera son blandas y
+las de dentro vivas; (3) los cortes de los cabos van sesgados; (4) los pelos tuercen en curva, no en quiebro; (5) el cruce con la
+barra lleva pelo solo a un lado. Lo siguiente es la banda como DOS filos (el de la relación, derivado; el libre, suyo).
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
