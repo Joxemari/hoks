@@ -38,6 +38,7 @@ surface for any reader. Served from the `main` branch.
 
 - [PLLS](https://hoks.design/plls.html) (2024): capsules given weather. A capsule is a distance between two points, given a thickness.
 - [KRRTK](https://hoks.design/krrtk.html) (2023): *Karratuak*. A square split in four, and each part in four again; the fourth is always discarded, and each of the thirteen that remain stakes its appearance against a threshold.
+- [DTK](https://hoks.design/dtk.html): a grid of circles. One number per cell against a threshold; the grid is not drawn, it is read.
 - [DTKRT](https://hoks.design/dtkrt.html) (2025): one lattice read twice — presence, then belonging.
 - [ECLPS](https://hoks.design/eclps.html): a single row of circles. The step never changes; the irregularity is all absence.
 - [TRZS](https://hoks.design/trzs.html): one ribbon crossing the frame until it meets what it already wrote.

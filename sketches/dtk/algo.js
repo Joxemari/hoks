@@ -1,4 +1,7 @@
-/* DTK — rejilla n×n de círculos (Borobilak) sobre mesh gradient, con grano.
+/* DTK — rejilla de círculos. El lado se sortea (1–7 celdas; en DIN, con las
+ * columnas que caben de más), cada celda se juega su círculo contra un umbral y
+ * cada círculo su color. Suelo plano (70 %) o degradado de cuatro esquinas
+ * (30 %), con grano encima.
  *
  * FUENTE ÚNICA del algoritmo: este archivo lo consumen TANTO el laboratorio
  * (sketches/dtk/index.html) COMO la página de producción (dtk.html).
@@ -61,9 +64,11 @@
     const size = pitch / 1.1;                        // 10% de aire entre círculos
 
     // Matriz de composición (una tirada por celda, como el original).
-    // ⟨esaldia:eu⟩ Zenbaki bat gelaxka bakoitzeko, eta atalase bat. Ez dago beste erabakirik.
+    // ⟨esaldia:eu⟩ Zenbaki bat gelaxka bakoitzeko, atalase baten aurka; bat ere ez bada igarotzen, gertuen egon dena igarotzen da.
     // ⟨esaldia:eu⟩ Sareta ez da marrazten: irakurri egiten da.
-    // ⟨esaldia:en⟩ One number per cell, and a threshold. There is no other decision.
+    // ⟨esaldia:es⟩ Un número por celda contra un umbral; si ninguna lo pasa, pasa la que más cerca estuvo.
+    // ⟨esaldia:es⟩ La rejilla no se dibuja: se lee.
+    // ⟨esaldia:en⟩ One number per cell against a threshold; if none passes, the closest one does.
     // ⟨esaldia:en⟩ The grid is not drawn: it is read.
     // ⟨gramatika⟩
     const chance = [];
@@ -112,29 +117,53 @@
   }
 
   // Traits + rareza global a partir de un resultado de render().
+  //
+  // La rareza dice cuánto sale de verdad, medido con la regla de producción
+  // (diciembre de 2026, un millón de semillas por formato, Poet fija). Antes
+  // mentía: «Full · uncommon» salía en el 87 % de las piezas, 1×1 se llamaba
+  // «rare» y 7×7 «uncommon» aunque los siete tamaños salen igual (1 de cada 7),
+  // en horizontal «Solo» llevaba dos círculos y la global nunca decía «common».
+  //
+  // Una sola escala para todo, por frecuencia: más de 1 de cada 5, common; de 1
+  // de cada 20, uncommon; de 1 de cada 100, rare; de 1 de cada 1.000, superrare;
+  // por debajo, legendary. Describe la tirada de producción: si en el
+  // laboratorio se fija la rejilla o el umbral, la etiqueta sigue diciendo
+  // cuánto saldría eso solo.
+  function rarityOf(f) {
+    return f > 0.2 ? 'common' : f > 0.05 ? 'uncommon' : f > 0.01 ? 'rare' : f > 0.001 ? 'superrare' : 'legendary';
+  }
+  const RANK = { common: 0, uncommon: 1, rare: 2, superrare: 3, legendary: 4 };
   function traits(res) {
     const cols = res.cols || res.n, rows = res.rows || res.n;
-    const total = cols * rows;
-    const coveragePct = Math.round((res.drawn / total) * 100);
-    // Ya no hay 'Empty': la rejilla siempre deja una marca, así que la cobertura
-    // cero no existe. Declararla legendaria mientras salía el 2,9% de las veces
-    // era, además, describir como improbable lo que pasaba cada treinta piezas.
-    const coverageLabel = coveragePct > 70 ? 'Full' : coveragePct > 40 ? 'Scattered' : 'Sparse';
-    const coverageR = coveragePct > 70 ? 'uncommon' : 'common';
-    const gridLabel = res.n === 1 ? 'Solo' : res.n <= 3 ? 'Small' : res.n <= 5 ? 'Medium' : 'Large';
-    const gridR = res.n === 1 ? 'rare' : res.n === 7 ? 'uncommon' : 'common';
+    const cells = cols * rows, pct = res.drawn / cells;
+    // El tamaño: los siete salen igual. Solo es Solo si hay una celda; en un
+    // pliego DIN n = 1 son dos.
+    const gridLabel = cells === 1 ? 'Solo' : res.n <= 3 ? 'Small' : res.n <= 5 ? 'Medium' : 'Large';
+    // Solo: 1/7 (solo en cuadrado). Small: n 2–3, 2/7; en DIN se le suma n = 1, 3/7.
+    // Medium (4–5) y Large (6–7): 2/7.
+    const gridR = rarityOf(cells === 1 ? 1 / 7 : (gridLabel === 'Small' && cols !== rows) ? 3 / 7 : 2 / 7);
+    // La cobertura: círculos sobre celdas. La rejilla completa es lo que la
+    // regla hace remoto: cada celda pasa con 0,8, así que salen todas con
+    // 1/7 · 0,8^celdas — una 2×2 llena, 1 de cada 17; una 7×7, 1 de cada 390.000.
+    // El resto, medido: Full 65–71 %, Scattered 12–15 %, Sparse 0,3–0,4 %.
+    let coverageLabel, coverageF;
+    if (cells === 1) { coverageLabel = 'Single'; coverageF = 1 / 7; }
+    else if (res.drawn === cells) { coverageLabel = 'Complete'; coverageF = (1 / 7) * Math.pow(THRESHOLD, cells); }
+    else if (pct > 0.7) { coverageLabel = 'Full'; coverageF = 0.65; }
+    else if (pct > 0.4) { coverageLabel = 'Scattered'; coverageF = 0.12; }
+    else { coverageLabel = 'Sparse'; coverageF = 0.003; }
+    const coverageR = rarityOf(coverageF);
     const prob = res.pal.prob != null ? res.pal.prob : 0.05;
     const palR = E.palRarity(prob);
-    // Fórmula del original: grid uncommon pesa 0.6 (no 0.7); coverage legendary no pondera.
-    const score = prob
-      * (gridR === 'rare' ? 0.3 : gridR === 'uncommon' ? 0.6 : 1)
-      * (coverageR === 'rare' ? 0.3 : coverageR === 'uncommon' ? 0.7 : 1);
-    const overall = score > 0.06 ? 'common' : score > 0.025 ? 'uncommon' : score > 0.008 ? 'rare' : score > 0.002 ? 'superrare' : 'legendary';
+    // La global es la de la composición —la más rara de rejilla y cobertura—.
+    // La paleta lleva su propia fila: su probabilidad depende de la fecha y de
+    // cuántas paletas haya activas, y eso es del motor, no de DTK.
+    const overall = RANK[coverageR] >= RANK[gridR] ? coverageR : gridR;
     return {
       list: [
         { key: 'Palette',  val: res.pal.name, colors: res.pal.colors, rarity: palR },
         { key: 'Grid',     val: cols + '×' + rows + ' · ' + gridLabel, rarity: gridR },
-        { key: 'Coverage', val: coverageLabel + ' · ' + coveragePct + '%', rarity: coverageR },
+        { key: 'Coverage', val: coverageLabel + ' · ' + res.drawn + '/' + cells + ' circles', rarity: coverageR },
       ],
       overall,
     };
