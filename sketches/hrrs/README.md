@@ -6170,6 +6170,19 @@ más recto (su anchura varía ±1,4 px), así que **las barras van sin mano** (`
 herramientas). El halo corta al vecino con el mismo filo: el pelo no cambia (pelo.js: mínimo 1,17 g, 0 por debajo).
 **Medido** (`gesto` ×3): distancia común 92,4 %; solape 0 de 90; canto 0 de 30; determinismo 9 de 9 a tres resoluciones.
 
+**Vuelta 153 — el bloque, medido contra su referencia (`corte`).** El mismo ejercicio que con el cartel (estudio fuera del repo).
+(1) **Papel cortado:** la referencia es una silueta llena menos cortes de anchura constante —12 px, entre 10 y 14, con bandas
+de 56 px que van de 43 a 69— menos 5 huecos; reconstruida así, 99,7–99,8 % (misma tolerancia relativa que el cartel). Es lo que
+hace `corte` desde la vuelta 147: la anchura absorbe, el corte no. El blanco medido es 0,21 de la banda: `gam` 0,19–0,24 (era
+0,28–0,38, a ojo). (2) **La orientación** (el autor: «los ángulos y la orientación de los trazos son mucho menos uniformes»),
+medida por largo de filo (`orient.py`): la referencia tiene un tercio de los filos a menos de 2° del eje, un cuarto a 2–5°, un
+quinto a 5–10° y un 15 % a 10–20° (mediana 3,5°); `corte` (vuelta 146) sacaba un solo ángulo por obra y tres cuartos de los filos
+iban a 5–20° (mediana 8,4°): había cambiado una uniformidad por otra. Ahora cada banda de la cizalla saca su ángulo de esa mezcla
+(`zigMezcla`): 31/24/25/17 % y mediana 4,2°. (3) **Piezas:** codos por pieza en la referencia 29 % rectas, 36 % un codo, 14 %
+dos, 21 % tres o cuatro; `corte` 24/49/18/9 %. Faltan piezas en U y en E, y huecos; queda para otra vuelta.
+**Medido** (`corte` ×3): distancia común 82,9 % de los puntos juntos (entre medias 2,3 %); sueltos 0; solape 0 de 90; pelo 0 por
+debajo de g; canto 0 de 30.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

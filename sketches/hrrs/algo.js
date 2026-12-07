@@ -3131,8 +3131,8 @@
     // CORTA. El paseo de siempre camina la silueta y luego trocea lo andado, y de ahí salen barras rectas con aire entre
     // ellas. Aquí la silueta se reparte entera en pocas piezas LARGAS Y DOBLADAS (`cortar`): cada pieza es una ele, una
     // ese o una u; la línea blanca es la incisión entre dos piezas, no un hueco. Banda gruesa, canal de pelo, pocas celdas.
-    corte: { ancho: [0.086, 0.1], gam: [0.28, 0.38], celdas: [42, 58], cobertura: [0.36, 0.46], aspect: [0.9, 1.25],
-             racha: [2, 4], rachaE: [3, 6], trozo: [6, 12], lleno: 0.985, retira: 0, rama: 0, ventanas: [0, 2], hueco: true, bifurca: [1, 2], cruza: 0, ladeo: [0.06, 0.16], caja: true, aspectoFijo: true, materiaMin: 0.55, ventanaMax: 0.15, borde: 0, boca: 0.6, cabos: 0.9, mano: 2.5, deriva: 0, escuadra: [-2, 3], tope: 12, dentro: true, anchoVar: [1, 1], gubia: false, corte: true, largoC: [4, 8], largoMayor: [11, 16], muerde: [2, 5], jogC: 0.85, jogF: [0.3, 0.5], zigzag: [6, 14], zigzag2: [5, 12], zigCero: 0.15, zigAlto: [2, 4], anchoTilt: true, papel: { pequena: 0.4, media: 0.6 } },
+    corte: { ancho: [0.086, 0.1], gam: [0.19, 0.24],   /* (vuelta 153: el blanco entre piezas medido en la referencia, 12 px de 56: 0,21) */ celdas: [42, 58], cobertura: [0.36, 0.46], aspect: [0.9, 1.25],
+             racha: [2, 4], rachaE: [3, 6], trozo: [6, 12], lleno: 0.985, retira: 0, rama: 0, ventanas: [0, 2], hueco: true, bifurca: [1, 2], cruza: 0, ladeo: [0.06, 0.16], caja: true, aspectoFijo: true, materiaMin: 0.55, ventanaMax: 0.15, borde: 0, boca: 0.6, cabos: 0.9, mano: 2.5, deriva: 0, escuadra: [-2, 3], tope: 12, dentro: true, anchoVar: [1, 1], gubia: false, corte: true, largoC: [4, 8], largoMayor: [11, 16], muerde: [2, 5], jogC: 0.85, jogF: [0.3, 0.5], zigzag: [10, 18], zigzag2: [10, 18], zigCero: 0.1, zigAlto: [2, 4], anchoTilt: true, zigMezcla: true, papel: { pequena: 0.4, media: 0.6 } },
     // MACIZO (diciembre de 2026, solo laboratorio): el bloque con tres reglas más —
     // tope de trazos, una ventana que manda y contorno a eje—. Mismo paseo, mismos mandos.
     macizo: { ancho: [0.09, 0.104], gam: [0.07, 0.10], celdas: [40, 56], cobertura: [0.38, 0.48], aspect: [0.8, 1.5],
@@ -3450,11 +3450,16 @@
       zig = { b: [bz], z: [0], s: [], esc: 1 / Math.cos(th) }; let sg = rng.bool(0.5) ? 1 : -1, zc = 0;
       // (vuelta 57: el alto de las bandas y cuántas quedan sin inclinar van por tipo)
       const zA = O.zigAlto || [2, 4], zC = O.zigCero != null ? O.zigCero : 0.22;
-      for (let bb = bz, n = 0; n < 16; n++) { const h = P * rng.int(zA[0], zA[1]), sl = rng.bool(zC) ? 0 : (abs(zc) > 1.2 * P ? -Math.sign(zc) : sg) * t; zig.s.push(sl); zc += sl * h; bb += h; zig.b.push(bb); zig.z.push(zc); if (sl) sg = -Math.sign(sl); }
+      // LA MEZCLA DE LA REFERENCIA (vuelta 153, `zigMezcla`). Medido en los dos bloques de referencia (orient.py, por largo de filo):
+      // un tercio de los filos a menos de 2° del eje, un cuarto a 2–5°, un quinto a 5–10° y un 15 % a 10–20° (mediana 3,6°). Con un
+      // solo ángulo por obra, todas las bandas inclinadas iban igual de inclinadas (mediana 8,4°, tres cuartos a 5–20°): era otra
+      // uniformidad. Con la mezcla, cada banda saca el suyo.
+      const angM = () => { const r = rng.range(0, 1), a = r < 0.35 ? rng.range(0, 2) : r < 0.6 ? rng.range(2, 5) : r < 0.82 ? rng.range(5, 10) : rng.range(10, 18); return Math.tan(a * RAD); };
+      for (let bb = bz, n = 0; n < 16; n++) { const h = P * rng.int(zA[0], zA[1]), sl = rng.bool(zC) ? 0 : (abs(zc) > 1.2 * P ? -Math.sign(zc) : sg) * (O.zigMezcla ? angM() : t); zig.s.push(sl); zc += sl * h; bb += h; zig.b.push(bb); zig.z.push(zc); if (sl) sg = -Math.sign(sl); }
       zig.s.push(0);
       const th2 = rng.range(O.zigzag2[0], O.zigzag2[1]) * RAD, t2 = Math.tan(th2), a0 = zon ? zon.bx0 - cx - 2 * P : aMin - P * rng.range(0.5, 2.5); zig.conRampa = false;
       zig.a = [a0]; zig.za = [0]; zig.sa = []; let sg2 = rng.bool(0.5) ? 1 : -1, zc2 = 0;
-      for (let aa = a0, n = 0; n < 14; n++) { const w = P * rng.int(2, 5), sl = rng.bool(O.zigCero != null ? O.zigCero : 0.3) ? 0 : (abs(zc2) > 0.9 * P ? -Math.sign(zc2) : sg2) * t2; zig.sa.push(sl); zc2 += sl * w; aa += w; zig.a.push(aa); zig.za.push(zc2); if (sl) sg2 = -Math.sign(sl); }
+      for (let aa = a0, n = 0; n < 14; n++) { const w = P * rng.int(2, 5), sl = rng.bool(O.zigCero != null ? O.zigCero : 0.3) ? 0 : (abs(zc2) > 0.9 * P ? -Math.sign(zc2) : sg2) * (O.zigMezcla ? angM() : t2); zig.sa.push(sl); zc2 += sl * w; aa += w; zig.a.push(aa); zig.za.push(zc2); if (sl) sg2 = -Math.sign(sl); }
       zig.sa.push(0);
       // con las dos cizallas a la vez el margen ya no se conserva solo con 1/cos de cada una: las
       // dos escalas se suben juntas hasta que la distancia entre dos oblicuas vecinas, en el peor
