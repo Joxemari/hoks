@@ -41,7 +41,7 @@
   // El resumen del código — pseudocódigo por familia, la "regla" del mockup. Es
   // lenguaje universal: no se traduce, se lee igual en cualquier idioma.
   const FAM_CODE = {
-    plls:  'capsule = (p1,p2,thick)  · a distance\nn = weighted(archetype)  · 4 moods\nplace = try 24×, else overlap\nskin  = 1 of 7 finishes\nground → film grain',
+    plls:  'capsule = (p1,p2,thick)  · a distance\nn = weighted(archetype)  · 4 moods\nplace = try 24×, else overlap\nskin  = 1 of 7 finishes\nground = flat 7/10 · gradient 3/10 + grain',
     krrtk: 'square(x,y,s):\n  if s>min and rng()<split:\n    4× square(·, s/2)  · divide\n  else:\n    fill(square)  · or stop',
     dtk:   'grid = n×n circles\npresent[i][j] = rng() ≤ 0.8\ncolor = pick(palette)\ndraw circle if present',
     dtkrt: 'lattice = grid(cols,rows)\nmask[c] = rand ≤ t  · circle?\nregion  = grow(cell→cell)  · shared\nrole = luma → floor/block/dot\nground = flat 7/10 · mesh 3/10 + grain',
