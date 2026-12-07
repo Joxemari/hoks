@@ -5998,6 +5998,26 @@ de la cadena como en la referencia, y la diagonal final baja menos.
 **Batería** (`bucle` ×3): solape 0 de 450; auto-pisado 0 de 300; pelo 0 por debajo de g en 90; canto 0 de
 90; determinismo 6 de 6.
 
+**Vuelta 143 — el nudo de líneas por construcción (`tejido`, solo laboratorio).** El `nudo` del sorteo es
+el tipo más flojo (piezas dispersas, sin centro). Mirada con los tres criterios, la referencia es:
+- **composición:** una figura contenida en el centro del pliego, con tres patas que bajan hasta el 75 %
+  como las de una mesa; entra por la izquierda y sale por la derecha SIN tocar los cantos;
+- **orientación:** casi todo vertical u horizontal, con quiebros cortos y oblicuos; los haces de
+  arriba arrancan todos cortados a la misma altura;
+- **relación entre trazos:** un lazo a la izquierda (la vertical de ese lado dobla y se hace la
+  horizontal de abajo), un haz de dos o tres que baja al centro, una pareja a la derecha que dobla
+  hacia el canto, la línea que entra y se hace pata, y CRUCES donde uno de los dos se interrumpe a un pelo.
+`tejido` construye esas piezas en ese orden de puesta; el orden decide quién se interrumpe en el cruce
+(`pon` corta al que llega después): la horizontal va primero y las patas se cortan bajo ella; la entrada y
+la barra de arriba van al final y se cortan contra lo que cruzan. Cada línea avanza con quiebros cortos
+oblicuos y una deriva lateral (`onda`). La misma prueba final que `bucle`.
+**Juicio:** se lee como figura con patas, lazo y haces —más cerca de la referencia que el `nudo`—,
+**pero sigue lejos:** es rígido, casi un peine; en la referencia las líneas se cruzan unas sobre otras
+en el centro (trama) y aquí solo se cruzan las patas con la horizontal; la entrada a menudo queda en
+un muñón porque choca con la vertical del lazo; en cuadrado se aplasta.
+**Batería** (`tejido` ×3): solape 0 de 450; auto-pisado 0 de 300; pelo 0 por debajo de g en 60; canto 0
+de 90; determinismo 6 de 6.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
