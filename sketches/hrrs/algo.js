@@ -5199,7 +5199,7 @@
     if (O.marco) podar(2.5); else if (BL) podar(1.5);   // (bloque: una pieza no se va sola al blanco más de anchura y media)
     // EL CIERRE DE CABOS, compartido (vuelta 157: era de `gesto`; `bucle` lo necesita —sus cabos se paraban CERCA de otro trazo, a una
     // banda, ni libres ni muertos—). `alcance` en separaciones; `sesgo`: cortar sesgado el cabo que queda libre.
-    const cierraCabos = (alcance, sesgo) => { const wDe = t => W * (t.wk || 1);
+    const cierraCabos = (alcance, sesgo, prob = 1, respeta = []) => { const wDe = t => W * (t.wk || 1);
       // EL CABO LLEGA AL PELO (vuelta 145). Un cabo que va de frente contra otro trazo tiene que morir a g de su tinta, como
       // todo lo que se relaciona en la obra. El recorte común lo deja corto: avanza el cabo cortado como mucho muestra y media
       // (ese tope es para el vecino de costado), y de frente contra una barra se quedaba a 0,6 bandas —el haz «colgando»
@@ -5224,6 +5224,8 @@
               // perpendicular; el pintor ya sabe cortar por una cara (`caras`, lo que usa el cabo que muere contra un cuerpo).
               if (sesgo && e.x > W && e.y > W && e.x < fw - W && e.y < fh - W) { const al = rng.range(2, 10) * RAD * (rng.bool(0.5) ? 1 : -1); (t.carasL = t.carasL || [null, null])[lado] = { x: nx * Math.cos(al) - ny * Math.sin(al), y: nx * Math.sin(al) + ny * Math.cos(al) }; }
               continue; }
+            if (prob < 1 && !rng.bool(prob)) continue;
+            if (respeta.some(r => hypot(r.x - e.x, r.y - e.y) < W * 0.3)) continue;   // (el que se quedó corto a propósito)   // (alguno se queda corto a propósito: «puede que alguna se quede corta y la distancia sea mayor»)
             let lo = hi - W / 16; for (let k = 0; k < 20; k++) { const m = (lo + hi) / 2; if (hueco(t, en(m), nx, ny) > g) lo = m; else hi = m; }
             P[lado ? P.length - 1 : 0] = en(lo); }
           t.segs = segsDe(t.pts); } }
@@ -5244,6 +5246,13 @@
       const cx0 = fw / 2, cy0 = fh / 2, mg = min(fw, fh) * 0.08;
       // vagar: n tramos de 1,5–2,8 bandas desde p con rumbo a; gira con la mezcla, hacia el lado que lo devuelve al centro si se acerca al borde
       const libreQ = q => { for (const t of trazos) if (dPl(q, t.pts) < D * 1.1) return false; return true; };
+      // SE QUEDA CORTO (vuelta 158; el autor a las 13:40: «puede que alguna se quede corta y la distancia sea mayor»). Medido en el original
+      // desde el corte del cabo: 56 % mueren contra otro, 25 % se quedan cerca, 19 % libres; aquí morían el 76 %. Al chocar, 4 de cada 10
+      // veces el cabo se para ANTES, con 0,5–1,1 bandas de blanco, y se marca para que el cierre de cabos no lo termine.
+      let cortoN = 0; const corta = out => { if (out.length < 2 || !rng.bool(0.4)) return; const a = out[out.length - 2], b = out[out.length - 1], quiere = W / 2 + W / 2 + W * rng.range(0.5, 1.1);
+        const dOt = q => { let d = Infinity; for (const t of trazos) d = min(d, dPl(q, t.pts)); return d; };
+        let lo = 0, hi = 1; if (dOt(a) < quiere) return; for (let k = 0; k < 20; k++) { const m = (lo + hi) / 2, q = { x: a.x + (b.x - a.x) * m, y: a.y + (b.y - a.y) * m }; if (dOt(q) > quiere) lo = m; else hi = m; }
+        out[out.length - 1] = { x: a.x + (b.x - a.x) * lo, y: a.y + (b.y - a.y) * lo, corto: true }; cortoN++; };
       const vaga = (p, a, n, primero, viaja, lejosDe, busca) => { const out = [], cierra = rng.bool(0.7); let q = p, ang = a, sgP = rng.bool(0.5) ? 1 : -1; for (let k = 0; k < n; k++) {
           if (k > 0 || primero) { let sg = rng.bool(viaja ? 0.45 : (cierra && lejosDe ? 0.7 : 0.53)) ? sgP : -sgP;
             // (la primera separación se aleja del anfitrión: al azar, la mitad de las veces torcía hacia él, lo tocaba y el trazo se quedaba en nada)
@@ -5254,15 +5263,20 @@
             // BUSCA DÓNDE MORIR (vuelta 157; medido contra el original con estructura.py: el 81 % de sus cabos muere contra otro trazo y
             // encierra 5 celdas; aquí morían el 25–49 % y no se cerraba ni una). A partir del segundo tramo, el cabo tuerce hacia el
             // punto más cercano de otro trazo —que no sea el tramo del que acaba de separarse— con un giro de la mezcla medida, hasta tocarlo.
-            if (k >= 2 && busca) { let best = null, bd = Infinity; for (const t of trazos) for (const r of t.pts) { const dd = hypot(r.x - q.x, r.y - q.y); if (dd < W * 2 || dd > W * 14) continue; if (lejosDe && hypot(r.x - p.x, r.y - p.y) < W * 5 && dPl(r, lejosDe) < W * 0.5) continue; if (dd < bd) { bd = dd; best = r; } }
-              if (best) { const at = Math.atan2(best.y - q.y, best.x - q.x), dA = Math.atan2(Math.sin(at - ang), Math.cos(at - ang)); ang += Math.sign(dA) * min(abs(dA), giroM()); sgP = Math.sign(dA) || sgP; const L = W * Math.exp(rng.range(Math.log(1.8), Math.log(6))); q = { x: q.x + Math.cos(ang) * L, y: q.y + Math.sin(ang) * L }; if (q.x < mg * 0.5 || q.x > fw - mg * 0.5 || q.y < mg * 0.5 || q.y > fh - mg * 0.5) break; out.push(q); if (!libreQ(q)) break; continue; } } const fuera = q.x < mg * 1.5 || q.x > fw - mg * 1.5 || q.y < mg * 1.5 || q.y > fh - mg * 1.5 || (nudo && hypot(q.x - nudo.x, q.y - nudo.y) > nudo.r);   // (y el NUDO: la referencia ocupa un ~60 % del pliego, apretado)
+            // (solo blancos a los que se llega DE FRENTE: delante —a menos de 75° del rumbo— y cruzando el trazo a 35° o más; si no, se acercaba
+            //  de refilón y acababa de costado, aún en paralelo, cosa que en el original no pasa nunca)
+            if (k >= 2 && busca) { let best = null, bd = Infinity; for (const t of trazos) t.pts.forEach((r, ir) => { const dd = hypot(r.x - q.x, r.y - q.y); if (dd < W * 2 || dd > W * 14) return; if (lejosDe && hypot(r.x - p.x, r.y - p.y) < W * 5 && dPl(r, lejosDe) < W * 0.5) return;
+                const at = Math.atan2(r.y - q.y, r.x - q.x), dA = abs(Math.atan2(Math.sin(at - ang), Math.cos(at - ang))); if (dA > 75 * RAD) return;
+                const r2 = t.pts[ir + 1] || t.pts[ir - 1]; if (r2) { const tx = r2.x - r.x, ty = r2.y - r.y, cosc = abs(tx * Math.cos(at) + ty * Math.sin(at)) / (hypot(tx, ty) || 1e-9); if (cosc > Math.cos(35 * RAD)) return; }
+                if (dd < bd) { bd = dd; best = r; } });
+              if (best) { const at = Math.atan2(best.y - q.y, best.x - q.x), dA = Math.atan2(Math.sin(at - ang), Math.cos(at - ang)); ang += Math.sign(dA) * min(abs(dA), giroM()); sgP = Math.sign(dA) || sgP; const L = W * Math.exp(rng.range(Math.log(1.8), Math.log(6))); q = { x: q.x + Math.cos(ang) * L, y: q.y + Math.sin(ang) * L }; if (q.x < mg * 0.5 || q.x > fw - mg * 0.5 || q.y < mg * 0.5 || q.y > fh - mg * 0.5) break; out.push(q); if (!libreQ(q)) { corta(out); break; } continue; } } const fuera = q.x < mg * 1.5 || q.x > fw - mg * 1.5 || q.y < mg * 1.5 || q.y > fh - mg * 1.5 || (nudo && hypot(q.x - nudo.x, q.y - nudo.y) > nudo.r);   // (y el NUDO: la referencia ocupa un ~60 % del pliego, apretado)
             if (fuera) { const hc = Math.atan2(cy0 - q.y, cx0 - q.x), dA = Math.atan2(Math.sin(hc - ang), Math.cos(hc - ang)); sg = dA > 0 ? 1 : -1; }
             ang += sg * (k === 0 && primero ? rng.range(25, 60) * RAD : giroM() * (viaja ? 0.7 : 1)); sgP = sg; }
           const L = W * Math.exp(rng.range(Math.log(1.8), Math.log(6))); q = { x: q.x + Math.cos(ang) * L, y: q.y + Math.sin(ang) * L }; if (q.x < mg * 0.5 || q.x > fw - mg * 0.5 || q.y < mg * 0.5 || q.y > fh - mg * 0.5) break; out.push(q);
-          if (!libreQ(q)) break; }   // (encuentra otro: ahí acaba; `pon` lo deja muerto a un pelo en vez de partirlo en trozos)
+          if (!libreQ(q)) { corta(out); break; } }   // (encuentra otro: ahí acaba; `pon` lo deja muerto a un pelo en vez de partirlo en trozos)
         return out; };
       let nudo = null; const puestos = [];
-      const pone = pl => { const antes = trazos.length; pon(pl, 'hebra', W * 3); for (let k = antes; k < trazos.length; k++) puestos.push(trazos[k]); return trazos.length > antes; };
+      const cortos = []; const pone = pl => { for (const q of [pl[0], pl[pl.length - 1]]) if (q.corto) cortos.push(q); const antes = trazos.length; pon(pl, 'hebra', W * 3); for (let k = antes; k < trazos.length; k++) puestos.push(trazos[k]); return trazos.length > antes; };
       // 1. el primero
       // (el primero es el más largo —42 bandas en la referencia— y cruza el pliego antes de enroscarse: gira menos y alterna más)
       { const p0 = { x: fw * rng.range(0.12, 0.25), y: fh * rng.range(0.18, 0.32) }, c0 = [p0].concat(vaga(p0, rng.range(0.1, 0.7), rng.int(10, 15), false, true)); if (c0.length > 4) pone(c0);
@@ -5272,7 +5286,7 @@
       for (let k = 1, guard = 0; k < nT && guard < 120; guard++) {
         if (!puestos.length) break;
         const host = puestos[puestos.length - 1 - (rng.bool(0.6) ? 0 : rng.int(0, puestos.length - 1))], hp = host.pts; if (hp.length < 4) continue;
-        const nv = hp.length, lt = max(2, Math.round(nv * rng.range(0.25, 0.5))), i0 = rng.int(0, max(0, nv - lt - 1)), tramo = hp.slice(i0, i0 + lt + 1); if (tramo.length < 2) continue;
+        const nv = hp.length; if (nv < 5) continue; const lt = max(2, Math.round(nv * rng.range(0.25, 0.5))), i0 = rng.int(1, max(1, nv - lt - 2)), tramo = hp.slice(i0, i0 + lt + 1); if (tramo.length < 2 || i0 + lt > nv - 2) continue;   // (el tramo no llega a los cabos del anfitrión: si no, era el anfitrión el que acababa de costado)
         let par = null; for (const sg of rng.bool(0.5) ? [1, -1] : [-1, 1]) { const pr = paralela(tramo, sg * D); if (!pr || pr.length < 2) continue;
           // (como mucho TRES juntos, como en la referencia: fuera del anfitrión y de su madre, nadie a menos de dos separaciones)
           // (regla que no depende del parentesco: con la madre, una cadena de paralelas de paralelas no paraba —salió un haz de cinco—.
@@ -5283,7 +5297,11 @@
           if (libre && pr.every(q => q.x > mg && q.x < fw - mg && q.y > mg && q.y < fh - mg)) { par = pr; break; } }
         if (!par) continue;
         const a1 = Math.atan2(par[par.length - 1].y - par[par.length - 2].y, par[par.length - 1].x - par[par.length - 2].x), a0 = Math.atan2(par[0].y - par[1].y, par[0].x - par[1].x);
-        const cola = vaga(par[par.length - 1], a1, rng.int(3, 8), true, false, hp, rng.bool(0.85)), cabeza = vaga(par[0], a0, rng.int(2, 6), true, false, hp, rng.bool(0.75));   // (menos tramos: ahora son el doble de largos)
+        const cola = vaga(par[par.length - 1], a1, rng.int(3, 8), true, false, hp, rng.bool(0.55)), cabeza = vaga(par[0], a0, rng.int(2, 6), true, false, hp, rng.bool(0.45));   // (menos tramos: ahora son el doble de largos)
+        // (en el original NINGÚN cabo acaba aún en paralelo —0 de 16—: todo tramo paralelo se separa antes de acabar. Aquí acababan así una
+        //  cuarta parte, cuando la separación chocaba al primer paso y el trazo se quedaba en su paralela pelada. Si no se separa por los
+        //  dos cabos, no nace)
+        if (!cola.length || !cabeza.length || dPl(cola[0], hp) < D * 1.4 || dPl(cabeza[0], hp) < D * 1.4) continue;
         const pl = cabeza.reverse().concat(par, cola); if (pl.length < 4 || sePisa(pl)) continue;
         const n0 = trazos.length; if (pone(pl)) { for (let j = n0; j < trazos.length; j++) trazos[j].madre = host; k++; } }
       // el conjunto, al centro del pliego (se traslada entero: ninguna distancia cambia). Arrancaba arriba a la izquierda y ahí se quedaba.
@@ -5299,11 +5317,12 @@
         if (otro(e) < D * 1.05) continue;   // ya muere contra algo
         let fin = null; for (let sd = W / 4; sd <= W * 8; sd += W / 4) { const q = { x: e.x + ux * sd, y: e.y + uy * sd }; if (q.x < mg * 0.5 || q.x > fw - mg * 0.5 || q.y < mg * 0.5 || q.y > fh - mg * 0.5) break;
           const dq = otro(q); if (dq <= W / 2 + g) { fin = { x: e.x + ux * (sd - W / 4), y: e.y + uy * (sd - W / 4) }; break; } }
-        if (!fin) continue;
+        if (!fin || !rng.bool(0.55) || cortos.some(r => hypot(r.x - e.x, r.y - e.y) < W * 0.3)) continue;
         // de costado no puede rozar a un tercero: a lo largo del alargue, el blanco con cualquier otro no baja de g salvo en la punta
         let ok = true; const L2 = hypot(fin.x - e.x, fin.y - e.y); for (let sd = 0; sd < L2 - W * 0.75; sd += W / 4) { const q = { x: e.x + ux * sd, y: e.y + uy * sd }; if (otro(q) < D * 0.98) { ok = false; break; } }
         if (!ok) continue; P[lado ? P.length - 1 : 0] = fin; t.segs = segsDe(P); }
-      cierraCabos(2.5, false);
+      // (el original, medido desde el corte del cabo: 56 % mueren contra otro, 25 % se quedan cerca a propósito, 19 % libres)
+      cierraCabos(2.5, false, 0.55, cortos);
       // 7. la prueba: `pon` no compara entre sí los trozos que salen de UNA misma polilínea. Aquí ningún par de trazos queda a
       //    menos de D (salvo cabo contra costado, que `recortar` deja a un pelo) y ningún trazo se pisa a sí mismo; el que falla, se quita.
       for (let k = trazos.length - 1; k >= 0; k--) { const t = trazos[k]; if (t.pts.length > 2 && sePisa(t.pts)) { trazos.splice(k, 1); continue; }

@@ -6228,6 +6228,19 @@ canto 0 de 30; misma huella a tres resoluciones 9 de 9. `gesto`, tras sacar el c
 **Falta:** más cabos que mueran (39 contra 56 %) y menos que se queden a una banda (43 contra 12 %); más celdas (1,1 contra 5); y la
 cascada en diagonal del original.
 
+**Vuelta 158 — los cabos de `bucle`, comparados como en el original.** `cabos.js` mide ahora desde el CORTE del cabo (centro y las dos
+esquinas: el que llega sesgado toca con la esquina) y clasifica también el ángulo. El original, medido igual sobre sus 8 ejes: 56 %
+mueren contra otro (ninguno de costado), 25 % se quedan cerca, 19 % libres. Lo que se corrigió, por orden:
+- **ningún trazo acaba aún en paralelo** (el original: 0 de 16; aquí, una cuarta parte): un trazo que no se separa por los dos cabos no
+  nace; el tramo paralelo no llega a los cabos del anfitrión; y al buscar dónde morir, solo valen blancos DELANTE (menos de 75° del
+  rumbo) que se crucen a 35° o más —si no, se acercaba de refilón y acababa de costado—;
+- **alguno se queda corto a propósito** (el autor, 13:40): al chocar, 4 de cada 10 veces el cabo se para antes, con 0,5–1,1 bandas
+  de blanco, y el cierre de cabos lo respeta; el cierre cierra con probabilidad 0,55.
+**Medido** (`bucle`, 30 obras): mueren contra otro 66 % —de ellos 14 % aún de costado: de frente, 52 %—, cerca 13 %, libres 21 %
+(original 56 / 25 / 19, 0 de costado). Distancia común 91,8 %; sueltos 15 de 203; solape 0 de 60; auto-pisado 0; pelo 0 por
+debajo de g; canto 0; misma huella a tres resoluciones 9 de 9.
+**Cuesta:** las celdas bajan (8 de 12 obras sin ninguna; el original, 5). Es lo siguiente.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
