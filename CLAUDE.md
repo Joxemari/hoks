@@ -289,15 +289,18 @@ redeploy de Pages.
 
 - **RNG**: clase `Rng` (LCG, `Math.imul(1664525,s)+1013904223`). Mismo seed →
   mismo resultado. Helpers: `int, range, bool, pickFrom, weighted`.
-- **Paletas ponderadas**: `ageWeight()` da más probabilidad a las recientes;
+- **Paletas** (hasta diciembre de 2026, ponderadas): `ageWeight()` da más probabilidad a las recientes;
   `getActivePalette(rng)` elige por peso (o fija una si el admin la bloquea).
   Ojo: solo Tango y Hoks tienen fecha real en `created`; las otras 36 llevan su
   id (1…99) y pesan 4 siempre, así que en la práctica la regla solo baja a las
   dos más nuevas, y cambia sola con la fecha (al cumplir 30/90/180/365 días se
   mueven todos los tramos y la misma seed saca otra paleta). **Dos
-  interruptores en `_engine.js`**, apagados: `PAL_DRAW` (`'age'` | `'uniform'`:
-  a partes iguales entre activas, sin fecha) y `PAL_RARITY` (`'prob'` |
-  `'count'`: enseñar obras publicadas y cuota en vez de la etiqueta). Los lee
+  interruptores en `_engine.js`**, encendidos desde el 7 de diciembre de 2026:
+  `PAL_DRAW = 'uniform'` (a partes iguales entre las activas, sin fecha; la regla
+  de antes es `'age'`) y `PAL_RARITY = 'count'` (el panel enseña obras
+  publicadas y cuota en vez de la etiqueta; antes `'prob'`). Con el uniforme, la
+  misma seed saca otra paleta en dos de cada tres casos; las piezas apartadas y
+  las publicadas no cambian, porque van con la suya. Los lee
   el panel (`palettes.html` ya no enseña probabilidad ni rareza); `bzrs.html` (congelada) y `wall-studies.html`
   llevan sus copias y no los ven. La paleta sale siempre de la **primera
   tirada**, así que cambiar de regla no mueve la composición, solo el color;

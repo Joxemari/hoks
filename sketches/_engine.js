@@ -461,12 +461,18 @@
   // del azar de la obra no se mueve: solo puede cambiar el color. Las obras
   // publicadas no dependen de esto (rerender las pinta con su paleta guardada).
   // Lo lee también admin.html (carga este archivo): un solo sitio que tocar.
-  const PAL_DRAW = 'age';
+  // Desde el 7 de diciembre de 2026, 'uniform' (decisión de Joxemari): con las
+  // mismas seeds cambia la paleta de 674 de cada 1.000 en las familias que
+  // sortean con la primera tirada, y deja de depender de la fecha. Las piezas
+  // apartadas van con su paleta (_batch.js) y las publicadas con la suya, así
+  // que ninguna de las dos cambia. La regla de antes: 'age'.
+  const PAL_DRAW = 'uniform';
   // Qué se enseña como «rareza» de una paleta en el panel:
   // 'prob'  → la etiqueta Common…Legendary sacada de la probabilidad (lo de siempre).
   // 'count' → el dato de producción: cuántas obras publicadas la usan y su cuota
   //           sobre el total (data/palette-usage.json), sin etiqueta.
-  const PAL_RARITY = 'prob';
+  // Desde el 7 de diciembre de 2026, 'count' (decisión de Joxemari).
+  const PAL_RARITY = 'count';
   function palWeight(p, mode) {
     if ((mode || PAL_DRAW) === 'uniform') return p.active === false ? 0 : 1;
     return ageWeight(p.created);
