@@ -5761,6 +5761,13 @@ polígono en abanico. Línea algo más fina (0,019–0,027).
 abierto (todos cierran con su cabo a escuadra).
 **Batería:** solape 0 de 900 (lazos ×3 formatos); pelo 0 por debajo de g en 180 (mínimo 1,04 g).
 
+**Vuelta 124 — la línea de dentro del lazo (a medias).** `dentroL` pone, la última, una recta
+dentro de un lazo, de un lado al de enfrente y sin tocar las paredes. **Sale poco y corta**
+(una de ocho en la hoja, y de tres o cuatro anchuras): entre el margen a cada pared y la
+cuerda entre dos lados, casi nunca queda sitio. En la referencia esa línea atraviesa el lazo
+casi entero. No está resuelto; queda el mecanismo.
+**Batería:** solape 0 de 900 (lazos ×3 formatos); pelo 0 por debajo de g en 150.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
