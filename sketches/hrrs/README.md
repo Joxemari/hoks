@@ -6298,6 +6298,14 @@ De la 155 a la 162, crecer por paralelas los troceó en piezas de 10–14 bandas
 codo biselado. Distancia común: 95,5 %. Queda por cerrar: el 49 % de los cabos queda libre (original, 19 %), porque cada celda se queda
 con la boca abierta.
 
+**Vueltas 164–165 — el autor elige la base: «157 o 159».** El bucle vuelve a la 160, que es la 159 con el acabado medido de cerca.
+Encima, la 165:
+- **Ningún tramo salta por encima de otro trazo.** Se para en el primer punto donde se arrima y ahí muere. Antes, la punta caía libre
+  al otro lado y `pon` partía el trazo en trozos.
+- **Largo mínimo.** Un trazo nuevo nace con 12 bandas o más, y los restos de menos de 5 se quitan.
+
+Trazo mediano: de 13 a 16 bandas (original, 25). Distancia común: 90,9 %. Batería limpia.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

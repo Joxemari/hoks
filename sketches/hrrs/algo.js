@@ -5252,6 +5252,11 @@
       const cx0 = fw / 2, cy0 = fh / 2, mg = min(fw, fh) * 0.08;
       // vagar: n tramos de 1,5–2,8 bandas desde p con rumbo a; gira con la mezcla, hacia el lado que lo devuelve al centro si se acerca al borde
       const libreQ = q => { for (const t of trazos) if (dPl(q, t.pts) < D * 1.1) return false; return true; };
+      // (vuelta 165: el tramo entero, no solo su punta. Con tramos de hasta 6 bandas, la punta caía libre al otro lado de un trazo y el
+      //  tramo lo cruzaba; `pon` partía entonces el trazo en trozos —medido: trazo mediano 13 bandas; el original, 25—. Ahora el tramo
+      //  se para en el primer punto donde se arrima a otro, y ahí muere.)
+      const tope = (a, q, salta) => { const L = hypot(q.x - a.x, q.y - a.y), n = max(1, Math.ceil(L / (W / 3)));
+        for (let i = 1; i <= n; i++) { const u = i / n; if (u * L < salta) continue; const r = { x: a.x + (q.x - a.x) * u, y: a.y + (q.y - a.y) * u }; if (!libreQ(r)) return { q: r, choca: true }; } return { q, choca: false }; };
       // SE QUEDA CORTO (vuelta 158; el autor a las 13:40: «puede que alguna se quede corta y la distancia sea mayor»). Medido en el original
       // desde el corte del cabo: 56 % mueren contra otro, 25 % se quedan cerca, 19 % libres; aquí morían el 76 %. Al chocar, 4 de cada 10
       // veces el cabo se para ANTES, con 0,5–1,1 bandas de blanco, y se marca para que el cierre de cabos no lo termine.
@@ -5275,11 +5280,11 @@
                 const at = Math.atan2(r.y - q.y, r.x - q.x), dA = abs(Math.atan2(Math.sin(at - ang), Math.cos(at - ang))); if (dA > 75 * RAD) return;
                 const r2 = t.pts[ir + 1] || t.pts[ir - 1]; if (r2) { const tx = r2.x - r.x, ty = r2.y - r.y, cosc = abs(tx * Math.cos(at) + ty * Math.sin(at)) / (hypot(tx, ty) || 1e-9); if (cosc > Math.cos(35 * RAD)) return; }
                 if (dd < bd) { bd = dd; best = r; } });
-              if (best) { const at = Math.atan2(best.y - q.y, best.x - q.x), dA = Math.atan2(Math.sin(at - ang), Math.cos(at - ang)); ang += Math.sign(dA) * min(abs(dA), giroM()); sgP = Math.sign(dA) || sgP; const L = W * Math.exp(rng.range(Math.log(1.8), Math.log(6))); q = { x: q.x + Math.cos(ang) * L, y: q.y + Math.sin(ang) * L }; if (q.x < mg * 0.5 || q.x > fw - mg * 0.5 || q.y < mg * 0.5 || q.y > fh - mg * 0.5 || (nudo && enNudo(q) > 1.32)) break; out.push(q); if (!libreQ(q)) { corta(out); break; } continue; } } const fuera = q.x < mg * 1.5 || q.x > fw - mg * 1.5 || q.y < mg * 1.5 || q.y > fh - mg * 1.5 || (nudo && fueraNudo(q));   // (y el NUDO: una elipse tumbada, vuelta 159)
+              if (best) { const at = Math.atan2(best.y - q.y, best.x - q.x), dA = Math.atan2(Math.sin(at - ang), Math.cos(at - ang)); ang += Math.sign(dA) * min(abs(dA), giroM()); sgP = Math.sign(dA) || sgP; const L = W * Math.exp(rng.range(Math.log(1.8), Math.log(6))); const qa = q; q = { x: q.x + Math.cos(ang) * L, y: q.y + Math.sin(ang) * L }; if (q.x < mg * 0.5 || q.x > fw - mg * 0.5 || q.y < mg * 0.5 || q.y > fh - mg * 0.5 || (nudo && enNudo(q) > 1.32)) break; { const tp = tope(qa, q, k === 0 ? W * 1.5 : 0); q = tp.q; out.push(q); if (tp.choca || !libreQ(q)) { corta(out); break; } } continue; } } const fuera = q.x < mg * 1.5 || q.x > fw - mg * 1.5 || q.y < mg * 1.5 || q.y > fh - mg * 1.5 || (nudo && fueraNudo(q));   // (y el NUDO: una elipse tumbada, vuelta 159)
             if (fuera) { const hc = Math.atan2(cy0 - q.y, cx0 - q.x), dA = Math.atan2(Math.sin(hc - ang), Math.cos(hc - ang)); sg = dA > 0 ? 1 : -1; }
             ang += sg * (k === 0 && primero ? rng.range(25, 60) * RAD : giroM() * (viaja ? 0.7 : 1)); sgP = sg; }
-          const L = W * Math.exp(rng.range(Math.log(1.8), Math.log(6))); q = { x: q.x + Math.cos(ang) * L, y: q.y + Math.sin(ang) * L }; if (q.x < mg * 0.5 || q.x > fw - mg * 0.5 || q.y < mg * 0.5 || q.y > fh - mg * 0.5 || (nudo && enNudo(q) > 1.32)) break; out.push(q);
-          if (!libreQ(q)) { corta(out); break; } }   // (encuentra otro: ahí acaba; `pon` lo deja muerto a un pelo en vez de partirlo en trozos)
+          const L = W * Math.exp(rng.range(Math.log(1.8), Math.log(6))), qa = q; q = { x: q.x + Math.cos(ang) * L, y: q.y + Math.sin(ang) * L }; if (q.x < mg * 0.5 || q.x > fw - mg * 0.5 || q.y < mg * 0.5 || q.y > fh - mg * 0.5 || (nudo && enNudo(q) > 1.32)) break;
+          { const tp = tope(qa, q, k === 0 ? W * 1.5 : 0); q = tp.q; out.push(q); if (tp.choca || !libreQ(q)) { corta(out); break; } } }   // (encuentra otro: ahí acaba; `pon` lo deja muerto a un pelo en vez de partirlo en trozos)
         return out; };
       // EL NUDO TUMBADO (vuelta 159). Medido en el original (composicion.py): el conjunto es un nudo alargado 2,1 veces a 32° —más
       // tumbado que de pie— que cruza el 93 % del ancho y el 74 % del alto; la otra estampa de la familia, tumbada en horizontal (1,6).
@@ -5322,6 +5327,7 @@
         //  dos cabos, no nace)
         if (!cola.length || !cabeza.length || dPl(cola[0], hp) < D * 1.4 || dPl(cabeza[0], hp) < D * 1.4) continue;
         const pl = cabeza.reverse().concat(par, cola); if (pl.length < 4 || sePisa(pl)) continue;
+        if (largoDe(pl) < W * 12) continue;   // (vuelta 165: largo, como los del original —17 a 42 bandas—: un trazo de menos de 12 no nace)
         const n0 = trazos.length; if (pone(pl)) { for (let j = n0; j < trazos.length; j++) trazos[j].madre = host; k++; } }
       // el conjunto, al centro del pliego (se traslada entero: ninguna distancia cambia). Arrancaba arriba a la izquierda y ahí se quedaba.
       if (trazos.length) { let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; for (const t of trazos) for (const q of t.pts) { x0 = min(x0, q.x); x1 = max(x1, q.x); y0 = min(y0, q.y); y1 = max(y1, q.y); }
@@ -5346,7 +5352,8 @@
       //    menos de D (salvo cabo contra costado, que `recortar` deja a un pelo) y ningún trazo se pisa a sí mismo; el que falla, se quita.
       for (let k = trazos.length - 1; k >= 0; k--) { const t = trazos[k]; if (t.pts.length > 2 && sePisa(t.pts)) { trazos.splice(k, 1); continue; }
         const ms = muestrear(t.pts, W / 4), nE = 5; let mal = false; for (let j = 0; j < k && !mal; j++) for (let n = 0; n < ms.length; n++) { const q = ms[n], cabo = n < nE || n >= ms.length - nE; let d = Infinity; for (const sg of trazos[j].segs) d = min(d, pointSegDist(q.x, q.y, sg[0], sg[1], sg[2], sg[3])); if (d < (cabo ? W / 2 + g : D) * 0.97) { mal = true; break; } }
-        if (mal) trazos.splice(k, 1); } }
+        if (mal) trazos.splice(k, 1); }
+      for (let k = trazos.length - 1; k >= 0; k--) if (largoDe(trazos[k].pts) < W * 5) trazos.splice(k, 1); }   // (vuelta 165: sin migas; el original no tiene un trazo de menos de 17 bandas)
     if (O.tejido) { trazos.length = 0;
       // LA ORIENTACIÓN DE LA REFERENCIA (vuelta 153). Medido por largo de filo (gramatica.py): en el nudo de líneas solo el 12 % de los
       // filos va a menos de 2° del eje; en `tejido`, el 71 %. El arreglo del bloque: una cizalla por bandas —x se corre con y, y con x—
