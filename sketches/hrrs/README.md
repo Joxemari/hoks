@@ -5950,6 +5950,28 @@ bloque grueso en régimen «media» la tinta cubre más que el papel y daba fals
 es el color más frecuente del propio anillo del borde. Sano 0 de 610 en la mezcla; control `mudo`
 sigue disparando (63 de 244).
 
+**Vuelta 141 — `corte` mirado con los tres criterios del autor** (orientación, composición general,
+relación entre trazos), contra la referencia del bloque:
+- **Relación entre trazos: UNO MANDA.** En la referencia una ele larga recorre el costado entero; en
+  `corte` todas las piezas medían lo mismo. La primera pieza del reparto es ahora larga (11–16
+  celdas, `largoMayor`), sale de una esquina y va pegada al contorno (gira cada 4–8 celdas, no cada
+  2–3).
+- **Composición: el bloque tiene salas.** La referencia no es maciza: lleva dos o tres vacíos dentro,
+  uno con salida. Con `ventanaMax` 0,05 no cabía ni una ventana de 2×2; ahora 0,15, y más celdas
+  (42–58) con banda algo más fina (0,086–0,10).
+- **Orientación: el escalón oblicuo.** Donde una pieza se desplaza de lado una sola celda y sigue en
+  la misma dirección, la referencia da el paso en diagonal (45–60°). `jogC`: las dos esquinas del
+  escalón se retiran 0,3–0,5 de celda. La diagonal solo se ALEJA de las celdas vecinas —nunca pisa—,
+  pero abre una cuña de blanco contra la vecina; por eso se exige que al menos uno de sus dos lados dé
+  a vacío (ventana, mordisco, fuera). Con los dos exigidos casi no salía; sin exigir, dos cuñas por
+  escalón.
+**Juicio:** se acerca en jerarquía y en salas; el escalón oblicuo sale en la mitad de las obras.
+**Sigue lejos en:** el contorno (la referencia tiene dientes que salen y un costado con forma de E;
+el nuestro es casi una caja), la composición en el pliego (siempre centrado; la referencia se apoya a
+un lado) y el ancho de banda, que en la referencia varía de pieza a pieza más que aquí.
+**Batería** (`corte` ×3): solape 0 de 450; auto-pisado 0 de 150; pelo 0 por debajo de g en 60; canto 0
+de 90; determinismo 6 de 6.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

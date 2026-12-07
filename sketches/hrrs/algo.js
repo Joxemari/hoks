@@ -3125,8 +3125,8 @@
     // CORTA. El paseo de siempre camina la silueta y luego trocea lo andado, y de ahí salen barras rectas con aire entre
     // ellas. Aquí la silueta se reparte entera en pocas piezas LARGAS Y DOBLADAS (`cortar`): cada pieza es una ele, una
     // ese o una u; la línea blanca es la incisión entre dos piezas, no un hueco. Banda gruesa, canal de pelo, pocas celdas.
-    corte: { ancho: [0.1, 0.122], gam: [0.045, 0.07], celdas: [30, 44], cobertura: [0.36, 0.46], aspect: [0.9, 1.25],
-             racha: [2, 4], rachaE: [3, 6], trozo: [6, 12], lleno: 0.985, retira: 0, rama: 0, ventanas: [0, 2], hueco: true, bifurca: [1, 2], cruza: 0, ladeo: [0.06, 0.16], caja: true, aspectoFijo: true, materiaMin: 0.55, ventanaMax: 0.05, borde: 0, boca: 0.7, cabos: 0.9, mano: 2.5, deriva: 0, escuadra: [-2, 3], tope: 12, dentro: true, anchoVar: [0.92, 1], gubia: true, corte: true, largoC: [4, 8], muerde: [2, 5], papel: { pequena: 0.4, media: 0.6 } },
+    corte: { ancho: [0.086, 0.1], gam: [0.045, 0.07], celdas: [42, 58], cobertura: [0.36, 0.46], aspect: [0.9, 1.25],
+             racha: [2, 4], rachaE: [3, 6], trozo: [6, 12], lleno: 0.985, retira: 0, rama: 0, ventanas: [0, 2], hueco: true, bifurca: [1, 2], cruza: 0, ladeo: [0.06, 0.16], caja: true, aspectoFijo: true, materiaMin: 0.55, ventanaMax: 0.15, borde: 0, boca: 0.6, cabos: 0.9, mano: 2.5, deriva: 0, escuadra: [-2, 3], tope: 12, dentro: true, anchoVar: [0.92, 1], gubia: true, corte: true, largoC: [4, 8], largoMayor: [11, 16], muerde: [2, 5], jogC: 0.85, jogF: [0.3, 0.5], papel: { pequena: 0.4, media: 0.6 } },
     // MACIZO (diciembre de 2026, solo laboratorio): el bloque con tres reglas más —
     // tope de trazos, una ventana que manda y contorno a eje—. Mismo paseo, mismos mandos.
     macizo: { ancho: [0.09, 0.104], gam: [0.07, 0.10], celdas: [40, 56], cobertura: [0.38, 0.48], aspect: [0.8, 1.5],
@@ -3487,11 +3487,11 @@
         const gr = c => DIRS.reduce((n, [di, dj]) => n + (lib(c.i + di, c.j + dj) ? 1 : 0), 0), caminos = [];
         for (;;) { const rest = todas.filter(c => !usada.has(k2(c))); if (!rest.length) break;
           let gmin = 9; for (const c of rest) gmin = min(gmin, gr(c)); const ini = rest.filter(c => gr(c) === gmin), c0 = ini[rng.int(0, ini.length - 1)];
-          const cam = [c0]; usada.add(k2(c0)); const obj = rng.int(O.largoC[0], O.largoC[1]); let dir = null, racha = 1, giro = rng.int(2, 3);
+          const cam = [c0]; usada.add(k2(c0)); const mayor = !caminos.length && O.largoMayor, obj = mayor ? rng.int(O.largoMayor[0], O.largoMayor[1]) : rng.int(O.largoC[0], O.largoC[1]);   /* (UNO MANDA, vuelta 141: la primera pieza es larga —la ele del costado en la referencia— y va pegada al contorno) */ let dir = null, racha = 1, giro = mayor ? rng.int(5, 8) : rng.int(2, 3);
           while (cam.length < obj) { const u = cam[cam.length - 1], ops = DIRS.map(([di, dj]) => ({ di, dj, c: lib(u.i + di, u.j + dj) })).filter(o => o.c && !cam.slice(0, -1).some(q => abs(q.i - o.c.i) + abs(q.j - o.c.j) === 1)); if (!ops.length) break;   /* (una pieza no se toca a sí misma: sin espirales ni us cerradas sobre su propio brazo; el hueco de una u lo llena OTRA pieza, que es lo que la traba) */
             let best = null, bs = Infinity; for (const o of ops) { usada.add(k2(o.c)); const g2 = gr(o.c); usada.delete(k2(o.c)); const sigue = dir && o.di === dir[0] && o.dj === dir[1];
               const sc = g2 + (sigue ? (racha >= giro ? 1.6 : -0.4) : (dir && racha < 2 ? 1.2 : 0)) + rng.range(0, 0.9); if (sc < bs) { bs = sc; best = o; } }
-            const sigue = dir && best.di === dir[0] && best.dj === dir[1]; if (sigue) racha++; else { racha = 1; giro = rng.int(2, 3); } dir = [best.di, best.dj]; cam.push(best.c); usada.add(k2(best.c)); }
+            const sigue = dir && best.di === dir[0] && best.dj === dir[1]; if (sigue) racha++; else { racha = 1; giro = mayor ? rng.int(4, 7) : rng.int(2, 3); } dir = [best.di, best.dj]; cam.push(best.c); usada.add(k2(best.c)); }
           caminos.push(cam); }
         // las celdas sueltas se cuelgan del cabo de una pieza vecina si lo hay
         for (let n = caminos.length - 1; n >= 0; n--) { const cam = caminos[n]; if (cam.length > 1) continue; const c = cam[0];
@@ -3882,6 +3882,21 @@
       // desigual. El giro por pieza y el desvío por vértice abrían las vecinas en cuña,
       // así que se van: la mano es solo el campo común, que curva a las dos juntas.
       let pts = ejeDe(pz);
+      // EL ESCALÓN OBLICUO (vuelta 141, `corte`). En la referencia una pieza que se desplaza de lado una sola anchura no
+      // lo hace a escuadra: da un paso en diagonal, a 45–60°. Aquí: un tramo de una celda entre dos tramos que siguen la
+      // misma dirección es un escalón, y sus dos esquinas se retiran una fracción de celda —el tramo corto queda oblicuo—.
+      // Solo donde la diagonal sale a VACÍO (ventana, mordisco, fuera) por al menos uno de sus dos lados. Donde hay vecina, el
+      // escalón abre una cuña de blanco contra ella y la incisión deja de ser de pelo; con una cuña por escalón se lee como la referencia.
+      const vacia = (i, j) => { const c = cells.get(key(i, j)); return !c || c.mordida; };
+      const escalones = new Set(); if (O.jogC && pz.corte) for (let k = 1; k + 2 < pz.length; k++) { const A = pz[k - 1], B = pz[k], C = pz[k + 1], D = pz[k + 2], Xi = B.i - A.i, Xj = B.j - A.j;
+        if (C.i - B.i === Xi && C.j - B.j === Xj) continue; if (D.i - C.i !== Xi || D.j - C.j !== Xj) continue;
+        if (vacia(C.i - Xi, C.j - Xj) || vacia(B.i + Xi, B.j + Xj)) {   /* (una basta: la diagonal solo se ALEJA de las celdas vecinas —nunca pisa—; con las dos exigidas casi no salía, con ninguna abría dos cuñas) */ const cb = centro(B.i, B.j); escalones.add(Math.round(cb.x) + ',' + Math.round(cb.y)); } }
+      if (escalones.size && pts.length >= 4) { const q = pts.map(v => ({ x: v.x, y: v.y }));
+        for (let k = 1; k + 2 < q.length; k++) { const a0 = q[k - 1], b = q[k], c = q[k + 1], d = q[k + 2], ab = hypot(b.x - a0.x, b.y - a0.y), bc = hypot(c.x - b.x, c.y - b.y), cd = hypot(d.x - c.x, d.y - c.y);
+          if (!escalones.has(Math.round(b.x) + ',' + Math.round(b.y))) continue;
+          if (bc > P * 1.25 || ab < P * 1.4 || cd < P * 1.4 || !rng.bool(O.jogC)) continue; const ux = (b.x - a0.x) / ab, uy = (b.y - a0.y) / ab, vx = (d.x - c.x) / cd, vy = (d.y - c.y) / cd; if (ux * vx + uy * vy < 0.9) continue;
+          const f = P * rng.range(O.jogF[0], O.jogF[1]); q[k] = { x: b.x - ux * f, y: b.y - uy * f }; q[k + 1] = { x: c.x + vx * f, y: c.y + vy * f }; k++; }
+        pts = q; }
       // LA MANO POR PIEZA (vuelta 76, solo con `mano`): cada pieza gira un pelo sobre su centro,
       // lo justo para que su cabo no se coma más de medio canal. Dos piezas vecinas dejan de
       // ser paralelas exactas: el ángulo entre ellas ya no es 90, es 88–93.
