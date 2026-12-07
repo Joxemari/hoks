@@ -5868,6 +5868,11 @@ pero sigue siendo tímida.
 **Batería:** solape 0 de 900 (lazos ×3 formatos); auto-pisado 0 de 900; pelo 0 por debajo de g en 150;
 escapados 0 de 300.
 
+**Vuelta 134 — los lazos, con uno que manda.** El primer lazo sale grande (escala 0,98–1,05) y los que
+nacen de su pared claramente menores (0,55–0,9 de lo que eran). La cadena deja de ser una fila de
+iguales. **Flojo:** tres de doce se quedan en dos lazos; sigue sin haber uno DENTRO de otro.
+**Batería:** solape 0 de 900; auto-pisado 0 de 900; pelo 0 por debajo de g en 150; escapados 0 de 300.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

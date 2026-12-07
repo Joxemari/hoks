@@ -4293,7 +4293,7 @@
       // pegado al anterior (se arrima hasta donde quepa) y es algo menor. Sin `lazosN` todo sigue como estaba.
       const nLz = O.lazosN ? rng.int(O.lazosN[0], O.lazosN[1]) : 1, ejeLz = O.lazosN ? (rng.bool(0.5) ? 1 : -1) * rng.range(22, 48) * RAD : 0, sLz = O.lazosN && rng.bool(0.5) ? -1 : 1; let prevLz = null; const compLz = [], lzs = [];
       if (O.lazo && rng.bool(O.lazo)) for (let li = 0; li < nLz; li++) { let hechoLz = false, nLejos = 0; for (let intento = 0; intento < (O.lazosN ? 160 : 12) && !hechoLz; intento++) {
-        const nV = rng.int(5, 7), escLz = O.lazosN ? (nLz > 2 ? 0.74 : 0.9) * (li ? rng.range(0.7, 1) : 1) : 1, rx = zw * rng.range(0.36, 0.6) * escLz, ry = zh * rng.range(0.32, 0.56) * escLz, cx0 = zx + rng.range(-0.3, 0.3) * zw, cy0 = zy + rng.range(-0.3, 0.3) * zh, a0 = rng.range(0, 360), sent = rng.bool(0.5) ? 1 : -1, vs = [];
+        const nV = rng.int(5, 7), escLz = O.lazosN ? (li ? (nLz > 2 ? 0.74 : 0.9) * rng.range(0.55, 0.9) : (nLz > 2 ? 0.98 : 1.05)) : 1   /* (vuelta 134: el primero manda —grande— y los que nacen de su pared son claramente menores) */, rx = zw * rng.range(0.36, 0.6) * escLz, ry = zh * rng.range(0.32, 0.56) * escLz, cx0 = zx + rng.range(-0.3, 0.3) * zw, cy0 = zy + rng.range(-0.3, 0.3) * zh, a0 = rng.range(0, 360), sent = rng.bool(0.5) ? 1 : -1, vs = [];
         let cxL = cx0, cyL = cy0;
         if (O.lazosN) { const ux0 = Math.cos(ejeLz) * sLz, uy0 = Math.sin(ejeLz); if (!prevLz) { cxL = zx - ux0 * zw * 0.55 + rng.range(-0.08, 0.08) * zw; cyL = zy - uy0 * zh * 0.55 + rng.range(-0.08, 0.08) * zh; }
           else { const sep = (prevLz.r + (rx + ry) / 2) * (0.8 + 0.05 * nLejos), des = rng.range(-0.25, 0.25); cxL = prevLz.x + (ux0 - uy0 * des) * sep; cyL = prevLz.y + (uy0 + ux0 * des) * sep; } }
