@@ -477,7 +477,8 @@
     colgado: { prob: 0, n: [2, 4], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     lazos:   { prob: 0, n: [5, 12], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     bucle:   { prob: 0, n: [3, 14], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
-    tejido:  { prob: 0, n: [7, 20], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },   // (solo laboratorio: el nudo de líneas por construcción, vuelta 143)   // (solo laboratorio: el nudo de lazos por corte, vuelta 142)
+    tejido:  { prob: 0, n: [7, 20], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
+    gesto:   { prob: 0, n: [5, 12], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },   // (solo laboratorio: la travesía como río, vuelta 144)   // (solo laboratorio: el nudo de líneas por construcción, vuelta 143)   // (solo laboratorio: el nudo de lazos por corte, vuelta 142)
     detalle: { prob: 0, n: [3, 7], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     nudo:    { prob: 0.22, n: [6, 13], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     linea:   { prob: 0, n: [5, 7], cerco: [1, 1], w: {}, ejes: {}, reja: {}, libre: {} },
@@ -4075,6 +4076,14 @@
     tejido: { ancho: [0.03, 0.038], gam: [0.24, 0.34], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
               bandas: [1, 1], tramo: [2, 4], paso: [1.2, 2.6], jog: [22, 50], giros: [4, 6], cauces: [0, 0], zona: [0.7, 0.9], arriba: 0.07, minTrazos: 7, maxTrazos: 20, minHaces: 0, minL: 3,
               lazo: 0, companeras: [0, 0], acompana: 0, puente: 0, tejido: true, papel: { media: 1 } },
+    // EL GESTO (vuelta 144, solo laboratorio): la travesía de la referencia (el cartel de 1972) por construcción. No es un haz
+    // que dobla: es un RÍO. Un haz grueso de dos bandas baja de arriba abajo a grandes quiebros oblicuos; por la izquierda una
+    // tercera banda corre pegada a él y, donde el haz tuerce, ella SIGUE RECTA —así se separa, como un brazo de río— y acaba
+    // tendida y cortada; por la derecha otra llega desde lejos en la prolongación de un tramo del haz y se le junta a un pelo
+    // (confluencia). Y a la derecha, un corchete: barra gruesa arriba, línea FINA que baja, barra gruesa abajo.
+    gesto: { ancho: [0.06, 0.074], gam: [0.07, 0.11], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
+             bandas: [1, 1], tramo: [2, 4], paso: [1.2, 2.6], jog: [22, 50], giros: [4, 6], cauces: [0, 0], zona: [0.7, 0.9], arriba: 0.07, minTrazos: 6, maxTrazos: 12, minHaces: 0, minL: 2,
+             lazo: 0, companeras: [0, 0], acompana: 0, puente: 0, gesto: true, papel: { media: 1 } },
   };
   // la paralela de una polilínea a distancia d (positiva: a la izquierda del avance),
   // con las esquinas VIVAS (inglete) y sin los bucles que deja el lado de dentro
@@ -5257,6 +5266,33 @@
       if (rng.bool(0.75)) { const yG = (yD + W * 1.2 + yH) / 2 + W * rng.range(-0.6, 0.6); pon(onda(xc + D * rng.range(1, 2.5), xFin - W * rng.range(1, 3), yG, 2, false, rng.range(-0.8, 0.8)), 'hebra', W * 3); }
       // F. la barra de arriba del lazo: de lo alto de la vertical izquierda hacia el haz del centro, donde muere a un pelo
       const yB = yT + W * rng.range(1.4, 2.6); pon([{ x: x0 + D, y: yB }, { x: (x0 + xc) / 2, y: yB + W * rng.range(-0.6, 0.6) }, { x: xc, y: yB + W * rng.range(-0.3, 1) }], 'hebra', W * 3);
+      for (let k = trazos.length - 1; k >= 0; k--) { const t = trazos[k]; if (t.pts.length > 2 && sePisa(t.pts)) { trazos.splice(k, 1); continue; }
+        const ms = muestrear(t.pts, W / 4), nE = 5; let mal = false; for (let j = 0; j < k && !mal; j++) for (let n = 0; n < ms.length; n++) { const q = ms[n], cabo = n < nE || n >= ms.length - nE; let d = Infinity; for (const sg of trazos[j].segs) d = min(d, pointSegDist(q.x, q.y, sg[0], sg[1], sg[2], sg[3])); if (d < (cabo ? W / 2 + g : D) * 0.97) { mal = true; break; } }
+        if (mal) trazos.splice(k, 1); } }
+    if (O.gesto) { trazos.length = 0;
+      const rio = (p0, dir, largo, nQ) => { const pts = [p0]; let x = p0.x, y = p0.y; const paso = largo / (nQ + 1);
+        for (let i = 0; i <= nQ; i++) { const L = paso * rng.range(0.75, 1.25); x += Math.cos(dir) * L; y += Math.sin(dir) * L; pts.push({ x, y });
+          if (i < nQ) { const giro = (i % 2 ? -1 : 1) * (rng.bool(0.8) ? 1 : -1) * rng.range(35, 60) * RAD, Lj = W * rng.range(1.4, 3); x += Math.cos(dir + giro) * Lj; y += Math.sin(dir + giro) * Lj; pts.push({ x, y }); } }
+        return pts; };
+      const distPl = (q, pl) => { let d = Infinity; for (let i = 0; i + 1 < pl.length; i++) d = min(d, pointSegDist(q.x, q.y, pl[i].x, pl[i].y, pl[i + 1].x, pl[i + 1].y)); return d; };
+      const xS = fw * rng.range(0.4, 0.5), yS0 = fh * rng.range(0.1, 0.16), yS1 = fh * rng.range(0.8, 0.88);
+      const S0 = rio({ x: xS, y: yS0 }, Math.PI / 2, yS1 - yS0, rng.int(2, 3)), S1 = paralela(S0, D);
+      // el brazo de la izquierda: la paralela a -D hasta un vértice donde el haz tuerce; desde ahí sigue recto, se aparta, y acaba tendido
+      const Lp = paralela(S0, -D); let brazo = null;
+      if (Lp && Lp.length >= 3) { const ks = []; for (let k = 1; k + 1 < Lp.length; k++) ks.push(k); ks.sort(() => rng.range(-1, 1));
+        for (const k of ks) { const a0 = Lp[k - 1], b0 = Lp[k], dx = b0.x - a0.x, dy = b0.y - a0.y, L = hypot(dx, dy) || 1e-9, ux = dx / L, uy = dy / L, L1 = fh * rng.range(0.1, 0.18), e = { x: b0.x + ux * L1, y: b0.y + uy * L1 };
+          if (distPl(e, S0) < D * 2.5 || e.x < W * 2 || e.y > fh * 0.9) continue; const sx = Math.sign(e.x - b0.x) || -1, fin = { x: e.x + sx * fw * rng.range(0.05, 0.12), y: e.y + W * rng.range(0, 0.8) };   /* (acaba tendido HACIA FUERA: hacia el lado al que se iba; `paralela` no dice de qué lado del haz cae cada una) */
+          brazo = Lp.slice(max(0, k - 2), k + 1).concat([e, fin]); if (k - 2 > 0) brazo[0] = Lp[k - 2]; break; } }
+      // la que llega por la derecha: la paralela a +2D desde un vértice hacia abajo, y por arriba la prolongación de su tramo, que la trae de lejos
+      const Rp = paralela(S0, 2 * D); let llega = null;
+      if (Rp && Rp.length >= 3) { const ks = []; for (let k = 1; k + 1 < Rp.length; k++) ks.push(k); ks.sort(() => rng.range(-1, 1));
+        for (const k of ks) { const b0 = Rp[k], c0 = Rp[k + 1], dx = c0.x - b0.x, dy = c0.y - b0.y, L = hypot(dx, dy) || 1e-9, ux = dx / L, uy = dy / L, L1 = fh * rng.range(0.1, 0.18), e = { x: b0.x - ux * L1, y: b0.y - uy * L1 };
+          if (distPl(e, S0) < D * 3.5 || e.x > fw - W * 2 || e.y < fh * 0.08) continue; const sx = Math.sign(e.x - b0.x) || 1, ini = { x: e.x + sx * fw * rng.range(0.05, 0.12), y: e.y - W * rng.range(0, 0.8) };
+          llega = [ini, e].concat(Rp.slice(k, min(Rp.length, k + 3))); break; } }
+      pon(S0, 'hebra', W * 2); if (S1) pon(S1, 'hebra', W * 2); if (brazo) pon(brazo, 'hebra', W * 2); if (llega) pon(llega, 'hebra', W * 2);
+      if (rng.bool(0.8)) { const xC = fw * rng.range(0.8, 0.86), yA = yS0 + W * rng.range(0.4, 1.2), yB = yS1 - W * rng.range(0, 2);
+        pon([{ x: xS + D * rng.range(2.5, 4), y: yA }, { x: xC, y: yA }], 'hebra', W * 2); const n0 = trazos.length; pon([{ x: xC - W * 0.38, y: yA + D }, { x: xC - W * 0.38, y: yB - D }], 'hebra', W * 2); for (let k = n0; k < trazos.length; k++) trazos[k].wk = 0.24;
+        pon([{ x: xC - fw * rng.range(0.14, 0.24), y: yB }, { x: xC, y: yB }], 'hebra', W * 2); }
       for (let k = trazos.length - 1; k >= 0; k--) { const t = trazos[k]; if (t.pts.length > 2 && sePisa(t.pts)) { trazos.splice(k, 1); continue; }
         const ms = muestrear(t.pts, W / 4), nE = 5; let mal = false; for (let j = 0; j < k && !mal; j++) for (let n = 0; n < ms.length; n++) { const q = ms[n], cabo = n < nE || n >= ms.length - nE; let d = Infinity; for (const sg of trazos[j].segs) d = min(d, pointSegDist(q.x, q.y, sg[0], sg[1], sg[2], sg[3])); if (d < (cabo ? W / 2 + g : D) * 0.97) { mal = true; break; } }
         if (mal) trazos.splice(k, 1); } }

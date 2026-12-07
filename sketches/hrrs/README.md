@@ -6018,6 +6018,27 @@ un muñón porque choca con la vertical del lazo; en cuadrado se aplasta.
 **Batería** (`tejido` ×3): solape 0 de 450; auto-pisado 0 de 300; pelo 0 por debajo de g en 60; canto 0
 de 90; determinismo 6 de 6.
 
+**Vuelta 144 — la travesía como río (`gesto`, solo laboratorio).** La referencia (el cartel de 1972) no
+es un haz que dobla: es un río. Con los tres criterios:
+- **relación entre trazos:** un haz grueso de dos bandas a un pelo baja de arriba abajo; una tercera
+  banda corre pegada a él y se SEPARA hacia un lado; otra LLEGA desde el otro y se le junta; un
+  corchete fino enmarca a un lado. Lo grueso manda, lo fino enmarca;
+- **orientación:** vertical dominante con quiebros grandes y oblicuos (35–60°); los brazos se van en
+  diagonal y acaban tendidos;
+- **composición:** el haz cerca del centro, el corchete al canto, mucho blanco.
+La clave del brazo que se separa, y fue lo que falló en el primer intento (revertido): un brazo que
+sale en un ángulo cualquiera choca con los quiebros de más abajo del propio haz y `pon` lo deja en
+trozos paralelos. Aquí el brazo es la paralela del haz hasta un vértice donde el haz TUERCE, y desde ahí
+SIGUE RECTO —como un brazo de río—, así que se aparta solo; se acepta si a esa distancia queda a más de
+2,5 D del haz. La que llega es lo mismo al revés: la prolongación hacia arriba de un tramo de la
+paralela. Los dos acaban tendidos hacia fuera.
+**Juicio:** se lee como el gesto de la referencia —haz que manda, brazo que se va, brazo que llega—.
+**Sigue lejos en:** el corchete no se cierra (barras y línea fina sueltas: en la referencia la línea
+une las dos barras), el brazo que llega a veces corta la línea fina, y las bandas son de ancho
+uniforme (en la referencia ensanchan en los quiebros).
+**Batería** (`gesto` ×3): solape 0 de 450; auto-pisado 0 de 300; pelo 0 por debajo de g en 90; canto 0
+de 90; determinismo 6 de 6.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
