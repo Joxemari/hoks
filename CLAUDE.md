@@ -350,8 +350,14 @@ redeploy de Pages.
   Y la obra **siempre deja una marca**: si ninguna celda de DTK pasa el umbral
   pasa la que más cerca estuvo, y si ninguna nota de ECLPS suena, suena la del
   medio. Una hoja en blanco no es una tirada rara: es la obra que no está.
-- **Traits/rareza**: cada draw calcula traits (paleta, arquetipo, cobertura…) y
-  una rareza global (`common`→`legendary`) por probabilidad combinada.
+- **Traits/rareza**: cada draw calcula traits (paleta, arquetipo, cobertura…).
+  Desde diciembre de 2026 hay **una sola escala** (`E.rarityOf`, los cortes de
+  las paletas: >8 % common, >3 % uncommon, >1 % rare, >0,3 % superrare) y la
+  rareza de la pieza es la de **su rasgo más raro** (`E.overallOf`), **sin la
+  paleta**: su probabilidad es del motor, no de la obra. DTK y DTKRT etiquetan
+  cada rasgo por su frecuencia medida; en las demás las etiquetas se pusieron a
+  mano y varias no cuadran con lo que sale: `node tools/rasgos.mjs <familia>`
+  dice cuáles. HRRS conserva su fórmula hasta que su sesión la cambie.
 - **Familias, sin variantes "G"**: la familia es la **matriz** (PLLS, KRRTK, DTK,
   BZRS, DTKRT). Lo que antes era una serie aparte —el mesh gradient de fondo y el
   grano de film— es hoy un **ajuste del laboratorio**: `params.bg`

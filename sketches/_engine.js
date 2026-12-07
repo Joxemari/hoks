@@ -484,6 +484,24 @@
     return pals.map((p, i) => ({ ...p, prob: w[i] / t }));
   }
   function palRarity(p) { return p > 0.08 ? 'common' : p > 0.03 ? 'uncommon' : p > 0.01 ? 'rare' : p > 0.003 ? 'superrare' : 'legendary'; }
+  // La rareza, una sola escala para todas las familias (diciembre de 2026). Una
+  // etiqueta dice con qué frecuencia sale algo: más de 1 de cada 12,5 common; de
+  // 1 de cada 33 uncommon; de 1 de cada 100 rare; de 1 de cada 333 superrare;
+  // por debajo, legendary. Son los mismos cortes que las paletas. Antes DTK
+  // tenía su propia escala y cuatro familias multiplicaban la probabilidad de
+  // la paleta, así que su global nunca podía ser common.
+  function rarityOf(frac) { return palRarity(frac); }
+  const RARITY_ORDER = ['common', 'uncommon', 'rare', 'superrare', 'legendary'];
+  // La rareza de la pieza es la de su rasgo más raro. La paleta no entra: su
+  // probabilidad es del motor (cuántas activas y con qué regla), no de la obra.
+  function overallOf(list) {
+    let r = 'common';
+    for (const t of list || []) {
+      if (!t || t.key === 'Palette') continue;
+      if (RARITY_ORDER.indexOf(t.rarity) > RARITY_ORDER.indexOf(r)) r = t.rarity;
+    }
+    return r;
+  }
 
   // Paletas vivas (solo activas) desde data/, con fallback embebido.
   const RAW = 'https://raw.githubusercontent.com/Joxemari/hoks/main/data/';
@@ -710,7 +728,7 @@
     Rng, hexToRgb, luma, lerpColor, softLight,
     drawMeshGradient, meshAt, meshGround, seedMix, bakeGrain, applyGrain, grain, GRAIN_DEFAULT, bgMode, pickBg, hash01, fieldMode, fieldGrid, FIELD_MARGIN,
     dcolor, inkDice, inkRoles, inkOn, pickInk, blendMark, blendFor, INK_MIN,
-    ageWeight, palWeight, PAL_DRAW, PAL_RARITY, normalizePalettes, palRarity, loadPalettes, loadAllPalettes, DEFAULTS,
+    ageWeight, palWeight, PAL_DRAW, PAL_RARITY, normalizePalettes, palRarity, rarityOf, overallOf, RARITY_ORDER, loadPalettes, loadAllPalettes, DEFAULTS,
     FORMATS, ALL_FORMATS, formatsFor, SHEETS, SHEET_IDS, sheetIdsFor, WALL_SHEET_IDS, DEFAULT_SHEET, DPI, PREVIEW_SHORT,
     fmtDims, previewDims, printDims, nominalAspect, unit, mountFormat, exportPrint,
   };
