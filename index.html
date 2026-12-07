@@ -286,7 +286,7 @@
   var ORDER = ['dtkrt','trzs','plls','krrtk'];   // la fila del perfil: retícula, línea, cápsula, campo
   var EM = {plls:'💊',krrtk:'🟥',dtk:'🟥',dtkrt:'🔵',eclps:'🌑',trzs:'🪢',bzrs:'〰️'};
   var SHORT = { dtkrt:'one lattice, read twice — presence and belonging', trzs:'one continuous ribbon, crossing what it already wrote',
-    plls:'a capsule is a distance between two points, given a thickness', krrtk:'a square divides, and divides again', eclps:'two disks, one ground' };
+    plls:'a capsule is a distance between two points, given a thickness', krrtk:'a square divides, and divides again', dtk:'one number per cell, against a threshold', eclps:'two disks, one ground' };
   var RULE = 'lattice = grid(cols, rows)\nmask[c]  = noise > t      <i>// circle?</i>\nregion   = grow(cell→cell) <i>// shared</i>\nrole     = luma → floor / block / dot\nground   = flat + grain';
   var FALLBACK = [{slug:'dtkrt',name:'DTKRT',page:'dtkrt.html',year:2025},{slug:'trzs',name:'TRZS',page:'trzs.html'},
     {slug:'plls',name:'PLLS',page:'plls.html',year:2024},{slug:'krrtk',name:'KRRTK',page:'krrtk.html',year:2023}];

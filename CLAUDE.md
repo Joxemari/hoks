@@ -236,7 +236,7 @@ redeploy de Pages.
   la mesa de trabajo, y esconder lo inactivo escondía justo el trabajo en curso.
   Activar una familia es, por tanto, un clic en el panel y nada más: ni tocar
   `nav.js`, ni la landing, ni escribir un `<slug>.html`. Hoy activas: **plls,
-  krrtk, dtkrt y trzs** (ECLPS está graduada pero apagada, sin lote). Lo que sí hace falta antes es que la obra esté en
+  krrtk, dtk, dtkrt y trzs** (ECLPS está graduada pero apagada, sin lote). Lo que sí hace falta antes es que la obra esté en
   el registro (**+ Add Family**) y graduada, o saldrá sin celdas demo.
 - **`palettes.json`** — Paletas con `colors`, `active`, `tags`, `notes`. Mezcla
   sets de Roni Kaufman (color_pals) y series Itten (contraste complementario).
@@ -419,8 +419,9 @@ lo edita a mano.
   centrada sobre papel. Es lo que hace que la obra **exista** para quien no puede
   mirar un `<canvas>`: agente o lector de pantalla. Todas las
   de las familias activas son la primera pieza publicada, tal cual: DTKRT y TRZS
-  la de su lote de noviembre de 2026, PLLS y KRRTK la del capítulo 01 (Poet). La de ECLPS sigue siendo un
-  render con seed fijo, **provisional**: en cuanto haya lote se cambia por obra
+  la de su lote de noviembre de 2026, PLLS y KRRTK la del capítulo 01 (Poet). La de ECLPS y la de DTK siguen siendo un
+  render con seed fijo, **provisional** (DTK: 3362833432, Poet, cuadrado —sus
+  cuatro piezas publicadas son de la regla antigua, sin margen—): en cuanto haya lote se cambia por obra
   publicada. El campo `ogImage` de `works.json` dice quién tiene la suya; sin él
   se cae a `preview.png`, que es mejor que un 404.
 - **`assets/static.css`** — el estilo de ese bloque, en archivo y no repetido en
