@@ -6195,6 +6195,20 @@ en oblicuo. **Sigue mal en `tejido`:** 100 de 315 trazos sueltos —la regla del
 **Medido** (`tejido` ×3): distancia común 88,4 %; solape 0 de 90; auto-pisado 0 de 60; pelo 0 por debajo de g; canto 0 de 30;
 determinismo 9 de 9 a tres resoluciones.
 
+**Vuelta 155 — `bucle` crece por paralelos (solo laboratorio; NO está aún).** La referencia del nudo de lazos, separada en sus 8
+trazos y medida (`ejes_ref.py`, estudio): trazos de 17–42 bandas (216 en total) que quiebran cada ~2; giros de 25–45° el 41 %, 10–25° el
+24 %, 45–70° el 21 %, casi nunca más de 70°; el 59 % de los giros va del mismo lado que el anterior (rachas de 2,2, alguna de 9); cada
+trazo corre en paralelo a 2–3 de los otros a tramos (15–47 % de su largo), a 1,15–1,4 bandas de eje a eje; como mucho tres juntos.
+El motor ahora es la regla del autor tal cual: un primer trazo largo que viaja; cada trazo nuevo toma un tramo de uno puesto con un
+lado libre, corre a D, se separa por los dos cabos ALEJÁNDOSE del anfitrión y vaga con esos giros; donde encuentra otro, muere a un
+pelo; y el conjunto se centra en el pliego. Un intento intermedio (cascada de arcos encajados) se descartó sin subirlo.
+**Medido** (`bucle` ×3): distancia común 93,5 %; junto (gramatica.py) 43–52 % contra 62 % de la referencia y 35 % de la versión
+anterior; tramo recto 1,8 W (referencia 2,3; antes 4,3); sueltos 26 de 260; solape 0 de 90; auto-pisado 0 de 60; pelo 0 por debajo de
+g; canto 0 de 30; determinismo 9 de 9 a tres resoluciones.
+**Lo que falta, mirado al lado de la referencia:** la densidad —la referencia es un nudo prieto que se cierra en celdas: los trazos
+mueren unos contra otros encerrando huecos; aquí hay pocos, separados, y casi nunca cierran— y el carácter del trazo —la referencia
+es poligonal, tramos rectos y esquinas limpias; aquí, con los giros encadenados, ondula como una línea—.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
