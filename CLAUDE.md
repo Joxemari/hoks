@@ -216,8 +216,16 @@ contactos, se aparta con `+` o `a`, y el lote —una lista de *recetas*, no de
 imágenes— se publica desde el propio laboratorio a `data/<obra>.json`, que es lo
 que enseña la web. Publicar es también lo único que crea obra guardada, así que
 es ahí donde `_batch.js` apunta la paleta de cada pieza en
-`data/palette-usage.json` — con la paleta que ha salido en ese render, no la que
-tuviera la receta: si hubo deriva, manda el píxel publicado. **El flujo creativo
+`data/palette-usage.json` — con la paleta que ha salido en ese render, que es la
+de la pieza apartada. **La pieza apartada va con su paleta** (diciembre de 2026):
+el automático es para producir y mirar, y su sorteo cambia solo con la fecha
+(el peso por antigüedad), así que al apartar el lote guarda la paleta entera
+—`palName`, `palId`, `palColors`— y la tira, la impresión, las cartelas y la
+publicación la pintan con ella, como `rerender` (la lista [esa paleta]: misma
+tirada, misma composición). En rojo solo sale la pieza cuya paleta ya no se puede
+recuperar. La regla de antes, volver a sortear, es `PAL_FROM = 'draw'` en
+`_batch.js`; `tools/lote-paletas.mjs` completa las apartadas que solo llevan el
+nombre. **El flujo creativo
 vive en p5/OpenProcessing; el laboratorio es porte + QA y lo opera Claude.**
 Ver `sketches/README.md` para el flujo completo de graduación.
 
