@@ -319,6 +319,29 @@
         "palSel": "auto",
         "palName": "Poet",
         "addedAt": 1794158496044
+      },
+      {
+        "work": "krrtk",
+        "seed": 4112119562,
+        "format": "square",
+        "base": 600,
+        "params": {
+          "field": "sheet",
+          "bg": "auto",
+          "bgProbs": {
+            "gradient": 0
+          },
+          "grainScale": 1,
+          "fieldsShort": 0,
+          "threshold": 0.6,
+          "thresholdMid": 0.5,
+          "rescueStep": 0.1,
+          "snap": true,
+          "rectAlpha": 0.61
+        },
+        "palSel": "auto",
+        "palName": "Marble",
+        "addedAt": 1796673422598
       }
     ]
   },
