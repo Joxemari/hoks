@@ -6306,6 +6306,16 @@ Encima, la 165:
 
 Trazo mediano: de 13 a 16 bandas (original, 25). Distancia común: 90,9 %. Batería limpia.
 
+**Vueltas 166–167 — con las notas del autor sobre la hoja A/B/C.** Bien: haces de 3, nudo más grande, lazos que se cierran, diagonal que cae.
+Mal: ramas tipo araña y piezas sueltas.
+- **166.** El nudo se mide en bandas: semiejes 21–24, como el original de 39 × 31. De la paralela se aprovecha el tramo seguido que cabe,
+  y solo hacen de anfitrión los trazos con sitio.
+- **167.** El cabo que sale vuelve casi siempre a buscar dónde morir: 8 y 7 de cada 10, antes 5,5 y 4,5. Se cierra más (0,85). La
+  diagonal va de 18 a 42° (original, 32°). Se quita el trazo que no se arrima a ningún otro.
+
+Trazo mediano: 17,8 bandas. Eje mediano: 39°. Distancia común: 90,2 %. Batería limpia. Sigue faltando largo total (129 frente a 229) y que
+los lazos cierren del todo.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
