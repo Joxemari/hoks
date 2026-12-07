@@ -451,8 +451,30 @@
     return { pitch, cols, rows, margin: mg, ox: (W - cols * pitch) / 2, oy: (H - rows * pitch) / 2 };
   }
 
-  function normalizePalettes(pals) {
-    const w = pals.map(p => ageWeight(p.created)), t = w.reduce((a, b) => a + b, 0) || 1;
+  // ── Sorteo de paleta en modo automático: el interruptor ─────────────────────
+  // 'age'     → peso por antigüedad (ageWeight). Es lo de siempre, y depende de
+  //             la fecha de HOY: cuando una paleta cumple 30/90/180/365 días
+  //             cambian todos los tramos y la misma seed puede sacar otra paleta.
+  // 'uniform' → todas las ACTIVAS a partes iguales; las retiradas no salen. No
+  //             depende de la fecha: misma seed + mismas paletas = misma paleta.
+  // Consume la misma tirada en los dos modos (un rng.weighted), así que el resto
+  // del azar de la obra no se mueve: solo puede cambiar el color. Las obras
+  // publicadas no dependen de esto (rerender las pinta con su paleta guardada).
+  // Lo lee también admin.html (carga este archivo): un solo sitio que tocar.
+  const PAL_DRAW = 'age';
+  // Qué se enseña como «rareza» de una paleta en el panel:
+  // 'prob'  → la etiqueta Common…Legendary sacada de la probabilidad (lo de siempre).
+  // 'count' → el dato de producción: cuántas obras publicadas la usan y su cuota
+  //           sobre el total (data/palette-usage.json), sin etiqueta.
+  const PAL_RARITY = 'prob';
+  function palWeight(p, mode) {
+    if ((mode || PAL_DRAW) === 'uniform') return p.active === false ? 0 : 1;
+    return ageWeight(p.created);
+  }
+  function normalizePalettes(pals, mode) {
+    let w = pals.map(p => palWeight(p, mode));
+    if (!w.some(x => x > 0)) w = pals.map(() => 1);          // todas retiradas: a partes iguales
+    const t = w.reduce((a, b) => a + b, 0) || 1;
     return pals.map((p, i) => ({ ...p, prob: w[i] / t }));
   }
   function palRarity(p) { return p > 0.08 ? 'common' : p > 0.03 ? 'uncommon' : p > 0.01 ? 'rare' : p > 0.003 ? 'superrare' : 'legendary'; }
@@ -682,7 +704,7 @@
     Rng, hexToRgb, luma, lerpColor, softLight,
     drawMeshGradient, meshAt, meshGround, seedMix, bakeGrain, applyGrain, grain, GRAIN_DEFAULT, bgMode, pickBg, hash01, fieldMode, fieldGrid, FIELD_MARGIN,
     dcolor, inkDice, inkRoles, inkOn, pickInk, blendMark, blendFor, INK_MIN,
-    ageWeight, normalizePalettes, palRarity, loadPalettes, loadAllPalettes, DEFAULTS,
+    ageWeight, palWeight, PAL_DRAW, PAL_RARITY, normalizePalettes, palRarity, loadPalettes, loadAllPalettes, DEFAULTS,
     FORMATS, ALL_FORMATS, formatsFor, SHEETS, SHEET_IDS, sheetIdsFor, WALL_SHEET_IDS, DEFAULT_SHEET, DPI, PREVIEW_SHORT,
     fmtDims, previewDims, printDims, nominalAspect, unit, mountFormat, exportPrint,
   };
