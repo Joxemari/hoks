@@ -5837,8 +5837,14 @@ porque los tramos cortos los tiran `sinCortos` y la paralela antes de llegar al 
 honesta: el «0 obras-garabato» de la batería no tiene hoy control que lo respalde en los motores que
 se publican, y tampoco lo tienen «pizcas» ni «muestrario», cuyos umbrales (0,20 del lado; CV 0,10)
 son del modelo viejo y marcan como defecto piezas que los tipos nuevos llevan a propósito (120 y 28
-de 232 en obra sana). El bloque `obra` hay que rehacerlo por tipo; lo único suyo que sigue valiendo
-es «escapado» (7 de 232), que sí tiene control (`margen`).
+de 232 en obra sana). El bloque `obra` hay que rehacerlo por tipo.
+**Corrección (vuelta 137, medido):** aquí decía que «escapado» seguía valiendo porque tenía control.
+No es verdad. Corridos los tres controles del bloque: `garabato` y `pizca` salen IDÉNTICOS al sano
+incluso en la configuración `sin-halo`, que es la suya (0 y 60 de 120 los dos); `margen` da 11 de 232
+contra 7 de 232 del sano, que no es disparar. O sea: **ninguna de las cuatro cuentas de `obra.js`
+tiene hoy un control que la respalde**. El bloque entero es descriptivo; no prueba nada y `mil.sh` lo
+dice ahora en su cabecera. Lo que sí está controlado en la batería: `solape` (monta), `pelo` (halo0),
+`canal` sin halo (junto, holgura), `auto` (pisa) y el determinismo, que no admite control.
 
 **Vuelta 132 — un trazo que se pisaba a sí mismo, y la batería no lo veía.** Buscando por qué la
 recta interior de los lazos casi no se ve, apareció en la hoja un borrón: una banda que da la vuelta

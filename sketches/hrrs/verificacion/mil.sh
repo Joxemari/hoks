@@ -129,7 +129,10 @@ if [ "$BLOQUE" = toque ]; then
 fi
 
 if [ "$BLOQUE" = todo ] || [ "$BLOQUE" = obra ]; then
-  linea "obra · margen, ojos, cadencia y ocupacion · $N obras"
+  # OJO (vuelta 137): ESTE BLOQUE ES HOY DESCRIPTIVO. Sus tres controles se escribieron contra el modelo de trazos
+  # sueltos, que el dado ya no sortea: `garabato` y `pizca` salen identicos al sano y `margen` da 11 de 232 contra 7.
+  # Se dejan corriendo para que se VEA que no disparan; hasta rehacer el bloque por tipo, sus ceros no prueban nada.
+  linea "obra · DESCRIPTIVO, sin control que dispare · margen, ojos, cadencia y ocupacion · $N obras"
   corre obra.js hrrs_test.js "$N" 760 ""
   for r in margen garabato pizca; do
     build "$r" "t_$r.js" || continue
