@@ -5882,6 +5882,17 @@ allá del sangrado declarado, FUERA del pliego: no se ven ni se imprimen; es con
 Los cinco de `trabado` no los explico (el volcado de una de esas obras da todo dentro, con margen);
 queda sin resolver.
 
+**Vuelta 136 — en el nudo, nadie suelto.** El `nudo` es el tipo que más pesa en el dado (0,22) y el
+más flojo contra su referencia: una dispersión de piezas, no una maraña. Juicio nuevo (`junto`): se
+cuenta cuántos trazos no van a un pelo de ningún otro en al menos anchura y media de su recorrido, y
+cada uno resta en la elección entre candidatos. En la hoja de doce cambian seis; en cuatro aparece lo
+que la referencia tiene y faltaba: una recta que CRUZA el lazo. **Flojo, y es lo más flojo de la
+familia:** sigue sin leerse como un nudo —no hay centro, la escala baila entre obras (régimen de
+papel pequeña/media) y las patas a veces cuelgan de nada—. Es selección, no construcción; el motor
+del nudo necesita una vuelta de construcción propia que esta noche no he sabido darle.
+**Batería:** solape 0 de 1.000 (nudo ×3 formatos + mezcla del dado ×2); auto-pisado 0 de 600; pelo 0
+por debajo de g en 150.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

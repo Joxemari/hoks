@@ -3999,7 +3999,7 @@
     // NUDO (vuelta 89; familia F de las referencias): el cauce con banda FINA. Más cauces, más quiebros, el pelo ancho
     // (un tercio de la banda), el cuerpo pequeño en el papel y PATAS: bandas que bajan del nudo y acaban en el blanco.
     nudo:  { ancho: [0.036, 0.05], gam: [0.2, 0.3], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
-             bandas: [2, 3], tramo: [1.8, 4.4], paso: [1.2, 2.6], jog: [22, 50], giros: [13, 21], cauces: [4, 5], pares: 0.6, zona: [0.6, 0.78], patas: [2, 3], ejeH: 0.8, arriba: 0.1, minTrazos: 6, maxTrazos: 12, minHaces: 3, minL: 6.5, lazo: 0.85, companeras: [1, 2], acompana: 0.35, puente: 0.6, puentes: [2, 4], puenteL: [3, 7], puenteQ: 0.75, papel: { pequena: 0.6, media: 0.4 } },
+             bandas: [2, 3], tramo: [1.8, 4.4], paso: [1.2, 2.6], jog: [22, 50], giros: [13, 21], cauces: [4, 5], pares: 0.6, junto: true, zona: [0.6, 0.78], patas: [2, 3], ejeH: 0.8, arriba: 0.1, minTrazos: 6, maxTrazos: 12, minHaces: 3, minL: 6.5, lazo: 0.85, companeras: [1, 2], acompana: 0.35, puente: 0.6, puentes: [2, 4], puenteL: [3, 7], puenteQ: 0.75, papel: { pequena: 0.6, media: 0.4 } },
     // LOS LAZOS (vuelta 114, lab): el nudo de lazos de la referencia. Línea fina, dos o tres lazos encadenados en diagonal,
     // cada uno con su compañera paralela a un pelo ancho (el par de líneas), cabos sueltos, sin patas ni puentes.
     lazos: { ancho: [0.023, 0.03], gam: [0.5, 0.8], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
@@ -5118,11 +5118,13 @@
     const pas = pasillos(ctx.trazos, W, D);
     let vert = 0, quiebros = 0; for (const t of ctx.trazos) { vert += t.pts.length; quiebros += max(0, t.pts.length - 2); }
     const Ls = ctx.trazos.map(t => largoDe(t.pts) / S).sort((a, b) => a - b), lMed = Ls.length ? Ls[Ls.length >> 1] : 0;
+    // NADIE SUELTO (vuelta 136, nudo): cuántos trazos no van a un pelo de ningún otro en al menos anchura y media de su recorrido.
+    let sueltos = 0; if (O.junto) for (const t of ctx.trazos) { let c = 0; for (const q of muestrear(t.pts, W / 2)) { let d = Infinity; for (const u of ctx.trazos) { if (u === t) continue; for (const sg of u.segs) { const v = pointSegDist(q.x, q.y, sg[0], sg[1], sg[2], sg[3]); if (v < d) d = v; } } if (d < D * 1.5) c++; } if (c * W / 2 < W * 1.5) sueltos++; }
     // EL PLIEGO ENTERO (vuelta 130, travesía): cuántas de las nueve casillas del pliego (3×3) pisa la tinta, y cuánto mide el trazo que manda.
     let pisa = 0, manda = Ls.length ? Ls[Ls.length - 1] : 0; if (O.brazos) { const cs = new Set(); for (const t of ctx.trazos) for (const q of muestrear(t.pts, W / 2)) if (q.x >= 0 && q.y >= 0 && q.x < fw && q.y < fh) cs.add(Math.floor(q.x / fw * 3) + 3 * Math.floor(q.y / fh * 3)); pisa = cs.size; }
     return { trazos: ctx.trazos, W, g, D, cerco: 0, patas: 0, masaN: 0, masa: med.ocupacion, objMasa: 0, mano: 1, ventanas: 0,
              pega: 1, recto: 0.6, vibF: 0, conc: 0, relleno: 1, relCount: { hebra: ctx.trazos.length }, vibra: false,
-             pliego: O.brazos ? { pisa, manda, masa: med.ocupacion } : null, cauce: !!O.cauce, papel, redQ, patasN, haces: O.cauce ? haces : 0, minTrazos: O.minTrazos || 0, maxTrazos: O.maxTrazos || 0, minHaces: O.minHaces || 0, orto: false, travesia: TRAV, halo: ctx.halo, cierre: CIERRE_POR, rumbos: [0],
+             pliego: O.brazos ? { pisa, manda, masa: med.ocupacion } : null, sueltos: O.junto ? sueltos : 0, cauce: !!O.cauce, papel, redQ, patasN, haces: O.cauce ? haces : 0, minTrazos: O.minTrazos || 0, maxTrazos: O.maxTrazos || 0, minHaces: O.minHaces || 0, orto: false, travesia: TRAV, halo: ctx.halo, cierre: CIERRE_POR, rumbos: [0],
              modelo: 'hebra', pedidos: max(3, ctx.trazos.length), celdas: 0, cobertura: med.ocupacion, dbg: null, bordes: null, ladeo: 0, centros: 1,
              ojos: med.ojos, ocupacion: med.ocupacion, pasillos: pas.n, largoPas: pas.largo / W, vert, quiebros,
              largoMax: Ls.length ? Ls[Ls.length - 1] : 0, reparto: lMed > 0 ? Ls[Ls.length - 1] / lMed : 0,
@@ -5705,6 +5707,8 @@
     if (c.trazos.length >= 3 && c.reparto < 1.5) f += (1.5 - c.reparto) * 0.9;
     // 4b. (cauce) con menos de cuatro trazos la obra se lee pobre; y que haya más de un cauce (alguien que nazca de alguien)
     if (c.cauce) { const mn = c.minTrazos || 4; if (c.trazos.length < mn) f += (mn - c.trazos.length) * 1.5; if (c.haces < (c.minHaces || 2)) f += 0.8; if (c.trazos.length > (c.maxTrazos || 9)) f += (c.trazos.length - (c.maxTrazos || 9)) * 0.5; }
+    // 4d. (nudo, vuelta 136) un nudo no lleva piezas sueltas: cada trazo va a un pelo de otro en algún tramo.
+    if (c.sueltos) f += c.sueltos * 0.6;
     // 4c. (travesía, vuelta 130) la obra es del PLIEGO ENTERO: de los candidatos se queda el que pisa al menos siete de sus
     //     nueve casillas, lleva un trazo que manda (más largo que el lado corto) y no se queda en los huesos.
     if (c.pliego) { if (c.pliego.pisa < 7) f += (7 - c.pliego.pisa) * 0.5; if (c.pliego.manda < 1) f += (1 - c.pliego.manda) * 1.5; if (c.pliego.masa < 0.2) f += (0.2 - c.pliego.masa) * 8; }
