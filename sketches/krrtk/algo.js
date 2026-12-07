@@ -26,6 +26,26 @@
   const REF        = 600;   // lado corto de referencia (calibra el grano)
   const BG_GRADIENT = 30;   // % de degradado cuando el fondo va en 'auto' (el resto, plano)
   const P_WIDE     = 0.5;   // en DIN: un campo con mucho aire vs dos ceñidos
+  // Depuración (dic 2026), PENDIENTES DE APROBAR: apagadas, la obra es la de siempre.
+  //   STRUCT_MIN — cada campo enseña su subdivisión: si no sale ni el cuadrado
+  //                grande ni ningún mediano, pasa el mediano que más cerca estuvo.
+  //   INK_OVER   — la tinta se mide contra lo que de verdad tiene debajo (suelo,
+  //                degradado y cuadrados ya pintados), no solo contra el suelo plano.
+  //   SNAP       — los cantos de los cuadrados caen en píxeles enteros. En un
+  //                pliego DIN el paso del retículo no es entero y dos cuadrados
+  //                vecinos dejaban entre los dos una línea de un píxel.
+  // Evaluadas sobre 600 seeds y hojas de contactos (ver verificacion/README.md):
+  //   STRUCT_MIN admite true (todos los campos) o 'pocos' (solo hojas de uno o
+  //   dos campos: en un mosaico de seis la estructura ya la dan los vecinos y
+  //   forzarla cambia cuatro de cada diez piezas sin que se note).
+  //   INK_OVER admite true (el umbral del sistema, 0,08) o 'suave' (INK_SOFT):
+  //   solo lo que de verdad no se ve. Con 0,08 se recolorea también el tono
+  //   sobre tono que sí se lee —un cuadrado sobre su propio color—, que es de
+  //   lo mejor que hace la transparencia en esta obra.
+  const STRUCT_MIN = false;
+  const INK_OVER   = false;
+  const INK_SOFT   = 0.05;  // ×0,61 de opacidad = 0,03 de salto en el píxel: por debajo no hay borde
+  const SNAP       = false;
 
   // ── Entrada principal ───────────────────────────────────────────────────────
   // opts: { palettes, locked, lockedIdx, params:{ grainScale, threshold, rectAlpha } }
@@ -36,6 +56,11 @@
     const grainScale = params.grainScale == null ? 1 : params.grainScale;
     const threshold  = params.threshold  == null ? THRESHOLD  : params.threshold;
     const rectAlpha  = params.rectAlpha  == null ? RECT_ALPHA : params.rectAlpha;
+    const structMinP = params.structMin  == null ? STRUCT_MIN : params.structMin;
+    const inkOverP   = params.inkOver    == null ? INK_OVER   : params.inkOver;
+    const inkOver    = !!inkOverP && inkOverP !== 'off';
+    const inkMin     = inkOverP === 'suave' ? INK_SOFT : E.INK_MIN;
+    const snap       = params.snap == null ? SNAP : (!!params.snap && params.snap !== 'off');
     const rng = new E.Rng(seed);
 
     // Paleta: fijada manualmente o elegida por peso (consume 1 tirada del rng).
@@ -77,12 +102,14 @@
     // 'solid'. Se sortea en su propio stream, así la composición no se entera.
     const rngBg = new E.Rng(seed ^ 0xDEADBEEF);
     let ground = null;                               // el suelo, cuando es un color y no un degradado
+    let corners = null;                              // las esquinas del degradado, si lo hay
     if (E.pickBg(seed, params, BG_GRADIENT) === 'solid') {
       ground = colors[rngBg.int(0, colors.length - 1)];
       ctx.fillStyle = ground;
       ctx.fillRect(0, 0, W, H);
     } else {
-      ground = E.meshGround(E.drawMeshGradient(ctx, W, H, colors, rngBg));
+      corners = E.drawMeshGradient(ctx, W, H, colors, rngBg);
+      ground = E.meshGround(corners);
     }
 
     // 2. Construir cuadrados (algoritmo KRRTK fiel, splice incluido). Cada campo
@@ -123,6 +150,26 @@
         for (let i = 0; i < field.length; i++) { const v = rng.next(); roll.push(v); toDraw.push(v > threshold); }
       }
     }
+    // Cada campo son 13 cuadrados en el mismo orden: 0 el grande, 1–3 los
+    // medianos, 4–12 los pequeños (de tres en tres, hijos del mediano 1, 2 y 3).
+    const PER = 13;
+    const parentOf = j => j === 0 ? -1 : j <= 3 ? 0 : 1 + Math.floor((j - 4) / 3);
+
+    // STRUCT_MIN — la subdivisión tiene que leerse. Sin el grande ni ningún
+    // mediano quedan pequeños sueltos y la regla no se ve: pasa el mediano que más
+    // cerca estuvo del umbral. No tira dados: usa las tiradas que ya había, así
+    // que una seed que ya enseñaba su estructura sale idéntica al píxel.
+    const structMin = structMinP === 'pocos' ? cols * rows <= 2 : (!!structMinP && structMinP !== 'off');
+    if (structMin) {
+      for (let f = 0; f * PER < toDraw.length; f++) {
+        const b = f * PER;
+        if (toDraw[b] || toDraw[b + 1] || toDraw[b + 2] || toDraw[b + 3]) continue;
+        let m = b + 1;
+        for (let k = b + 2; k <= b + 3; k++) if (roll[k] > roll[m]) m = k;
+        toDraw[m] = true;
+      }
+    }
+
     // La obra siempre deja una marca. Que ningún cuadrado pase el umbral es raro
     // —una de cada tres mil— pero no imposible, y entonces no hay subdivisión que
     // leer: hay papel. Pasa el que más cerca estuvo.
@@ -134,12 +181,57 @@
     const drawCount = toDraw.filter(Boolean).length;
     const a0 = side;   // lado del campo: la profundidad se mide contra él
 
+    // INK_OVER — la tinta tiene que verse sobre lo que tiene DEBAJO, no solo
+    // sobre el suelo plano. Es la regla de E.pickInk —el color de la tinta a más
+    // de un borde (E.INK_MIN) de lo de debajo—, con lo de debajo de verdad: el
+    // suelo o el degradado en ese punto, con los cuadrados mayores ya pintados
+    // encima (los hermanos no se solapan). Mismo número que el resto del sistema;
+    // con la transparencia del 61%, en el píxel queda un salto de ~0,05. Se mira en las cuatro esquinas y el centro, porque sobre un
+    // degradado el fondo cambia dentro del propio cuadrado.
+    // Como E.pickInk: no tira dados, avanza por la paleta desde el color que salió
+    // hasta el primero que se vea. Si ninguno se ve en todo el cuadrado, el que
+    // más se separe en su peor punto: el sistema cede antes que dejar de hablar.
+    if (inkOver) {
+      const rgb = h => E.hexToRgb(h);
+      const over = (ink, below) => below.map((v, k) => rectAlpha * ink[k] + (1 - rectAlpha) * v);
+      const dist = (a, b) => (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2])) / 765;
+      const flat = ground && !Array.isArray(ground) ? rgb(ground) : null;
+      const baseAt = (px, py) => flat ? flat.slice()
+        : corners ? rgb(E.meshAt(corners, px / Math.max(1, W - 1), py / Math.max(1, H - 1)))
+        : rgb(ground[0]);
+      const below = new Array(squares.length);        // lo de debajo de cada cuadrado, en sus 5 puntos
+      for (let i = 0; i < squares.length; i++) {
+        const f = Math.floor(i / PER) * PER, j = i - f, p = parentOf(j);
+        const sq = squares[i], x0 = ox + sq.x, y0 = oy + sq.y, e = sq.size * 0.02;
+        const pts = [[x0 + e, y0 + e], [x0 + sq.size - e, y0 + e], [x0 + e, y0 + sq.size - e],
+                     [x0 + sq.size - e, y0 + sq.size - e], [x0 + sq.size / 2, y0 + sq.size / 2]];
+        // Debajo: el fondo, y encima la cadena de antepasados pintados, del mayor al menor.
+        const chain = [];
+        for (let q = p; q >= 0; q = parentOf(q)) if (toDraw[f + q]) chain.unshift(f + q);
+        below[i] = pts.map(([px, py]) => chain.reduce((c, a) => over(rgb(squares[a].color), c), baseAt(px, py)));
+        if (!toDraw[i]) continue;
+        const worst = c => Math.min(...below[i].map(b => dist(rgb(c), b)));
+        const start = colors.indexOf(sq.color);
+        let pick = null, best = sq.color;
+        for (let k = 0; k < colors.length && !pick; k++) {
+          const c = colors[(start + k) % colors.length];
+          if (worst(c) > inkMin) pick = c;
+          else if (worst(c) > worst(best)) best = c;
+        }
+        sq.color = pick || best;                       // los descendientes ya miden contra este
+      }
+    }
+
     // 3. Dibujar cuadrados con alpha sobre el gradiente.
     for (let i = 0; i < squares.length; i++) {
       if (!toDraw[i]) continue;
       const [r, g, b] = E.hexToRgb(squares[i].color);
       ctx.fillStyle = `rgba(${r},${g},${b},${rectAlpha})`;
-      ctx.fillRect(ox + squares[i].x, oy + squares[i].y, squares[i].size, squares[i].size);
+      const x0 = ox + squares[i].x, y0 = oy + squares[i].y, sz = squares[i].size;
+      if (snap) {
+        const X0 = Math.round(x0), Y0 = Math.round(y0);
+        ctx.fillRect(X0, Y0, Math.round(x0 + sz) - X0, Math.round(y0 + sz) - Y0);
+      } else ctx.fillRect(x0, y0, sz, sz);
     }
 
     // 4. Grano (los defaults del engine a escala 1 son los números del original).
@@ -150,7 +242,14 @@
     const minSize = squares.reduce((m, sq) => Math.min(m, sq.size), a0);
     const depthLevel = Math.max(1, Math.round(Math.log2(a0 / Math.max(minSize, 1))));
     const coveragePct = Math.round((drawCount / Math.max(1, squares.length)) * 100);
+    // Lo que de verdad hay en el papel, para que los rasgos no lo supongan:
+    // qué tamaños se han pintado (la subdivisión llega siempre a dos niveles,
+    // pero lo que se VE depende de la tirada) y qué fondo y qué grano lleva.
+    const sizes = new Set();
+    for (let i = 0; i < squares.length; i++) if (toDraw[i]) sizes.add(i % PER === 0 ? 0 : i % PER <= 3 ? 1 : 2);
+    const bg = corners && !E.meshGround(corners) ? 'gradient' : 'solid';
     return { pal, squares: squares.length, drawCount, depthLevel, coveragePct,
+             sizes: sizes.size, bg, grain: grainScale > 0,
              fields: cols * rows, air: cols * rows > 1 ? 'Tight' : 'Wide' };
   }
 
@@ -168,10 +267,15 @@
     return {
       list: [
         { key: 'Palette',  val: res.pal.name, colors: res.pal.colors, rarity: palR },
-        { key: 'Depth',    val: res.depthLevel + ' levels', rarity: depthR },
+        // Antes decía siempre «2 levels»: la profundidad de la regla, que no varía.
+        // Ahora cuenta los tamaños que se ven (1–3). La rareza no se toca.
+        { key: 'Depth',    val: (res.sizes || res.depthLevel) + (res.sizes === 1 ? ' size' : ' sizes') + ' painted', rarity: depthR },
         { key: 'Air',      val: (res.air || 'Wide') + (res.fields > 1 ? ' · ' + res.fields + ' fields' : ''), rarity: 'common' },
-        { key: 'Coverage', val: coverageLabel + ' · ' + res.coveragePct + '%', rarity: coverageR },
-        { key: 'Texture',  val: 'Grain + Gradient', rarity: 'rare' },
+        // El número es cuadrados pintados sobre posibles, no superficie: se dice así.
+        { key: 'Coverage', val: coverageLabel + ' · ' + res.drawCount + '/' + res.squares + ' squares', rarity: coverageR },
+        // Antes decía «Grain + Gradient · rare» también con fondo plano y sin grano.
+        { key: 'Texture',  val: (res.grain === false ? 'No grain' : 'Grain') + ' + ' + (res.bg === 'gradient' ? 'Gradient' : 'Solid'),
+          rarity: res.bg === 'gradient' ? 'uncommon' : 'common' },
       ],
       overall,
     };

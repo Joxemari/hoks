@@ -124,6 +124,37 @@
       <input type="range" id="al" min="0.2" max="1" step="0.01" value="0.61">
       <span class="hintline">opacidad de los cuadrados (producción: 0.61)</span>
     </div>
+<div class="group">
+      <span class="lbl">Estructura mínima</span>
+      <select id="sm">
+        <option value="off">Apagada (producción)</option>
+        <option value="pocos">Solo hojas de 1–2 campos</option>
+        <option value="all">Todos los campos</option>
+      </select>
+      <span class="hintline">Propuesta 1 de la depuración, sin aprobar. Si un campo no enseña ni el
+        cuadrado grande ni ningún mediano, pasa el mediano que más cerca estuvo del umbral.</span>
+    </div>
+<div class="group">
+      <span class="lbl">Tinta sobre lo de debajo</span>
+      <select id="io">
+        <option value="off">Apagada (producción)</option>
+        <option value="suave">Suave · solo lo que no se ve</option>
+        <option value="sistema">Sistema · 0,08</option>
+      </select>
+      <span class="hintline">Propuesta 2 de la depuración, sin aprobar. Un cuadrado cuyo color casi
+        coincide con lo que tiene debajo (suelo, degradado u otro cuadrado) pasa al siguiente color
+        de la paleta. «Sistema» recolorea también el tono sobre tono que sí se lee.</span>
+    </div>
+<div class="group">
+      <span class="lbl">Cantos a píxel entero</span>
+      <select id="sn">
+        <option value="off">Apagado (producción)</option>
+        <option value="on">Encendido</option>
+      </select>
+      <span class="hintline">Propuesta 5 de la depuración, sin aprobar. En horizontal el paso del
+        retículo no es entero y entre cuadrados vecinos queda una línea de un píxel. En cuadrado a
+        600 y 760 px no cambia nada.</span>
+    </div>
       </details>
     </section>
 
@@ -211,6 +242,11 @@ function params() {
     threshold:  parseFloat($('th').value),
     rectAlpha:  parseFloat($('al').value),
     fieldsShort: parseInt($('fs').value, 10) || 0,   // 0 = que lo sortee la seed
+    // Propuestas de la depuración (dic 2026). Van siempre escritas, también
+    // apagadas: la receta no puede heredar un defecto del código que cambie.
+    structMin: $('sm').value === 'all' ? true : $('sm').value === 'pocos' ? 'pocos' : false,
+    inkOver:   $('io').value === 'sistema' ? true : $('io').value === 'suave' ? 'suave' : false,
+    snap:      $('sn').value === 'on',
   };
 }
 let palPicker = null;
@@ -267,7 +303,12 @@ function renderSheet() {
   // mirando. El grid sale de esta seed: que se vea.
   $('seed').value = base;
   for (let i = 0; i < SHEET_N; i++) {
-    const s = (base + i * 0x9E3779B1) >>> 0;
+    // La primera es la seed que estabas mirando; las demás salen de un hash.
+    // Sumando un paso fijo (base + i·0x9E3779B1) las tiradas del LCG avanzan casi
+    // en línea de una pieza a la siguiente, y en KRRTK eso se ve: el cuadrado
+    // grande salía en rachas de 5 seguidas cada 13. El grid parecía una muestra
+    // y era una serie correlacionada.
+    const s = i === 0 ? base : HOKS.seedMix((base + i) >>> 0);
     const c = document.createElement('canvas');
     c.width = ROT ? SHEET_H : SHEET_W; c.height = ROT ? SHEET_W : SHEET_H;
     try { paint(c.getContext('2d'), c.width, c.height, s, { ...palOpts(), params: params() }); } catch (e) {}
@@ -319,6 +360,7 @@ $('th').oninput = () => { $('thV').textContent = parseFloat($('th').value).toFix
 $('al').oninput = () => { $('alV').textContent = parseFloat($('al').value).toFixed(2); refresh(); };
 const AIRE = { 0:'auto', 1:'1 · margen 29%', 2:'2 · margen 8,6%', 3:'3 · margen 18,9%' };
 $('fs').oninput = () => { $('fsV').textContent = AIRE[$('fs').value]; refresh(); };
+for (const id of ['sm', 'io', 'sn']) $(id).onchange = refresh;
 $('rot').onclick = () => { ROT = !ROT; applyFormat(); refresh(); };   // la etiqueta la pone formatControls
 $('field').onchange = refresh;
 $('bg').onchange = () => { syncBgAuto(); refresh(); };
