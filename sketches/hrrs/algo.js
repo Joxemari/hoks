@@ -4087,7 +4087,7 @@
     // vibra 0,5 (vuelta 159; el autor: «incluso el acabado de la línea, el trazo»). Visto de cerca contra el original al mismo tamaño de banda:
     // sus filos son RECTOS y tranquilos —la irregularidad es la del grabado, no la del borde—, la anchura casi constante y los cabos limpios;
     // con la mano del cartel (1,5) el filo temblaba cada banda. La del lazo es mucho menor.
-    bucle: { vibra: 0.5, esquina: 1, ancho: [0.02, 0.026], gam: [0.32, 0.5], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
+    bucle: { vibra: 0.5, esquina: 1, celdas: true, ancho: [0.02, 0.026], gam: [0.32, 0.5], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
              bandas: [1, 1], tramo: [2, 4], paso: [1.2, 2.6], jog: [22, 50], giros: [4, 6], cauces: [0, 0], zona: [0.7, 0.9], arriba: 0.07, minTrazos: 5, maxTrazos: 14, minHaces: 0, minL: 3,   /* (minTrazos 5: de los 24 candidatos gana uno con todas sus celdas y el «7»; con 3 ganaban cadenas de dos celdas) */
              lazo: 0, companeras: [0, 0], acompana: 0, puente: 0, bucle: true, celdasB: [3, 4], papel: { media: 1 } },
     // EL TEJIDO (vuelta 143, solo laboratorio): el nudo de líneas por construcción. La referencia es una TRAMA, no un reparto:
@@ -5290,22 +5290,124 @@
       // (vuelta 161: el tamaño, en BANDAS y no en pliego. Los ejes del original, medidos: caja de 39 × 31 bandas, que a 32° y 2,1 de
       //  alargue es una elipse de semiejes 23 y 11 bandas. Aquí salían 18,5 y 9: un 30 % menos de sitio para el mismo largo, y con la
       //  distancia común el nudo no cabía — se paraba en 124 bandas. Si a ese tamaño no entra en el pliego, se encoge entero.)
-      let thN = rng.range(0, 35) * RAD * (rng.bool(0.5) ? 1 : -1), aN = W * rng.range(21, 24), bN = aN / rng.range(1.8, 2.3);
+      let thN = rng.range(0, 35) * RAD * (rng.bool(0.5) ? 1 : -1), aN = W * rng.range(21, 24), bN = aN / (O.celdas ? rng.range(3, 3.7) : rng.range(1.8, 2.3));   // (la cadena de lazos es una BANDA que se comba: el alargue 2,1 medido es el del conjunto ya combado)
       { const ex = Math.sqrt((aN * Math.cos(thN)) ** 2 + (bN * Math.sin(thN)) ** 2), ey = Math.sqrt((aN * Math.sin(thN)) ** 2 + (bN * Math.cos(thN)) ** 2), f = min(1, fw * 0.47 / ex, fh * 0.44 / ey); aN *= f; bN *= f; }
       let nudo = { x: fw / 2, y: fh / 2, a: aN, b: bN, th: thN };
       const enNudo = q => { const dx = q.x - nudo.x, dy = q.y - nudo.y, u = (dx * Math.cos(nudo.th) + dy * Math.sin(nudo.th)) / nudo.a, v = (-dx * Math.sin(nudo.th) + dy * Math.cos(nudo.th)) / nudo.b; return u * u + v * v; };
       const fueraNudo = q => enNudo(q) > 1;
       const puestos = [];
       const cortos = []; const pone = pl => { for (const q of [pl[0], pl[pl.length - 1]]) if (q.corto) cortos.push(q); const antes = trazos.length; pon(pl, 'hebra', W * 3); for (let k = antes; k < trazos.length; k++) puestos.push(trazos[k]); return trazos.length > antes; };
+      // 1. LA CADENA DE LAZOS (vuelta 162). Puesto al lado del original al mismo tamaño, lo que faltaba no era un ajuste sino la
+      //    arquitectura: el original es una cadena de 4–5 celdas grandes y convexas a lo largo del nudo; las paredes son de varios
+      //    trazos, y en cada encuentro uno sigue y el otro muere contra él a un pelo (una T); donde dos lazos se tocan, sus paredes
+      //    corren juntas a la distancia común —la costura doble—; dentro de una celda, un trazo que la parte (el «7»); y un par de
+      //    colas que salen. El motor de antes hacía cintas que ondulan: 1 celda de media contra 5.
+      //    Se construye así: una escalera a lo largo del eje del nudo —borde de arriba, borde de abajo y paredes que la cruzan con un
+      //    quiebro—; las paredes se reparten en trazos andando por el grafo (en cada nudo se sigue por la pared que gira hacia el
+      //    mismo lado que la anterior: así cada trazo abraza su celda); se ponen del más largo al más corto, y el que llega a una
+      //    pared ya puesta muere contra ella.
+      if (O.celdas) {
+        // (la escalera no es recta: su línea media se comba —media onda o una entera— como la banda del original, que baja en diagonal y se dobla)
+        const cbA = aN * rng.range(0.08, 0.2) * (rng.bool(0.5) ? 1 : -1), cbF = rng.range(0.5, 1.1) * Math.PI, cbP = rng.range(0, Math.PI);
+        const Pf = (u, v0) => { const v = v0 + cbA * Math.sin(cbF * u / aN + cbP); return { x: nudo.x + u * Math.cos(thN) - v * Math.sin(thN), y: nudo.y + u * Math.sin(thN) + v * Math.cos(thN) }; };
+        const hU = u => bN * max(0.55, Math.sqrt(max(0, 1 - (u / aN) ** 2)));
+        const u0 = -aN * 0.86, u1 = aN * 0.86, nC = max(4, min(7, Math.round((u1 - u0) / (2 * bN * rng.range(0.6, 0.85))))), sp = (u1 - u0) / nC;   // (celdas casi cuadradas, como en el original)
+        const us = []; for (let j = 0; j <= nC; j++) us.push(u0 + sp * j + (j > 0 && j < nC ? rng.range(-0.32, 0.32) * sp : 0));   // (celdas de tamaño distinto)
+        // nudos: T_j arriba, B_j abajo (cada uno con su desvío: las paredes cruzan en oblicuo)
+        // (cada pared con su inclinación: en el original no hay dos paralelas; aquí salían todas a la par, como costillas)
+        // (y sin que dos paredes vecinas se junten: arriba y abajo, cada nudo a 0,55 celdas o más del anterior; con inclinaciones
+        //  opuestas dos paredes llegaban a cruzarse y la prueba final quitaba trazos enteros)
+        const incl = us.map(() => rng.range(-0.4, 0.4) * sp), sep0 = sp * 0.55;
+        const Tn = us.map((u, j) => ({ u: u + incl[j], v: 0 })), Bn = us.map((u, j) => ({ u: u - incl[j], v: 0 }));
+        for (const N of [Tn, Bn]) for (let j = 1; j < N.length; j++) N[j].u = max(N[j].u, N[j - 1].u + sep0);
+        Tn.forEach(n => { n.v = hU(n.u) * rng.range(0.82, 1.05); }); Bn.forEach(n => { n.v = -hU(n.u) * rng.range(0.82, 1.05); });
+        const E = [];   // aristas: { a, b, pts }  (nudos: 'T'+j, 'B'+j)
+        for (let j = 0; j < nC; j++) {
+          const mu = (Tn[j].u + Tn[j + 1].u) / 2, Mt = { u: mu + rng.range(-0.15, 0.15) * sp, v: hU(mu) * rng.range(1.0, 1.14) };
+          E.push({ a: 'T' + j, b: 'T' + (j + 1), pts: [Pf(Tn[j].u, Tn[j].v), Pf(Mt.u, Mt.v), Pf(Tn[j + 1].u, Tn[j + 1].v)] });
+          const md = (Bn[j].u + Bn[j + 1].u) / 2, Mb = { u: md + rng.range(-0.15, 0.15) * sp, v: -hU(md) * rng.range(1.0, 1.14) };
+          E.push({ a: 'B' + j, b: 'B' + (j + 1), pts: [Pf(Bn[j].u, Bn[j].v), Pf(Mb.u, Mb.v), Pf(Bn[j + 1].u, Bn[j + 1].v)] }); }
+        for (let j = 0; j <= nC; j++) { if ((j === 0 || j === nC) && !rng.bool(0.7)) continue;
+          const ku = (Tn[j].u + Bn[j].u) / 2 + rng.range(-0.3, 0.3) * sp, kv = (Tn[j].v + Bn[j].v) / 2 + rng.range(-0.3, 0.3) * (Tn[j].v - Bn[j].v) / 2;
+          E.push({ a: 'T' + j, b: 'B' + j, pts: [Pf(Tn[j].u, Tn[j].v), Pf(ku, kv), Pf(Bn[j].u, Bn[j].v)], cruz: j }); }
+        // andar el grafo: cada arista, una vez; en cada nudo se sigue por la que gira hacia el mismo lado que el giro anterior
+        const usada = E.map(() => false), giro = (A, B, C) => { const a1 = Math.atan2(B.y - A.y, B.x - A.x), a2 = Math.atan2(C.y - B.y, C.x - B.x); return Math.atan2(Math.sin(a2 - a1), Math.cos(a2 - a1)); };
+        const libresEn = nd => E.map((e, i) => i).filter(i => !usada[i] && (E[i].a === nd || E[i].b === nd));
+        const caminos = [];
+        for (let guardC = 0; guardC < 40 && usada.some(u => !u); guardC++) {
+          const nodos = [...new Set(E.flatMap(e => [e.a, e.b]))].filter(nd => libresEn(nd).length), impar = nodos.filter(nd => libresEn(nd).length % 2);
+          let nd = (impar.length ? impar : nodos)[rng.int(0, (impar.length ? impar : nodos).length - 1)], pl = null, sgG = rng.bool(0.5) ? 1 : -1; const visto = new Set([nd]);
+          // (un trazo no vuelve a un nudo suyo: acabaría muerto contra sí mismo, y eso un trazo no lo hace —`sePisa` lo quitaba entero y
+          //  faltaban paredes—. La arista que cerraría el lazo se queda para otro trazo, que muere contra este por los dos cabos)
+          for (;;) { const op = libresEn(nd).filter(i => pl == null || !visto.has(E[i].a === nd ? E[i].b : E[i].a)); if (!op.length) break;
+            // (ni un giro más cerrado que 60° de ángulo interior: el trazo se pisaría en el codo y la prueba lo quitaba)
+            if (pl) { const ok = op.filter(i => { const e = E[i], q = e.a === nd ? e.pts : e.pts.slice().reverse(); return abs(giro(pl[pl.length - 2], pl[pl.length - 1], q[1])) < 120 * RAD; }); if (!ok.length) break; op.length = 0; op.push(...ok); }
+            let pick = op[rng.int(0, op.length - 1)];
+            if (pl && op.length > 1) { const sc = op.map(i => { const e = E[i], q = e.a === nd ? e.pts : e.pts.slice().reverse(); return giro(pl[pl.length - 2], pl[pl.length - 1], q[1]); });
+              const mismo = op.filter((i, k) => Math.sign(sc[k]) === sgG); if (mismo.length && rng.bool(0.75)) pick = mismo[rng.int(0, mismo.length - 1)]; }
+            usada[pick] = true; const e = E[pick], q = e.a === nd ? e.pts : e.pts.slice().reverse();
+            if (pl) { const gr = giro(pl[pl.length - 2], pl[pl.length - 1], q[1]); if (abs(gr) > 0.2) sgG = Math.sign(gr); pl = pl.concat(q.slice(1)); } else pl = q.slice();
+            nd = e.a === nd ? e.b : e.a; visto.add(nd); }
+          if (pl && pl.length >= 2) { const vs = [...visto]; caminos.push({ pl, ini: vs[0], fin: nd, pasa: new Set(vs.slice(1).filter(v => v !== nd)) }); } }
+        // las colas: un cabo que acaba en un extremo de la escalera sigue hacia fuera, por el eje, 1–2 tramos (la del original sale al canto)
+        const extremo = q => { const u = (q.x - nudo.x) * Math.cos(thN) + (q.y - nudo.y) * Math.sin(thN); return abs(u) > aN * 0.7 ? Math.sign(u) : 0; };
+        const cola = (q, prev) => { const su = extremo(q); if (!su || !rng.bool(0.6)) return []; let ang = thN + (su < 0 ? Math.PI : 0) + rng.range(-0.5, 0.5), p = q; const out = [];
+          for (let k = 0, nk = rng.int(1, 2); k < nk; k++) { const L = W * rng.range(3, 7); p = { x: p.x + Math.cos(ang) * L, y: p.y + Math.sin(ang) * L }; if (p.x < mg * 0.5 || p.x > fw - mg * 0.5 || p.y < mg * 0.5 || p.y > fh - mg * 0.5) break; out.push(p); ang += rng.range(25, 60) * RAD * (rng.bool(0.5) ? 1 : -1); } return out; };
+        for (const c of caminos) { const pl = c.pl, cb = cola(pl[pl.length - 1]), ca = cola(pl[0]); c.pl = ca.reverse().concat(pl, cb); c.L = largoDe(c.pl); }
+        // (el orden: en cada nudo, el trazo que PASA se pone antes que el que ACABA ahí. Por largo, a veces se ponía antes el que acaba,
+        //  y `pon` partía al que pasa alrededor de su cabo: una pared con un hueco y un resto suelto)
+        // (vuelta 162b: las T se hacen aquí, a mano, y no con `pon`: `pon` corta donde un trazo se acerca a menos de D de otro, y en los
+        //  nudos de ángulo agudo se comía un cuarto del largo —medido: de 36 000 bandas puso 26 000— y la prueba final quitaba paredes.
+        //  Cada cabo que acaba en un nudo retrocede justo hasta que su corte —centro y esquinas— queda a medio trazo más un pelo del eje
+        //  del otro: muere contra él, a un pelo.)
+        const caboA = (pl, fin, otros) => { const P = fin ? pl.slice().reverse() : pl.slice(), need = W / 2 + g * 1.15;
+          const lejosDe = (q, ux, uy) => { const cs = [q, { x: q.x - uy * W / 2, y: q.y + ux * W / 2 }, { x: q.x + uy * W / 2, y: q.y - ux * W / 2 }]; for (const o of otros) for (const c of cs) if (dPl(c, o) < need) return false; return true; };
+          // anda desde el cabo hacia dentro a pasos de W/8 hasta el primer punto que queda libre
+          let i = 0, t = 0; for (let guardA = 0; guardA < 4000; guardA++) { if (i + 1 >= P.length) return null; const a0 = P[i], b0 = P[i + 1], L = hypot(b0.x - a0.x, b0.y - a0.y), ux = (a0.x - b0.x) / (L || 1e-9), uy = (a0.y - b0.y) / (L || 1e-9);
+            const q = { x: a0.x + (b0.x - a0.x) * t, y: a0.y + (b0.y - a0.y) * t };
+            // (y detrás del corte, el cuerpo: pasada la banda del cabo —1,3 W— nada a menos de D, que es lo que mira la prueba final;
+            //  en una T oblicua el cuerpo se arrimaba de costado y la prueba quitaba el trazo entero)
+            if (lejosDe(q, ux, uy)) { const out = [q].concat(P.slice(i + 1)), ms = muestrear(out, W / 4); let ok = true;
+              for (let n = 5; n < min(ms.length, 18) && ok; n++) for (const o of otros) if (dPl(ms[n], o) < D * 0.99) { ok = false; break; }
+              if (ok) { // (1 de cada 10 se queda corto, con 0,5–1,1 bandas de blanco. Pocos: en el original los cabos que quedan cerca son los que cuelgan dentro de una celda —la costura, el «7»—, no los que la cierran; una T abierta abre la celda)
+                if (rng.bool(0.1)) { const ac = arco(out), Lc = ac[ac.length - 1], rec = W * rng.range(0.5, 1.1); if (Lc - rec > W * 3) { const o2 = subPoli(out.slice().reverse(), 0, Lc - rec).reverse(); o2[0] = { x: o2[0].x, y: o2[0].y, corto: true }; cortos.push(o2[0]); return fin ? o2.reverse() : o2; } }
+                return fin ? out.reverse() : out; } }
+            t += W / 8 / (L || 1e-9); if (t >= 1) { t = 0; i++; } } return null; };
+        // (el orden importa: la prueba final perdona el cabo del trazo que se mira, no el del otro; así que en cada nudo el que PASA va
+        //  antes que el que ACABA ahí. Al revés, el que pasa quedaba «a menos de D» del cabo ajeno y se quitaba entero)
+        { const orden = [], pend = caminos.slice(); while (pend.length) { const listo = pend.filter(c => !pend.some(o => o !== c && (o.pasa.has(c.ini) || o.pasa.has(c.fin))));
+            const c = (listo.length ? listo : pend).sort((p1, p2) => p2.L - p1.L)[0]; orden.push(c); pend.splice(pend.indexOf(c), 1); } caminos.length = 0; caminos.push(...orden); }
+        for (const c of caminos) { let pl = c.pl; for (const fin of [false, true]) { const otros = caminos.filter(o => o !== c && o.pl).map(o => o.pl); const r = caboA(pl, fin, otros); if (!r) { pl = null; break; } pl = r; }
+          c.pl = pl && largoDe(pl) > W * 3 ? pl : null; if (c.pl) { trazos.push({ pts: c.pl, segs: segsDe(c.pl), rel: 'hebra' }); puestos.push(trazos[trazos.length - 1]); } }
+        // la costura doble: en una pared de en medio, la mitad de las veces el lazo de al lado la dobla por dentro a la distancia
+        // común, con un trozo de su techo y de su suelo (una U dentro de su celda)
+        for (let j = 1; j < nC; j++) { if (!rng.bool(0.5)) continue; const s1 = rng.bool(0.5) ? 1 : -1, jc = s1 > 0 ? j : j - 1;   // la celda donde entra la U
+          const ce = Pf((us[jc] + us[jc + 1]) / 2, 0), fr = rng.range(0.35, 0.6);
+          // (la U se calca de las paredes de verdad —techo con su quiebro, pared con el suyo, suelo—: calcada de sus cuerdas no iba paralela
+          //  y dejaba la costura «entre medias»: medido, sin la U lo que va junto pasaba del 75 al 86 %)
+          const arista = (a0, b0) => { const e = E.find(e => (e.a === a0 && e.b === b0) || (e.a === b0 && e.b === a0)); return e ? (e.a === a0 ? e.pts : e.pts.slice().reverse()) : null; };
+          const eT = arista('T' + j, 'T' + (j + s1)), eC = arista('T' + j, 'B' + j), eB = arista('B' + j, 'B' + (j + s1)); if (!eT || !eC || !eB) continue;
+          const parte = (pl, f) => { const ac = arco(pl); return subPoli(pl, 0, ac[ac.length - 1] * f); };
+          const U = parte(eT, fr).reverse().concat(eC.slice(1, -1), parte(eB, fr));
+          for (const sg of [1, -1]) { const pr = paralela(U, sg * D); if (!pr || pr.length < 3) continue; const m = pr[Math.floor(pr.length / 2)]; if (hypot(m.x - ce.x, m.y - ce.y) < hypot(U[2].x - ce.x, U[2].y - ce.y)) { pone(pr); break; } } }
+        // el que parte una celda (el «7»): nace en el techo de la celda más ancha, baja con un quiebro y se queda dentro, libre
+        if (rng.bool(0.7)) { let jb = 0; for (let j = 1; j < nC; j++) if (us[j + 1] - us[j] > us[jb + 1] - us[jb]) jb = j;
+          const fr = rng.range(0.35, 0.65), S = Pf(Tn[jb].u + (Tn[jb + 1].u - Tn[jb].u) * fr, Tn[jb].v + (Tn[jb + 1].v - Tn[jb].v) * fr), a0 = thN - Math.PI / 2 + rng.range(-0.45, 0.45) + (Math.sin(thN) * 0 );
+          // (hacia dentro: del techo, hacia v negativa)
+          const din = { x: Math.sin(thN), y: -Math.cos(thN) }, dirA = Math.atan2(din.y, din.x) + rng.range(-0.4, 0.4), L1 = hU(0) * rng.range(0.6, 1.1), a2 = dirA + rng.range(30, 70) * RAD * (rng.bool(0.5) ? 1 : -1), L2 = W * rng.range(2, 4);
+          const q1 = { x: S.x + Math.cos(dirA) * L1, y: S.y + Math.sin(dirA) * L1 }, q2 = { x: q1.x + Math.cos(a2) * L2, y: q1.y + Math.sin(a2) * L2 };
+          pone([S, q1, q2]); }
+      } else
       // 1. el primero
       // (el primero es el más largo —42 bandas en la referencia— y cruza el pliego antes de enroscarse: gira menos y alterna más)
       { const lado0 = rng.bool(0.5) ? 1 : -1, p0 = { x: nudo.x - lado0 * Math.cos(thN) * aN * 0.88 + Math.sin(thN) * bN * rng.range(-0.3, 0.3), y: nudo.y - lado0 * Math.sin(thN) * aN * 0.88 - Math.cos(thN) * bN * rng.range(-0.3, 0.3) };
         const c0 = [p0].concat(vaga(p0, thN + (lado0 < 0 ? Math.PI : 0) + rng.range(-0.25, 0.25), rng.int(12, 18), false, true)); if (c0.length > 4) pone(c0);
       }
+      const largoTot0 = () => trazos.reduce((a, t) => a + largoDe(t.pts), 0);
       // 2. los que crecen de otro
       // (crece hasta el LARGO TOTAL del original —229 bandas medidas, con su esqueleto—, no hasta un número de trazos: contando trazos
       //  se quedaba en 118 y salía ralo)
-      const largoObj = W * rng.range(200, 240), largoTot = () => trazos.reduce((a, t) => { let L = 0; for (let i = 1; i < t.pts.length; i++) L += hypot(t.pts[i].x - t.pts[i - 1].x, t.pts[i].y - t.pts[i - 1].y); return a + L; }, 0);
+      const largoObj = O.celdas ? largoTot0() + W * rng.range(15, 40) : W * rng.range(200, 240), largoTot = () => trazos.reduce((a, t) => { let L = 0; for (let i = 1; i < t.pts.length; i++) L += hypot(t.pts[i].x - t.pts[i - 1].x, t.pts[i].y - t.pts[i - 1].y); return a + L; }, 0);
       for (let k = 1, guard = 0; largoTot() < largoObj && guard < 500; guard++) {
         if (!puestos.length) break;
         // (solo anfitriones con sitio: un trozo de 4 vértices o menos no da tramo, y elegirlo —el último puesto, a menudo un trozo— gastaba
@@ -5345,7 +5447,8 @@
         const n0 = trazos.length; if (pone(pl)) { for (let j = n0; j < trazos.length; j++) trazos[j].madre = host; k++; } }
       // el conjunto, al centro del pliego (se traslada entero: ninguna distancia cambia). Arrancaba arriba a la izquierda y ahí se quedaba.
       if (trazos.length) { let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; for (const t of trazos) for (const q of t.pts) { x0 = min(x0, q.x); x1 = max(x1, q.x); y0 = min(y0, q.y); y1 = max(y1, q.y); }
-        const dx = fw / 2 - (x0 + x1) / 2, dy = fh / 2 - (y0 + y1) / 2; for (const t of trazos) { t.pts = t.pts.map(q => ({ x: q.x + dx, y: q.y + dy })); t.segs = segsDe(t.pts); } }
+        const dx = fw / 2 - (x0 + x1) / 2, dy = fh / 2 - (y0 + y1) / 2; for (const t of trazos) { t.pts = t.pts.map(q => ({ x: q.x + dx, y: q.y + dy })); t.segs = segsDe(t.pts); }
+        for (const q of cortos) { q.x += dx; q.y += dy; } }   // (los cabos cortos se mueven con el conjunto: si no, el cierre no los reconocía y los alargaba hasta tocar)
       // 6b. LOS CABOS SUELTOS SE ALARGAN HASTA MORIR (vuelta 157). Medido contra el original: el 81 % de sus cabos muere contra otro trazo
       //     y por eso encierra celdas. Cada cabo que acaba en el aire avanza recto hasta 8 bandas; si por el camino encuentra un trazo de
       //     frente, muere contra él a un pelo (de eje a eje: la media banda del otro más g más nada, cabo plano); si no encuentra nada, o
@@ -5365,7 +5468,9 @@
       // 7. la prueba: `pon` no compara entre sí los trozos que salen de UNA misma polilínea. Aquí ningún par de trazos queda a
       //    menos de D (salvo cabo contra costado, que `recortar` deja a un pelo) y ningún trazo se pisa a sí mismo; el que falla, se quita.
       for (let k = trazos.length - 1; k >= 0; k--) { const t = trazos[k]; if (t.pts.length > 2 && sePisa(t.pts)) { trazos.splice(k, 1); continue; }
-        const ms = muestrear(t.pts, W / 4), nE = 5; let mal = false; for (let j = 0; j < k && !mal; j++) for (let n = 0; n < ms.length; n++) { const q = ms[n], cabo = n < nE || n >= ms.length - nE; let d = Infinity; for (const sg of trazos[j].segs) d = min(d, pointSegDist(q.x, q.y, sg[0], sg[1], sg[2], sg[3])); if (d < (cabo ? W / 2 + g : D) * 0.97) { mal = true; break; } }
+      // (en la cadena de lazos la T es de los dos: el cabo AJENO contra mi costado también vale a un pelo. Con nudos en ciclo no hay orden
+      //  que ponga siempre primero al que pasa, y la prueba quitaba paredes enteras: 246 de 930)
+        const ms = muestrear(t.pts, W / 4), nE = 5; let mal = false; for (let j = 0; j < k && !mal; j++) for (let n = 0; n < ms.length; n++) { const q = ms[n], Pj = trazos[j].pts, cabo = n < nE || n >= ms.length - nE || (O.celdas && min(hypot(q.x - Pj[0].x, q.y - Pj[0].y), hypot(q.x - Pj[Pj.length - 1].x, q.y - Pj[Pj.length - 1].y)) < W * 1.6); let d = Infinity; for (const sg of trazos[j].segs) d = min(d, pointSegDist(q.x, q.y, sg[0], sg[1], sg[2], sg[3])); if (d < (cabo ? W / 2 + g : D) * 0.97) { mal = true; break; } }
         if (mal) trazos.splice(k, 1); }
       // (vuelta 161: sin migas. `pon` parte un trazo donde se acerca a otro y a veces deja un resto de 1–4 bandas suelto; el original no
       //  tiene ni uno —su trazo más corto mide 17—. Un resto de menos de 5 bandas se quita.)

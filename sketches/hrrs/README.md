@@ -6276,6 +6276,20 @@ común no se mueve (92,4 %). Las demás clases siguen con `ESQUINA = 0`.
 Resultado: unas 162 bandas de largo y la densidad del original (0,32 frente a 0,34). La distancia común se queda en 91,7 %. Sigue faltando
 lo principal: **las celdas** (1 de media; el original tiene 5).
 
+**Vuelta 162 — `bucle` cambia de arquitectura: cadena de lazos.** Al poner el original al lado al mismo tamaño se vio que no faltaba un ajuste:
+el original es una cadena de 4–5 celdas convexas a lo largo de una banda que se comba, con las paredes repartidas en varios trazos que se
+encuentran en T, costuras dobles donde dos lazos se tocan, un trazo que parte una celda (el «7») y dos colas. El motor hacía cintas que
+ondulaban: 1 celda de media. Ahora `celdas: true`:
+- **La escalera.** Hay borde de arriba, borde de abajo y paredes que la cruzan. Cada pared tiene su inclinación y su quiebro; las celdas son casi cuadradas y de tamaño distinto.
+- **Reparto en trazos.** Las paredes se reparten andando por el grafo, siguiendo hacia el mismo lado del giro anterior. Un trazo no vuelve a un nudo suyo, y no hay codos de menos de 60° interiores.
+- **Las T, a mano.** El cabo retrocede hasta que su corte queda a medio trazo más un pelo del otro. Con `pon` se perdía un cuarto del largo.
+- **Prueba final.** En `bucle` también perdona el cabo ajeno: con nudos en ciclo no hay orden que valga.
+- **Costura y colas.** La costura doble es una U calcada de las paredes reales; el «7» y las colas salen hacia fuera.
+- **Corrección.** Los cabos cortos ahora se mueven con el conjunto al centrarlo. Antes el cierre no los reconocía.
+
+Celdas: de 1,3 a 3,1 de media (original, 5). Distancia común: 91,9 %. Cabos: 81 % mueren contra otro y 10 % libres (original, 56 % y 19 %).
+La batería sale limpia.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
