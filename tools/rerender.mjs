@@ -72,7 +72,11 @@ await page.addScriptTag({ content: algoSrc });
 const BLOCK_TOL = 12;   // niveles de diferencia media por bloque que se atribuyen al grano
 const out = await page.evaluate(async ({ recipe, sheet, check, ref, BLOCK_TOL }) => {
   const E = window.HOKS, W = E[recipe.work.toUpperCase()];
-  const d = check ? E.fmtDims(recipe.format, E.PREVIEW_SHORT) : E.printDims(recipe.format, sheet);
+  // --check compara a la resolución a la que se PUBLICÓ la pieza: las de antes
+  // de noviembre de 2026 se guardaron a 600 px de lado corto, no a 760.
+  let img = null, short = E.PREVIEW_SHORT;
+  if (check) { img = new Image(); img.src = ref; await img.decode(); short = Math.min(img.naturalWidth, img.naturalHeight); }
+  const d = check ? E.fmtDims(recipe.format, short) : E.printDims(recipe.format, sheet);
   const c = document.createElement('canvas'); c.width = d.W; c.height = d.H;
   const x = c.getContext('2d');
   const res = W.render(x, d.W, d.H, recipe.seed >>> 0, {
@@ -81,7 +85,6 @@ const out = await page.evaluate(async ({ recipe, sheet, check, ref, BLOCK_TOL })
   });
   const info = { W: d.W, H: d.H, palette: res && res.pal && res.pal.name };
   if (check) {
-    const img = new Image(); img.src = ref; await img.decode();
     const r = document.createElement('canvas'); r.width = d.W; r.height = d.H;
     const rx = r.getContext('2d'); rx.drawImage(img, 0, 0);
     const a = x.getImageData(0, 0, d.W, d.H).data, b = rx.getImageData(0, 0, d.W, d.H).data;
