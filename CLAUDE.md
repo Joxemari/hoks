@@ -36,7 +36,7 @@ no carga `nav.js`**, así que cada harness define sus propios tokens `:root`
 - **`index.html`** — Landing, página autónoma (no carga `nav.js`: trae su
   propio cajón, sin selector de idioma). Un *splash* donde una obra se pinta
   sola, y al entrar la **sala**: una hoja de contactos que llena la pantalla con
-  obras dibujadas en vivo, con el sonido de `hall-loop.wav`. No carga obra
+  obras dibujadas en vivo. El sonido (`hall-loop.wav`) arranca **apagado**: suena solo si el visitante pulsa *Sound*. No carga obra
   guardada: todo sale de los `sketches/<slug>/algo.js`. **El catálogo lo pone
   `works.json`**: una familia `active` sale aquí sin tocar código. TRZS se queda
   fuera del muro (tarda ~600 ms por render) y TRZS y ECLPS fuera del splash.

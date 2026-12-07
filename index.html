@@ -169,7 +169,7 @@
 <header id="top">
   <button class="logo" id="logo" aria-label="hoks — home"></button>
   <div class="top-r">
-    <button class="snd on" id="sndBtn" title="sound">&#9834; Sound</button>
+    <button class="snd" id="sndBtn" title="sound">&#9834; Sound</button>
     <button class="burger" id="burger" aria-label="menu"><span></span><span></span></button>
   </div>
 </header>
@@ -252,7 +252,7 @@
   }
 
   // ── AUDIO: AEREA groove ─────────────────────────────────────────────────────
-  var actx=null, buf=null, srcNode=null, gainN=null, sndOn=true, grooveOpen=false;
+  var actx=null, buf=null, srcNode=null, gainN=null, sndOn=false, grooveOpen=false;   // sound off by default: the visitor turns it on
   var sndBtn=document.getElementById('sndBtn');
   var SND_FLOOR=0.16, SND_PEAK=0.62;
   // Create the context + decode the groove as early as possible so it is READY
