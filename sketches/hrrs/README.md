@@ -5776,6 +5776,17 @@ toca el canto con su tinta (media anchura y un poco más). `obra.js`: escapes **
 declarado por centésimas del lado corto; no se han perseguido.
 **Batería:** solape 0 de 420 en los siete tipos antiguos; pelo 0 por debajo de g en 140.
 
+**Vuelta 126 — papel pequeño para los tipos antiguos, y el colgado más hondo.** `bloque`,
+`recinto` y `haz` no tenían régimen de papel: siempre a su tamaño. Ahora tres de cada diez
+obras salen pequeñas en mucho blanco (`papel: { pequena: 0.3, media: 0.7 }`), con la misma
+semejanza al pintar que los demás tipos de celdas — solo cuando nada sangra; la que sangra
+se queda como está. Medido en `haz`: la pequeña ocupa el 10–11 % del pliego, con el centro a
+0,43 de la altura. (De paso estos tres tipos pasan a escoger entre 24 candidatos, como los
+demás: sus obras cambian de semilla a semilla respecto a antes.)
+El `colgado` baja más: fondo 0,30–0,62 de la altura (era 0,24–0,44); ocupa el 26 % (21 %).
+**Batería:** solape 0 de 700 (defecto, bloque, recinto, haz, colgado ×3); pelo 0 por debajo
+de g en 150.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

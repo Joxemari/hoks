@@ -3113,7 +3113,7 @@
   const DESVIO = 0;                        // × W, desvío por vértice: 0 (abría los márgenes en cuña)
   const PASEO = {
     bloque: { ancho: [0.062, 0.075], gam: [0.09, 0.13], celdas: [90, 120], cobertura: [0.3, 0.42], aspect: [1.3, 1.55],
-              racha: [1, 3], rachaE: [2, 4], trozo: [5, 11], lleno: 0.97, retira: 0.02, rama: 0.4, ventanas: [1, 3], hueco: true, bifurca: [2, 4], zigzag: [7, 16], zigzag2: [4, 10], zigCero: 0.06, cruza: 0.4, ladeo: [0.2, 0.3] },
+              racha: [1, 3], rachaE: [2, 4], trozo: [5, 11], lleno: 0.97, retira: 0.02, rama: 0.4, ventanas: [1, 3], hueco: true, bifurca: [2, 4], zigzag: [7, 16], zigzag2: [4, 10], zigCero: 0.06, cruza: 0.4, ladeo: [0.2, 0.3], papel: { pequena: 0.3, media: 0.7 } },
     // TRABADO (vuelta 98; familia A de las referencias). El bloque denso de piezas gruesas no sale del cauce —se probó
     // (`denso`): sus cauces se guardan anchura y media unos de otros y nunca llegan a trabarse—; sale del paseo por celdas,
     // que es el que garantiza el encaje. Es el `bloque` de siempre (silueta libre, rejilla cizallada por bandas: de ahí sus
@@ -3131,7 +3131,7 @@
               // paralelas, gemelos—. Recibe las mismas reglas: lleno, inclinación por bandas en los dos
               // ejes, bifurcación por fusión y la pasada de gemelos. Conserva lo suyo: tiradas largas.)
               racha: [3, 7], rachaE: [6, 12], trozo: [5, 10], lleno: 0.93, retira: 0.04, rama: 0.35, ventanas: [0, 2], hueco: true, bifurca: [1, 3],
-              zigzag: [7, 16], zigzag2: [4, 10], zigCero: 0.06 },
+              zigzag: [7, 16], zigzag2: [4, 10], zigCero: 0.06, papel: { pequena: 0.3, media: 0.7 } },
     // las otras dos referencias con el mismo motor, para probar: trazo fino y muchas
     // celdas (recinto), trazo gordo, pocas celdas y siempre borde (travesía)
     // RECINTO (referencia 1): trazo fino, un MARCO en u de tres lados como espina y
@@ -3141,7 +3141,7 @@
     // (vuelta 50: menos celdas y más gordas, piezas más largas: el calco tiene 14 trazos de 7,4 W de mediana)
     recinto:  { ancho: [0.031, 0.038], gam: [0.13, 0.17], celdas: [150, 200], cobertura: [0.07, 0.11], aspect: [0.85, 1.1],
                 racha: [1, 3], rachaE: [10, 18], trozo: [7, 14], lleno: 0.93, retira: 0.02, rama: 0.15, ventanas: [0, 1], hueco: true, zonas: true, zigzag: [20, 30], zigAlto: [2, 3], zigCero: 0.1, zigzag2: [5, 12],   /* (vuelta 58; el autor: la barra «puede ir inclinada, aunque si toca el borde del cuadro o sale o paraleliza con el borde». Las horizontales se inclinan por bandas en todo el recinto, barra incluida, sin la rampa que comprimía las filas y daba solapes.) */
-                bifurca: [1, 3], borde: 0, marco: true, ladeo: [0.22, 0.34] },
+                bifurca: [1, 3], borde: 0, marco: true, ladeo: [0.22, 0.34], papel: { pequena: 0.3, media: 0.7 } },
     // CERCADO (diciembre de 2026, solo laboratorio): el recinto con las reglas del macizo —
     // banda más gruesa, menos piezas y más largas, sin zigzag ni celdas sueltas—. Mismo
     // marco y un vacío tallado dentro, grande: el marco rodea la caja y el recinto es lo que encierra.
@@ -3994,7 +3994,7 @@
     // Nada más: el resto del pliego es blanco. Es la familia del haz grabado en su forma más corta.
     colgado: { ancho: [0.046, 0.066], gam: [0.08, 0.12], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true, colgado: true,
                bandas: [2, 3], tramo: [2, 4], paso: [1.3, 2.6], jog: [35, 60], giros: [0, 0], cauces: [1, 1], zona: [0.5, 0.7], lazo: 0, parte: 0, puente: 0,
-               bajos: [1, 3], fondo: [0.24, 0.44], vano: [0.6, 0.9], muere: 0.3, papel: { media: 1 }, minTrazos: 2, maxTrazos: 5, minHaces: 1 },
+               bajos: [1, 3], fondo: [0.3, 0.62], vano: [0.6, 0.9], muere: 0.3, papel: { media: 1 }, minTrazos: 2, maxTrazos: 5, minHaces: 1 },
     peine: { ancho: [0.03, 0.042], gam: [0.2, 0.3], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], peine: true, caja: [0.5, 0.74], dientes: [2, 4] },
     // NUDO (vuelta 89; familia F de las referencias): el cauce con banda FINA. Más cauces, más quiebros, el pelo ancho
     // (un tercio de la banda), el cuerpo pequeño en el papel y PATAS: bandas que bajan del nudo y acaban en el blanco.
