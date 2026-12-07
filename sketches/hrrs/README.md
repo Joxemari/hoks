@@ -5854,6 +5854,20 @@ medio se leía como un lado más. **Flojo:** sigue saliendo poco y corta; no res
 **Batería:** solape 0 de 2.750 (55 configuraciones, todo menos `trabado`, que no pasa por `pon`);
 pelo 0 por debajo de g en 420; determinismo 58 de 58.
 
+**Vuelta 133 — los lazos, por fin en cadena.** Contra su referencia (una de las tres que mandan) los
+`lazos` salían de DOS polígonos y un reguero de trozos sueltos; la referencia es una cadena de cuatro
+o cinco que comparten pared. Medido por qué no salía el tercero: 2.068 de 2.256 intentos morían en la
+misma condición —el cabo que cierra el lazo tenía que caer a escuadra entre el 18 y el 85 % del primer
+lado, y en un lazo construido sobre la pared del anterior casi nunca cae ahí—. Del tercero en adelante
+el cabo cae donde pueda de ese lado (`tu` acotado), aunque no sea a escuadra. Con eso: tres o cuatro
+lazos (`lazosN` 3–4), casi siempre pared con pared (`pared` 0,95), banda algo más gruesa (0,023–0,03)
+y menos haces sueltos (`cauces` 1–2). Es el cambio que más acerca un tipo a su referencia esta noche.
+**Flojo:** los polígonos son todos de tamaño parecido (en la referencia hay uno grande y varios
+menores que se meten en él) y ninguno queda DENTRO de otro; la recta interior sale más (`dentroL` 0,8)
+pero sigue siendo tímida.
+**Batería:** solape 0 de 900 (lazos ×3 formatos); auto-pisado 0 de 900; pelo 0 por debajo de g en 150;
+escapados 0 de 300.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

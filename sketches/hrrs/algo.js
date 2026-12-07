@@ -4002,8 +4002,8 @@
              bandas: [2, 3], tramo: [1.8, 4.4], paso: [1.2, 2.6], jog: [22, 50], giros: [13, 21], cauces: [4, 5], pares: 0.6, zona: [0.6, 0.78], patas: [2, 3], ejeH: 0.8, arriba: 0.1, minTrazos: 6, maxTrazos: 12, minHaces: 3, minL: 6.5, lazo: 0.85, companeras: [1, 2], acompana: 0.35, puente: 0.6, puentes: [2, 4], puenteL: [3, 7], puenteQ: 0.75, papel: { pequena: 0.6, media: 0.4 } },
     // LOS LAZOS (vuelta 114, lab): el nudo de lazos de la referencia. Línea fina, dos o tres lazos encadenados en diagonal,
     // cada uno con su compañera paralela a un pelo ancho (el par de líneas), cabos sueltos, sin patas ni puentes.
-    lazos: { ancho: [0.019, 0.027], gam: [0.5, 0.8], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
-             bandas: [2, 2], tramo: [2.2, 5], paso: [1.2, 2.6], jog: [22, 50], giros: [6, 11], cauces: [3, 4], zona: [0.78, 0.92], arriba: 0.07, minTrazos: 5, maxTrazos: 12, minHaces: 1, minL: 5, lazo: 1, lazosN: [2, 3], pared: 0.75, dentroL: 0.6, companeras: [1, 2], acompana: 0.5, puente: 0, papel: { media: 1 } },
+    lazos: { ancho: [0.023, 0.03], gam: [0.5, 0.8], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
+             bandas: [2, 2], tramo: [2.2, 5], paso: [1.2, 2.6], jog: [22, 50], giros: [6, 11], cauces: [1, 2], zona: [0.78, 0.92], arriba: 0.07, minTrazos: 5, maxTrazos: 12, minHaces: 1, minL: 5, lazo: 1, lazosN: [3, 4], pared: 0.95, dentroL: 0.8, companeras: [1, 2], acompana: 0.5, puente: 0, papel: { media: 1 } },
   };
   // la paralela de una polilínea a distancia d (positiva: a la izquierda del avance),
   // con las esquinas VIVAS (inglete) y sin los bucles que deja el lado de dentro
@@ -4311,7 +4311,7 @@
             cxL = cx2; cyL = cy2; pared = true; } }
         let corto = false; for (let k = 0; k + 1 < nV; k++) if (hypot(vs[k + 1].x - vs[k].x, vs[k + 1].y - vs[k].y) < W * 2.6) corto = true; if (corto) continue;
         const v0 = vs[0], v1 = vs[1], vn = vs[nV - 1], m01 = hypot(v1.x - v0.x, v1.y - v0.y), ux = (v1.x - v0.x) / m01, uy = (v1.y - v0.y) / m01;
-        const tu = ((vn.x - v0.x) * ux + (vn.y - v0.y) * uy) / m01; if (tu < 0.18 || tu > 0.85) continue;                       // el cabo cae a escuadra sobre el primer lado
+        let tu = ((vn.x - v0.x) * ux + (vn.y - v0.y) * uy) / m01; if (pared && li >= 2) tu = max(0.2, min(0.82, tu));   /* (vuelta 133: del tercer lazo en adelante el cabo cae donde pueda del primer lado, aunque no sea a escuadra; con la escuadra exigida el tercero no salía nunca: 2.068 rechazos de 2.256 intentos) */ if (tu < 0.18 || tu > 0.85) continue;                       // el cabo cae a escuadra sobre el primer lado
         const T = { x: v0.x + ux * m01 * tu, y: v0.y + uy * m01 * tu }, dT = hypot(T.x - vn.x, T.y - vn.y); if (dT < W * 2.6) continue;
         const fin = { x: T.x - (T.x - vn.x) / dT * (W / 2 + g * 1.05), y: T.y - (T.y - vn.y) / dT * (W / 2 + g * 1.05) }, Lc = W * rng.range(1.5, 6), cola = { x: v0.x - ux * Lc, y: v0.y - uy * Lc };
         const pl = [cola, ...vs, fin], poli = [...vs, T];
