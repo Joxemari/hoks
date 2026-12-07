@@ -166,7 +166,7 @@ fi
 if [ "$BLOQUE" = todo ] || [ "$BLOQUE" = distancia ]; then
   # UNA DISTANCIA (vuelta 145, lo pidio el autor): en cada obra, los trazos que se relacionan quedan a un pelo, y casi
   # ninguno queda suelto. De momento solo `gesto` la cumple; el resto se mide para saber cuanto falta.
-  # Control: `aire` (la segunda hebra del haz de gesto, un 30 % mas lejos).
+  # Control: `aire` (las paralelas del centro de gesto, un 30 % mas lejos).
   linea "distancia · una sola distancia entre trazos y nadie suelto · gesto"
   node distancia.js hrrs_test.js 300 760 "gesto,gesto-h,gesto-v" 2>/dev/null | grep -E "pelo \(|SUELTOS|OBRAS"
   node paralelo.js hrrs_test.js 90 760 "gesto,corte" 2>/dev/null | grep -E "DE LOS"

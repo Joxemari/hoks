@@ -6137,6 +6137,23 @@ paralelo; el filo libre va por su cuenta, y la anchura varía 21–28 px mientra
 las de dentro vivas; (3) los cortes de los cabos van sesgados; (4) los pelos tuercen en curva, no en quiebro; (5) el cruce con la
 barra lleva pelo solo a un lado. Lo siguiente es la banda como DOS filos (el de la relación, derivado; el libre, suyo).
 
+**Vuelta 150 — el cartel reconstruido al 98,9 % y lo que eso enseña (`gesto`).** El autor pidió iterar la reconstrucción hasta
+el 99 %. Estudio fuera del repo; lo que se aprende, aquí. (1) **La medida.** A 458 px de alto, ni calcando el contorno con 490
+puntos se pasa del 96,5 % de tinta común: el píxel del filo ya es un 3,5 %. Se puntúa perdonando 1,5 px de filo: el contorno
+calcado da 100 % (116 puntos) y 99,6 % (94). (2) **La gramática basta.** Con el centro, las paralelas a D, unos pocos puntos por
+separación, un ancho por banda (24,4–25,5 px) y el ángulo de corte de cada cabo libre (−8° a +4°), ajustados por búsqueda y todo lo
+demás derivado: 98,9 %. Como papel cortado —los filos de relación derivados del vecino más el pelo, que en el cartel es constante:
+3 px ± 0,5 entre verde y cian a lo largo de 287 px— llega al 99,8 %. (3) **Lo que no es regla, la mano:** virutas de 0,1 a 0,25
+bandas en los filos libres y el corte de algún cabo (el error, repartido: cabos 3,7 %, codos 2,8 %, tramos 0,7 % antes del ajuste).
+Esto entra en el motor como azar medido. Las «esquinas blandas» no pesan a esta resolución (redondear el eje empeoraba el ajuste).
+**En el motor, esta vuelta:** los cabos libres se cortan sesgados 2–10° (la cara del cabo, `caras`, que el pintor ya sabía cortar);
+el cierre de cabos ahora también RETROCEDE (las barras, puestas por distancia horizontal contra una hebra ladeada, quedaban dentro
+del pelo y la prueba final las borraba: 29 de 48 borrados); el centro se simplifica ANTES de sacar sus paralelas, y los trazos
+derivados ya no se vuelven a simplificar al ponerse (fundir tramos sacaba al tercero de su paralela, a 0,97 W del centro, y se
+borraba en una obra de cada tres); el codo del centro se busca por posición. Control `aire` repuesto sobre las paralelas del centro.
+**Medido** (`gesto` ×3): a la distancia común 92,6 %; siete trazos en todas las obras; sueltos 1 de 420; solape 0 de 90;
+auto-pisado 0 de 60; pelo 0 por debajo de g; canto 0 de 30; determinismo 9 de 9 a tres resoluciones; control `aire` 41 %.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

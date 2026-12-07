@@ -5339,7 +5339,7 @@
         const V = madre({ x: fw * rng.range(0.48, 0.6), y: yT }, alto, 1, 2); if (!V || V.length < 3) continue;
         const P = V[V.length - 1], c1 = { x: P.x - W * rng.range(0.7, 1.3), y: P.y + W * rng.range(0.6, 1) }, xFin = fw * rng.range(0.1, 0.16), nOl = rng.int(2, 3), brazoC = [c1];
         for (let k = 1; k <= nOl; k++) brazoC.push({ x: c1.x + (xFin - c1.x) * k / nOl, y: c1.y + W * rng.range(-0.45, 0.45) });
-        const C = V.concat(brazoC); if (sePisa(C)) continue;
+        const C = sinCortos(V.concat(brazoC)); if (sePisa(C)) continue;   // (se simplifica ANTES de sacar sus paralelas: después, el centro y su paralela se simplificaban distinto y dejaban de serlo)
         // lados: FUERA es la paralela que arranca a la izquierda (por fuera del giro a la izquierda)
         const pa = paralela(C, D), pb = paralela(C, -D); if (!pa || !pb) continue;
         const sF = pa[0].x < C[0].x ? 1 : -1, Fz = sF > 0 ? pa : pb, Dn = sF > 0 ? pb : pa;
@@ -5352,10 +5352,13 @@
         if (q2.y < yA + W * 2.5) continue;
         // 4. el TERCERO: la paralela del brazo, por debajo, hasta encontrar al centro a D por dentro; baja con él hasta el codo del centro
         const oa = paralela(armD, D), ob = paralela(armD, -D); if (!oa || !ob) continue;
-        const bajo = (oa[0].y + oa[1].y) > (ob[0].y + ob[1].y) ? oa : ob, DnL = [{ x: Dn[0].x, y: yT - D * 2 }].concat(Dn.slice(0, V.length)), cr = cruceDe(bajo, DnL); if (!cr) continue;
+        const bajo = (oa[0].y + oa[1].y) > (ob[0].y + ob[1].y) ? oa : ob, iP = C.reduce((bi, q, i) => hypot(q.x - P.x, q.y - P.y) < hypot(C[bi].x - P.x, C[bi].y - P.y) ? i : bi, 0), DnL = [{ x: Dn[0].x, y: yT - D * 2 }].concat(Dn.slice(0, iP + 1)), cr = cruceDe(bajo, DnL); if (!cr) continue;   /* (el codo del centro, por posición: tras simplificarlo, V.length ya no lo señala) */
         const ter = [{ x: fw + fuera, y: bajo[bajo.length - 1].y }].concat(bajo.slice(cr.i + 1).reverse(), [cr.p], DnL.slice(cr.j + 1));
         const K = ter[ter.length - 1]; ter.push({ x: K.x - W * rng.range(0.3, 0.6), y: K.y + W * rng.range(0.9, 1.3) }); const K2 = ter[ter.length - 1];
         ter.push({ x: K2.x + W * rng.range(-0.2, 0.2), y: K2.y + W * rng.range(1.4, 2) }); ter.push({ x: ter[ter.length - 1].x - W * rng.range(0, 0.5), y: fh + fuera });
+        // la bajada del tercero no se acerca al centro por debajo de D (en el cartel se abre: el brazo del centro cae más empinado
+        // que ella); si su primer paso va hacia el codo del centro, se empuja hacia fuera lo que falte
+        for (let k = ter.length - 3; k < ter.length; k++) { const dd = distPl(ter[k], C); if (dd < D * 1.03) ter[k] = { x: ter[k].x + (D * 1.03 - dd) * 1.1, y: ter[k].y }; }
         if (sePisa(ter) || sePisa(dent) || sePisa(fuer)) continue;
         // 5. barras: la de arriba, partida a un pelo por DENTRO (que la cruza); la de abajo, del canto al tercero
         const xd = xEn(dent, yA)[0], xf = xEn(fuer, yA + mB + W * 0.05)[0]; if (xd == null || xf == null) continue;
@@ -5363,7 +5366,10 @@
         const yG = fh * rng.range(0.8, 0.88), xt = xEn(ter, yG); if (!xt.length) continue; const barB = [{ x: fw + fuera, y: yG }, { x: max(...xt) + mB, y: yG }];
         hecho = [C, fuer, dent, ter, barI, barD, barB]; }
       if (hecho) { const espejo = rng.bool(0.5);
-        for (let pl of hecho) { if (espejo) pl = pl.map(q => ({ x: fw - q.x, y: q.y })); const q = sinCortos(pl); trazos.push({ pts: q, segs: segsDe(q), rel: 'hebra' }); } }
+        // (sin `sinCortos` aquí: fundir tramos cortos de un trazo DERIVADO lo sacaba de su paralela —el tercero quedaba a 0,97 W del centro
+        //  en vez de a D, y la prueba final lo borraba en una obra de cada tres—; solo se quitan los puntos repetidos)
+        const sinRep = pl => pl.filter((q, i) => i === 0 || hypot(q.x - pl[i - 1].x, q.y - pl[i - 1].y) > W * 0.05);
+        hecho.forEach((pl, ix) => { if (espejo) pl = pl.map(q => ({ x: fw - q.x, y: q.y })); const q = sinRep(pl); trazos.push({ pts: q, segs: segsDe(q), rel: 'hebra', nom: ['centro', 'fuera', 'dentro', 'tercero', 'barraI', 'barraD', 'barraB'][ix] }); }); }
       // la prueba final: distancia según el ancho de CADA trazo (la fina pesa menos)
       const wDe = t => W * (t.wk || 1);
       // EL CABO LLEGA AL PELO (vuelta 145). Un cabo que va de frente contra otro trazo tiene que morir a g de su tinta, como
@@ -5378,9 +5384,18 @@
           for (const u of trazos) { if (u === t) continue; for (let k = 0; k + 1 < u.pts.length; k++) d = min(d, segSeg(A, B, u.pts[k], u.pts[k + 1]) - wDe(u) / 2); } return d; };
         for (const t of trazos) { if (t.fina) continue; for (const lado of [0, 1]) { const P = t.pts, e = lado ? P[P.length - 1] : P[0], a = lado ? P[P.length - 2] : P[1];
             const um = hypot(e.x - a.x, e.y - a.y) || 1e-9, dx = (e.x - a.x) / um, dy = (e.y - a.y) / um, nx = -dy, ny = dx, en = s => ({ x: e.x + dx * s, y: e.y + dy * s });
-            if (hueco(t, e, nx, ny) <= g * 1.02) continue;   // ya está a un pelo
+            const h0 = hueco(t, e, nx, ny);
+            if (h0 < g * 0.97) {   // DEMASIADO CERCA (vuelta 150): una barra puesta a mano por distancia horizontal contra una hebra ladeada
+              // queda más cerca en perpendicular; el cierre solo avanzaba. Ahora retrocede hasta el pelo.
+              let lo = -D, hi = 0; for (let k = 0; k < 22; k++) { const m = (lo + hi) / 2; if (hueco(t, en(m), nx, ny) >= g) lo = m; else hi = m; }
+              P[lado ? P.length - 1 : 0] = en(lo); continue; }
+            if (h0 <= g * 1.02) continue;   // ya está a un pelo
             const lim = D * 1.5; let hi = -1; for (let s = W / 16; s <= lim; s += W / 16) if (hueco(t, en(s), nx, ny) <= g) { hi = s; break; }
-            if (hi < 0) continue;   // nada delante: cabo libre
+            if (hi < 0) {   // nada delante: cabo libre. EL CORTE VA SESGADO (vuelta 150): en el cartel los cabos libres no se cortan a
+              // escuadra (ajustados contra él: −8° a +4°; a ojo, alguno más). Se le da a la boca una cara girada 2–10° respecto a la
+              // perpendicular; el pintor ya sabe cortar por una cara (`caras`, lo que usa el cabo que muere contra un cuerpo).
+              if (e.x > W && e.y > W && e.x < fw - W && e.y < fh - W) { const al = rng.range(2, 10) * RAD * (rng.bool(0.5) ? 1 : -1); (t.carasL = t.carasL || [null, null])[lado] = { x: nx * Math.cos(al) - ny * Math.sin(al), y: nx * Math.sin(al) + ny * Math.cos(al) }; }
+              continue; }
             let lo = hi - W / 16; for (let k = 0; k < 20; k++) { const m = (lo + hi) / 2; if (hueco(t, en(m), nx, ny) > g) lo = m; else hi = m; }
             P[lado ? P.length - 1 : 0] = en(lo); }
           t.segs = segsDe(t.pts); } }
@@ -5409,7 +5424,7 @@
       // (la anchura varía ±2 % por trazo; en la travesía, con el pelo a 0,04 W, eso se
       // comía medio canal, y aun ±0,5 % de una banda de 82 px es medio píxel por filo:
       // ahí la anchura es la misma en todos los trazos)
-      ctx.trazos.push({ pts: t.pts, segs: t.segs, ramas: t.ramas || [], W: W * (t.wk || 1) * (TRAV || t.wk || O.gesto || O.bucle || O.tejido ? 1 : rng.range(0.98, 1.02)),   /* (sin temblor de anchura en los tipos de distancia común: ±2 % por trazo movía el hueco medio g) */ rel: t.rel, sangra: fuera, gubia: null, fin: 'hebra', celdas: 0, cruza: false, marco: t.rel === 'marco', caras: [null, null] }); }
+      ctx.trazos.push({ pts: t.pts, segs: t.segs, ramas: t.ramas || [], W: W * (t.wk || 1) * (TRAV || t.wk || O.gesto || O.bucle || O.tejido ? 1 : rng.range(0.98, 1.02)),   /* (sin temblor de anchura en los tipos de distancia común: ±2 % por trazo movía el hueco medio g) */ rel: t.rel, sangra: fuera, gubia: null, fin: 'hebra', celdas: 0, cruza: false, marco: t.rel === 'marco', caras: t.carasL || [null, null] }); }
     holguras(ctx);
     const med = ctx.trazos.length ? medir(ctx.trazos, W, fw, fh) : { ojos: [], ocupacion: 0 };
     const pas = pasillos(ctx.trazos, W, D);

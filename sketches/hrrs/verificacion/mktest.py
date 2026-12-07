@@ -243,12 +243,12 @@ elif roto == 'mudo':
     src = src.replace(a, "sangra: false /* ROTO A PROPOSITO */, gubia: null, fin: 'hebra'")
 
 elif roto == 'aire':
-    # UNA DISTANCIA ROTA (vuelta 145): la segunda hebra del haz de `gesto` se aparta un 30 % más de la primera; el
+    # UNA DISTANCIA ROTA (vuelta 145; desde la 150, las paralelas del centro): se apartan un 30 % más; el
     # blanco entre ellas deja de ser el de la obra. Es el error que vio el autor (dos trazos que se relacionan con
     # aire de más). Control de `distancia.js`.
-    a = "S1 = paralela(S0, sR * D)"
-    assert src.count(a) == 1, 'no encuentro la segunda hebra de gesto'
-    src = src.replace(a, "S1 = paralela(S0, sR * D * 1.3)")
+    a = "const pa = paralela(C, D), pb = paralela(C, -D);"
+    assert src.count(a) == 1, 'no encuentro las paralelas del centro de gesto'
+    src = src.replace(a, "const pa = paralela(C, D * 1.3), pb = paralela(C, -D * 1.3);")
 elif roto:
     raise SystemExit('averia desconocida: ' + roto)
 
