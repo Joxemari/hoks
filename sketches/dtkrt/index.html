@@ -98,7 +98,7 @@
             · plano <span id="bgPS">—</span></span>
           <input type="range" id="bgP" min="0" max="100" step="5" value="50">
         </div>
-        <span class="hintline">DTKRT pide suelo plano: el degradado es para mirar, no para publicar</span>
+        <span class="hintline">en auto DTKRT sale plana 7 de cada 10 y con degradado de toda la paleta 3 de cada 10 (producción). Los colores se eligen contra el suelo plano: sobre el degradado algún círculo puede no verse, y eso lo descarta la selección</span>
       </div>
       <div class="group">
         <span class="lbl">Grano</span>
@@ -176,7 +176,7 @@
 <script src="../_batch.js?v=11"></script>
 <script src="../_cartela.js?v=7"></script>
 <script src="../_engine.js?v=7"></script>
-<script src="./algo.js?v=6"></script>
+<script src="./algo.js?v=7"></script>
 <script>
 const WORK = HOKS.DTKRT;
 const BASE = 600, SHEET_BASE = 300;   // lado corto: hoja y hoja de contactos
@@ -207,6 +207,10 @@ function params() {
     grainScale: parseFloat($('grain').value),
     grid:       parseInt($('grid').value, 10) || 0,
     threshold:  parseFloat($('th').value),
+    // La regla de diciembre de 2026, escrita en la receta: no son mandos, son
+    // la obra. Una receta que no los lleve se pinta con la regla de hoy.
+    slit: WORK.SLIT,
+    snap: WORK.SNAP,
   };
 }
 let palPicker = null;
@@ -260,8 +264,8 @@ function drawRoles(r) {
 function drawTraits(t) {
   $('traits').innerHTML = t.list.map(x => `
     <div class="t"><span class="k">${x.key}</span>
-    <span class="v">${x.colors ? `<span class="dots">${x.colors.slice(0,6).map(c=>`<span class="dot" style="background:${c}"></span>`).join('')}</span>` : ''}${x.val}</span></div>`).join('') +
-    `<div class="t" style="margin-top:4px;border-top:1px solid var(--border);padding-top:5px;"><span class="k">Overall</span><span class="v">${t.overall}</span></div>`;
+    <span class="v">${x.colors ? `<span class="dots">${x.colors.slice(0,6).map(c=>`<span class="dot" style="background:${c}"></span>`).join('')}</span>` : ''}${x.val}${x.freqText ? `<span style="font-weight:400;color:var(--ink3)"> · sale ${x.freqText} · ${x.rarity}</span>` : ''}</span></div>`).join('') +
+    `<div class="t" style="margin-top:4px;border-top:1px solid var(--border);padding-top:5px;"><span class="k">Overall</span><span class="v">${t.overall}<span style="font-weight:400;color:var(--ink3)"> · su rasgo más raro</span></span></div>`;
 }
 function renderSheet() {
   const grid = $('sheetGrid'); grid.innerHTML = '';
@@ -271,7 +275,12 @@ function renderSheet() {
   // mirando. El grid sale de esta seed: que se vea.
   $('seed').value = base;
   for (let i = 0; i < SHEET_N; i++) {
-    const s = (base + i * 0x9E3779B1) >>> 0;
+    // Sumando un paso fijo (base + i·0x9E3779B1) las tiradas del LCG avanzan
+    // casi en escalera: la rejilla salía 3-4-5-5-6-6-7-3… y cada hoja enseñaba
+    // siempre las cinco y casi siempre tres de suelo claro. Vecinas con la misma
+    // rejilla: 41 % frente al 20 % de verdad. Revueltas (como en KRRTK), cada
+    // pieza es una tirada independiente. No cambia lo que dibuja ninguna seed.
+    const s = i === 0 ? base : HOKS.seedMix((base + i) >>> 0);
     const c = document.createElement('canvas');
     c.width = ROT ? SHEET_H : SHEET_W; c.height = ROT ? SHEET_W : SHEET_H;
     try { paint(c.getContext('2d'), c.width, c.height, s, { ...palOpts(), params: params() }); } catch (e) {}

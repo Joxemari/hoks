@@ -10,7 +10,12 @@
  * comparten retículo: el bloque no decora, reencuadra.
  *
  * Divergencias deliberadas respecto a DTK (y por qué):
- *   · Fondo PLANO, sin mesh gradient — figura/fondo necesita un plano estable.
+ *   · Fondo plano 7 de cada 10 veces; las otras 3, mesh gradient con la paleta
+ *     entera (BG_GRADIENT). Los roles se eligen contra el suelo plano, así que
+ *     sobre el degradado algún círculo o parte del bloque puede caer sobre su
+ *     mismo color y no verse (lo medido: 12 % de las piezas). Es la regla, y
+ *     está decidido así (diciembre de 2026): lo que no se ve lo descarta la
+ *     selección, no se corrige después de tirar.
  *   · Margen: la malla se retira del borde para que el suelo sea visible.
  *   · Tres roles de color fijos (fondo / bloque / punto) elegidos por luma —
  *     si cada círculo sacara su color, la capa de región no se leería.
@@ -34,6 +39,25 @@
   const REF       = 600;    // lado corto de referencia (calibra el grano)
   const BG_GRADIENT = 30;   // % de degradado cuando el fondo va en 'auto' (el resto, plano)
 
+  // ── La regla de diciembre de 2026 ──────────────────────────────────────────
+  // Dos decisiones de Joxemari tras la depuración (sketches/dtkrt/verificacion/).
+  // Las dos van a la receta por params, así que la regla de antes se repite al
+  // píxel con { slit: 'touch', snap: false }.
+  //
+  // SLIT — si la segunda región y la celda suelta pueden nacer pegadas a la
+  // región. 'touch' (antes): pueden, y entre dos masas del mismo color queda el
+  // aire de la retícula, una ranura (19 % de las piezas). 'apart' (ahora): nacen
+  // al menos a una celda; si su semilla cae junto a la región, no nacen. Por eso
+  // salen menos: la segunda región pasa del 13 % al 8 %, la celda suelta del
+  // 28 % al 17 %. No es un arreglo después de tirar: es dónde pueden nacer.
+  const SLIT = 'apart';
+  // SNAP — la malla en píxel entero. En horizontal el desplazamiento de la malla
+  // caía a medio píxel y el bloque, que se pinta por trozos con los cantos
+  // redondeados, dejaba líneas de 1 px entre trozo y trozo (188 de 300 piezas,
+  // mediana 27 niveles de 255). Con la malla en píxel entero: 0. En cuadrado el
+  // desplazamiento ya era entero y no cambia nada.
+  const SNAP = true;
+
   // ── Roles de color ─────────────────────────────────────────────────────────
   // Tres papeles de la paleta ordenada por luma: suelo, bloque, punto. El bloque
   // vive entre los otros dos; si la paleta no tiene un tono intermedio con aire
@@ -55,7 +79,13 @@
     // El aire con el PUNTO manda: el círculo se apoya en el bloque, y si ambos
     // comparten luma el círculo desaparece. El aire con el suelo es secundario
     // (si falta, la región se pierde). Sin candidato que cumpla las dos, se
-    // deriva mezclando: la mezcla garantiza el punto medio.
+    // deriva mezclando suelo y punto, a un tercio del camino desde el suelo.
+    //
+    // Se mide por LUMA, no por color. En las paletas de contraste de tono (Itten
+    // III y IV: dos rojos y dos azules casi iguales) eso puede poner rojo sobre
+    // rojo: con fondo plano, en el 2,7 % de todas las piezas los círculos o el
+    // bloque casi no se ven. Decidido (diciembre de 2026): se queda; la
+    // selección lo descarta.
     const lg = E.luma(ground), ld = E.luma(dot), mid = (lg + ld) / 2;
     const fit = colors.filter(c => c !== ground && c !== dot
       && Math.abs(E.luma(c) - ld) >= 0.18 && Math.abs(E.luma(c) - lg) >= 0.12);
@@ -130,6 +160,8 @@
     const palettes = opts.palettes || E.normalizePalettes(E.DEFAULTS);
     const grainScale = params.grainScale == null ? 1 : params.grainScale;
     const threshold  = params.threshold  == null ? THRESHOLD : params.threshold;
+    const slit = params.slit === 'touch' || params.slit === 'apart' ? params.slit : SLIT;
+    const snap = params.snap == null ? SNAP : !!params.snap;
     const rng = new E.Rng(seed);
 
     const pal = (opts.locked && palettes[opts.lockedIdx]) ? palettes[opts.lockedIdx] : rng.weighted(palettes);
@@ -137,7 +169,8 @@
 
     // 1. Suelo. Plano por diseño —figura/fondo necesita un plano estable— salvo
     //    que el laboratorio pida 'gradient'. Stream propio: la composición igual.
-    if (E.pickBg(seed, params, BG_GRADIENT) === 'gradient') {
+    const bg = E.pickBg(seed, params, BG_GRADIENT);
+    if (bg === 'gradient') {
       E.drawMeshGradient(ctx, W, H, pal.colors, new E.Rng(seed ^ 0xDEADBEEF));
     } else {
       ctx.fillStyle = R.ground;
@@ -172,15 +205,26 @@
     const total = cols * rows;
     const target = rng.int(2, Math.max(2, Math.round(total * 0.45)));
     const region = growRegion(rng, cols, rows, target, null);
-    const twin = rng.bool(P_TWIN) ? growRegion(rng, cols, rows, rng.int(2, Math.max(2, Math.round(total * 0.2))), region) : new Set();
+    // Con 'apart', lo que nace después no puede ocupar ni tocar lo que ya hay:
+    // se le veda la celda y sus cuatro vecinas. Mismas tiradas que con 'touch'.
+    const keepOff = cells => {
+      if (slit !== 'apart') return cells;
+      const off = new Set(cells);
+      for (const k of cells) {
+        const [i, j] = k.split(',').map(Number);
+        off.add((i + 1) + ',' + j); off.add((i - 1) + ',' + j); off.add(i + ',' + (j + 1)); off.add(i + ',' + (j - 1));
+      }
+      return off;
+    };
+    const twin = rng.bool(P_TWIN) ? growRegion(rng, cols, rows, rng.int(2, Math.max(2, Math.round(total * 0.2))), keepOff(region)) : new Set();
     const accent = new Set();
     if (rng.bool(P_ACCENT)) {
       const ai = rng.int(0, cols - 1), aj = rng.int(0, rows - 1), key = ai + ',' + aj;
-      if (!region.has(key) && !twin.has(key)) accent.add(key);
+      if (!keepOff(region).has(key) && !keepOff(twin).has(key)) accent.add(key);
     }
 
     ctx.save();
-    ctx.translate(offX, offY);
+    ctx.translate(snap ? Math.round(offX) : offX, snap ? Math.round(offY) : offY);
     ctx.fillStyle = R.block;
     // El bloque se retira de la arista de la celda el mismo aire que el
     // círculo (paintCells): la tinta —bloque o punto— arranca a la misma
@@ -208,7 +252,7 @@
     // 6. Grano — unit mantiene su tamaño al subir a resolución de impresión.
     E.grain(ctx, W, H, pal.colors, grainScale, E.unit(W, H, REF), seed);
 
-    return { pal, n, cols, rows, drawn, region, twin, accent, roles: R };
+    return { pal, n, cols, rows, drawn, region, twin, accent, roles: R, bg };
   }
 
   // ── Traits ─────────────────────────────────────────────────────────────────
@@ -229,47 +273,68 @@
     return 'Cluster';
   }
 
+  // La etiqueta de rareza es la FRECUENCIA MEDIDA, no una opinión. Hasta
+  // diciembre de 2026 las etiquetas se pusieron a mano y mentían: «Full» se
+  // llamaba uncommon y sale en el 86 % de las piezas, 3×3 y 7×7 eran uncommon y
+  // salen lo mismo que 5×5, ninguna pieza era nunca «common», y el suelo decía
+  // «Dark» con un degradado debajo. Estas tablas salen de 100.000 semillas con
+  // la paleta sorteada y la regla de producción (verificacion/rasgos.js las
+  // vuelve a medir). En horizontal la región cabe en más celdas y cambia de
+  // forma, así que tiene su propia tabla. Un valor que no está en la tabla no
+  // salió ni una vez en las 100.000.
+  const FREQ = {
+    square: {
+      Grid: { Small: 19.9, Medium: 40.2, Large: 39.9 },
+      Region: { Cluster: 46.2, Ell: 22.7, Bar: 17.7, Field: 5.4, 'Twin Cluster': 3.9, 'Twin Bar': 1.9, 'Twin Ell': 1.8, 'Twin Field': 0.41 },
+      Coverage: { Full: 85.7, Scattered: 14.3, Sparse: 0.06 },
+      Ground: { Dark: 52.6, Gradient: 30.1, Light: 17.3 },
+      Contrast: { High: 39.9, Mid: 34.6, Low: 25.5 },
+    },
+    long: {
+      Grid: { Small: 19.9, Medium: 40.2, Large: 39.9 },
+      Region: { Cluster: 62.9, Ell: 14.0, Bar: 9.9, 'Twin Cluster': 6.0, Field: 3.7, 'Twin Ell': 1.6, 'Twin Bar': 1.4, 'Twin Field': 0.38 },
+      Coverage: { Full: 91.4, Scattered: 8.6, Sparse: 0.02 },
+      Ground: { Dark: 52.6, Gradient: 30.1, Light: 17.3 },
+      Contrast: { High: 39.9, Mid: 34.6, Low: 25.5 },
+    },
+  };
+  // Los mismos cortes que las paletas (E.palRarity), en porcentaje.
+  const rarityOf = pct => pct > 8 ? 'common' : pct > 3 ? 'uncommon' : pct > 1 ? 'rare' : pct > 0.3 ? 'superrare' : 'legendary';
+  const ORDER = ['common', 'uncommon', 'rare', 'superrare', 'legendary'];
+  const pctText = pct => pct == null ? 'nunca en 100.000' : pct >= 10 ? Math.round(pct) + ' %' : pct >= 1 ? pct.toFixed(1).replace('.', ',') + ' %' : String(pct).replace('.', ',') + ' %';
+
   function traits(res) {
     const cols = res.cols || res.n, rows = res.rows || res.n;
     const total = cols * rows;
+    const T = FREQ[cols === rows ? 'square' : 'long'];
     const coveragePct = Math.round((res.drawn / total) * 100);
-    const coverageLabel = coveragePct > 70 ? 'Full' : coveragePct > 40 ? 'Scattered' : coveragePct > 0 ? 'Sparse' : 'Empty';
-    const coverageR = coveragePct === 0 ? 'legendary' : coveragePct > 70 ? 'uncommon' : 'common';
-
-    // La rareza la fija n (celdas en el lado corto), que es la decisión; las
-    // celdas del lado largo son consecuencia del formato, no una tirada más.
-    const gridLabel = res.n <= 3 ? 'Small' : res.n <= 5 ? 'Medium' : 'Large';
-    const gridR = res.n === 7 ? 'uncommon' : res.n === 3 ? 'uncommon' : 'common';
-
-    const shape = shapeOf(res.region);
+    const coverage = coveragePct > 70 ? 'Full' : coveragePct > 40 ? 'Scattered' : coveragePct > 0 ? 'Sparse' : 'Empty';
+    // n es la decisión; las celdas del lado largo son consecuencia del formato.
+    const size = res.n <= 3 ? 'Small' : res.n <= 5 ? 'Medium' : 'Large';
+    const shape = (res.twin.size ? 'Twin ' : '') + shapeOf(res.region);
     const cells = res.region.size + res.twin.size + res.accent.size;
-    const regionLabel = (res.twin.size ? 'Twin ' : '') + shape + ' · ' + cells + '/' + total;
-    const regionR = res.twin.size ? 'rare' : shape === 'Solo' ? 'rare' : (shape === 'Field' || shape === 'Bar') ? 'uncommon' : 'common';
-
     const k = res.roles.contrast;
-    const contrastLabel = k > 0.6 ? 'High' : k > 0.3 ? 'Mid' : 'Low';
-    const contrastR = k > 0.6 ? 'common' : k > 0.3 ? 'common' : 'uncommon';
+    const contrast = k > 0.6 ? 'High' : k > 0.3 ? 'Mid' : 'Low';
+    const ground = res.bg === 'gradient' ? 'Gradient' : res.roles.inverted ? 'Light' : 'Dark';
 
-    const groundLabel = res.roles.inverted ? 'Light' : 'Dark';
-    const groundR = res.roles.inverted ? 'uncommon' : 'common';
-
-    const prob = res.pal.prob != null ? res.pal.prob : 0.05;
-    const w = r => (r === 'rare' ? 0.3 : r === 'uncommon' ? 0.6 : 1);
-    const score = prob * w(gridR) * w(regionR) * w(groundR) * (coverageR === 'uncommon' ? 0.7 : 1);
-    const overall = score > 0.06 ? 'common' : score > 0.025 ? 'uncommon' : score > 0.008 ? 'rare' : score > 0.002 ? 'superrare' : 'legendary';
-
-    return {
-      list: [
-        { key: 'Palette',  val: res.pal.name, colors: res.pal.colors, rarity: E.palRarity(prob) },
-        { key: 'Grid',     val: cols + '×' + rows + ' · ' + gridLabel, rarity: gridR },
-        { key: 'Region',   val: regionLabel, rarity: regionR },
-        { key: 'Coverage', val: coverageLabel + ' · ' + coveragePct + '%', rarity: coverageR },
-        { key: 'Ground',   val: groundLabel, rarity: groundR },
-        { key: 'Contrast', val: contrastLabel, rarity: contrastR },
-      ],
-      overall,
+    const t = (key, name, val) => {
+      const pct = T[key][name];
+      return { key, val, freq: pct == null ? null : pct, freqText: pctText(pct), rarity: rarityOf(pct == null ? 0 : pct) };
     };
+    const list = [
+      t('Grid', size, cols + '×' + rows + ' · ' + size),
+      t('Region', shape, shape + ' · ' + cells + '/' + total),
+      t('Coverage', coverage, coverage + ' · ' + coveragePct + '%'),
+      t('Ground', ground, ground),
+      t('Contrast', contrast, contrast),
+    ];
+    // La pieza es tan rara como su rasgo más raro. La paleta va aparte, con su
+    // propia etiqueta: su peso depende de la fecha y del catálogo, no de DTKRT.
+    const overall = list.reduce((a, x) => (ORDER.indexOf(x.rarity) > ORDER.indexOf(a) ? x.rarity : a), 'common');
+    const prob = res.pal.prob != null ? res.pal.prob : 0.05;
+    list.unshift({ key: 'Palette', val: res.pal.name, colors: res.pal.colors, rarity: E.palRarity(prob) });
+    return { list, overall };
   }
 
-  (global.HOKS = global.HOKS || {}).DTKRT = { render, traits, THRESHOLD, MARGIN, BG_GRADIENT };
+  (global.HOKS = global.HOKS || {}).DTKRT = { render, traits, THRESHOLD, MARGIN, BG_GRADIENT, SLIT, SNAP, FREQ };
 })(typeof window !== 'undefined' ? window : globalThis);

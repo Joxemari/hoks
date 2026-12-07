@@ -317,10 +317,16 @@ redeploy de Pages.
   bilineal de 4 esquinas, `drawMeshGradient`) y **grano de film** por
   soft-light (`bakeGrain`/`applyGrain`).
 - **DTKRT**: la misma malla de DTK leída dos veces — *presencia* (¿hay círculo?) y
-  *pertenencia* (región crecida celda a celda). Rompe con las "G" a propósito:
-  fondo **plano** (figura/fondo necesita un plano estable), margen para que el
-  suelo se vea, y tres roles de color fijos por luma (suelo/bloque/punto) en vez
-  de un color por forma. Conserva el grano. Es la dirección actual del trabajo.
+  *pertenencia* (región crecida celda a celda). Margen para que el suelo se vea,
+  y tres roles de color fijos por luma (suelo/bloque/punto) en vez de un color
+  por forma. El fondo es plano 7 de cada 10 veces y degradado de toda la paleta
+  las otras 3; los roles se eligen contra el suelo plano, así que sobre el
+  degradado algún círculo puede no verse, y eso lo descarta la selección
+  (decidido en diciembre de 2026, como en KRRTK y DTK). Desde entonces la segunda
+  región y la celda suelta nacen apartadas de la región (`params.slit`) y la
+  malla va en píxel entero (`params.snap`); `{ slit:'touch', snap:false }` es la
+  regla de antes, al píxel. Los rasgos del laboratorio dicen su frecuencia
+  medida. Conserva el grano. Ver `sketches/dtkrt/verificacion/`.
 - **La tinta tiene que verse sobre el suelo** (`E.pickInk`, `E.inkOn`,
   `E.blendFor`): las paletas son listas planas y el suelo sale de la misma lista,
   así que la tirada del color podía caer justo en el color de debajo — la marca se
