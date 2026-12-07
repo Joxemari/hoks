@@ -13,7 +13,7 @@ import fs from 'fs'; import path from 'path';
 import { open, seedAt, FORMATS } from './rig.mjs';
 
 // nombre: [apagado, encendido, con qué variante se eligen las semillas (por defecto, la encendida)]
-const ANTES = { thresholdMid: 0.6, rescueStep: 0, snap: false };
+const ANTES = { thresholdMid: 0.6, rescueStep: 0, snap: false, rectAlpha: 0.61, fieldProbs: [0.5, 0.5] };
 export const HOJAS = {
   'regla': [ANTES, {}],
 };

@@ -39,15 +39,18 @@
   // decidía la regla, la decidía el redondeo. En cuadrado a 600/760 px y A3 el
   // paso ya es entero y no cambia nada.
   const SNAP          = true;
-  const RECT_ALPHA = 0.61;  // 155/255 — cuadrados semitransparentes sobre el gradiente
+  const RECT_ALPHA = 0.6;   // opacidad de los cuadrados (dic 2026; antes 0.61, 155/255)
   const REF        = 600;   // lado corto de referencia (calibra el grano)
   const BG_GRADIENT = 30;   // % de degradado cuando el fondo va en 'auto' (el resto, plano)
-  const P_WIDE     = 0.5;   // en DIN: un campo con mucho aire vs dos ceñidos
+  // En DIN, cuántos campos de alto: 1 (29% de aire), 2 (8,6%) o 3 (18,9%).
+  // Dic 2026; antes 1 y 2 al 50% y el 3 solo forzándolo en el laboratorio.
+  const FIELD_PROBS = [0.4, 0.4, 0.2];
 
   // ── Entrada principal ───────────────────────────────────────────────────────
   // opts: { palettes, locked, lockedIdx,
-  //         params:{ grainScale, threshold, thresholdMid, rescueStep, snap, rectAlpha } }
-  // La regla de antes de diciembre de 2026, al píxel: { thresholdMid: 0.6, rescueStep: 0, snap: false }.
+  //         params:{ grainScale, threshold, thresholdMid, rescueStep, snap, rectAlpha, fieldProbs } }
+  // La regla de antes de diciembre de 2026, al píxel:
+  //   { thresholdMid: 0.6, rescueStep: 0, snap: false, rectAlpha: 0.61, fieldProbs: [0.5, 0.5] }.
   function render(ctx, W, H, seed, opts) {
     opts = opts || {};
     const params = opts.params || {};
@@ -80,17 +83,21 @@
     // obliga a un 29%, el doble que sus hermanas. Así KRRTK, DTK y DTKRT se
     // retiran del papel lo mismo y leen como una sola serie.
     // El laboratorio lo fuerza con fieldsShort cuando interesa mirar otra cosa.
-    // Dos lecturas del mismo pliego, y las dos son la obra: UN campo grande con
-    // mucho aire alrededor, o DOS campos más pequeños ceñidos al papel. Con la
-    // unidad cuadrada el margen no se elige, se deduce —29% con uno, 8,6% con
-    // dos—, así que elegir cuántos campos ES elegir cuánto aire. Lo decide la
-    // tirada, como el resto de la obra; el laboratorio lo fuerza con fieldsShort.
+    // Tres lecturas del mismo pliego, y las tres son la obra: UN campo de alto,
+    // con mucho aire alrededor (40%); DOS, ceñidos al papel (40%); o TRES, una
+    // rejilla menuda con aire medio (20%). Con la unidad cuadrada el margen no se
+    // elige, se deduce —29%, 8,6% y 18,9%—, así que elegir cuántos campos ES
+    // elegir cuánto aire. Lo decide UNA tirada, como antes la de uno o dos, así
+    // que el resto del azar no se mueve; el laboratorio lo fuerza con fieldsShort.
     // Se sortea siempre, aunque en cuadrado no se use: así el stream no depende
     // del formato más de lo imprescindible.
-    const wide = rng.bool(P_WIDE);
+    const fieldProbs = params.fieldProbs || FIELD_PROBS;
+    const vAir = rng.next();
+    let nDin = 1;
+    for (let k = 0, acc = 0; k < fieldProbs.length; k++) { acc += fieldProbs[k]; if (vAir < acc) { nDin = k + 1; break; } nDin = k + 1; }
     const squareSheet = Math.abs(W - H) < 1 || E.fieldMode(params) === 'square';
     const n = params.fieldsShort ? Math.max(1, params.fieldsShort)
-            : squareSheet ? 1 : (wide ? 1 : 2);
+            : squareSheet ? 1 : nDin;
     const G = E.fieldGrid(W, H, n, params);
     const { pitch: side, cols, rows, ox, oy } = G;
 
@@ -203,7 +210,7 @@
     const bg = corners && !E.meshGround(corners) ? 'gradient' : 'solid';
     return { pal, squares: squares.length, drawCount, depthLevel, coveragePct,
              sizes: sizes.size, bg, grain: grainScale > 0,
-             fields: cols * rows, air: cols * rows > 1 ? 'Tight' : 'Wide' };
+             fields: cols * rows, air: cols * rows === 1 || n === 1 ? 'Wide' : n === 2 ? 'Tight' : 'Medium' };
   }
 
   // Traits + rareza global a partir de un resultado de render().
@@ -234,5 +241,5 @@
     };
   }
 
-  (global.HOKS = global.HOKS || {}).KRRTK = { render, traits, THRESHOLD, THRESHOLD_MID, RESCUE_STEP, SNAP, RECT_ALPHA, BG_GRADIENT };
+  (global.HOKS = global.HOKS || {}).KRRTK = { render, traits, THRESHOLD, THRESHOLD_MID, RESCUE_STEP, SNAP, RECT_ALPHA, FIELD_PROBS, BG_GRADIENT };
 })(typeof window !== 'undefined' ? window : globalThis);

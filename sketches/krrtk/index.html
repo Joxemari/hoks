@@ -110,9 +110,9 @@
 <div class="group">
       <span class="lbl">Aire · campos en el lado corto · <span id="fsV">auto</span></span>
       <input type="range" id="fs" min="0" max="3" step="1" value="0">
-      <span class="hintline">0 = lo decide la tirada. Con la unidad cuadrada y el margen igual
-        en los cuatro lados, el margen NO se elige: lo fija cuántos campos caben
-        (1 campo → 29% de aire · 2 → 8,6% · 3 → 18,9%).</span>
+      <span class="hintline">Solo en horizontal. 0 = lo decide la tirada: 1 campo de alto el 40%,
+        2 el 40%, 3 el 20%. Con la unidad cuadrada y el margen igual en los cuatro lados,
+        el margen NO se elige: lo fija cuántos campos caben (1 → 29% de aire · 2 → 8,6% · 3 → 18,9%).</span>
     </div>
 <div class="group">
       <span class="lbl">Umbral · <span id="thV">0,60 · medianos 0,50</span></span>
@@ -122,11 +122,11 @@
         van siempre 0,1 por debajo (producción: 0,60 y 0,50 → 5,5 cuadrados de 13 de media).</span>
     </div>
 <div class="group">
-      <span class="lbl">Opacidad · <span id="alV">0,61</span></span>
-      <input type="range" id="al" min="0.2" max="1" step="0.01" value="0.61">
+      <span class="lbl">Opacidad · <span id="alV">0,60</span></span>
+      <input type="range" id="al" min="0.2" max="1" step="0.01" value="0.6">
       <span class="hintline">Cuánto tapa cada cuadrado lo que tiene debajo. Con 1 tapa del todo y quedan
         los colores planos de la paleta; por debajo deja ver el fondo y lo que pisa, y donde dos se
-        superponen sale un tono que no está en la paleta (producción: 0,61).</span>
+        superponen sale un tono que no está en la paleta (producción: 0,60).</span>
     </div>
       </details>
     </section>
@@ -221,6 +221,7 @@ function params() {
     rescueStep:   WORK.RESCUE_STEP,
     snap:         WORK.SNAP,
     rectAlpha:    parseFloat($('al').value),
+    fieldProbs:   WORK.FIELD_PROBS,
   };
 }
 let palPicker = null;

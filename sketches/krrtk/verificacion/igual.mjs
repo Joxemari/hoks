@@ -14,7 +14,7 @@ const N = parseInt(process.argv[2], 10) || 300, ref = process.argv[3] || 'origin
 const old = execFileSync('git', ['-C', ROOT, 'show', ref + ':sketches/krrtk/algo.js']).toString('utf8');
 const a = await open({ algo: old }), b = await open();
 const seeds = Array.from({ length: N }, (_, i) => seedAt(i));
-const ANTES = { thresholdMid: 0.6, rescueStep: 0, snap: false };
+const ANTES = { thresholdMid: 0.6, rescueStep: 0, snap: false, rectAlpha: 0.61, fieldProbs: [0.5, 0.5] };
 let bad = 0, total = 0;
 for (const fmt of Object.keys(FORMATS)) {
   const [W, H] = FORMATS[fmt];

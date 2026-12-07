@@ -20,7 +20,7 @@ después de tirar. Con eso:
   selección. Su código ya no está; queda en el historial de git.
 
 La regla de antes sigue disponible al píxel con
-`{ thresholdMid: 0.6, rescueStep: 0, snap: false }`. Es lo que usa `igual.mjs`.
+`{ thresholdMid: 0.6, rescueStep: 0, snap: false, rectAlpha: 0.61, fieldProbs: [0.5, 0.5] }`. Es lo que usa `igual.mjs`.
 
 ### Resultado (300 semillas por formato, paleta sorteada, sin grano)
 

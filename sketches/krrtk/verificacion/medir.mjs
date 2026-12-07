@@ -24,7 +24,7 @@ import { open, seedAt, FORMATS } from './rig.mjs';
 // La regla de antes de diciembre de 2026 y la de ahora. Las propuestas que se
 // descartaron (estructura mínima, tinta sobre lo de debajo) ya no están en el código.
 export const VARIANTES = {
-  'antes':  { thresholdMid: 0.6, rescueStep: 0, snap: false },
+  'antes':  { thresholdMid: 0.6, rescueStep: 0, snap: false, rectAlpha: 0.61, fieldProbs: [0.5, 0.5] },
   'ahora':  {},
 };
 const N = parseInt(process.argv[2], 10) || 600;
