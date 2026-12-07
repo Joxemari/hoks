@@ -421,7 +421,9 @@ lo edita a mano.
   de las familias activas son la primera pieza publicada, tal cual: DTKRT y TRZS
   la de su lote de noviembre de 2026, PLLS y KRRTK la del capítulo 01 (Poet). La de ECLPS y la de DTK siguen siendo un
   render con seed fijo, **provisional** (DTK: 3362833432, Poet, cuadrado —sus
-  cuatro piezas publicadas son de la regla antigua, sin margen—): en cuanto haya lote se cambia por obra
+  cuatro piezas publicadas son de la regla antigua, sin margen; desde diciembre de 2026 llevan
+  receta reconstruida y se reimprimen con `rerender`, en composición: las tres de degradado con el
+  `algo.js` de agosto, la de fondo plano con `sketches/dtk/legado/abril-2026.js`—): en cuanto haya lote se cambia por obra
   publicada. El campo `ogImage` de `works.json` dice quién tiene la suya; sin él
   se cae a `preview.png`, que es mejor que un 404.
 - **`assets/static.css`** — el estilo de ese bloque, en archivo y no repetido en
