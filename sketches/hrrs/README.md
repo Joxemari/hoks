@@ -5873,6 +5873,15 @@ nacen de su pared claramente menores (0,55–0,9 de lo que eran). La cadena deja
 iguales. **Flojo:** tres de doce se quedan en dos lazos; sigue sin haber uno DENTRO de otro.
 **Batería:** solape 0 de 900; auto-pisado 0 de 900; pelo 0 por debajo de g en 150; escapados 0 de 300.
 
+**Vuelta 135 — el colgado cuelga.** En la hoja de comparación dos de cuatro `colgado` nacían del canto
+de abajo o de un costado; la única referencia de la familia cuelga del de arriba. El reparto pasa de
+64 % arriba a 82 % (6 % cada uno de los otros tres cantos, que son extrapolación mía y no referencia).
+**Batería:** solape 0 de 600; auto-pisado 0 de 150; pelo 0 por debajo de g en 120.
+**Los «escapados», mirados (26 de 1.160):** en los tipos de hebra son cabos sangrados que siguen más
+allá del sangrado declarado, FUERA del pliego: no se ven ni se imprimen; es contabilidad, no defecto.
+Los cinco de `trabado` no los explico (el volcado de una de esas obras da todo dentro, con margen);
+queda sin resolver.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
