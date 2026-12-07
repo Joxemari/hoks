@@ -6241,6 +6241,20 @@ mueren contra otro (ninguno de costado), 25 % se quedan cerca, 19 % libres. Lo q
 debajo de g; canto 0; misma huella a tres resoluciones 9 de 9.
 **Cuesta:** las celdas bajan (8 de 12 obras sin ninguna; el original, 5). Es lo siguiente.
 
+**Vuelta 159 — la composición de `bucle`, medida contra el original; y el acabado.** El autor: «compositivamente puede mejorar aún; …
+incluso el acabado de la línea, el trazo». Medido (`composicion.py`): el original es un nudo alargado 2,1 veces a 32° —tumbado— que cruza
+el 93 % del ancho; la otra estampa de la familia, tumbada en horizontal (1,6). `bucle` salía en cualquier dirección, a menudo de pie
+(105–130°), llenando el 46–83 % del ancho, y con la mitad del largo de trazo (118 bandas contra 229, medidas igual, con el esqueleto).
+Ahora: el crecimiento vive en una ELIPSE tumbada (0–35° o su espejo, alargada 1,6–2,3, que cruza casi todo el ancho; el trazo que se sale
+más de un 15 % se para, como en el canto), el primer trazo arranca en un extremo y viaja por su eje, y la obra crece hasta el largo total
+del original, no hasta un número de trazos. La regla de «como mucho tres juntos» solo cuenta lo que va AL LADO (la mitad del tramo a menos
+de tres separaciones), no lo que cruza: en un nudo prieto siempre cruza algo, y rechazaba 37 000 intentos. Acabado: la mano medida del
+cartel (`vibra` 1,5) y los cabos libres sesgados 2–10°, como `gesto`.
+**Medido** (`bucle`): eje del conjunto 2–30° o 143–173°, alargamiento 1,3–2,5, 60–90 % del ancho; largo total 139 bandas (108–222);
+celdas 0–4; cabos que mueren 59 % (original 56), libres 30 % (19); distancia común 91,9 %; sueltos 20 de 261; solape 0 de 60;
+auto-pisado 0; pelo 0 por debajo de g; canto 0; misma huella a tres resoluciones 9 de 9.
+**Falta:** largo (139 contra 229), celdas (media ~1,5 contra 5), los cabos que aún acaban de costado (75), y la cascada en diagonal.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
