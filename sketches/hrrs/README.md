@@ -6183,6 +6183,18 @@ dos, 21 % tres o cuatro; `corte` 24/49/18/9 %. Faltan piezas en U y en E, y huec
 **Medido** (`corte` ×3): distancia común 82,9 % de los puntos juntos (entre medias 2,3 %); sueltos 0; solape 0 de 90; pelo 0 por
 debajo de g; canto 0 de 30.
 
+**Vuelta 154 — `tejido` deja de ser ortogonal; los números de la gramática para bucle y tejido (`gramatica.py`, estudio).**
+Sobre la referencia y la salida (hoja de 12): qué parte de cada trazo va JUNTO a otro, el pelo, el tramo recto, la orientación.
+Nudo de lazos (bucle): junto 62–65 %, pelo 0,14–0,33 W, tramo 1,7–2,3 W; `bucle`: junto 35 %, pelo 0,47, tramo 4,3 —su problema es
+la gramática, no el acabado—. Nudo de líneas (tejido): junto 64 %, tramo 1,6, y solo el 12 % del filo a menos de 2° del eje;
+`tejido`: junto 63 %, tramo 1,8, pero el 71 % del filo sobre el eje. Arreglado como el bloque: cizalla por bandas con la mezcla
+medida, aplicada a cada trazo ANTES de ponerlo (`ponT`; aplicada después, la prueba final borraba trazos y lo junto caía al 25 %), y
+con tope de 7°: `pon` corta lo que se acerca a menos de 0,985 D, y a 12° dos paralelas quedan a 0,978 D —cortaba justo las parejas—.
+Ahora: filo sobre el eje 25 % (2–5° 36 %, 5–10° 22 %); junto 54 %. Falta el 10–35° de la referencia, que son tramos que ya van
+en oblicuo. **Sigue mal en `tejido`:** 100 de 315 trazos sueltos —la regla del autor, «todos se relacionan»—; era 90 de 290.
+**Medido** (`tejido` ×3): distancia común 88,4 %; solape 0 de 90; auto-pisado 0 de 60; pelo 0 por debajo de g; canto 0 de 30;
+determinismo 9 de 9 a tres resoluciones.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

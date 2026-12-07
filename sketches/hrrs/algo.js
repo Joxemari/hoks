@@ -5256,6 +5256,17 @@
         const ms = muestrear(t.pts, W / 4), nE = 5; let mal = false; for (let j = 0; j < k && !mal; j++) for (let n = 0; n < ms.length; n++) { const q = ms[n], cabo = n < nE || n >= ms.length - nE; let d = Infinity; for (const sg of trazos[j].segs) d = min(d, pointSegDist(q.x, q.y, sg[0], sg[1], sg[2], sg[3])); if (d < (cabo ? W / 2 + g : D) * 0.97) { mal = true; break; } }
         if (mal) trazos.splice(k, 1); } }
     if (O.tejido) { trazos.length = 0;
+      // LA ORIENTACIÓN DE LA REFERENCIA (vuelta 153). Medido por largo de filo (gramatica.py): en el nudo de líneas solo el 12 % de los
+      // filos va a menos de 2° del eje; en `tejido`, el 71 %. El arreglo del bloque: una cizalla por bandas —x se corre con y, y con x—
+      // con el ángulo de cada banda sacado de la mezcla medida (0–2° 12 %, 2–5° 23 %, 5–10° 24 %, 10–12° el resto; lo que la referencia
+      // tiene a 20–35° son tramos que ya van en oblicuo). Se aplica a cada trazo ANTES de ponerlo (`ponT`): aplicada después, el cabo que
+      // muere contra otro se corría distinto que su vecino y la prueba final borraba trazos (lo que va junto pasó del 63 al 25 %).
+      const angM = () => { const r = rng.range(0, 1), a = r < 0.12 ? rng.range(0, 2) : r < 0.35 ? rng.range(2, 5) : rng.range(5, 7); return Math.tan(a * RAD); };   // (tope 7°: `pon` corta lo que se acerca a menos de 0,985 D, y a 12° dos paralelas quedan a 0,978 D: cortaba justo las parejas)
+      const bandasZ = (lo, hi) => { const B = [{ c: lo, z: 0, s: 0 }]; let c = lo, z = 0, sg = rng.bool(0.5) ? 1 : -1; while (c < hi) { const h = D * rng.int(2, 4), sl = (abs(z) > D * 1.2 ? -Math.sign(z) : sg) * angM(); B[B.length - 1].s = sl; z += sl * h; c += h; B.push({ c, z, s: 0 }); sg = -Math.sign(sl) || sg; } return B; };
+      const BY = bandasZ(-fh * 0.3, fh * 1.3), BX = bandasZ(-fw * 0.3, fw * 1.3);
+      const enZ = (B, v) => { let i = 0; while (i + 1 < B.length && B[i + 1].c <= v) i++; return B[i].z + B[i].s * (v - B[i].c); };
+      const mapaZ = q => ({ x: q.x + enZ(BY, q.y), y: q.y + enZ(BX, q.x) });
+      const ponT = (pl, ...r) => { const out = [pl[0]]; for (let i = 1; i < pl.length; i++) { const a0 = pl[i - 1], b0 = pl[i], n = max(1, Math.ceil(hypot(b0.x - a0.x, b0.y - a0.y) / (W * 0.5))); for (let m = 1; m <= n; m++) out.push({ x: a0.x + (b0.x - a0.x) * m / n, y: a0.y + (b0.y - a0.y) * m / n }); } return pon(sinCortos(out.map(mapaZ)), ...r); };
       const yT = fh * rng.range(0.24, 0.3), yC = fh * rng.range(0.47, 0.53), yL = fh * rng.range(0.72, 0.8), x0 = fw * rng.range(0.27, 0.32), x1 = fw * rng.range(0.66, 0.72), xFin = fw * rng.range(0.88, 0.95), xIni = fw * rng.range(0.06, 0.12);   // (la figura no cruza el pliego: entra y sale DENTRO, como la referencia)
       // una polilínea que avanza por su eje y deriva de lado a quiebros oblicuos (`deriva`: hacia dónde tiende, en anchuras)
       const onda = (a0, a1, b0, nJ, vert, deriva) => { const pts = [], cut = []; for (let i = 0; i < nJ; i++) cut.push(a0 + (a1 - a0) * rng.range(0.1, 0.9)); cut.sort((p, q) => (p - q) * Math.sign(a1 - a0));
@@ -5268,25 +5279,25 @@
       // A. el lazo y la horizontal de abajo: baja por la izquierda desde yT y dobla a la derecha hasta el canto (a veces en pareja)
       const yH = yC + fh * rng.range(0.02, 0.06), lz = onda(yT, yH - W * 2, x0, 2, true, rng.range(-1.5, 0.5)), lzE = lz[lz.length - 1];
       const hor = onda(lzE.x + W * 1.5, xFin, yH, 3, false, rng.range(-1, 1)), lazoPl = lz.concat([{ x: lzE.x + W * 1.2, y: yH }], hor.slice(1));
-      grupo(lazoPl, rng.bool(0.55) ? 2 : 1, 1).forEach(q => pon(q, 'hebra', W * 3));
+      grupo(lazoPl, rng.bool(0.55) ? 2 : 1, 1).forEach(q => ponT(q, 'hebra', W * 3));
       // C. el haz del centro: dos o tres bajan desde arriba derivando hacia dentro; uno sigue en pata por debajo de la horizontal
       const xc = x0 + (x1 - x0) * rng.range(0.38, 0.5), nC = rng.int(2, 3), vc = onda(yT + fh * rng.range(-0.02, 0.02), yL, xc, 4, true, rng.range(1.5, 4));
-      grupo(vc, nC, rng.bool(0.5) ? 1 : -1).forEach((q, i) => pon(i === 0 ? q : corta(q, 0, rng.range(0.42, 0.55)), 'hebra', W * 3));
+      grupo(vc, nC, rng.bool(0.5) ? 1 : -1).forEach((q, i) => ponT(i === 0 ? q : corta(q, 0, rng.range(0.42, 0.55)), 'hebra', W * 3));
       // D. la pareja de la derecha: baja desde arriba y dobla hacia el canto derecho por encima de la horizontal
       const yD = yC - fh * rng.range(0.03, 0.08), vd = onda(yT + fh * rng.range(-0.01, 0.03), yD, x1 - W * 2, 2, true, rng.range(-1, 1)), vE = vd[vd.length - 1];
       const dPl = vd.concat([{ x: vE.x + W * 1.2, y: yD + W * 1.2 }], onda(vE.x + W * 2.4, xFin - W * rng.range(0, 2), yD + W * 1.2, 2, false, 0).slice(1));
-      grupo(dPl, 2, -1).forEach(q => pon(q, 'hebra', W * 3));
+      grupo(dPl, 2, -1).forEach(q => ponT(q, 'hebra', W * 3));
       // E. la pata de la derecha: nace bajo la pareja y baja cruzando la horizontal
-      pon(onda(yD + D * 2.5, yL * rng.range(0.97, 1.02), x1 - W * rng.range(2.5, 4), 2, true, rng.range(-1, 1)), 'hebra', W * 3);
+      ponT(onda(yD + D * 2.5, yL * rng.range(0.97, 1.02), x1 - W * rng.range(2.5, 4), 2, true, rng.range(-1, 1)), 'hebra', W * 3);
       // B. la entrada: viene del canto izquierdo, dobla hacia abajo por fuera del lazo, a un pelo, y sigue en pata
       const yE = yT + (yH - yT) * rng.range(0.3, 0.5), xE = x0 - D - W * rng.range(0.4, 1.2);
       const ent = [{ x: xIni, y: yE + W * rng.range(-0.5, 0.5) }, { x: xE - W * 1.4, y: yE }, { x: xE, y: yE + W * 1.4 }].concat(onda(yE + W * 1.4, yL * rng.range(0.98, 1.03), xE, 3, true, rng.range(-1, 2)).slice(1));
-      pon(ent, 'hebra', W * 3);
+      ponT(ent, 'hebra', W * 3);
       // G. el travesaño: nace a un pelo del haz del centro y sale por el canto derecho entre la pareja y la horizontal; se pone de
       //    los últimos, así que lo cortan las verticales que cruza (la pata y la pareja): es el cruce que en la referencia pasa por debajo
-      if (rng.bool(0.75)) { const yG = (yD + W * 1.2 + yH) / 2 + W * rng.range(-0.6, 0.6); pon(onda(xc + D * rng.range(1, 2.5), xFin - W * rng.range(1, 3), yG, 2, false, rng.range(-0.8, 0.8)), 'hebra', W * 3); }
+      if (rng.bool(0.75)) { const yG = (yD + W * 1.2 + yH) / 2 + W * rng.range(-0.6, 0.6); ponT(onda(xc + D * rng.range(1, 2.5), xFin - W * rng.range(1, 3), yG, 2, false, rng.range(-0.8, 0.8)), 'hebra', W * 3); }
       // F. la barra de arriba del lazo: de lo alto de la vertical izquierda hacia el haz del centro, donde muere a un pelo
-      const yB = yT + W * rng.range(1.4, 2.6); pon([{ x: x0 + D, y: yB }, { x: (x0 + xc) / 2, y: yB + W * rng.range(-0.6, 0.6) }, { x: xc, y: yB + W * rng.range(-0.3, 1) }], 'hebra', W * 3);
+      const yB = yT + W * rng.range(1.4, 2.6); ponT([{ x: x0 + D, y: yB }, { x: (x0 + xc) / 2, y: yB + W * rng.range(-0.6, 0.6) }, { x: xc, y: yB + W * rng.range(-0.3, 1) }], 'hebra', W * 3);
       for (let k = trazos.length - 1; k >= 0; k--) { const t = trazos[k]; if (t.pts.length > 2 && sePisa(t.pts)) { trazos.splice(k, 1); continue; }
         const ms = muestrear(t.pts, W / 4), nE = 5; let mal = false; for (let j = 0; j < k && !mal; j++) for (let n = 0; n < ms.length; n++) { const q = ms[n], cabo = n < nE || n >= ms.length - nE; let d = Infinity; for (const sg of trazos[j].segs) d = min(d, pointSegDist(q.x, q.y, sg[0], sg[1], sg[2], sg[3])); if (d < (cabo ? W / 2 + g : D) * 0.97) { mal = true; break; } }
         if (mal) trazos.splice(k, 1); } }
