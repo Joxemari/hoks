@@ -5768,6 +5768,14 @@ cuerda entre dos lados, casi nunca queda sitio. En la referencia esa línea atra
 casi entero. No está resuelto; queda el mecanismo.
 **Batería:** solape 0 de 900 (lazos ×3 formatos); pelo 0 por debajo de g en 150.
 
+**Vuelta 125 — los escapes que quedaban.** De los 22 trazos escapados de la vuelta 119 (tipos
+de celdas), la mayoría era la misma causa que en la hebra: el trazo solo se declaraba
+sangrado si salía su EJE, y el detector mide la tinta. Ahora en los dos motores sangra quien
+toca el canto con su tinta (media anchura y un poco más). `obra.js`: escapes **7 de 571**
+(eran 98 al empezar la noche y 22 tras la vuelta 119). Los que quedan pasan del sangrado
+declarado por centésimas del lado corto; no se han perseguido.
+**Batería:** solape 0 de 420 en los siete tipos antiguos; pelo 0 por debajo de g en 140.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

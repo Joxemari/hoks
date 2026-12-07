@@ -3852,7 +3852,7 @@
       const cen = pts.reduce((a, q) => ({ x: a.x + q.x / pts.length, y: a.y + q.y / pts.length }), { x: 0, y: 0 });
       pts = densa(giraYdesvia(pts, rot, cen.x, cen.y), !!pz.marco && !zig);   // (con zigzag el marco se deforma con la rejilla: por encima de la zona sigue recto, porque ahí el zigzag vale cero)
       const ramas = (pz.ramas || []).map(rc => densa(giraYdesvia(ejeDe(rc, true), rot, cen.x, cen.y)));
-      const fuera = pts.some(q => q.x < 0 || q.y < 0 || q.x > fw || q.y > fh);
+      const hWp = W * 0.6, fuera = pts.some(q => q.x < hWp || q.y < hWp || q.x > fw - hWp || q.y > fh - hWp);   // (vuelta 125: sangra quien toca el canto con su tinta, como en la hebra)
       // GROSOR HOMOGÉNEO (el autor): sin gubia —la deriva de anchura abría cuñas entre
       // paralelas— y ±2 % por pieza
       ctx.trazos.push({ pts, segs: segsDe(pts), ramas, W: W * (O.anchoVar ? O.anchoVar[0] + (O.anchoVar[1] - O.anchoVar[0]) * Math.sqrt(rng.range(0, 1)) : rng.range(0.98, 1.02)),   /* (`anchoVar`, vuelta 117: piezas de distinto ancho, SIEMPRE hacia abajo — la pieza fina deja más blanco a sus lados, nunca menos) */ rel: pz === vivas[0] ? 'espina' : 'paseo', sangra: fuera, gubia: params.gubia || O.gubia ? gubiaDe(rng, ctx) : null, fin: 'paseo', celdas: pz.length, cruza: !!pz.cruza, marco: !!pz.marco });
@@ -5101,7 +5101,7 @@
         while (p.length > 2 && !den(p[0]) && !den(p[1])) { p = p.slice(1); toca = true; } if (!den(p[0]) && den(p[1])) { p = [corta(p[1], p[0])].concat(p.slice(1)); toca = true; }
         while (p.length > 2 && !den(p[p.length - 1]) && !den(p[p.length - 2])) { p = p.slice(0, -1); toca = true; } if (!den(p[p.length - 1]) && den(p[p.length - 2])) { p = p.slice(0, -1).concat([corta(p[p.length - 2], p[p.length - 1])]); toca = true; }
         if (toca && p.length >= 2) { t.pts = p; t.segs = segsDe(p); } } }
-    for (const t of trazos) { const hW = W * (t.wk || 1) * 0.52, fuera = t.pts.some(q => q.x < hW || q.y < hW || q.x > fw - hW || q.y > fh - hW);   /* (sangra quien toca el canto con su TINTA, no solo con su eje) */
+    for (const t of trazos) { const hW = W * (t.wk || 1) * 0.6, fuera = t.pts.some(q => q.x < hW || q.y < hW || q.x > fw - hW || q.y > fh - hW);   /* (sangra quien toca el canto con su TINTA, no solo con su eje) */
       // (la anchura varía ±2 % por trazo; en la travesía, con el pelo a 0,04 W, eso se
       // comía medio canal, y aun ±0,5 % de una banda de 82 px es medio píxel por filo:
       // ahí la anchura es la misma en todos los trazos)
