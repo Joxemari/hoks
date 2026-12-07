@@ -1,7 +1,8 @@
 # DTK — verificación (6 de diciembre de 2026)
 
 Diagnóstico de la familia DTK y, debajo, las **tres correcciones** que salieron
-de él: están en `algo.js` **apagadas por defecto** (ver § Correcciones). El
+de él. **Retiradas el 7 de diciembre de 2026** (ver § Retiradas): lo que sigue
+sobre ellas es el registro de lo medido, no código vigente. El
 diagnóstico de esta primera parte se hizo sin tocar el algoritmo. DTK está graduada y
 apagada (`active: false` en `works.json`). No confundir con DTKRT, que nació de
 ella y tiene su propio diagnóstico.
@@ -155,3 +156,23 @@ Hojas de 24 piezas por formato con paleta automática, producción y corregida.
 - **La falta de una segunda decisión** (color al azar por círculo, sin roles) y
   el parecido con rejillas de puntos de colores ajenas siguen igual. No es un
   defecto medible: es la decisión de fondo del diagnóstico.
+
+---
+
+# Retiradas (7 de diciembre de 2026)
+
+Criterio de Joxemari, el mismo que en KRRTK: se evita lo defectuoso, no lo raro,
+y no se corrige el resultado después de tirar.
+
+- **Rejilla mínima** y **hueco si llena** corregían lo raro, no lo fallido: la
+  primera borraba el círculo solo (1×1, 1 de cada 7) y la segunda la rejilla
+  llena, que en 7×7 sale 1 de cada 500.000.
+- **Tinta sobre degradado** sí atacaba un fallo —círculos que la regla pone y en
+  el papel no se ven: 11,2 % de las piezas en cuadrado y 13,9 % en horizontal,
+  con Poet—, pero se decide como en KRRTK: lo descarta la selección, no el
+  código.
+
+Las tres salen de `algo.js` y del laboratorio. Sin ellas el render es idéntico al
+píxel al de `main` (900 piezas por formato con paleta fijada y sorteada, en
+cuadrado, vertical y horizontal). `medir.mjs --params` sigue aceptando
+parámetros, pero `algo.js` ya no lee estos tres.
