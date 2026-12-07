@@ -6209,6 +6209,25 @@ g; canto 0 de 30; determinismo 9 de 9 a tres resoluciones.
 mueren unos contra otros encerrando huecos; aquí hay pocos, separados, y casi nunca cierran— y el carácter del trazo —la referencia
 es poligonal, tramos rectos y esquinas limpias; aquí, con los giros encadenados, ondula como una línea—.
 
+**Vueltas 156–157 — `bucle` comparado contra el original, por estructura.** El autor: «sigue faltándole mucho; sigue aplicando la
+lógica de comparativa contra el original». Se midió lo que hace al original lo que es, y lo mismo en el motor, obra a obra:
+- **la forma del trazo** (simplificación ESTRUCTURAL de 0,4 bandas; a 0,15 el temblor de la mano contaba como vértice y daba tramos
+  de 1,7 y giros suaves, y el motor ondulaba): tramos de 3 bandas (2 a 7), giros de 25–45° el 39 %, 45–70° el 29 %, 70–100° el 18 %,
+  suaves solo el 14 %; el lado del giro apenas persiste (53 %). El motor vaga ahora con eso: poligonal, no ondulado;
+- **como mucho tres juntos**, por proximidad (a menos de tres separaciones, un solo trazo además del anfitrión): con la regla por
+  parentesco salía un haz de cinco;
+- **los cabos** (`cabos.js`, sobre la geometría; en el original sobre sus 8 ejes, desde la punta del cabo —el esqueleto de la imagen
+  hincha la cifra: sus espolones en cada esquina daban un 81 % falso—): el original, 56 % de los cabos muere contra otro trazo, 12 %
+  casi, 31 % libres. El motor tenía 9 % / 74 % / 18 %: los cabos se paraban CERCA de otro, a una banda, ni libres ni muertos. Ahora el
+  trazo busca dónde morir —desde su segundo tramo tuerce hacia el punto más cercano de otro, con un giro de la mezcla— y al final los
+  cabos se cierran al pelo: el cierre de cabos de `gesto` es ahora compartido (`cierraCabos(alcance, sesgo)`; `gesto` 1,5 D y cabos
+  libres sesgados, `bucle` 2,5 D). Ahora 39 % / 43 % / 19 %;
+- **las celdas** (blancos encerrados, `estructura.py`): el original 5; el motor 0 en las 12 obras de la hoja; ahora 0–4 (media 1,1).
+**Medido** (`bucle` ×3): distancia común 92,7 %; sueltos 17 de 250; solape 0 de 60; auto-pisado 0 de 60; pelo 0 por debajo de g;
+canto 0 de 30; misma huella a tres resoluciones 9 de 9. `gesto`, tras sacar el cierre a función: las mismas cifras que antes.
+**Falta:** más cabos que mueran (39 contra 56 %) y menos que se queden a una banda (43 contra 12 %); más celdas (1,1 contra 5); y la
+cascada en diagonal del original.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
