@@ -21,15 +21,11 @@
 import fs from 'fs';
 import { open, seedAt, FORMATS } from './rig.mjs';
 
+// La regla de antes de diciembre de 2026 y la de ahora. Las propuestas que se
+// descartaron (estructura mínima, tinta sobre lo de debajo) ya no están en el código.
 export const VARIANTES = {
-  'apagado':          {},
-  'P1':               { structMin: true },
-  'P1 pocos':         { structMin: 'pocos' },
-  'P2':               { inkOver: true },
-  'P2 suave':         { inkOver: 'suave' },
-  'P1+P2':            { structMin: true, inkOver: true },
-  'P1 pocos+P2 suave': { structMin: 'pocos', inkOver: 'suave' },
-  'P5 (snap)':        { snap: true },
+  'antes':  { thresholdMid: 0.6, rescueStep: 0, snap: false },
+  'ahora':  {},
 };
 const N = parseInt(process.argv[2], 10) || 600;
 const out = process.argv[3];
@@ -42,7 +38,7 @@ for (const pal of ['auto', 'Poet']) for (const fmt of Object.keys(FORMATS)) {
     for (const v of Object.keys(V)) o[v] = seeds.map(s => kMeasure(s, W, H, V[v], pal));
     return o;
   }, [N, W, H, VARIANTES, pal, Array.from({ length: N }, (_, i) => seedAt(i))]);
-  const base = res['apagado'];
+  const base = res['antes'];
   for (const v of Object.keys(VARIANTES)) {
     const P = res[v];
     for (const bg of ['todas', 'solid', 'gradient']) {

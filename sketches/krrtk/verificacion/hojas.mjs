@@ -1,8 +1,8 @@
-/* hojas — hojas de contactos de KRRTK, apagado | encendido, lado a lado.
+/* hojas — hojas de contactos de KRRTK, antes | ahora, lado a lado.
  *
  *   node sketches/krrtk/verificacion/hojas.mjs <dir de salida> [paleta=auto]
  *
- *   node sketches/krrtk/verificacion/hojas.mjs <dir> auto P2,azar     solo esas hojas
+ *   node sketches/krrtk/verificacion/hojas.mjs <dir> auto regla,azar   solo esas hojas
  *
  * Por cada formato saca, con grano y a 600 px de lado corto (reducidas a la mitad):
  *   <fmt>-<FIJAS>.png  las 12 primeras semillas de la serie mezclada, una opción | la otra
@@ -13,14 +13,13 @@ import fs from 'fs'; import path from 'path';
 import { open, seedAt, FORMATS } from './rig.mjs';
 
 // nombre: [apagado, encendido, con qué variante se eligen las semillas (por defecto, la encendida)]
+const ANTES = { thresholdMid: 0.6, rescueStep: 0, snap: false };
 export const HOJAS = {
-  'P1':       [{}, { structMin: true }],
-  'P2':       [{}, { inkOver: true }],
-  'P2-suave': [{}, { inkOver: 'suave' }, { inkOver: true }],   // las mismas 12 que P2: se ve cuáles deja en paz
+  'regla': [ANTES, {}],
 };
 // Hojas que no dependen de qué semillas cambian: las 12 primeras de la serie.
 export const FIJAS = {
-  'azar':        [{}, { structMin: 'pocos', inkOver: 'suave', snap: true }, 'apagado | recomendada (P1 pocos + P2 suave + cantos a píxel)'],
+  'azar':        [ANTES, {}, 'antes | ahora (medianos 50 %, rescate por rebaja, cantos a píxel)'],
   'degradado':   [{ bg: 'solid' }, { bg: 'gradient' }, 'fondo plano | degradado'],
   'aire-1-2':    [{ fieldsShort: 1 }, { fieldsShort: 2 }, 'un campo en el lado corto | dos', ['horizontal', 'vertical']],
   'aire-1-3':    [{ fieldsShort: 1 }, { fieldsShort: 3 }, 'un campo en el lado corto | tres', ['horizontal']],
@@ -69,7 +68,7 @@ for (const fmt of Object.keys(FORMATS)) {
       const o = []; for (const s of all) { if (kMeasure(s, W, H, A, pal).hash !== kMeasure(s, W, H, B, pal).hash) o.push(s); if (o.length === 12) break; } return o;
     }, [W, H, A, C || B, pal, Array.from({ length: 400 }, (_, i) => seedAt(i))]);
     await sheet(`${fmt}-${v}`, fmt, seeds, A, B,
-      `KRRTK · ${fmt} · paleta ${pal} · las 12 primeras semillas que cambian con ${C ? 'P2' : v} · apagado | ${v}`);
+      `KRRTK · ${fmt} · paleta ${pal} · las 12 primeras semillas que cambian · antes | ahora`);
   }
 }
 await close();

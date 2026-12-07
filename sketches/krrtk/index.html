@@ -114,47 +114,6 @@
         en los cuatro lados, el margen NO se elige: lo fija cuántos campos caben
         (1 campo → 29% de aire · 2 → 8,6% · 3 → 18,9%).</span>
     </div>
-<div class="group">
-      <span class="lbl">Umbral · <span id="thV">0.60</span></span>
-      <input type="range" id="th" min="0.2" max="0.95" step="0.05" value="0.6">
-      <span class="hintline">más alto = menos cuadrados (producción: 0.60)</span>
-    </div>
-<div class="group">
-      <span class="lbl">Opacidad del cuadrado · <span id="alV">0.61</span></span>
-      <input type="range" id="al" min="0.2" max="1" step="0.01" value="0.61">
-      <span class="hintline">opacidad de los cuadrados (producción: 0.61)</span>
-    </div>
-<div class="group">
-      <span class="lbl">Estructura mínima</span>
-      <select id="sm">
-        <option value="off">Apagada (producción)</option>
-        <option value="pocos">Solo hojas de 1–2 campos</option>
-        <option value="all">Todos los campos</option>
-      </select>
-      <span class="hintline">Propuesta 1 de la depuración, sin aprobar. Si un campo no enseña ni el
-        cuadrado grande ni ningún mediano, pasa el mediano que más cerca estuvo del umbral.</span>
-    </div>
-<div class="group">
-      <span class="lbl">Tinta sobre lo de debajo</span>
-      <select id="io">
-        <option value="off">Apagada (producción)</option>
-        <option value="suave">Suave · solo lo que no se ve</option>
-        <option value="sistema">Sistema · 0,08</option>
-      </select>
-      <span class="hintline">Propuesta 2 de la depuración, sin aprobar. Un cuadrado cuyo color casi
-        coincide con lo que tiene debajo (suelo, degradado u otro cuadrado) pasa al siguiente color
-        de la paleta. «Sistema» recolorea también el tono sobre tono que sí se lee.</span>
-    </div>
-<div class="group">
-      <span class="lbl">Cantos a píxel entero</span>
-      <select id="sn">
-        <option value="off">Apagado (producción)</option>
-        <option value="on">Encendido</option>
-      </select>
-      <span class="hintline">Propuesta 5 de la depuración, sin aprobar. En horizontal el paso del
-        retículo no es entero y entre cuadrados vecinos queda una línea de un píxel. En cuadrado a
-        600 y 760 px no cambia nada.</span>
-    </div>
       </details>
     </section>
 
@@ -210,7 +169,7 @@
 <script src="../_batch.js?v=11"></script>
 <script src="../_cartela.js?v=7"></script>
 <script src="../_engine.js?v=7"></script>
-<script src="./algo.js?v=6"></script>
+<script src="./algo.js?v=7"></script>
 <script>
 const WORK = HOKS.KRRTK;
 const BASE = 600, SHEET_BASE = 300;   // lado corto: hoja y hoja de contactos
@@ -239,14 +198,14 @@ function params() {
     bg:         $('bg').value,
     bgProbs: { gradient: parseInt($('bgP').value, 10) },
     grainScale: parseFloat($('grain').value),
-    threshold:  parseFloat($('th').value),
-    rectAlpha:  parseFloat($('al').value),
     fieldsShort: parseInt($('fs').value, 10) || 0,   // 0 = que lo sortee la seed
-    // Propuestas de la depuración (dic 2026). Van siempre escritas, también
-    // apagadas: la receta no puede heredar un defecto del código que cambie.
-    structMin: $('sm').value === 'all' ? true : $('sm').value === 'pocos' ? 'pocos' : false,
-    inkOver:   $('io').value === 'sistema' ? true : $('io').value === 'suave' ? 'suave' : false,
-    snap:      $('sn').value === 'on',
+    // La regla, fija (dic 2026): sin mando en el panel, pero escrita en la receta,
+    // porque una pieza publicada no puede depender de un defecto del código.
+    threshold:    WORK.THRESHOLD,
+    thresholdMid: WORK.THRESHOLD_MID,
+    rescueStep:   WORK.RESCUE_STEP,
+    snap:         WORK.SNAP,
+    rectAlpha:    WORK.RECT_ALPHA,
   };
 }
 let palPicker = null;
@@ -356,11 +315,8 @@ function populateSelect() {
 
 $('rnd').onclick = () => { seed = (Math.random() * 0xFFFFFFFF) >>> 0; refresh(); };
 $('seed').onchange = () => { seed = (parseInt($('seed').value, 10) || 0) >>> 0; refresh(); };
-$('th').oninput = () => { $('thV').textContent = parseFloat($('th').value).toFixed(2); refresh(); };
-$('al').oninput = () => { $('alV').textContent = parseFloat($('al').value).toFixed(2); refresh(); };
 const AIRE = { 0:'auto', 1:'1 · margen 29%', 2:'2 · margen 8,6%', 3:'3 · margen 18,9%' };
 $('fs').oninput = () => { $('fsV').textContent = AIRE[$('fs').value]; refresh(); };
-for (const id of ['sm', 'io', 'sn']) $(id).onchange = refresh;
 $('rot').onclick = () => { ROT = !ROT; applyFormat(); refresh(); };   // la etiqueta la pone formatControls
 $('field').onchange = refresh;
 $('bg').onchange = () => { syncBgAuto(); refresh(); };
