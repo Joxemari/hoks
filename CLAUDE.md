@@ -36,7 +36,7 @@ no carga `nav.js`**, así que cada harness define sus propios tokens `:root`
 - **`index.html`** — Landing, página autónoma (no carga `nav.js`: trae su
   propio cajón, sin selector de idioma). **Se ejecuta con el scroll** (diciembre
   de 2026, antes prototipo en `_preview/landing-scroll.html`): la obra se pinta
-  sola a sangre y se recoge sobre el papel con su sello y la pregunta; la tesis
+  sola a sangre y se recoge sobre el papel con su sello (sin frase: la pregunta del About no va aquí); la tesis
   —code proposes, geometry translates, matter negotiates, con las frases del
   About— se escribe y se decodifica al bajar y se deshace al subir; luego la
   **sala** (hoja de contactos con obras dibujadas en vivo) y el pie: lo último que se ve es obra. Sin sección de paletas ni capítulos: o todas o ninguna, y las paletas
