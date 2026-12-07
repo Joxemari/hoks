@@ -129,13 +129,38 @@ if [ "$BLOQUE" = toque ]; then
 fi
 
 if [ "$BLOQUE" = todo ] || [ "$BLOQUE" = obra ]; then
-  linea "obra · margen, ojos, cadencia y ocupacion · $N obras"
+  # OJO (vuelta 137): ESTE BLOQUE ES HOY DESCRIPTIVO. Sus tres controles se escribieron contra el modelo de trazos
+  # sueltos, que el dado ya no sortea: `garabato` y `pizca` salen identicos al sano y `margen` da 11 de 232 contra 7.
+  # Se dejan corriendo para que se VEA que no disparan; hasta rehacer el bloque por tipo, sus ceros no prueban nada.
+  linea "obra · DESCRIPTIVO, sin control que dispare · margen, ojos, cadencia y ocupacion · $N obras"
   corre obra.js hrrs_test.js "$N" 760 ""
   for r in margen garabato pizca; do
     build "$r" "t_$r.js" || continue
     printf '\n  CONTROL %s (tiene que disparar):\n' "$r"
     node obra.js "t_$r.js" 120 760 "" 2>/dev/null | grep -E "ESCAPADO|GARABATO|PIZCAS"
   done
+fi
+
+if [ "$BLOQUE" = todo ] || [ "$BLOQUE" = auto ]; then
+  # UN TRAZO NO SE PISA A SI MISMO. `solape` compara piezas de dos en dos y no mira dentro de una.
+  # Control: `pisa` (la comprobacion de `pon` quitada); dispara en el portico y en los lazos.
+  linea "auto · un trazo no se pisa a si mismo · $N obras"
+  corre auto.js hrrs_test.js "$N" 760 ""
+  build pisa t_pisa.js && {
+    printf '\n  CONTROL pisa (tiene que disparar):\n'
+    node auto.js t_pisa.js 600 760 "portico,portico-h,portico-v,lazos-v" 2>/dev/null | grep -E "PISA"
+  }
+fi
+
+if [ "$BLOQUE" = todo ] || [ "$BLOQUE" = canto ]; then
+  # TINTA EN EL CANTO SIN DECLARARLO, sobre el pixel (vuelta 139). Sustituye a «escapado» de `obra`, que mide la
+  # geometria antes del centrado del pintado y cuyo control no dispara. Control: `mudo` (la hebra calla el sangrado).
+  linea "canto · nadie llega al canto del papel sin declararlo · $N obras"
+  corre canto.js hrrs_test.js "$N" 760 ""
+  build mudo t_mudo.js && {
+    printf '\n  CONTROL mudo (tiene que disparar):\n'
+    node canto.js t_mudo.js 232 760 "" 2>/dev/null | grep -E "CANTO"
+  }
 fi
 
 if [ "$BLOQUE" = todo ] || [ "$BLOQUE" = det ]; then

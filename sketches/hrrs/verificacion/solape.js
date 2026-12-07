@@ -39,8 +39,8 @@ function medir({ seed, fmt, params, base }) {
   for (let k = 0; k < n; k++) {
     const tr = { pts: g.cintas[k], gubia: g.gubia ? g.gubia[k] : null, W: g.anchos ? g.anchos[k] || undefined : undefined, ramas: g.ramas ? g.ramas[k] : null };
     et.fill(0);
-    HOKS.HRRS.pintarHalo(null, [tr], g.W, 0, g.S, g.ox, '#000', W, H, g.esquina, et, (g.manoSeed || 0) + k * 7919, g.manoAmp);
-    for (let i = 0; i < W * H; i++) if (et[i]) { if (cuenta[i] === 0) { primero[i] = k; } else { const a = primero[i], key = a * 4096 + k; const o = pares.get(key) || { px: 0, sx: 0, sy: 0 }; o.px++; o.sx += i % W; o.sy += (i / W) | 0; pares.set(key, o); } cuenta[i]++; }
+    HOKS.HRRS.pintarHalo(null, [tr], g.W, 0, g.S, g.ox, '#000', W, H, g.esquina, et, (g.manoSeed || 0) + k * 7919, g.manoAmp, undefined, g.combaAmp, g.manoSeed || 0);
+    for (let i = 0; i < W * H; i++) if (et[i]) { if (cuenta[i] === 0) { primero[i] = k; } else { const a = primero[i], key = a * 4096 + k; const o = pares.get(key) || { px: 0, sx: 0, sy: 0, pts: [] }; o.px++; o.sx += i % W; o.sy += (i / W) | 0; if (o.px % 23 === 1) o.pts.push([i % W, (i / W) | 0]); pares.set(key, o); } cuenta[i]++; }
   }
   // el angulo entre los dos trazos en el punto del solape: el tramo de cada uno mas
   // cercano al centroide del solape
@@ -50,7 +50,13 @@ function medir({ seed, fmt, params, base }) {
   let solapes = 0, cruces = 0, peor = 0, donde = null;
   const umbral = 0.15 * Wpx * Wpx;   // menos de esto es el filo del antialias, no tinta
   for (const [key, o] of pares) { if (o.px < umbral) continue; const a = (key / 4096) | 0, b = key % 4096;
-    const cx = o.sx / o.px, cy = o.sy / o.px; let ang = Math.abs((dirEn(a, cx, cy) - dirEn(b, cx, cy)) * 180 / Math.PI) % 180; if (ang > 90) ang = 180 - ang;
+    let cx = o.sx / o.px, cy = o.sy / o.px; let ang = Math.abs((dirEn(a, cx, cy) - dirEn(b, cx, cy)) * 180 / Math.PI) % 180; if (ang > 90) ang = 180 - ang;
+    // DOS CRUCES DEL MISMO PAR (vuelta 109): si un trazo cruza a otro dos veces, el centroide cae ENTRE los dos cruces y el
+    // angulo se media contra un tramo que no es el del cruce (cantaba 0-3° en cruces limpios a 90°). Si el centroide no
+    // esta sobre la tinta solapada, el solape son varias manchas: se mide el angulo en la muestra de solape mas cercana
+    // a cada mancha (aqui: en cada pixel guardado) y vale el PEOR.
+    if (ang < CM - 8 && o.pts) { let lejos = true; for (const p of o.pts) if (Math.hypot(p[0] - cx, p[1] - cy) < Wpx * 0.75) { lejos = false; break; }
+      if (lejos) { let peorA = 90; for (const p of o.pts) { let a2 = Math.abs((dirEn(a, p[0], p[1]) - dirEn(b, p[0], p[1])) * 180 / Math.PI) % 180; if (a2 > 90) a2 = 180 - a2; if (a2 < peorA) { peorA = a2; cx = p[0]; cy = p[1]; } } ang = peorA; } }
     // el angulo se estima en el centroide del solape y en un trazo curvo sale corto:
     // 8 grados de tolerancia, que en las obras del calco separan un cruce de 63° de
     // un solape de verdad (los peores de verdad salen a 0–30°)

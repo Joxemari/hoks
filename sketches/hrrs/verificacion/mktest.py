@@ -211,6 +211,37 @@ elif roto == 'pizca':
     assert b in src, 'no encuentro el trozo minimo del acompanamiento'
     src = src.replace(b, "      const fr = clamp(acomp / (Lo || 1), 0.02, 1);   // ROTO A PROPOSITO")
 
+elif roto == 'rizo':
+    # EL GARABATO DE LOS MOTORES QUE HOY SE PUBLICAN (vuelta 131). `garabato` rompe `PASO` y `seCorta`, que son del
+    # modelo de trazos sueltos: desde que el dado solo sortea hebras y paseos, parchea codigo que no corre y sale
+    # 0 sin mirar. Aqui se rompe el ritmo de la ESPINA de la hebra: el tramo entre giros pasa de dos-cuatro
+    # anchuras a media, y se cuadruplican los giros.
+    # NO DISPARA, y queda escrito para que nadie lo dé por control: medido en nudo, cauce y travesía (60 obras), el
+    # ritmo pasa de 1,91 quiebros por diez anchuras a 2,12 (tramo 0,9 W) y 2,34 (1,3 W); a 0,55 W no se mueve (1,91),
+    # porque `sinCortos` y la paralela tiran los tramos cortos y la obra sale de los candidatos que no los llevan.
+    # Ninguna pasa de 4,5. Es el mismo hallazgo que en el modelo de trazos sueltos: el trazo simple no lo sostiene
+    # el parámetro del ritmo, lo imponen las restricciones. O sea que HOY EL DETECTOR DE GARABATOS NO TIENE CONTROL
+    # para los motores publicados, y su cero no prueba nada. No está en mil.sh.
+    n = src.count("avanza(W * rr(O.tramo), 0)")
+    assert n == 3, 'no encuentro los tres tramos de la espina'
+    src = src.replace("avanza(W * rr(O.tramo), 0)", "avanza(W * 1.3, 0)   /* ROTO A PROPOSITO */")
+    b = "const nG = rng.int(O.giros[0], O.giros[1]);"
+    assert src.count(b) == 1, 'no encuentro los giros de la espina'
+    src = src.replace(b, "const nG = 4 * rng.int(O.giros[0], O.giros[1]) + 8;   /* ROTO A PROPOSITO */")
+
+elif roto == 'pisa':
+    # EL TRAZO QUE SE PISA A SI MISMO (vuelta 132): se quita la comprobacion de `pon`. Control de `auto.js`.
+    a = "if (pz.length > 3 && sePisa(pz)) continue; "
+    assert src.count(a) == 1, 'no encuentro la comprobacion de auto-pisado'
+    src = src.replace(a, "/* ROTO A PROPOSITO: sin sePisa */ ")
+
+elif roto == 'mudo':
+    # EL SANGRADO QUE NO SE DECLARA (vuelta 139): la hebra deja de decir que sus trazos salen del pliego. Control de
+    # `canto.js`: la tinta sigue llegando al canto y nadie la ha declarado.
+    a = "sangra: fuera, gubia: null, fin: 'hebra'"
+    assert src.count(a) == 1, 'no encuentro la declaracion de sangrado de la hebra'
+    src = src.replace(a, "sangra: false /* ROTO A PROPOSITO */, gubia: null, fin: 'hebra'")
+
 elif roto:
     raise SystemExit('averia desconocida: ' + roto)
 
