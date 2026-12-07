@@ -313,7 +313,7 @@
   // La obra del capítulo en curso: la misma pieza publicada y en Instagram.
   var HERO = { fam:'DTKRT', seed:2950288811, fmt:'square', pal:'Poet' };
   var ORDER = ['dtkrt','trzs','plls','krrtk'];   // la fila del perfil: retícula, línea, cápsula, campo
-  var CHAPTERS = [['Poet','now · until 16.11'],['Mondrian','from 17.11'],['Escape','next'],['Tango',''],['Troll',''],['Daily','']];
+  var CHAPTERS = [['Poet',''],['Mondrian',''],['Escape',''],['Tango',''],['Troll',''],['Daily','']];   // un capítulo es una paleta: sin fechas
   var EM = {plls:'💊',krrtk:'🟥',dtk:'🟥',dtkrt:'🔵',eclps:'🌑',trzs:'🪢',bzrs:'〰️'};
   var SHORT = { dtkrt:'one lattice, read twice — presence and belonging', trzs:'one continuous ribbon, crossing what it already wrote',
     plls:'a capsule is a distance between two points, given a thickness', krrtk:'a square divides, and divides again', eclps:'two disks, one ground' };
@@ -503,7 +503,7 @@
 
   // ── 4 · capítulos ─────────────────────────────────────────────────────
   function chapters(byName){ var host=document.getElementById('chaps');
-    CHAPTERS.forEach(function(c,i){ var p=byName(c[0]); if(!p) return; var row=document.createElement('div'); row.className='chap'+(i===0?' now':i>1?' later':''); row.setAttribute('data-build','rule');
+    CHAPTERS.forEach(function(c,i){ var p=byName(c[0]); if(!p) return; var row=document.createElement('div'); row.className='chap'; row.setAttribute('data-build','rule');
       row.innerHTML='<span class="n">['+String(i+1).padStart(2,'0')+']</span><span class="pn" data-build="type">'+c[0]+'</span><span class="sw" data-build="box">'+p.colors.map(function(x){ return '<span style="background:'+x+'"></span>'; }).join('')+'</span><span class="st">'+c[1]+'</span>';
       host.appendChild(row); }); }
 
