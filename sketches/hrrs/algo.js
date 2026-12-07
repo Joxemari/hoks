@@ -4084,8 +4084,10 @@
     // vecinas quedan así con DOS paredes paralelas a un pelo (la pared doble de la referencia), y cada contorno se cierra
     // muriendo a un pelo contra su propio arranque. La línea entra por el canto en la primera celda y sale en pata de la
     // última; la celda mayor lleva dentro un trazo que corre a D de su pared y se quiebra hacia el fondo (el «7»).
-    // vibra 1,5 (vuelta 159; el autor: «incluso el acabado de la línea, el trazo»): la mano medida en el cartel, como `gesto`
-    bucle: { vibra: 1.5, ancho: [0.02, 0.026], gam: [0.32, 0.5], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
+    // vibra 0,5 (vuelta 159; el autor: «incluso el acabado de la línea, el trazo»). Visto de cerca contra el original al mismo tamaño de banda:
+    // sus filos son RECTOS y tranquilos —la irregularidad es la del grabado, no la del borde—, la anchura casi constante y los cabos limpios;
+    // con la mano del cartel (1,5) el filo temblaba cada banda. La del lazo es mucho menor.
+    bucle: { vibra: 0.5, ancho: [0.02, 0.026], gam: [0.32, 0.5], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
              bandas: [1, 1], tramo: [2, 4], paso: [1.2, 2.6], jog: [22, 50], giros: [4, 6], cauces: [0, 0], zona: [0.7, 0.9], arriba: 0.07, minTrazos: 5, maxTrazos: 14, minHaces: 0, minL: 3,   /* (minTrazos 5: de los 24 candidatos gana uno con todas sus celdas y el «7»; con 3 ganaban cadenas de dos celdas) */
              lazo: 0, companeras: [0, 0], acompana: 0, puente: 0, bucle: true, celdasB: [3, 4], papel: { media: 1 } },
     // EL TEJIDO (vuelta 143, solo laboratorio): el nudo de líneas por construcción. La referencia es una TRAMA, no un reparto:
@@ -5336,7 +5338,7 @@
         let ok = true; const L2 = hypot(fin.x - e.x, fin.y - e.y); for (let sd = 0; sd < L2 - W * 0.75; sd += W / 4) { const q = { x: e.x + ux * sd, y: e.y + uy * sd }; if (otro(q) < D * 0.98) { ok = false; break; } }
         if (!ok) continue; P[lado ? P.length - 1 : 0] = fin; t.segs = segsDe(P); }
       // (el original, medido desde el corte del cabo: 56 % mueren contra otro, 25 % se quedan cerca a propósito, 19 % libres)
-      cierraCabos(2.5, true, 0.55, cortos);   // (con los cabos libres sesgados 2–10°, como en el original)
+      cierraCabos(2.5, false, 0.55, cortos);   // (cabos a escuadra: de cerca, los del original son cortes limpios)
       // 7. la prueba: `pon` no compara entre sí los trozos que salen de UNA misma polilínea. Aquí ningún par de trazos queda a
       //    menos de D (salvo cabo contra costado, que `recortar` deja a un pelo) y ningún trazo se pisa a sí mismo; el que falla, se quita.
       for (let k = trazos.length - 1; k >= 0; k--) { const t = trazos[k]; if (t.pts.length > 2 && sePisa(t.pts)) { trazos.splice(k, 1); continue; }

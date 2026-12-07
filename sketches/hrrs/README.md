@@ -6255,6 +6255,12 @@ celdas 0–4; cabos que mueren 59 % (original 56), libres 30 % (19); distancia c
 auto-pisado 0; pelo 0 por debajo de g; canto 0; misma huella a tres resoluciones 9 de 9.
 **Falta:** largo (139 contra 229), celdas (media ~1,5 contra 5), los cabos que aún acaban de costado (75), y la cascada en diagonal.
 
+**Vuelta 159b — el acabado de `bucle`, visto de cerca contra el original al mismo tamaño de banda.** Sus filos son rectos y tranquilos
+(la irregularidad es la del grabado, no la del borde), la anchura casi constante y los cabos cortes limpios a escuadra; con la mano del
+cartel (1,5) el filo temblaba cada banda. Ahora `vibra` 0,5 y cabos a escuadra. Sus codos grandes parecen romos por fuera; aquí son
+ingletes vivos por la regla del autor (`ESQUINA = 0`, «las esquinas son vivas, nunca curvas»): no se toca sin preguntarle. (Redondear el
+eje rompía además la distancia común: 91,9 → 88,3 %.)
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
