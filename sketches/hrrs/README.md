@@ -5829,6 +5829,17 @@ como piezas repartidas, no como un haz cruzado por otro; el juicio elige mejor, 
 sigue sin ENTRETEJER los brazos con el haz. Eso pide construcción, no selección.
 **Batería:** solape 0 de 900 (travesía ×3 formatos + defecto); pelo 0 por debajo de g en 150.
 
+**Vuelta 131 — una deuda de verificación, medida y NO saldada.** El control «garabato» de `mil.sh` rompe
+el ritmo del modelo de trazos sueltos, que el dado ya no sortea: sale cero sin mirar. Se intentó su
+equivalente para la hebra (`mktest.py rizo`: tramos de media anchura y cuatro veces más giros) y **no
+dispara**: el ritmo sube de 1,91 a 2,34 quiebros por diez anchuras como mucho, lejos del umbral de 4,5,
+porque los tramos cortos los tiran `sinCortos` y la paralela antes de llegar al papel. Conclusión
+honesta: el «0 obras-garabato» de la batería no tiene hoy control que lo respalde en los motores que
+se publican, y tampoco lo tienen «pizcas» ni «muestrario», cuyos umbrales (0,20 del lado; CV 0,10)
+son del modelo viejo y marcan como defecto piezas que los tipos nuevos llevan a propósito (120 y 28
+de 232 en obra sana). El bloque `obra` hay que rehacerlo por tipo; lo único suyo que sigue valiendo
+es «escapado» (7 de 232), que sí tiene control (`margen`).
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
