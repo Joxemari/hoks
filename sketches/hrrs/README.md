@@ -6154,6 +6154,14 @@ borraba en una obra de cada tres); el codo del centro se busca por posición. Co
 **Medido** (`gesto` ×3): a la distancia común 92,6 %; siete trazos en todas las obras; sueltos 1 de 420; solape 0 de 90;
 auto-pisado 0 de 60; pelo 0 por debajo de g; canto 0 de 30; determinismo 9 de 9 a tres resoluciones; control `aire` 41 %.
 
+**Vuelta 151 — `gesto`: el centro arranca contra la barra; proporciones del cartel.** En el cartel el centro también muere
+arriba, a un pelo bajo el trozo corto de la barra; lo que no toca el canto es su otro cabo. Y la bajada del cartel son 7 bandas
+de un pliego de 18; en un pliego cuadrado de 13, el 30–36 % de antes dejaba 4–5 bandas y el brazo de dentro, que sube unas 2,
+chocaba con la barra en todas las tiradas (7185 de 7186 intentos rechazados por eso: se contó antes de tocar). Ahora la barra a
+un 10–15 % de la altura y la bajada un 40–46 %.
+**Medido** (`gesto` ×3): a la distancia común 92,4 %; siete trazos en todas; sueltos 0 de 420; solape 0 de 90; auto-pisado 0 de
+60; pelo 0 por debajo de g; canto 0 de 30; determinismo 9 de 9 a tres resoluciones; control `aire` 38,8 %.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

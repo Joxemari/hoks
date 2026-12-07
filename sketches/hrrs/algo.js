@@ -5335,7 +5335,7 @@
         // 1. el centro
         // (proporciones del cartel: el centro baja del 17 % al 50 % de la altura con UN quiebro decidido, o dos; los brazos a media altura y
         //  debajo mucho vacío. Con tres a cinco quiebros —lo que se pidió al trazo principal de antes— aquí se amontonaba)
-        const yT = fh * rng.range(0.21, 0.27), yA = yT - W * rng.range(1.2, 1.8), alto = fh * rng.range(0.27, 0.33);
+        const yA = fh * rng.range(0.1, 0.15), yT = yA + mB, alto = fh * rng.range(0.4, 0.46);   // (el centro arranca a un pelo bajo la barra, como en el cartel: lo que no toca el canto es su otro cabo)
         const V = madre({ x: fw * rng.range(0.48, 0.6), y: yT }, alto, 1, 2); if (!V || V.length < 3) continue;
         const P = V[V.length - 1], c1 = { x: P.x - W * rng.range(0.7, 1.3), y: P.y + W * rng.range(0.6, 1) }, xFin = fw * rng.range(0.1, 0.16), nOl = rng.int(2, 3), brazoC = [c1];
         for (let k = 1; k <= nOl; k++) brazoC.push({ x: c1.x + (xFin - c1.x) * k / nOl, y: c1.y + W * rng.range(-0.45, 0.45) });
@@ -5344,12 +5344,12 @@
         const pa = paralela(C, D), pb = paralela(C, -D); if (!pa || !pb) continue;
         const sF = pa[0].x < C[0].x ? 1 : -1, Fz = sF > 0 ? pa : pb, Dn = sF > 0 ? pb : pa;
         // 2. FUERA
-        const fuer = [{ x: Fz[0].x, y: yA + mB }].concat(Fz.slice(0)); fuer.push(alarga(Fz[Fz.length - 2], Fz[Fz.length - 1], Fz[Fz.length - 1].x + fuera));
+        const fuer = (Fz[0].y > yA + mB + W * 0.05 ? [{ x: Fz[0].x, y: yA + mB }] : []).concat(Fz.slice(0));   /* (si ya arranca a un pelo de la barra, como el centro, no se alarga: el tramo nulo hacía que `sePisa` tirase la obra) */ fuer.push(alarga(Fz[Fz.length - 2], Fz[Fz.length - 1], Fz[Fz.length - 1].x + fuera));
         // 3. DENTRO: hasta yV en la bajada; luego de lado, arriba en oblicuo, y al canto derecho
-        const yV = yT + alto * rng.range(0.55, 0.7), Dv = cortaY(Dn, yV), Q = Dv[Dv.length - 1];
+        const yV = yT + alto * rng.range(0.58, 0.7), Dv = cortaY(Dn, yV), Q = Dv[Dv.length - 1];
         const q1 = { x: Q.x + W * rng.range(1, 1.5), y: Q.y }, an = rng.range(55, 72) * RAD, h = W * rng.range(1.6, 2.4), q2 = { x: q1.x + h / Math.tan(an), y: q1.y - h }, q3 = { x: fw + fuera, y: q2.y - W * rng.range(0, 0.5) };
         const armD = [Q, q1, q2, q3], dent = [{ x: Dv[0].x, y: yA - W * rng.range(1, 1.8) }].concat(Dv, armD.slice(1));
-        if (q2.y < yA + W * 2.5) continue;
+        if (q2.y < yA + W * 2.2) continue;
         // 4. el TERCERO: la paralela del brazo, por debajo, hasta encontrar al centro a D por dentro; baja con él hasta el codo del centro
         const oa = paralela(armD, D), ob = paralela(armD, -D); if (!oa || !ob) continue;
         const bajo = (oa[0].y + oa[1].y) > (ob[0].y + ob[1].y) ? oa : ob, iP = C.reduce((bi, q, i) => hypot(q.x - P.x, q.y - P.y) < hypot(C[bi].x - P.x, C[bi].y - P.y) ? i : bi, 0), DnL = [{ x: Dn[0].x, y: yT - D * 2 }].concat(Dn.slice(0, iP + 1)), cr = cruceDe(bajo, DnL); if (!cr) continue;   /* (el codo del centro, por posición: tras simplificarlo, V.length ya no lo señala) */
