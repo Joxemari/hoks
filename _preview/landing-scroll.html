@@ -267,7 +267,10 @@
   // La obra del capítulo en curso: la misma pieza publicada y en Instagram.
   var HERO = { fam:'DTKRT', seed:2950288811, fmt:'square', pal:'Poet' };
   var ORDER = ['dtkrt','trzs','plls','krrtk'];   // la fila del perfil: retícula, línea, cápsula, campo
-  var CHAPTERS = [['Poet','now · until 16.11'],['Mondrian','from 17.11'],['Escape','next'],['Tango',''],['Troll',''],['Daily','']];
+  // Los capítulos no llevan fecha: su estado sale de lo producido. Cada uno
+  // dice cuántas obras tiene; el último del primer tramo con obras es el
+  // abierto y el que le sigue, el siguiente. La rareza es síntoma de la producción.
+  var CHAPTERS = ['Poet','Mondrian','Escape','Tango','Troll','Daily'];
   var EM = {plls:'💊',krrtk:'🟥',dtk:'🟥',dtkrt:'🔵',eclps:'🌑',trzs:'🪢',bzrs:'〰️'};
   var SHORT = { dtkrt:'one lattice, read twice — presence and belonging', trzs:'one continuous ribbon, crossing what it already wrote',
     plls:'a capsule is a distance between two points, given a thickness', krrtk:'a square divides, and divides again', eclps:'two disks, one ground' };
@@ -456,9 +459,16 @@
   }
 
   // ── 4 · capítulos ─────────────────────────────────────────────────────
-  function chapters(byName){ var host=document.getElementById('chaps');
-    CHAPTERS.forEach(function(c,i){ var p=byName(c[0]); if(!p) return; var row=document.createElement('div'); row.className='chap'+(i===0?' now':i>1?' later':''); row.setAttribute('data-build','rule');
-      row.innerHTML='<span class="n">['+String(i+1).padStart(2,'0')+']</span><span class="pn" data-build="type">'+c[0]+'</span><span class="sw" data-build="box">'+p.colors.map(function(x){ return '<span style="background:'+x+'"></span>'; }).join('')+'</span><span class="st">'+c[1]+'</span>';
+  function chapters(byName, usage){ var host=document.getElementById('chaps');
+    var n={}; ((usage&&usage.works)||[]).forEach(function(w){ if(w&&w.paletteName) n[w.paletteName]=(n[w.paletteName]||0)+1; });
+    var list=CHAPTERS.filter(function(name){ return byName(name); });
+    // Abierto: el último del primer tramo seguido con obras. Siguiente: el que viene.
+    var open=-1; while(open+1<list.length && n[list[open+1]]) open++;
+    var next=open+1<list.length ? open+1 : -1;
+    list.forEach(function(name,i){ var p=byName(name), k=n[name]||0, row=document.createElement('div');
+      row.className='chap'+(i===open?' now':i>next&&next>=0?' later':''); row.setAttribute('data-build','rule');
+      var st = k ? k+(k===1?' work':' works') : (i===next ? 'next' : '');
+      row.innerHTML='<span class="n">['+String(i+1).padStart(2,'0')+']</span><span class="pn" data-build="type">'+name+'</span><span class="sw" data-build="box">'+p.colors.map(function(x){ return '<span style="background:'+x+'"></span>'; }).join('')+'</span><span class="st">'+st+'</span>';
       host.appendChild(row); }); }
 
   // ── 5 · la gramática, compuesta por una seed ─────────────────────────
@@ -581,7 +591,8 @@
     var norm=function(n){ var p=byName(n); return p ? Object.assign({}, p, {prob:1}) : null; };
     HALLPAL={ chapter:norm(HERO.pal), brand:norm('Hoks'), next:norm('Mondrian') };
     if(H[HERO.fam] && PAL){ hero(PAL); thesis(PAL); }
-    index(cat, PAL); chapters(byName); kinetic(); build();
+    var usage=await fetchJSON(RAW+'palette-usage.json?t='+Date.now(), 6000);
+    index(cat, PAL); chapters(byName, usage); kinetic(); build();
     if(hallVisible) contact();
   })();
 })();
