@@ -6162,6 +6162,14 @@ un 10–15 % de la altura y la bajada un 40–46 %.
 **Medido** (`gesto` ×3): a la distancia común 92,4 %; siete trazos en todas; sueltos 0 de 420; solape 0 de 90; auto-pisado 0 de
 60; pelo 0 por debajo de g; canto 0 de 30; determinismo 9 de 9 a tres resoluciones; control `aire` 38,8 %.
 
+**Vuelta 152 — la mano de `gesto`, medida en el cartel.** Lo que la gramática ajustada no explica del cartel (el 1,1 %) son
+virutas de 0,1–0,25 bandas en los filos libres: la mano. El motor ya la tenía —cada filo su poligonal, nudos cada 0,8–2,4
+anchuras, ±0,045 W— y `gesto` la usaba a 1. Un tipo puede traer ahora su propia mano (`vibra` en la configuración; el mando del
+laboratorio manda si se toca): `gesto` 1,5. A 2,2 las barras salían como cintas y algún pelo ondeaba; en el cartel las barras son lo
+más recto (su anchura varía ±1,4 px), así que **las barras van sin mano** (`recta`, también en la geometría que leen las
+herramientas). El halo corta al vecino con el mismo filo: el pelo no cambia (pelo.js: mínimo 1,17 g, 0 por debajo).
+**Medido** (`gesto` ×3): distancia común 92,4 %; solape 0 de 90; canto 0 de 30; determinismo 9 de 9 a tres resoluciones.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

@@ -1279,7 +1279,7 @@
       const halos = [], bandas = [];
       ejes.forEach((eje, ri) => {
         let mano = null;
-        if (manoObra) { mano = Object.assign({ funde: null, p: { amp: manoObra.vib * 0.12, o: rm.range(1.2, 2.5) * Wt / 6.2832, fa: rm.range(0, 6.2832), fb: rm.range(0, 6.2832) } }, manoObra);
+        if (manoObra && !tr.recta) { mano = Object.assign({ funde: null, p: { amp: manoObra.vib * 0.12, o: rm.range(1.2, 2.5) * Wt / 6.2832, fa: rm.range(0, 6.2832), fb: rm.range(0, 6.2832) } }, manoObra);
           const Lt = largoDe(eje), fl = rm.range(FUNDE_L[0], FUNDE_L[1]) * Wt, pf = rm.bool(pFunde != null ? pFunde : P_FUNDE);
           { const fam = FACETA * Wt * (manoAmp != null ? manoAmp : 1), nudos = () => { const K = [[-Wt, rm.range(-1, 1) * fam]]; let sv = -Wt; while (sv < Lt + Wt) { sv += rm.range(FACETA_L[0], FACETA_L[1]) * Wt; K.push([sv, rm.range(-1, 1) * fam]); } return K; }; mano.p.ka = nudos(); mano.p.kb = nudos(); }
           if (ri === 0 && pf && Lt > fl + Wt) { const s0 = rm.range(Wt * 0.3, Lt - fl - Wt * 0.3); mano.funde = [s0, s0 + fl]; } }
@@ -1310,7 +1310,7 @@
 
   function etiquetas(geo, Wpx, Hpx) {
     if (geo.pintor === 'halo') {
-      const trazos = geo.cintas.map((pts, k) => ({ pts, gubia: geo.gubia ? geo.gubia[k] : null, W: geo.anchos ? geo.anchos[k] || undefined : undefined, ramas: geo.ramas ? geo.ramas[k] : null, caboHalo: geo.caboHalo ? geo.caboHalo[k] : null, caras: geo.caras ? geo.caras[k] : null }));
+      const trazos = geo.cintas.map((pts, k) => ({ pts, gubia: geo.gubia ? geo.gubia[k] : null, W: geo.anchos ? geo.anchos[k] || undefined : undefined, ramas: geo.ramas ? geo.ramas[k] : null, recta: geo.rectas ? geo.rectas[k] : false, caboHalo: geo.caboHalo ? geo.caboHalo[k] : null, caras: geo.caras ? geo.caras[k] : null }));
       const et = new Int32Array(Wpx * Hpx);
       pintarHalo(null, trazos, geo.W, geo.g, geo.S, geo.ox, '#000', Wpx, Hpx, geo.esquina, et, geo.manoSeed, geo.manoAmp, geo.funde, geo.combaAmp);
       return et;
@@ -4095,7 +4095,9 @@
     // tercera banda corre pegada a él y, donde el haz tuerce, ella SIGUE RECTA —así se separa, como un brazo de río— y acaba
     // tendida y cortada; por la derecha otra llega desde lejos en la prolongación de un tramo del haz y se le junta a un pelo
     // (confluencia). Y a la derecha, un corchete: barra gruesa arriba, línea FINA que baja, barra gruesa abajo.
-    gesto: { ancho: [0.068, 0.082], gam: [0.07, 0.1], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
+    // vibra 2,2 (vuelta 152): la mano medida en el cartel —virutas de 0,1–0,25 bandas en los filos libres tras ajustar la gramática al
+    // 98,9 %— es mayor que la de por defecto (nudos de ±0,045 W); a 2,2 las barras salían onduladas y algún pelo ondeaba: 1,5, y las barras sin mano (en el cartel son lo más recto: su anchura varía ±1,4 px). El halo corta al vecino con el mismo filo, así que el pelo no cambia.
+    gesto: { vibra: 1.5, ancho: [0.068, 0.082], gam: [0.07, 0.1], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
              bandas: [1, 1], tramo: [2, 4], paso: [1.2, 2.6], jog: [22, 50], giros: [4, 6], cauces: [0, 0], zona: [0.7, 0.9], arriba: 0.07, minTrazos: 6, maxTrazos: 12, minHaces: 0, minL: 2,
              lazo: 0, companeras: [0, 0], acompana: 0, puente: 0, gesto: true, papel: { media: 1 } },
   };
@@ -5369,7 +5371,7 @@
         // (sin `sinCortos` aquí: fundir tramos cortos de un trazo DERIVADO lo sacaba de su paralela —el tercero quedaba a 0,97 W del centro
         //  en vez de a D, y la prueba final lo borraba en una obra de cada tres—; solo se quitan los puntos repetidos)
         const sinRep = pl => pl.filter((q, i) => i === 0 || hypot(q.x - pl[i - 1].x, q.y - pl[i - 1].y) > W * 0.05);
-        hecho.forEach((pl, ix) => { if (espejo) pl = pl.map(q => ({ x: fw - q.x, y: q.y })); const q = sinRep(pl); trazos.push({ pts: q, segs: segsDe(q), rel: 'hebra', nom: ['centro', 'fuera', 'dentro', 'tercero', 'barraI', 'barraD', 'barraB'][ix] }); }); }
+        hecho.forEach((pl, ix) => { if (espejo) pl = pl.map(q => ({ x: fw - q.x, y: q.y })); const q = sinRep(pl); trazos.push({ pts: q, segs: segsDe(q), rel: 'hebra', nom: ['centro', 'fuera', 'dentro', 'tercero', 'barraI', 'barraD', 'barraB'][ix], recta: ix >= 4 }); }); }
       // la prueba final: distancia según el ancho de CADA trazo (la fina pesa menos)
       const wDe = t => W * (t.wk || 1);
       // EL CABO LLEGA AL PELO (vuelta 145). Un cabo que va de frente contra otro trazo tiene que morir a g de su tinta, como
@@ -5424,7 +5426,7 @@
       // (la anchura varía ±2 % por trazo; en la travesía, con el pelo a 0,04 W, eso se
       // comía medio canal, y aun ±0,5 % de una banda de 82 px es medio píxel por filo:
       // ahí la anchura es la misma en todos los trazos)
-      ctx.trazos.push({ pts: t.pts, segs: t.segs, ramas: t.ramas || [], W: W * (t.wk || 1) * (TRAV || t.wk || O.gesto || O.bucle || O.tejido ? 1 : rng.range(0.98, 1.02)),   /* (sin temblor de anchura en los tipos de distancia común: ±2 % por trazo movía el hueco medio g) */ rel: t.rel, sangra: fuera, gubia: null, fin: 'hebra', celdas: 0, cruza: false, marco: t.rel === 'marco', caras: t.carasL || [null, null] }); }
+      ctx.trazos.push({ pts: t.pts, segs: t.segs, ramas: t.ramas || [], W: W * (t.wk || 1) * (TRAV || t.wk || O.gesto || O.bucle || O.tejido ? 1 : rng.range(0.98, 1.02)),   /* (sin temblor de anchura en los tipos de distancia común: ±2 % por trazo movía el hueco medio g) */ rel: t.rel, sangra: fuera, gubia: null, fin: 'hebra', celdas: 0, cruza: false, marco: t.rel === 'marco', caras: t.carasL || [null, null], recta: !!t.recta }); }
     holguras(ctx);
     const med = ctx.trazos.length ? medir(ctx.trazos, W, fw, fh) : { ojos: [], ocupacion: 0 };
     const pas = pasillos(ctx.trazos, W, D);
@@ -6181,7 +6183,7 @@
       }
     const pintor = params.pintor || 'halo';
     const esquina = params.esquina != null ? params.esquina : ESQUINA;
-    const manoSeed = (seed ^ 0x3A7D1) >>> 0, manoAmp = params.vibra != null ? params.vibra : 1, combaAmp = params.comba != null ? params.comba : 1, funde = params.funde != null ? params.funde : P_FUNDE;
+    const manoSeed = (seed ^ 0x3A7D1) >>> 0, manoAmp = params.vibra != null ? params.vibra : (OP && OP.vibra != null ? OP.vibra : 1),   /* (un tipo puede traer su propia mano: `gesto`, la medida en el cartel) */ combaAmp = params.comba != null ? params.comba : 1, funde = params.funde != null ? params.funde : P_FUNDE;
     // EL PAPEL EN LOS TIPOS DEL PASEO (vuelta 100). Su geometría no sabe encoger —la banda, el pelo y la caja van contra el
     // lado corto—, así que la obra PEQUEÑA se hace al pintar: la figura entera, una semejanza (misma obra, más lejos),
     // con el centro por encima de la mitad del papel. Solo si nada sangra: una obra que sale del pliego no se encoge.
@@ -6227,7 +6229,7 @@
                     // la anchura propia de cada trazo (el calco las tiene distintas); null = la de la obra
                     anchos: best.trazos.map(x => x.W || null),
                     pintor, esquina, manoSeed, manoAmp, combaAmp, funde, dbg: best.dbg || null, celdas: best.celdas, bordes: best.bordes || null,
-                    ramas: best.trazos.map(x => x.ramas || null), caboHalo: best.trazos.map(x => x.caboHalo != null ? x.caboHalo : null), caras: best.trazos.map(x => x.caras || null),
+                    ramas: best.trazos.map(x => x.ramas || null), caboHalo: best.trazos.map(x => x.caboHalo != null ? x.caboHalo : null), caras: best.trazos.map(x => x.caras || null), rectas: best.trazos.map(x => !!x.recta),
                     cierre: best.cierre, rumbos: best.rumbos,
                     // el halo de ESTA obra. Lo mira `canal.js`: la regla vieja -ningun
                     // par por debajo de D- vale donde NO hay halo, y donde lo hay no,
