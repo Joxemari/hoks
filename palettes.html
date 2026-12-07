@@ -83,13 +83,6 @@ body { font-family: var(--geo); background: var(--paper); color: var(--ink); min
 .card-name { font-family: var(--geo); font-size: 16px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); }
 .inactive-tag { font-family: var(--geo); font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mut); border: 1px solid var(--line); border-radius: 20px; padding: 3px 9px; flex-shrink: 0; }
 .card-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 3px; }
-.card-date { font-family: var(--mono); font-size: 9px; color: var(--mut); letter-spacing: 0.04em; }
-.prob-badge { font-family: var(--geo); font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 4px 9px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; border: 1px solid var(--line); color: var(--body); }
-.prob-common    { background: #f1efe8; color: #5f5e5a; border-color: #f1efe8; }
-.prob-uncommon  { background: #e1f5ee; color: #085041; border-color: #e1f5ee; }
-.prob-rare      { background: #e6f1fb; color: #0c447c; border-color: #e6f1fb; }
-.prob-superrare { background: #eeedfe; color: #3c3489; border-color: #eeedfe; }
-.prob-legendary { background: var(--acid); color: var(--ink); border-color: var(--acid); }
 .card-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
 .tag { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.05em; color: var(--mut); border: 1px solid var(--line); border-radius: 20px; padding: 3px 8px; }
 .card-footer { display: flex; align-items: center; justify-content: space-between; padding: 8px 16px 12px; gap: 6px; margin-top: auto; }
@@ -111,13 +104,12 @@ body { font-family: var(--geo); background: var(--paper); color: var(--ink); min
 <script src="usage.js"></script>
 <div class="page-head">
   <h1 data-i18n="nav.palettes">Palettes</h1>
-  <div class="sub">the colour, weighted by age · scarcity you can read</div>
+  <div class="sub">the colour · every palette a work can draw from</div>
 </div>
 <div class="controls">
   <div class="controls-left">
     <div class="search-wrap"><input type="text" id="search" data-i18n-ph="palettes.search" placeholder="Search by name or tag…"></div>
     <select class="sort-select" id="sort">
-      <option value="prob" data-i18n="sort.rarity">By Rarity</option>
       <option value="newest" data-i18n="sort.newest">Newest</option>
       <option value="oldest" data-i18n="sort.oldest">Oldest</option>
       <option value="name" data-i18n="sort.name">Name</option>
@@ -147,28 +139,7 @@ body { font-family: var(--geo); background: var(--paper); color: var(--ink); min
 <script>
 const RAW = 'https://raw.githubusercontent.com/Joxemari/hoks/main/data/';
 
-function ageWeight(createdMs) {
-  if (!createdMs || createdMs < 1000) return 1.0;
-  const ageDays = (Date.now() - createdMs) / 86400000;
-  if (ageDays < 30)  return 4.0;
-  if (ageDays < 90)  return 2.0;
-  if (ageDays < 180) return 1.0;
-  if (ageDays < 365) return 0.4;
-  return 0.15;
-}
 const T = (k) => (window.HOKSI18N ? HOKSI18N.t(k) : k);
-function probRarity(prob) {
-  if (prob > 0.08)  return { label:T('rarity.common'),    cls:'common' };
-  if (prob > 0.03)  return { label:T('rarity.uncommon'),  cls:'uncommon' };
-  if (prob > 0.01)  return { label:T('rarity.rare'),       cls:'rare' };
-  if (prob > 0.003) return { label:T('rarity.superrare'), cls:'superrare' };
-  return                   { label:T('rarity.legendary'),  cls:'legendary' };
-}
-function formatDate(ms) {
-  if (!ms || ms < 1000) return null;
-  return new Date(ms).toLocaleDateString('en-GB', {day:'2-digit', month:'short', year:'numeric'});
-}
-
 let pals = [], usage = { works: [] }, usageCounts = {};
 
 // El uso solo se consulta desde dentro (admin / laboratorio). Para el público la
@@ -187,16 +158,10 @@ Promise.all([
       document.getElementById('usage').hidden = false;
       document.getElementById('sortUsage').hidden = false;
     }
-    // Compute probs on ALL palettes (active + inactive) for display
-    const weights = data.map(p => ageWeight(p.created));
-    const totalActive = data
-      .filter(p => p.active !== false)
-      .map(p => ageWeight(p.created))
-      .reduce((a,b) => a+b, 0);
-    pals = data.map((p,i) => ({
-      ...p,
-      prob: p.active !== false ? weights[i] / totalActive : 0
-    }));
+    // Sin fecha y sin peso: todas las activas valen lo mismo. Lo único que
+    // distingue a una paleta es cuántas obras la usan, y eso es dato interno.
+    const nActive = data.filter(p => p.active !== false).length || 1;
+    pals = data.map(p => ({ ...p, prob: p.active !== false ? 1 / nActive : 0 }));
     render();
   })
   .catch(() => { document.getElementById('grid').innerHTML='<div class="empty-state"><p class="empty-big">'+T('palettes.loadError')+'</p></div>'; });
@@ -259,7 +224,6 @@ function render() {
   const q = document.getElementById('search').value.toLowerCase().trim();
   const srt = document.getElementById('sort').value;
   let list = pals.filter(p => !q || p.name.toLowerCase().includes(q) || (p.tags||[]).some(t=>t.toLowerCase().includes(q)));
-  if(srt==='prob')    list.sort((a,b) => a.prob - b.prob); // rarest first
   if(srt==='newest')  list.sort((a,b) => (b.created||0)-(a.created||0));
   if(srt==='oldest')  list.sort((a,b) => (a.created||0)-(b.created||0));
   if(srt==='name')    list.sort((a,b) => a.name.localeCompare(b.name));
@@ -276,9 +240,6 @@ function render() {
   const isActive = p => p.active !== false;
   grid.innerHTML = list.map(p => {
     const active = isActive(p);
-    const rarity = active ? probRarity(p.prob) : null;
-    const dateStr = formatDate(p.created);
-    const probPct = active ? (p.prob * 100).toFixed(1) + '%' : null;
     return `
     <div class="palette-card${active?'':' inactive'}">
       <div class="swatches">
@@ -287,11 +248,9 @@ function render() {
       <div class="card-body">
         <div class="card-name-row">
           <div class="card-name">${esc(p.name)}</div>
-          ${active && rarity ? `<span class="prob-badge prob-${rarity.cls}">${rarity.label}</span>` : `<span class="inactive-tag">${T('palettes.inactive')}</span>`}
+          ${active ? '' : `<span class="inactive-tag">${T('palettes.inactive')}</span>`}
         </div>
         <div class="card-meta">
-          ${dateStr ? `<span class="card-date">${dateStr}</span>` : ''}
-          ${active && probPct ? `<span class="card-date" style="color:#888;">↑ ${probPct} ${T('palettes.chance')}</span>` : ''}
           ${uses(p) ? `<span class="usage-chip" title="${esc(usesLabel(p))}">×${uses(p)}</span>` : ''}
         </div>
         ${p.tags?.length ? `<div class="card-tags">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}

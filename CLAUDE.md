@@ -59,7 +59,9 @@ no carga `nav.js`**, así que cada harness define sus propios tokens `:root`
   Publicar lo nuevo, en cambio, es cosa del lote.
 - **`about.html`** — Texto leído de `data/site.json` (con *fallback* embebido).
 - **`palettes.html`** — Galería de paletas desde `data/palettes.json`; muestra
-  activas/inactivas y su rareza/probabilidad. **Solo con sesión admin** aparece
+  activas/inactivas, **sin fechas, sin probabilidad y sin rareza**: la rareza de
+  una paleta no es una regla de diseño sino un síntoma de la producción (cuántas
+  obras la usan), y ese recuento es dato interno. **Solo con sesión admin** aparece
   arriba una **rejilla de uso** al estilo del grid de actividad de GitHub: una
   celda por paleta en orden de catálogo (12 por fila), tono en 5 niveles según
   cuántas obras guardadas la usan, celda con borde = paleta retirada. Click en
