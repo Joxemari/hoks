@@ -1,4 +1,4 @@
-/* PLLS — cápsulas (pills) sobre fondo degradado, con grano de film.
+/* PLLS — cápsulas (pills) sobre fondo plano o degradado, con grano de film.
  *
  * FUENTE ÚNICA del algoritmo: este archivo lo consumen TANTO el laboratorio
  * (sketches/plls/index.html) COMO, cuando se gradúe, la página de producción
@@ -22,6 +22,23 @@
   const PLACE_ATT  = 24;     // intentos de colocación antes de rendirse
   const SPREAD     = 0.85 / Math.pow(2, 0.25);   // ver maxSize en render()
   const BG_GRADIENT = 30;   // % de degradado cuando el fondo va en 'auto' (el resto, plano)
+  // La píldora es la píldora (dic 2026): una sola forma, solo cambia el tamaño.
+  // El grosor es el 70 % del tamaño, así que el largo total mide 1,71 veces el
+  // ancho — la proporción de la primera iteración (pills.html, abril de 2026).
+  // Desde junio cada pieza sorteaba su grosor entre el 62 y el 78 %.
+  const PILL_RATIO = 0.70;
+  // Monumental, a escala (dic 2026). Su cápsula sale de la media geométrica del
+  // pliego y en horizontal se salía del papel (1 de cada 194 piezas, entre un
+  // 0,3 y un 3 % del lado corto). Todas las Monumental bajan en la MISMA
+  // proporción —no solo las que se salían, para que entre ellas sigan midiendo
+  // lo mismo—, y 0,98 es el tamaño en que caben justas en horizontal con la
+  // forma de PILL_RATIO (alcance 0,85·(¼ + 0,70/2) = 0,51 del lado corto).
+  // Igual en cuadrado, donde no se salía: el formato no cambia la obra. Largo y
+  // grosor bajan a la vez, así que la cápsula no cambia de forma.
+  //
+  // La regla de antes de diciembre de 2026, al píxel:
+  //   params = { pillRatio: 0, monoScale: 1 }   (0 = grosor sorteado, 62–78 %)
+  const MONO_SCALE = 0.98;
   const REF        = 1000;   // lado corto de referencia: las medidas en px se
                              // escalan por unit = min(W,H)/REF, así el dibujo es
                              // el mismo en pantalla y a resolución de impresión.
@@ -179,7 +196,7 @@
   }
 
   // ── Entrada principal ───────────────────────────────────────────────────────
-  // opts: { palettes, locked, lockedIdx, params:{ grainScale, archetype, count, thickness } }
+  // opts: { palettes, locked, lockedIdx, params:{ grainScale, archetype, count, thickness, pillRatio, monoScale } }
   function render(ctx, W, H, seed, opts) {
     opts = opts || {};
     const params = opts.params || {};
@@ -209,8 +226,15 @@
     const Sm = Math.min(W, H), square = E.fieldMode(params) === 'square';
     const FW = square ? Sm : W, FH = square ? Sm : H;
     const fx0 = (W - FW) / 2, fy0 = (H - FH) / 2;
-    const maxSize = Math.sqrt(FW * FH) * SPREAD / Math.sqrt(num);
-    const thick = maxSize * rng.range(0.62, 0.78) * (params.thickness || 1);
+    const monoScale = params.monoScale == null ? MONO_SCALE : params.monoScale;
+    const maxSize = Math.sqrt(FW * FH) * SPREAD / Math.sqrt(num) * (arch.name === 'Monumental' ? monoScale : 1);
+    // La tirada del grosor se sigue haciendo aunque la proporción vaya fija, para
+    // que la regla de antes siga siendo reproducible con un parámetro. Ojo: no
+    // basta para dejar quietos colores y acabados, porque la búsqueda de sitio
+    // gasta más o menos azar según el grosor.
+    const thickRoll = rng.range(0.62, 0.78);
+    const ratio = params.pillRatio == null ? PILL_RATIO : params.pillRatio;
+    const thick = maxSize * (ratio > 0 ? ratio : thickRoll) * (params.thickness || 1);
     const tol = OL_TOL[arch.name] * Math.min(1.0, num / 8);
 
     // La opción transversal manda sobre el modo propio de la obra.
@@ -222,7 +246,10 @@
     const { pair: bgColors, suelos } = drawBg(ctx, W, H, colors, rng, bgForce, pGrad);
 
     // Margen = extensión máxima de la cápsula desde su centro (hl + radio del cap).
-    // Así todas caben sin recortes → todas conservan la MISMA proporción.
+    // Así todas caben sin recortes → todas conservan la MISMA proporción. El
+    // margen se recorta a medio campo si la cápsula no cabe; desde MONO_SCALE
+    // eso ya no pasa con ningún arquetipo en producción (sí con el mando de
+    // grosor del laboratorio por encima de 1).
     const reach = maxSize / 4 + thick / 2, mx = Math.min(reach, FW / 2), my = Math.min(reach, FH / 2);
     // ⟨esaldia:eu⟩ Kolokatzea ez da apaingarria: elkarren gainean zenbat egon daitezkeen erabakitzen du arauak.
     // ⟨esaldia:en⟩ Placement is not arrangement: the rule decides how much they may overlap.
@@ -242,8 +269,14 @@
         }
         if (!tooClose) { roomFound = true; break; }
       }
-      // Sin sitio tras PLACE_ATT intentos, se coloca igual: el sistema cede antes
-      // que dejar de hablar.
+      // Sin sitio tras PLACE_ATT intentos, se coloca igual —en cualquier punto,
+      // sin mirar a las demás—: el sistema cede antes que dejar de hablar. No es
+      // un caso raro. Medido en un millón de seeds (horizontal), 1 de cada 3
+      // piezas tiene alguna cápsula colocada así, y en Solo casi todas: sus
+      // cápsulas son tan grandes que la tolerancia de Solo no se cumple nunca, y
+      // 9 de cada 10 caen al azar, muchas una casi encima de otra. Es la regla,
+      // no un fallo: se miró en dic 2026 y se decidió dejarla, porque el valor
+      // está en elegir lo que sale, no en forzar el resultado.
       if (!roomFound) { angle = rng.range(0, Math.PI * 2); cx = rng.range(mx, FW - mx); cy = rng.range(my, FH - my); }
       placed.push({ cx, cy, hl: halfLength, t: thick });
       // Evitar pills del mismo tono que el fondo. La preferencia se queda EXACTA
@@ -283,7 +316,7 @@
     ctx.restore();
     E.grain(ctx, W, H, colors, grainScale, u, seed);
 
-    return { pal, arch, num, styleCount, bgColors };
+    return { pal, arch, num, styleCount, bgColors, bgFlat: suelos.length === 1 };
   }
 
   // Traits + rareza global a partir de un resultado de render().
@@ -304,11 +337,12 @@
         { key: 'Palette',   val: pal.name, colors: pal.colors, rarity: palR },
         { key: 'Archetype', val: arch.name + ' · ' + num + ' pills', rarity: archR },
         { key: 'Finish',    val: dominant, rarity: finishR },
-        { key: 'Texture',   val: 'Grain + Gradient', rarity: 'rare' },
+        // Decía «Grain + Gradient» en todas, y el 70 % lleva el fondo plano.
+        { key: 'Texture',   val: res.bgFlat === false ? 'Grain + Gradient' : 'Grain', rarity: res.bgFlat === false ? 'uncommon' : 'common' },
       ],
       overall,
     };
   }
 
-  (global.HOKS = global.HOKS || {}).PLLS = { render, traits, ARCHETYPES, FINISH_PROBS, BG_GRADIENT };
+  (global.HOKS = global.HOKS || {}).PLLS = { render, traits, ARCHETYPES, FINISH_PROBS, BG_GRADIENT, PILL_RATIO, MONO_SCALE };
 })(typeof window !== 'undefined' ? window : globalThis);

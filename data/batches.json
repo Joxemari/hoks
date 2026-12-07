@@ -255,7 +255,9 @@
             "chess": 3,
             "gradient": 5,
             "ribbed": 4
-          }
+          },
+          "pillRatio": 0,
+          "monoScale": 1
         },
         "palSel": "auto",
         "palName": "Paint",
@@ -1210,7 +1212,9 @@
         "format": "horizontal",
         "base": 600,
         "params": {
-          "grainScale": 1
+          "grainScale": 1,
+          "pillRatio": 0,
+          "monoScale": 1
         },
         "palSel": 27,
         "palName": "Poet",
@@ -1306,7 +1310,9 @@
         "format": "horizontal",
         "base": 600,
         "params": {
-          "grainScale": 1
+          "grainScale": 1,
+          "pillRatio": 0,
+          "monoScale": 1
         },
         "palSel": 1,
         "palName": "Mondrian",
