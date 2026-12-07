@@ -193,6 +193,26 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
     if (PAL_FROM === 'seen') return lostPalette(it, palettes) ? `se apartó con ${it.palName}, que ya no está: sale ${res.pal.name}` : '';
     return res.pal.name !== it.palName ? `deriva: era ${it.palName}, ahora ${res.pal.name}` : '';
   }
+  // El código con que se apartó (diciembre de 2026). Publicar ya guardaba el
+  // hash git del algo.js y del _engine.js; apartar no, y cuando el algoritmo
+  // cambiaba, la pieza apartada salía distinta en la tira sin que nada lo
+  // dijera. Ahora se guarda al apartar (it.code, como en la galería) y la tira
+  // avisa si el algo.js cargado hoy no es el de entonces: la receta puede no
+  // bastar. El hash del de hoy se calcula una vez por familia y página.
+  const codeNow = {};   // work → hash del algo.js cargado, o '' si no está
+  function codeWarning(it) {
+    const then = it && it.code && it.code.algo, now = it && codeNow[it.work];
+    return then && now && then !== now
+      ? `se apartó con otro algo.js (${then.slice(0, 7)}; hoy ${now.slice(0, 7)}): puede no salir igual` : '';
+  }
+  function learnCode(items, then) {
+    const works = [...new Set((items || []).filter(it => it.code && it.code.algo).map(it => it.work))]
+      .filter(w => !(w in codeNow));
+    if (!works.length) return;
+    works.forEach(w => { codeNow[w] = ''; });
+    Promise.all(works.map(w => codeOf(w).then(c => { codeNow[w] = c.algo || ''; }).catch(() => {})))
+      .then(() => { if (works.some(w => codeNow[w])) then(); });
+  }
   // La proporción es parte de la receta: la misma seed en vertical no es un
   // recorte de la cuadrada, es otra composición. Todo render parte de aquí.
   // Un lote puede mezclar familias —un capítulo de Instagram es eso: una pieza de
@@ -377,13 +397,14 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
       pub.title = faltan ? `Escribe ${faltan} pieza${faltan > 1 ? 's' : ''} en main: salen en hoks.design` : 'Todas las piezas de este lote ya están en la web';
       strip.innerHTML = '';
       if (pendingAlgo(b.items)) ensureWorks(b.items).then(() => renderStrip());
+      learnCode(b.items, () => renderStrip());
       const palettes = opts.getPalettes ? opts.getPalettes() : [];
       b.items.forEach((it, i) => {
         const wrap = document.createElement('div'); wrap.className = 'hb-item';
         const c = document.createElement('canvas');
         const d = dimsFor(it, 64); c.width = d.W; c.height = d.H;
         const res = renderRecipe(c.getContext('2d'), d.W, d.H, it, palettes);
-        const warn = palWarning(it, res, palettes);
+        const warn = palWarning(it, res, palettes) || codeWarning(it);
         if (warn) {
           wrap.classList.add('drift');
           wrap.title = `#${it.seed} · ${it.work.toUpperCase()} · ${warn}`;
@@ -410,8 +431,15 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
       const r = withPalette(opts.getRecipe(seed), opts.getPalettes ? opts.getPalettes() : []);
       if (!r) return false;
       if (b.items.some(it => it.work === r.work && it.seed === r.seed)) { toast('Ya estaba en ' + b.name); return false; }
-      b.items.push({ ...r, addedAt: Date.now() });
+      const item = { ...r, addedAt: Date.now() };
+      b.items.push(item);
       schedulePush(b.id); render();
+      // El código con que se aparta, en cuanto se sabe (es asíncrono). Si no se
+      // puede calcular, la pieza queda como antes, sin code: no se inventa.
+      codeOf(r.work).then(code => {
+        if (!code || !code.algo || !b.items.includes(item)) return;
+        item.code = code; codeNow[r.work] = codeNow[r.work] || code.algo; schedulePush(b.id);
+      }).catch(() => {});
       toast(`→ ${b.name} (${b.items.length}) · sincronizando`);
       return true;
     }
@@ -621,13 +649,14 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
       if (!b) { host.innerHTML = '<span class="hb-empty">sin lote abierto</span>'; return 'sin lote'; }
       if (!b.items.length) { host.innerHTML = '<span class="hb-empty">lote vacío</span>'; return b.name + ' · vacío'; }
       if (pendingAlgo(b.items)) ensureWorks(b.items).then(() => { if (host.isConnected) renderFull(host); });
+      learnCode(b.items, () => { if (host.isConnected) renderFull(host); });
       const palettes = opts.getPalettes ? opts.getPalettes() : [];
       b.items.forEach((it, i) => {
         const fig = document.createElement('figure');
         const d = dimsFor(it, 300);
         const c = document.createElement('canvas'); c.width = d.W; c.height = d.H;
         const res = renderRecipe(c.getContext('2d'), d.W, d.H, it, palettes);
-        const warn = palWarning(it, res, palettes);
+        const warn = palWarning(it, res, palettes) || codeWarning(it);
         const cap = document.createElement('figcaption');
         cap.textContent = `${it.work.toUpperCase()} #${it.seed}` + (res && res.pal ? ' · ' + res.pal.name : '') +
           (it.published ? ' · publicada' : '') + (warn ? ' · ⚠ ' + warn : '');
@@ -690,5 +719,5 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
              get open() { return openBatch(); } };
   }
 
-  global.HOKSBATCH = { mount, renderRecipe, entryFor, codeOf, withPalette, seenPalette, PAL_FROM };
+  global.HOKSBATCH = { mount, renderRecipe, entryFor, codeOf, withPalette, seenPalette, PAL_FROM, codeWarning };
 })(typeof window !== 'undefined' ? window : globalThis);
