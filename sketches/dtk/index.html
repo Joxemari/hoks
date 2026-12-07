@@ -259,7 +259,13 @@ function renderSheet() {
   // mirando. El grid sale de esta seed: que se vea.
   $('seed').value = base;
   for (let i = 0; i < SHEET_N; i++) {
-    const s = (base + i * 0x9E3779B1) >>> 0;
+    // La primera es la seed que estabas mirando; las demás salen de un hash.
+    // Con un paso fijo (base + i·0x9E3779B1) las tiradas del LCG avanzan casi en
+    // línea de una pieza a la siguiente, y en DTK eso se ve: el tamaño de la
+    // rejilla bajaba en escalera (7 6 5 5 4 3 3 2 2 1 7 7) y cada hoja enseñaba
+    // los siete tamaños, cuando doce tiradas de verdad enseñan unos seis. El grid
+    // parecía una muestra y era una serie. Mismo arreglo que KRRTK.
+    const s = i === 0 ? base : HOKS.seedMix((base + i) >>> 0);
     const c = document.createElement('canvas');
     c.width = ROT ? SHEET_H : SHEET_W; c.height = ROT ? SHEET_W : SHEET_H;
     try { paint(c.getContext('2d'), c.width, c.height, s, { ...palOpts(), params: params() }); } catch (e) {}
