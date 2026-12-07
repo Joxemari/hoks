@@ -4081,7 +4081,7 @@
     // tercera banda corre pegada a él y, donde el haz tuerce, ella SIGUE RECTA —así se separa, como un brazo de río— y acaba
     // tendida y cortada; por la derecha otra llega desde lejos en la prolongación de un tramo del haz y se le junta a un pelo
     // (confluencia). Y a la derecha, un corchete: barra gruesa arriba, línea FINA que baja, barra gruesa abajo.
-    gesto: { ancho: [0.06, 0.074], gam: [0.07, 0.11], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
+    gesto: { ancho: [0.068, 0.082], gam: [0.07, 0.1], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
              bandas: [1, 1], tramo: [2, 4], paso: [1.2, 2.6], jog: [22, 50], giros: [4, 6], cauces: [0, 0], zona: [0.7, 0.9], arriba: 0.07, minTrazos: 6, maxTrazos: 12, minHaces: 0, minL: 2,
              lazo: 0, companeras: [0, 0], acompana: 0, puente: 0, gesto: true, papel: { media: 1 } },
   };
@@ -5270,31 +5270,90 @@
         const ms = muestrear(t.pts, W / 4), nE = 5; let mal = false; for (let j = 0; j < k && !mal; j++) for (let n = 0; n < ms.length; n++) { const q = ms[n], cabo = n < nE || n >= ms.length - nE; let d = Infinity; for (const sg of trazos[j].segs) d = min(d, pointSegDist(q.x, q.y, sg[0], sg[1], sg[2], sg[3])); if (d < (cabo ? W / 2 + g : D) * 0.97) { mal = true; break; } }
         if (mal) trazos.splice(k, 1); } }
     if (O.gesto) { trazos.length = 0;
+      const sg0 = rng.bool(0.5) ? 1 : -1;   // (los quiebros alternan de lado: el haz se mece, no deriva hasta salirse del pliego)
       const rio = (p0, dir, largo, nQ) => { const pts = [p0]; let x = p0.x, y = p0.y; const paso = largo / (nQ + 1);
         for (let i = 0; i <= nQ; i++) { const L = paso * rng.range(0.75, 1.25); x += Math.cos(dir) * L; y += Math.sin(dir) * L; pts.push({ x, y });
-          if (i < nQ) { const giro = (i % 2 ? -1 : 1) * (rng.bool(0.8) ? 1 : -1) * rng.range(35, 60) * RAD, Lj = W * rng.range(1.4, 3); x += Math.cos(dir + giro) * Lj; y += Math.sin(dir + giro) * Lj; pts.push({ x, y }); } }
+          if (i < nQ) { const giro = (i % 2 ? -1 : 1) * sg0 * rng.range(35, 60) * RAD, Lj = W * rng.range(1.4, 2.6); x += Math.cos(dir + giro) * Lj; y += Math.sin(dir + giro) * Lj; pts.push({ x, y }); } }
         return pts; };
       const distPl = (q, pl) => { let d = Infinity; for (let i = 0; i + 1 < pl.length; i++) d = min(d, pointSegDist(q.x, q.y, pl[i].x, pl[i].y, pl[i + 1].x, pl[i + 1].y)); return d; };
-      const xS = fw * rng.range(0.4, 0.5), yS0 = fh * rng.range(0.1, 0.16), yS1 = fh * rng.range(0.8, 0.88);
-      const S0 = rio({ x: xS, y: yS0 }, Math.PI / 2, yS1 - yS0, rng.int(2, 3)), S1 = paralela(S0, D);
-      // el brazo de la izquierda: la paralela a -D hasta un vértice donde el haz tuerce; desde ahí sigue recto, se aparta, y acaba tendido
-      const Lp = paralela(S0, -D); let brazo = null;
-      if (Lp && Lp.length >= 3) { const ks = []; for (let k = 1; k + 1 < Lp.length; k++) ks.push(k); ks.sort(() => rng.range(-1, 1));
-        for (const k of ks) { const a0 = Lp[k - 1], b0 = Lp[k], dx = b0.x - a0.x, dy = b0.y - a0.y, L = hypot(dx, dy) || 1e-9, ux = dx / L, uy = dy / L, L1 = fh * rng.range(0.1, 0.18), e = { x: b0.x + ux * L1, y: b0.y + uy * L1 };
-          if (distPl(e, S0) < D * 2.5 || e.x < W * 2 || e.y > fh * 0.9) continue; const sx = Math.sign(e.x - b0.x) || -1, fin = { x: e.x + sx * fw * rng.range(0.05, 0.12), y: e.y + W * rng.range(0, 0.8) };   /* (acaba tendido HACIA FUERA: hacia el lado al que se iba; `paralela` no dice de qué lado del haz cae cada una) */
-          brazo = Lp.slice(max(0, k - 2), k + 1).concat([e, fin]); if (k - 2 > 0) brazo[0] = Lp[k - 2]; break; } }
-      // la que llega por la derecha: la paralela a +2D desde un vértice hacia abajo, y por arriba la prolongación de su tramo, que la trae de lejos
-      const Rp = paralela(S0, 2 * D); let llega = null;
-      if (Rp && Rp.length >= 3) { const ks = []; for (let k = 1; k + 1 < Rp.length; k++) ks.push(k); ks.sort(() => rng.range(-1, 1));
-        for (const k of ks) { const b0 = Rp[k], c0 = Rp[k + 1], dx = c0.x - b0.x, dy = c0.y - b0.y, L = hypot(dx, dy) || 1e-9, ux = dx / L, uy = dy / L, L1 = fh * rng.range(0.1, 0.18), e = { x: b0.x - ux * L1, y: b0.y - uy * L1 };
-          if (distPl(e, S0) < D * 3.5 || e.x > fw - W * 2 || e.y < fh * 0.08) continue; const sx = Math.sign(e.x - b0.x) || 1, ini = { x: e.x + sx * fw * rng.range(0.05, 0.12), y: e.y - W * rng.range(0, 0.8) };
-          llega = [ini, e].concat(Rp.slice(k, min(Rp.length, k + 3))); break; } }
-      pon(S0, 'hebra', W * 2); if (S1) pon(S1, 'hebra', W * 2); if (brazo) pon(brazo, 'hebra', W * 2); if (llega) pon(llega, 'hebra', W * 2);
-      if (rng.bool(0.8)) { const xC = fw * rng.range(0.8, 0.86), yA = yS0 + W * rng.range(0.4, 1.2), yB = yS1 - W * rng.range(0, 2);
-        pon([{ x: xS + D * rng.range(2.5, 4), y: yA }, { x: xC, y: yA }], 'hebra', W * 2); const n0 = trazos.length; pon([{ x: xC - W * 0.38, y: yA + D }, { x: xC - W * 0.38, y: yB - D }], 'hebra', W * 2); for (let k = n0; k < trazos.length; k++) trazos[k].wk = 0.24;
-        pon([{ x: xC - fw * rng.range(0.14, 0.24), y: yB }, { x: xC, y: yB }], 'hebra', W * 2); }
+      const wF = 0.24, mF = W * wF / 2 + g, mB = W / 2 + g;   // UNA SOLA DISTANCIA en toda la obra (lo pidió el autor): un cabo plano muere con su eje a (media banda del otro + g) del eje del otro; mF contra la fina, mB contra una gruesa
+      const xS = fw * rng.range(0.36, 0.44), yA = fh * rng.range(0.1, 0.15), yS1 = fh * rng.range(0.8, 0.86);
+      // 0. el corchete manda la composición: barra de arriba que pasa POR ENCIMA del haz, línea fina al canto, barra de abajo
+      const conC = rng.bool(0.85), xC = fw * rng.range(0.85, 0.89), xF = xC - W * 0.38, yB = yS1 - W * rng.range(0, 1.5);
+      // 1. el haz: arranca a un pelo bajo la barra de arriba (sus cabos mueren contra ella) y acaba dentro del pliego, cortado en plano
+      const y0 = conC ? yA + mB : yA; let S0 = rio({ x: xS, y: y0 }, Math.PI / 2, yS1 - y0, rng.int(2, 3));
+      // el haz SALE DE LA BARRA EN PERPENDICULAR: si el primer quiebro cae arriba del todo, las paralelas arrancan escalonadas y en
+      // diagonal, por debajo de la barra, y sus cabos no la miran de frente (quedaban a 0,8 bandas). Un tramo recto de al menos 1,5 bandas antes.
+      { const rect = abs(S0[1].x - S0[0].x) < W * 0.05, l1 = rect ? S0[1].y - S0[0].y : 0;
+        if (!rect) S0 = [{ x: S0[0].x, y: y0 }].concat(S0.map(q => ({ x: q.x, y: q.y + W * 1.5 })));
+        else if (l1 < W * 1.5) S0 = [S0[0]].concat(S0.slice(1).map(q => ({ x: q.x, y: q.y + W * 1.5 - l1 }))); }
+      { const yl = S0[S0.length - 1].y, k = (yS1 - y0) / max(1e-6, yl - y0); S0 = S0.map(q => ({ x: q.x, y: y0 + (q.y - y0) * k })); }
+      { let lo = Infinity, hi = -Infinity; for (const q of S0) { lo = min(lo, q.x); hi = max(hi, q.x); } const izq = fw * 0.3, der = (conC ? xF - mF : fw * 0.8) - D * 4.2; let dx = 0; if (lo < izq) dx = izq - lo; else if (hi > der) dx = der - hi; if (dx) S0 = S0.map(q => ({ x: q.x + dx, y: q.y })); }   // (el haz queda entre el quinto izquierdo del pliego y el corchete, con sitio para el brazo que llega)   // (los quiebros alargan el recorrido: se reescala para que el haz acabe en yS1 y no se salga por abajo)
+      // `paralela` no dice de qué lado cae: se mira. sL = el signo que da la paralela de la IZQUIERDA (el brazo que se va, como en la
+      // referencia); a la derecha van la compañera del haz y el brazo que llega desde la línea fina
+      const pr = paralela(S0, D), sL = pr && pr[0].x < S0[0].x ? 1 : -1, sR = -sL;
+      const S1 = paralela(S0, sR * D), dentroX = x => x > W * 1.5 && x < (conC ? xF - mF - W : fw - W * 3);
+      // 2. el brazo que se va: la paralela al otro lado hasta un vértice donde el haz tuerce; desde ahí sigue recto un poco —ahí se
+      //    separa—, se abre hacia fuera en oblicuo y acaba tendido, cortado en plano (en la referencia: a la izquierda, a media altura)
+      const lado = (q, pl) => { let best = Infinity, bx = q.x; for (let i = 0; i + 1 < pl.length; i++) { const a = pl[i], b = pl[i + 1], d = pointSegDist(q.x, q.y, a.x, a.y, b.x, b.y); if (d < best) { best = d; bx = (a.x + b.x) / 2; } } return Math.sign(q.x - bx) || 1; };
+      const Lp = paralela(S0, sL * D); let brazo = null;
+      if (Lp && Lp.length >= 3) { const ks = []; for (let k = 1; k + 1 < Lp.length; k++) if (Lp[k].y > y0 + (yS1 - y0) * 0.25 && Lp[k].y < y0 + (yS1 - y0) * 0.75) ks.push(k); ks.sort(() => rng.range(-1, 1));
+        for (const k of ks) { const a0 = Lp[k - 1], b0 = Lp[k], dx = b0.x - a0.x, dy = b0.y - a0.y, L = hypot(dx, dy) || 1e-9, e = { x: b0.x + dx / L * W * rng.range(1.5, 2.5), y: b0.y + dy / L * W * rng.range(1.5, 2.5) };
+          const sx = -1, an = rng.range(10, 30) * RAD, L2 = fw * rng.range(0.08, 0.14), m = { x: e.x + sx * Math.cos(an) * L2, y: e.y + Math.sin(an) * L2 }, fin = { x: max(W * 2, m.x - fw * rng.range(0.05, 0.1)), y: m.y + W * rng.range(-0.3, 0.3) };
+          if (m.x - fin.x < W) continue;
+          if (distPl(e, S0) < D * 1.3 || distPl(m, S0) < D * 2.2 || !dentroX(m.x) || !dentroX(fin.x) || m.y > fh * 0.88) continue; brazo = Lp.slice(0, k + 1).concat([e, m, fin]); break; } }
+      // 3. el brazo que llega: del otro lado, tendido desde lejos (o desde la línea fina, contra la que muere a un pelo), baja en
+      //    oblicuo y se junta al haz a 2D por la prolongación de un tramo de su paralela, y sigue con él hacia abajo
+      const Rp = paralela(S0, sR * 2 * D); let llega = null;
+      if (Rp && Rp.length >= 3) { const ks = []; for (let k = 1; k + 1 < Rp.length; k++) if (Rp[k].y > y0 + (yS1 - y0) * 0.15 && Rp[k].y < y0 + (yS1 - y0) * 0.6) ks.push(k); ks.sort(() => rng.range(-1, 1));
+        for (const k of ks) { const b0 = Rp[k], c0 = Rp[k + 1], dx = c0.x - b0.x, dy = c0.y - b0.y, L = hypot(dx, dy) || 1e-9, e = { x: b0.x - dx / L * W * rng.range(1.5, 2.5), y: b0.y - dy / L * W * rng.range(1.5, 2.5) };
+          const sx = 1, an = rng.range(15, 35) * RAD, L2 = min(fw * rng.range(0.07, 0.12), ((conC ? xF - mF : fw - W * 2) - W * 0.6 - e.x) / Math.cos(an)), m = { x: e.x + sx * Math.cos(an) * L2, y: e.y - Math.sin(an) * L2 };
+          if (L2 < W) continue;
+          if (distPl(e, S0) < D * 1.3 || distPl(m, S0) < D * 2.6 || m.y < y0 + D * 2) continue;
+          let ini; if (conC && sx > 0) { ini = { x: xF - mF, y: m.y }; } else { ini = { x: m.x + sx * fw * rng.range(0.05, 0.1), y: m.y }; if (!dentroX(ini.x)) continue; }
+          if (!dentroX(m.x) && !(conC && sx > 0)) continue; llega = [ini, m, e].concat(Rp.slice(k)); break; } }
+      // orden de puesta: el corchete primero (lo grueso del haz muere contra la barra, el brazo contra la línea fina), luego el haz y los brazos
+      // la barra de arriba tapa TODAS las hebras que arrancan arriba (el haz se desplaza después de sortear xS: con xS se quedaba
+      // corta y la hebra de fuera pasaba junto a su cabo, a 0,8 bandas, sin barra encima)
+      const xTapa = min(...[S0, S1, brazo].filter(Boolean).map(pl => pl[0].y < y0 + W ? pl[0].x : Infinity)) - W / 2;
+      if (conC) { pon([{ x: min(xS, xTapa) - W * rng.range(1.5, 3), y: yA }, { x: xC, y: yA }], 'hebra', W * 2); pon([{ x: xC - fw * rng.range(0.14, 0.24), y: yB }, { x: xC, y: yB }], 'hebra', W * 2); }
+      // con corchete, las hebras del haz arrancan construidas a un pelo de la barra (y0 = yA + mB): se ponen a mano. Por `pon`, el
+      // recorte las cortaba a D de la barra y, en la hebra de dentro del primer quiebro, el tramo recto que quedaba era una uña y se
+      // quitaba: la hebra arrancaba en el quiebro, en diagonal y 0,8 bandas por debajo. La prueba final sigue mirando todo.
+      const aMano = pl => { const q = sinCortos(pl); trazos.push({ pts: q, segs: segsDe(q), rel: 'hebra' }); };
+      for (const pl of [S0, S1, brazo]) if (pl) (conC ? aMano : q => pon(q, 'hebra', W * 2))(pl);
+      // la fina y el brazo que muere contra ella se ponen a mano: `pon` mide todo con el ancho grueso y los apartaba una banda entera,
+      // y la distancia entre trazos tiene que ser UNA en toda la obra (el pelo), también contra la fina
+      if (llega) { if (conC) trazos.push({ pts: llega, segs: segsDe(llega), rel: 'hebra', contraFina: true }); else pon(llega, 'hebra', W * 2); }
+      if (conC) { const f = [{ x: xF, y: yA + mB }, { x: xF, y: yB - mB }]; trazos.push({ pts: f, segs: segsDe(f), rel: 'hebra', wk: wF, fina: true }); }
+      // la prueba final: distancia según el ancho de CADA trazo (la fina pesa menos)
+      const wDe = t => W * (t.wk || 1);
+      // EL CABO LLEGA AL PELO (vuelta 145). Un cabo que va de frente contra otro trazo tiene que morir a g de su tinta, como
+      // todo lo que se relaciona en la obra. El recorte común lo deja corto: avanza el cabo cortado como mucho muestra y media
+      // (ese tope es para el vecino de costado), y de frente contra una barra se quedaba a 0,6 bandas —el haz «colgando»
+      // por debajo del corchete que vio el autor—. Aquí cada cabo mira hacia delante hasta 1,5 D: si hay tinta delante, avanza
+      // recto hasta quedar exactamente a g; si no hay nada, es un cabo libre y no se toca. Se mide con el cabo plano entero
+      // (las dos esquinas), un poco estrechado para que el vecino de costado, que ya está a g, no cuente como delante.
+      { const segSeg = (a, b, c, e) => { const o = (p, q, r) => Math.sign((q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x)); if (o(a, b, c) * o(a, b, e) < 0 && o(c, e, a) * o(c, e, b) < 0) return 0;
+          return min(pointSegDist(a.x, a.y, c.x, c.y, e.x, e.y), pointSegDist(b.x, b.y, c.x, c.y, e.x, e.y), pointSegDist(c.x, c.y, a.x, a.y, b.x, b.y), pointSegDist(e.x, e.y, a.x, a.y, b.x, b.y)); };
+        const hueco = (t, p, nx, ny) => { const h = wDe(t) / 2 - g * 0.3, A = { x: p.x - nx * h, y: p.y - ny * h }, B = { x: p.x + nx * h, y: p.y + ny * h }; let d = Infinity;
+          for (const u of trazos) { if (u === t) continue; for (let k = 0; k + 1 < u.pts.length; k++) d = min(d, segSeg(A, B, u.pts[k], u.pts[k + 1]) - wDe(u) / 2); } return d; };
+        for (const t of trazos) { if (t.fina) continue; for (const lado of [0, 1]) { const P = t.pts, e = lado ? P[P.length - 1] : P[0], a = lado ? P[P.length - 2] : P[1];
+            const um = hypot(e.x - a.x, e.y - a.y) || 1e-9, dx = (e.x - a.x) / um, dy = (e.y - a.y) / um, nx = -dy, ny = dx, en = s => ({ x: e.x + dx * s, y: e.y + dy * s });
+            if (hueco(t, e, nx, ny) <= g * 1.02) continue;   // ya está a un pelo
+            const lim = D * 1.5; let hi = -1; for (let s = W / 16; s <= lim; s += W / 16) if (hueco(t, en(s), nx, ny) <= g) { hi = s; break; }
+            if (hi < 0) continue;   // nada delante: cabo libre
+            let lo = hi - W / 16; for (let k = 0; k < 20; k++) { const m = (lo + hi) / 2; if (hueco(t, en(m), nx, ny) > g) lo = m; else hi = m; }
+            P[lado ? P.length - 1 : 0] = en(lo); }
+          t.segs = segsDe(t.pts); } }
       for (let k = trazos.length - 1; k >= 0; k--) { const t = trazos[k]; if (t.pts.length > 2 && sePisa(t.pts)) { trazos.splice(k, 1); continue; }
-        const ms = muestrear(t.pts, W / 4), nE = 5; let mal = false; for (let j = 0; j < k && !mal; j++) for (let n = 0; n < ms.length; n++) { const q = ms[n], cabo = n < nE || n >= ms.length - nE; let d = Infinity; for (const sg of trazos[j].segs) d = min(d, pointSegDist(q.x, q.y, sg[0], sg[1], sg[2], sg[3])); if (d < (cabo ? W / 2 + g : D) * 0.97) { mal = true; break; } }
+        const ms = muestrear(t.pts, W / 4), nE = 5; let mal = false; for (let j = 0; j < trazos.length && !mal; j++) { if (j === k) continue; const u = trazos[j], dPar = wDe(t) / 2 + g + wDe(u) / 2; if (t.fina && u.contraFina || u.fina && t.contraFina) continue;   /* (ese par está construido a un pelo: mF) */
+          // (cuando lo más cercano del otro es SU cabo, es él quien muere contra este: basta media anchura de este más g —el
+          //  cabo que llega al pelo, de frente—. Sin esto, el costado de la barra veía el cabo del haz a W/2 + g y la borraba)
+          const uA = u.pts[0], uZ = u.pts[u.pts.length - 1], cerca = (q, p) => hypot(q.x - p.x, q.y - p.y);
+          for (let n = 0; n < ms.length; n++) { const q = ms[n], cabo = n < nE || n >= ms.length - nE; let d = Infinity; for (const sg of u.segs) d = min(d, pointSegDist(q.x, q.y, sg[0], sg[1], sg[2], sg[3]));
+            const suCabo = min(cerca(q, uA), cerca(q, uZ)) < d + W * 0.6;
+            if (d < (cabo ? W / 2 + g : dPar) * 0.97 && !(cabo && d >= (wDe(u) / 2 + g) * 0.97) && !(suCabo && d >= (wDe(t) / 2 + g) * 0.97)) { mal = true; break; } } }
         if (mal) trazos.splice(k, 1); } }
     // ── salida, con la forma del paseo ───────────────────────────────────────
     const ctx = { fw, fh, S, W, g, D, mg: S * MARGEN, trazos: [], gubAmp: 0, relleno: 1, halo: max(g, params.halo != null ? params.halo * W : g) };

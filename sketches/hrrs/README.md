@@ -6039,6 +6039,40 @@ uniforme (en la referencia ensanchan en los quiebros).
 **Batería** (`gesto` ×3): solape 0 de 450; auto-pisado 0 de 300; pelo 0 por debajo de g en 90; canto 0
 de 90; determinismo 6 de 6.
 
+**Vuelta 145 — una sola distancia entre trazos (`gesto`, solo laboratorio; `verificacion/distancia.js`).** Lo dijo el
+autor mirando la travesía: en la obra hay UNA distancia entre los trazos que se relacionan y se mantiene en toda la
+iteración; aquí las paralelas iban a un pelo pero el haz quedaba lejos de la barra de arriba. Y luego: casi nunca hay
+un trazo que no se relacione con ningún otro. Las dos cosas se miden ahora sobre la geometría (`distancia.js`): para
+cada par, el blanco entre sus secciones de tinta (cabos planos); un par se relaciona si ese blanco es menor de 0,85
+bandas (el vecino del vecino queda a una banda y dos g y no cuenta); a pelo es 0,8–1,35 g; por encima, AIRE DE MÁS;
+y un trazo SUELTO es el que no tiene ninguno a pelo.
+Lo que lo rompía, por orden de peso:
+- **el recorte común deja corto el cabo que va de frente.** Avanza el cabo cortado como mucho muestra y media (ese
+  tope es para el vecino de costado) y, de frente contra una barra, se quedaba a 0,6 bandas. No se toca el motor
+  común —lo usan las otras hebras—: en `gesto`, cada cabo mira hacia delante hasta 1,5 D y, si hay tinta, avanza
+  hasta quedar exactamente a g (se mide con el cabo plano entero). Sin nada delante es un cabo libre y no se toca;
+- **la prueba final era asimétrica:** mirando la barra, veía el cabo del haz a W/2 + g de su costado y lo trataba como
+  dos paralelas demasiado juntas: borraba la barra (329 de 1329 trazos). Ahora, si lo más cercano del otro es SU
+  cabo, basta media anchura más g (8 de 1329, los de antes);
+- **las hebras del haz se ponían con `pon`**, que las cortaba a D de la barra; en la de dentro del primer quiebro el
+  tramo recto que sobraba era una uña y se quitaba, y la hebra arrancaba en diagonal 0,8 bandas por debajo. Con
+  corchete se ponen a mano (están construidas a un pelo); el haz sale de la barra en perpendicular, con un tramo
+  recto de al menos 1,5 bandas antes del primer quiebro; la barra de arriba tapa todas las hebras que arrancan;
+- la línea fina y el brazo que muere contra ella se ponían a mano ya en esta vuelta (la fina pesa 0,24).
+**Medido** (`gesto` ×3, 60 obras): a pelo 449 de 450 pares que se relacionan; aire de más 0 (antes, contando igual,
+148 en 60 de 60 obras); 1 par a 0,75 g (una barra de abajo contra un quiebro); trazos sueltos 0. **Control** `aire`
+(la segunda hebra un 30 % más lejos): 58 de 60 obras con aire. Bloque `distancia` en `mil.sh`.
+**Las otras tres, medidas igual (30 obras cada una), para saber cuánto falta:**
+
+| tipo | pares a pelo | aire de más | por debajo de 0,8 g | trazos sueltos |
+|---|---|---|---|---|
+| `corte` | 354 | 118 (29 de 30 obras) | 41 | 6 de 317 |
+| `bucle` | 101 | 22 (14 de 30) | 0 | 11 de 152 |
+| `tejido` | 125 | 125 (29 de 30) | 0 | 90 de 290 (30 de 30 obras) |
+
+**Batería** (`gesto` ×3): solape 0 de 150; auto-pisado 0 de 99; pelo 0 por debajo de g en 30 (mínimo 1,21 g); canto 0
+de 30; determinismo 20 de 20 y misma huella a tres resoluciones 20 de 20.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

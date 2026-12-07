@@ -3,7 +3,7 @@
 # configuraciones, y cada bloque con su control ROTO A PROPOSITO.
 #
 #   ./mil.sh            # todo
-#   ./mil.sh toque      # un bloque suelto
+#   ./mil.sh toque      # un bloque suelto (tambien: distancia)
 #
 # NO EDITES ESTE FICHERO MIENTRAS CORRE: bash lo lee a trozos y revienta con un
 # error de sintaxis que parece del codigo. Es una de las cuatro trampas que TRZS
@@ -160,6 +160,18 @@ if [ "$BLOQUE" = todo ] || [ "$BLOQUE" = canto ]; then
   build mudo t_mudo.js && {
     printf '\n  CONTROL mudo (tiene que disparar):\n'
     node canto.js t_mudo.js 232 760 "" 2>/dev/null | grep -E "CANTO"
+  }
+fi
+
+if [ "$BLOQUE" = todo ] || [ "$BLOQUE" = distancia ]; then
+  # UNA DISTANCIA (vuelta 145, lo pidio el autor): en cada obra, los trazos que se relacionan quedan a un pelo, y casi
+  # ninguno queda suelto. De momento solo `gesto` la cumple; el resto se mide para saber cuanto falta.
+  # Control: `aire` (la segunda hebra del haz de gesto, un 30 % mas lejos).
+  linea "distancia · una sola distancia entre trazos y nadie suelto · gesto"
+  node distancia.js hrrs_test.js 300 760 "gesto,gesto-h,gesto-v" 2>/dev/null | grep -E "pelo \(|SUELTOS|OBRAS"
+  build aire t_aire.js && {
+    printf '\n  CONTROL aire (tiene que disparar):\n'
+    node distancia.js t_aire.js 60 760 "gesto,gesto-h,gesto-v" 2>/dev/null | grep -E "OBRAS"
   }
 fi
 
