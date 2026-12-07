@@ -34,9 +34,15 @@ no carga `nav.js`**, así que cada harness define sus propios tokens `:root`
 ### Páginas
 
 - **`index.html`** — Landing, página autónoma (no carga `nav.js`: trae su
-  propio cajón, sin selector de idioma). Un *splash* donde una obra se pinta
-  sola, y al entrar la **sala**: una hoja de contactos que llena la pantalla con
-  obras dibujadas en vivo, con el sonido de `hall-loop.wav`. No carga obra
+  propio cajón, sin selector de idioma). **Se ejecuta con el scroll** (diciembre
+  de 2026, antes prototipo en `_preview/landing-scroll.html`): la obra se pinta
+  sola a sangre y se recoge sobre el papel con su sello y la pregunta; la tesis
+  —code proposes, geometry translates, matter negotiates, con las frases del
+  About— se escribe y se decodifica al bajar y se deshace al subir; luego la
+  **sala** (hoja de contactos con obras dibujadas en vivo) y el pie: lo último que se ve es obra. Sin sección de paletas ni capítulos: o todas o ninguna, y las paletas
+  ya tienen su página. El texto sale del About: no se escribe narrativa nueva aquí. El sonido
+  (`hall-loop.wav` y el clic de teclado) arranca **apagado**: suena solo si el
+  visitante pulsa *Sound*. No carga obra
   guardada: todo sale de los `sketches/<slug>/algo.js`. **El catálogo lo pone
   `works.json`**: una familia `active` sale aquí sin tocar código. TRZS se queda
   fuera del muro (tarda ~600 ms por render) y TRZS y ECLPS fuera del splash.
