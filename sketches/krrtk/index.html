@@ -114,6 +114,20 @@
         en los cuatro lados, el margen NO se elige: lo fija cuántos campos caben
         (1 campo → 29% de aire · 2 → 8,6% · 3 → 18,9%).</span>
     </div>
+<div class="group">
+      <span class="lbl">Umbral · <span id="thV">0,60 · medianos 0,50</span></span>
+      <input type="range" id="th" min="0.3" max="0.9" step="0.05" value="0.6">
+      <span class="hintline">Cada cuadrado saca un número entre 0 y 1 y aparece si supera el umbral.
+        Más alto, menos cuadrados: cambia cuántos aparecen, no dónde ni de qué color. Los medianos
+        van siempre 0,1 por debajo (producción: 0,60 y 0,50 → 5,5 cuadrados de 13 de media).</span>
+    </div>
+<div class="group">
+      <span class="lbl">Opacidad · <span id="alV">0,61</span></span>
+      <input type="range" id="al" min="0.2" max="1" step="0.01" value="0.61">
+      <span class="hintline">Cuánto tapa cada cuadrado lo que tiene debajo. Con 1 tapa del todo y quedan
+        los colores planos de la paleta; por debajo deja ver el fondo y lo que pisa, y donde dos se
+        superponen sale un tono que no está en la paleta (producción: 0,61).</span>
+    </div>
       </details>
     </section>
 
@@ -199,13 +213,14 @@ function params() {
     bgProbs: { gradient: parseInt($('bgP').value, 10) },
     grainScale: parseFloat($('grain').value),
     fieldsShort: parseInt($('fs').value, 10) || 0,   // 0 = que lo sortee la seed
-    // La regla, fija (dic 2026): sin mando en el panel, pero escrita en la receta,
-    // porque una pieza publicada no puede depender de un defecto del código.
-    threshold:    WORK.THRESHOLD,
-    thresholdMid: WORK.THRESHOLD_MID,
+    // La regla va siempre escrita en la receta: una pieza publicada no puede
+    // depender de un defecto del código. Umbral y opacidad tienen mando; el
+    // rescate y los cantos a píxel son fijos.
+    threshold:    parseFloat($('th').value),
+    thresholdMid: +(parseFloat($('th').value) - (WORK.THRESHOLD - WORK.THRESHOLD_MID)).toFixed(2),
     rescueStep:   WORK.RESCUE_STEP,
     snap:         WORK.SNAP,
-    rectAlpha:    WORK.RECT_ALPHA,
+    rectAlpha:    parseFloat($('al').value),
   };
 }
 let palPicker = null;
@@ -317,6 +332,10 @@ $('rnd').onclick = () => { seed = (Math.random() * 0xFFFFFFFF) >>> 0; refresh();
 $('seed').onchange = () => { seed = (parseInt($('seed').value, 10) || 0) >>> 0; refresh(); };
 const AIRE = { 0:'auto', 1:'1 · margen 29%', 2:'2 · margen 8,6%', 3:'3 · margen 18,9%' };
 $('fs').oninput = () => { $('fsV').textContent = AIRE[$('fs').value]; refresh(); };
+const coma = v => v.toFixed(2).replace('.', ',');
+$('th').oninput = () => { const t = parseFloat($('th').value);
+  $('thV').textContent = coma(t) + ' · medianos ' + coma(t - (WORK.THRESHOLD - WORK.THRESHOLD_MID)); refresh(); };
+$('al').oninput = () => { $('alV').textContent = coma(parseFloat($('al').value)); refresh(); };
 $('rot').onclick = () => { ROT = !ROT; applyFormat(); refresh(); };   // la etiqueta la pone formatControls
 $('field').onchange = refresh;
 $('bg').onchange = () => { syncBgAuto(); refresh(); };
