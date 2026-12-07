@@ -492,7 +492,9 @@
           },
           "grainScale": 1,
           "grid": 0,
-          "threshold": 0.8
+          "threshold": 0.8,
+          "slit": "touch",
+          "snap": false
         },
         "palSel": "auto",
         "palName": "Hoks",
@@ -516,7 +518,9 @@
           },
           "grainScale": 1,
           "grid": 0,
-          "threshold": 0.8
+          "threshold": 0.8,
+          "slit": "touch",
+          "snap": false
         },
         "palSel": 3,
         "palName": "Morning",
@@ -541,7 +545,9 @@
           },
           "grainScale": 1,
           "grid": 0,
-          "threshold": 0.8
+          "threshold": 0.8,
+          "slit": "touch",
+          "snap": false
         },
         "palSel": "auto",
         "palName": "North",
@@ -568,7 +574,9 @@
           },
           "grainScale": 1,
           "grid": 0,
-          "threshold": 0.8
+          "threshold": 0.8,
+          "slit": "touch",
+          "snap": false
         },
         "palSel": "auto",
         "palName": "Wheel",
@@ -595,7 +603,9 @@
           },
           "grainScale": 1,
           "grid": 0,
-          "threshold": 0.8
+          "threshold": 0.8,
+          "slit": "touch",
+          "snap": false
         },
         "palSel": "auto",
         "palName": "Light",
@@ -643,7 +653,9 @@
           },
           "grainScale": 1,
           "grid": 0,
-          "threshold": 0.8
+          "threshold": 0.8,
+          "slit": "touch",
+          "snap": false
         },
         "palSel": "auto",
         "palName": "Escape",
@@ -671,7 +683,9 @@
           },
           "grainScale": 1,
           "grid": 0,
-          "threshold": 0.8
+          "threshold": 0.8,
+          "slit": "touch",
+          "snap": false
         },
         "palSel": "auto",
         "palName": "Mondrian",
@@ -699,7 +713,9 @@
           },
           "grainScale": 1,
           "grid": 0,
-          "threshold": 0.8
+          "threshold": 0.8,
+          "slit": "touch",
+          "snap": false
         },
         "palSel": "auto",
         "palName": "Poet",
@@ -728,7 +744,9 @@
           },
           "grainScale": 1,
           "grid": 0,
-          "threshold": 0.8
+          "threshold": 0.8,
+          "slit": "touch",
+          "snap": false
         },
         "palSel": "auto",
         "palName": "Commit",
@@ -755,7 +773,9 @@
           },
           "grainScale": 1,
           "grid": 0,
-          "threshold": 0.8
+          "threshold": 0.8,
+          "slit": "touch",
+          "snap": false
         },
         "palSel": "auto",
         "palName": "Mondrian",
@@ -783,7 +803,9 @@
           },
           "grainScale": 1,
           "grid": 0,
-          "threshold": 0.8
+          "threshold": 0.8,
+          "slit": "touch",
+          "snap": false
         },
         "palSel": "auto",
         "palName": "Hoks",
@@ -808,7 +830,9 @@
           },
           "grainScale": 1,
           "grid": 0,
-          "threshold": 0.8
+          "threshold": 0.8,
+          "slit": "touch",
+          "snap": false
         },
         "palSel": "auto",
         "palName": "Edit",
@@ -835,7 +859,9 @@
           },
           "grainScale": 1,
           "grid": 0,
-          "threshold": 0.8
+          "threshold": 0.8,
+          "slit": "touch",
+          "snap": false
         },
         "palSel": "auto",
         "palName": "Podcast",
@@ -865,7 +891,9 @@
           },
           "grainScale": 1,
           "grid": 0,
-          "threshold": 0.8
+          "threshold": 0.8,
+          "slit": "touch",
+          "snap": false
         },
         "palSel": "auto",
         "palName": "Play",
@@ -1136,7 +1164,9 @@
         "format": "square",
         "base": 600,
         "params": {
-          "grainScale": 1
+          "grainScale": 1,
+          "slit": "touch",
+          "snap": false
         },
         "palSel": 27,
         "palName": "Poet",
@@ -1232,7 +1262,9 @@
         "format": "square",
         "base": 600,
         "params": {
-          "grainScale": 1
+          "grainScale": 1,
+          "slit": "touch",
+          "snap": false
         },
         "palSel": 1,
         "palName": "Mondrian",

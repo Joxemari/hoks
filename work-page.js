@@ -44,7 +44,7 @@
     plls:  'capsule = (p1,p2,thick)  · a distance\nn = weighted(archetype)  · 4 moods\nplace = try 24×, else overlap\nskin  = 1 of 7 finishes\nground → film grain',
     krrtk: 'square(x,y,s):\n  if s>min and rng()<split:\n    4× square(·, s/2)  · divide\n  else:\n    fill(square)  · or stop',
     dtk:   'grid = n×n circles\npresent[i][j] = rng() ≤ 0.8\ncolor = pick(palette)\ndraw circle if present',
-    dtkrt: 'lattice = grid(cols,rows)\nmask[c] = noise > t  · circle?\nregion  = grow(cell→cell)  · shared\nrole = luma → floor/block/dot\nground = flat + grain',
+    dtkrt: 'lattice = grid(cols,rows)\nmask[c] = rand ≤ t  · circle?\nregion  = grow(cell→cell)  · shared\nrole = luma → floor/block/dot\nground = flat 7/10 · mesh 3/10 + grain',
     eclps: 'two disks, one ground\nΔ = offset(disk₂)  · the eclipse\nrole = luma → shadow / light\nground = mesh + grain',
     trzs:  'ribbon walks the frame ×k\ncrossing = over / under  · a knot\ncut = incision (the floor shows)\nend = a filed edge too',
     bzrs:  'n = 750…1250 curves\neach = bézier(margin → margin)\ncolor = lerp(c1, c2, i/n)'
