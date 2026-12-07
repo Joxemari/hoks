@@ -1,4 +1,7 @@
-/* DTK — rejilla n×n de círculos (Borobilak) sobre mesh gradient, con grano.
+/* DTK — rejilla de círculos. El lado se sortea (1–7 celdas; en DIN, con las
+ * columnas que caben de más), cada celda se juega su círculo contra un umbral y
+ * cada círculo su color. Suelo plano (70 %) o degradado de cuatro esquinas
+ * (30 %), con grano encima.
  *
  * FUENTE ÚNICA del algoritmo: este archivo lo consumen TANTO el laboratorio
  * (sketches/dtk/index.html) COMO la página de producción (dtk.html).
@@ -61,9 +64,11 @@
     const size = pitch / 1.1;                        // 10% de aire entre círculos
 
     // Matriz de composición (una tirada por celda, como el original).
-    // ⟨esaldia:eu⟩ Zenbaki bat gelaxka bakoitzeko, eta atalase bat. Ez dago beste erabakirik.
+    // ⟨esaldia:eu⟩ Zenbaki bat gelaxka bakoitzeko, atalase baten aurka; bat ere ez bada igarotzen, gertuen egon dena igarotzen da.
     // ⟨esaldia:eu⟩ Sareta ez da marrazten: irakurri egiten da.
-    // ⟨esaldia:en⟩ One number per cell, and a threshold. There is no other decision.
+    // ⟨esaldia:es⟩ Un número por celda contra un umbral; si ninguna lo pasa, pasa la que más cerca estuvo.
+    // ⟨esaldia:es⟩ La rejilla no se dibuja: se lee.
+    // ⟨esaldia:en⟩ One number per cell against a threshold; if none passes, the closest one does.
     // ⟨esaldia:en⟩ The grid is not drawn: it is read.
     // ⟨gramatika⟩
     const chance = [];
@@ -139,7 +144,7 @@
     const gridR = rarityOf(cells === 1 ? 1 / 7 : (gridLabel === 'Small' && cols !== rows) ? 3 / 7 : 2 / 7);
     // La cobertura: círculos sobre celdas. La rejilla completa es lo que la
     // regla hace remoto: cada celda pasa con 0,8, así que salen todas con
-    // 1/7 · 0,8^celdas — una 2×2 llena, 1 de cada 17; una 7×7, 1 de cada 500.000.
+    // 1/7 · 0,8^celdas — una 2×2 llena, 1 de cada 17; una 7×7, 1 de cada 390.000.
     // El resto, medido: Full 65–71 %, Scattered 12–15 %, Sparse 0,3–0,4 %.
     let coverageLabel, coverageF;
     if (cells === 1) { coverageLabel = 'Single'; coverageF = 1 / 7; }
