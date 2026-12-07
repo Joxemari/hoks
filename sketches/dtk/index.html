@@ -117,27 +117,6 @@
       <input type="range" id="th" min="0.1" max="1" step="0.05" value="0.8">
       <span class="hintline">más alto = más círculos (producción: 0.80)</span>
     </div>
-<div class="group">
-      <span class="lbl">Rejilla mínima · <span id="gminV">1×1</span></span>
-      <input type="range" id="gmin" min="1" max="7" step="1" value="1">
-      <span class="hintline">producción: 1 (salen 1×1 y 2×2) · si la tirada cae por debajo, se vuelve a sortear entre este mínimo y 7 · las seeds que ya cumplían no cambian</span>
-    </div>
-<div class="group">
-      <span class="lbl">Tinta sobre degradado</span>
-      <select id="inkMesh">
-        <option value="0">Sin medir (producción)</option>
-        <option value="1">Medida contra el suelo de cada círculo</option>
-      </select>
-      <span class="hintline">producción no mide: sobre degradado un círculo puede salir del color que tiene debajo · solo cambia los círculos que no se veían</span>
-    </div>
-<div class="group">
-      <span class="lbl">Rejilla llena</span>
-      <select id="gap">
-        <option value="0">Se permite (producción)</option>
-        <option value="1">Deja un hueco</option>
-      </select>
-      <span class="hintline">si pasan todas las celdas, calla la que más lejos estuvo del umbral · el resto de la pieza no cambia</span>
-    </div>
       </details>
     </section>
 
@@ -193,7 +172,7 @@
 <script src="../_batch.js?v=11"></script>
 <script src="../_cartela.js?v=7"></script>
 <script src="../_engine.js?v=7"></script>
-<script src="./algo.js?v=7"></script>
+<script src="./algo.js?v=8"></script>
 <script>
 const WORK = HOKS.DTK;
 const BASE = 600, SHEET_BASE = 300;   // lado corto: hoja y hoja de contactos
@@ -224,9 +203,6 @@ function params() {
     grainScale: parseFloat($('grain').value),
     grid:       parseInt($('grid').value, 10) || 0,
     threshold:  parseFloat($('th').value),
-    gridMin:    parseInt($('gmin').value, 10) || 1,
-    inkMesh:    $('inkMesh').value === '1',
-    gap:        $('gap').value === '1',
   };
 }
 let palPicker = null;
@@ -333,9 +309,6 @@ $('rnd').onclick = () => { seed = (Math.random() * 0xFFFFFFFF) >>> 0; refresh();
 $('seed').onchange = () => { seed = (parseInt($('seed').value, 10) || 0) >>> 0; refresh(); };
 $('grid').oninput = () => { $('gridV').textContent = $('grid').value === '0' ? 'auto' : $('grid').value + '×' + $('grid').value; refresh(); };
 $('th').oninput = () => { $('thV').textContent = parseFloat($('th').value).toFixed(2); refresh(); };
-$('gmin').oninput = () => { $('gminV').textContent = $('gmin').value + '×' + $('gmin').value; refresh(); };
-$('inkMesh').onchange = refresh;
-$('gap').onchange = refresh;
 $('rot').onclick = () => { ROT = !ROT; applyFormat(); refresh(); };   // la etiqueta la pone formatControls
 $('field').onchange = refresh;
 $('bg').onchange = () => { syncBgAuto(); refresh(); };
