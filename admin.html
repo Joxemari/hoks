@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="UTF-8">
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -14,182 +14,203 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700&display=swap">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-/* Sistema de diseño hoks. --geo (League Spartan) para títulos/pestañas/botones;
-   --f (mono del sistema: SF Mono / JetBrains Mono) para datos y captions. */
+/* Sistema de diseño hoks (BRAND.md §1): --geo (League Spartan) para nombres de
+   familia, títulos y botones; --mono para datos y captions. Tokens del sitio. */
 :root {
-  --f: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
   --geo: "League Spartan", "Century Gothic", Futura, "Trebuchet MS", system-ui, sans-serif;
-  --ink: #0a0a0a; --ink3: #8a8983;
-  --bg: #fbfbfa; --surface: #f3f1ec; --border: #e7e5df; --border-dark: #d8d5cc;
-  --blue: #000ef7; --acid: #dcff32; --r: 6px; --red: #c0392b;
+  --paper: #fbfbfa; --ink: #0a0a0a; --blue: #000ef7; --acid: #dcff32;
+  --line: #e7e5df; --line2: #d8d5cc; --mut: #8a8983; --body: #26251f; --red: #c0392b;
+  --surface: #f3f1ec; --r: 6px;
 }
-body { font-family: var(--f); background: var(--bg); color: var(--ink); min-height: 100vh; }
-#login-screen { display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;gap:1.5rem;padding:2rem; }
-#login-screen h1 { font-family:var(--geo);font-size:13px;font-weight:700;letter-spacing:0.14em;color:var(--ink3); }
-.login-form { display:flex;flex-direction:column;gap:10px;width:260px; }
-.login-form input { width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:10px 14px;font-family:var(--f);font-size:12px;color:var(--ink);outline:none;text-align:center;letter-spacing:0.08em;transition:border-color 0.15s; }
-.login-form input:focus { border-color:var(--border-dark); }
-.login-form button { font-family:var(--f);font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;background:var(--ink);color:#fff;border:none;border-radius:var(--r);padding:10px;cursor:pointer;transition:opacity 0.15s; }
-.login-form button:hover { opacity:0.75; }
-.login-error { font-size:10px;color:var(--red);letter-spacing:0.06em;text-align:center;display:none; }
+html { -webkit-text-size-adjust: 100%; }
+body { font-family: var(--mono); background: var(--paper); color: var(--ink); min-height: 100vh; font-size: 12px; }
+a { color: inherit; }
+code { font-family: var(--mono); font-size: 0.95em; }
+
+/* ── ENTRADA ── */
+#login-screen { display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;gap:1.5rem;padding:2rem 16px; }
+#login-screen h1 { font-family:var(--geo);font-size:13px;font-weight:700;letter-spacing:0.14em;color:var(--mut); }
+.login-form { display:flex;flex-direction:column;gap:10px;width:100%;max-width:300px; }
+.login-form input { width:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;font-family:var(--mono);font-size:12px;color:var(--ink);outline:none;text-align:center;letter-spacing:0.08em; }
+.login-form input:focus { border-color:var(--line2); }
+.login-error { font-size:10px;color:var(--red);letter-spacing:0.04em;text-align:center;display:none;line-height:1.5; }
+.login-help { font-size:10px;color:var(--mut);letter-spacing:0.02em;line-height:1.6;text-align:center; }
 #admin-screen { display:none; }
-header { position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:52px;background:#fff;border-bottom:1px solid var(--border); }
-.header-logo { display:flex;align-items:center;gap:10px; }
+
+/* ── BOTONES: un estilo por acción ──
+   .btn        guardar / crear / entrar (la acción principal de su bloque)
+   .btn-line   ir a otro sitio o acción secundaria (lab, ver, renombrar)
+   .btn-danger borrar (siempre abajo, siempre con confirmación) */
+.btn, .btn-line, .btn-danger { font-family:var(--geo);font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:lowercase;border-radius:var(--r);padding:8px 14px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:6px;line-height:1;transition:background 0.12s,color 0.12s,border-color 0.12s; }
+.btn { background:var(--ink);color:#fff;border:1px solid var(--ink); }
+.btn:hover { background:var(--blue);border-color:var(--blue); }
+.btn-line { background:#fff;color:var(--ink);border:1px solid var(--line2); }
+.btn-line:hover { border-color:var(--ink); }
+.btn-danger { background:none;color:var(--red);border:1px solid var(--red); }
+.btn-danger:hover { background:var(--red);color:#fff; }
+.btn-sm { font-size:11px;padding:6px 10px; }
+
+/* ── CABECERA ── */
+header { position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;min-height:52px;background:#fff;border-bottom:1px solid var(--line); }
+.header-logo { display:flex;align-items:center;gap:10px;flex:none; }
 .header-dot { width:22px;height:20px;background:var(--ink);-webkit-mask:url("/monogram.png") center/contain no-repeat;mask:url("/monogram.png") center/contain no-repeat; }
-.header-name { font-family:var(--geo);font-weight:700;font-size:15px;letter-spacing:0.14em;text-transform:uppercase; }
-.header-badge { font-family:var(--geo);font-size:8px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;background:var(--red);color:#fff;border-radius:3px;padding:3px 8px; }
-.header-right { display:flex;align-items:center;gap:1.5rem; }
-.header-nav a { font-size:11px;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;color:var(--ink3);transition:color 0.15s; }
-.header-nav a:hover { color:var(--ink); }
-.saving-indicator { font-size:9px;color:var(--ink3);letter-spacing:0.1em;text-transform:uppercase;display:none; }
+.header-badge { font-family:var(--geo);font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:lowercase;background:var(--red);color:#fff;border-radius:3px;padding:3px 8px; }
+.header-right { display:flex;align-items:center;gap:8px;min-width:0; }
+.saving-indicator { font-size:10px;color:var(--mut);letter-spacing:0.06em;display:none; }
 .saving-indicator.show { display:inline; }
-.btn-logout { font-family:var(--f);font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;background:none;color:var(--ink3);border:1px solid var(--border);border-radius:var(--r);padding:7px 14px;cursor:pointer;transition:color 0.15s,border-color 0.15s; }
-.btn-logout:hover { color:var(--ink);border-color:var(--border-dark); }
-.admin-layout { max-width:1000px;margin:0 auto;padding:80px 2rem 6rem; }
-.tabs { display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:2.5rem; }
-.tab-btn { font-family:var(--geo);font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;background:none;border:none;border-bottom:2px solid transparent;padding:12px 20px;cursor:pointer;color:var(--ink3);transition:color 0.15s;margin-bottom:-1px; }
+
+.admin-layout { max-width:980px;margin:0 auto;padding:20px 16px 6rem; }
+/* Pestañas: en móvil se desplazan en horizontal en vez de ensanchar la página. */
+.tabs { display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:20px;overflow-x:auto;scrollbar-width:none; }
+.tabs::-webkit-scrollbar { display:none; }
+.tab-btn { font-family:var(--geo);font-size:14px;font-weight:700;letter-spacing:0.04em;text-transform:lowercase;background:none;border:none;border-bottom:2px solid transparent;padding:12px 16px;cursor:pointer;color:var(--mut);margin-bottom:-1px;white-space:nowrap; }
 .tab-btn:hover { color:var(--ink); }
 .tab-btn.active { color:var(--ink);border-bottom-color:var(--blue); }
+.tab-btn .n { font-family:var(--mono);font-size:10px;font-weight:400;color:var(--mut);margin-left:4px; }
 .tab-panel { display:none; }
 .tab-panel.active { display:block; }
-.section-header { display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem; }
-.section-title { font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink3); }
-.btn { font-family:var(--geo);font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;background:var(--ink);color:#fff;border:none;border-radius:var(--r);padding:9px 18px;cursor:pointer;transition:opacity 0.15s;white-space:nowrap; }
-.btn:hover { opacity:0.75; }
-.btn-outline { background:none;color:var(--ink);border:1px solid var(--border-dark); }
-.btn-outline:hover { opacity:1;border-color:var(--ink); }
-.btn-danger { background:none;color:var(--red);border:1px solid var(--red); }
-.btn-danger:hover { background:var(--red);color:#fff;opacity:1; }
-/* PALETTE LIST */
-.palette-list { display:flex;flex-direction:column;gap:8px; }
-.palette-row { display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:10px 14px;transition:border-color 0.15s; }
-.palette-row:hover { border-color:var(--border-dark); }
-.palette-row.inactive-row { opacity:0.45;filter:grayscale(1); }
-.pal-swatches { display:flex;gap:3px;flex-shrink:0; }
-.pal-swatch { width:18px;height:18px;border-radius:2px;border:1px solid rgba(0,0,0,0.08); }
-.pal-info { flex:1;min-width:0; }
-.pal-name { font-size:11px;font-weight:700;letter-spacing:0.04em; }
-.pal-meta { font-size:9px;color:var(--ink3);letter-spacing:0.04em;margin-top:2px; }
-.prob-badge { font-size:8px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:1px 6px;border-radius:20px;white-space:nowrap;flex-shrink:0; }
+
+.overview { display:flex;flex-wrap:wrap;gap:6px 18px;font-size:11px;color:var(--mut);margin-bottom:16px;line-height:1.5; }
+.overview b { color:var(--ink);font-weight:700; }
+.section-header { display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 12px; }
+.section-title { font-family:var(--geo);font-size:13px;font-weight:700;letter-spacing:0.04em;text-transform:lowercase;color:var(--ink); }
+.help { font-size:11px;color:var(--mut);line-height:1.6;max-width:72ch; }
+.help b { color:var(--body); }
+.empty-state { padding:2rem 0;text-align:center;font-size:11px;color:var(--mut); }
+
+/* ── FAMILIAS: un desplegable por familia, cerrado por defecto ── */
+.fam-list { display:flex;flex-direction:column;gap:8px; }
+.fam { border:1px solid var(--line);border-radius:var(--r);background:#fff; }
+.fam[open] { border-color:var(--line2); }
+.fam > summary { list-style:none;cursor:pointer;display:grid;grid-template-columns:14px minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 14px; }
+.fam > summary::-webkit-details-marker { display:none; }
+.fam > summary::before { content:"▸";color:var(--mut);font-size:11px;transition:transform 0.15s; }
+.fam[open] > summary::before { transform:rotate(90deg); }
+.fam-name { font-family:var(--geo);font-weight:700;font-size:16px;letter-spacing:0.06em; }
+.fam-slug { font-size:10px;color:var(--mut);margin-left:6px; }
+.fam-sum { font-size:11px;color:var(--mut);margin-top:3px;line-height:1.5;overflow:hidden;text-overflow:ellipsis; }
+.fam-sum b { color:var(--body);font-weight:700; }
+.chip { font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:0.04em;border-radius:20px;padding:2px 8px;white-space:nowrap; }
+.chip-on { background:var(--acid);color:var(--ink); }
+.chip-off { background:var(--surface);color:var(--mut); }
+.fam-body { border-top:1px solid var(--line);padding:4px 14px 14px; }
+.blk { padding:14px 0;border-bottom:1px solid var(--line); }
+.blk:last-child { border-bottom:none; }
+.blk-head { display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px; }
+.blk-title { font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:lowercase;color:var(--mut); }
+.row { display:flex;align-items:center;gap:10px;flex-wrap:wrap; }
+.fld { display:flex;align-items:center;gap:6px;font-size:11px;color:var(--body); }
+.fld input[type=number] { width:72px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:6px 8px;font-family:var(--mono);font-size:12px;color:var(--ink);outline:none; }
+.txt { width:100%;min-height:56px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:9px 11px;font-family:var(--mono);font-size:12px;line-height:1.6;resize:vertical;outline:none; }
+.txt:focus { border-color:var(--line2);background:#fff; }
+.lang { font-size:10px;color:var(--mut);letter-spacing:0.1em;margin:8px 0 3px; }
+.sub-details > summary { cursor:pointer;font-size:11px;color:var(--body);list-style:none;display:flex;align-items:center;gap:8px; }
+.sub-details > summary::-webkit-details-marker { display:none; }
+.sub-details > summary::before { content:"▸";color:var(--mut);font-size:10px; }
+.sub-details[open] > summary::before { content:"▾"; }
+
+/* interruptor (activa / paleta activa) */
+.toggle { position:relative;width:32px;height:18px;display:inline-block;flex:none; }
+.toggle input { opacity:0;width:0;height:0;position:absolute; }
+.toggle-track { position:absolute;inset:0;background:var(--line2);border-radius:9px;cursor:pointer;transition:background 0.2s; }
+.toggle input:checked + .toggle-track { background:var(--ink); }
+.toggle input:focus-visible + .toggle-track { outline:2px solid var(--blue);outline-offset:2px; }
+.toggle-thumb { position:absolute;top:3px;left:3px;width:12px;height:12px;background:#fff;border-radius:50%;transition:transform 0.2s;pointer-events:none; }
+.toggle input:checked ~ .toggle-thumb { transform:translateX(14px); }
+
+/* galería dentro de la familia */
+.gallery-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:10px; }
+.gallery-item { border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--surface); }
+.gallery-item img { width:100%;display:block; }
+.gallery-item-footer { display:flex;align-items:center;justify-content:space-between;padding:4px 6px 5px;font-size:10px;color:var(--mut); }
+.gallery-del { background:none;border:none;cursor:pointer;color:var(--mut);font-size:13px;padding:2px 4px; }
+.gallery-del:hover { color:var(--red); }
+.warn { font-size:11px;color:var(--red);margin-top:6px;line-height:1.5; }
+
+/* ── PALETAS ── */
+.palette-list { display:flex;flex-direction:column;gap:6px; }
+.palette-row { display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:9px 12px; }
+.palette-row.inactive-row { opacity:0.5; }
+.pal-swatches { display:flex;gap:2px; }
+.pal-swatch { width:16px;height:16px;border-radius:2px;border:1px solid rgba(0,0,0,0.08); }
+.pal-name { font-family:var(--geo);font-size:14px;font-weight:600; }
+.pal-meta { font-size:10px;color:var(--mut);margin-top:2px; }
+.pal-stat { font-size:11px;color:var(--body);text-align:right;white-space:nowrap; }
+.pal-stat .z { color:var(--mut); }
+.prob-badge { font-size:9px;font-weight:700;letter-spacing:0.06em;text-transform:lowercase;padding:2px 7px;border-radius:20px;white-space:nowrap;margin-left:6px; }
 .prob-common    { background:#f1efe8;color:#5f5e5a; }
 .prob-uncommon  { background:#e1f5ee;color:#085041; }
 .prob-rare      { background:#e6f1fb;color:#0c447c; }
 .prob-superrare { background:#eeedfe;color:#3c3489; }
 .prob-legendary { background:#faeeda;color:#633806; }
-.toggle { position:relative;width:28px;height:15px;display:inline-block; }
-.toggle input { opacity:0;width:0;height:0;position:absolute; }
-.toggle-track { position:absolute;inset:0;background:var(--border);border-radius:8px;cursor:pointer;transition:background 0.2s; }
-.toggle input:checked + .toggle-track { background:var(--ink); }
-.toggle-thumb { position:absolute;top:2px;left:2px;width:11px;height:11px;background:#fff;border-radius:50%;transition:transform 0.2s;pointer-events:none;z-index:1; }
-.toggle input:checked + .toggle-track + .toggle-thumb { transform:translateX(13px); }
-.pal-actions { display:flex;gap:4px;flex-shrink:0; }
-.icon-btn { font-family:var(--f);font-size:11px;background:none;border:1px solid var(--border);border-radius:var(--r);width:28px;height:28px;cursor:pointer;color:var(--ink3);display:flex;align-items:center;justify-content:center;transition:color 0.12s,border-color 0.12s; }
-.icon-btn:hover { color:var(--ink);border-color:var(--border-dark); }
+.pal-actions { display:flex;gap:4px; }
+.icon-btn { font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(--line);border-radius:var(--r);width:30px;height:30px;cursor:pointer;color:var(--mut);display:flex;align-items:center;justify-content:center; }
+.icon-btn:hover { color:var(--ink);border-color:var(--ink); }
 .icon-btn.del:hover { color:var(--red);border-color:var(--red); }
-/* GALLERY */
-.gallery-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px; }
-.gallery-item { border:1px solid var(--border);border-radius:var(--r);overflow:hidden; }
-.gallery-item img { width:100%;display:block; }
-.gallery-item-footer { display:flex;align-items:center;justify-content:space-between;padding:4px 8px 6px;font-size:9px;color:var(--ink3); }
-.gallery-del { background:none;border:none;cursor:pointer;color:var(--ink3);font-size:12px;transition:color 0.12s; }
-.gallery-del:hover { color:var(--red); }
-/* SETTINGS */
-.settings-form { display:flex;flex-direction:column;gap:1.2rem;max-width:600px; }
-.field label { display:block;font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px; }
-.field input,.field textarea { width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:9px 12px;font-family:var(--f);font-size:12px;color:var(--ink);outline:none;transition:border-color 0.15s; }
-.field input:focus,.field textarea:focus { border-color:var(--border-dark);background:#fff; }
-.field textarea { resize:vertical;line-height:1.7; }
-/* BATCH */
-.batch-setup { background:var(--surface);border:1px solid var(--border);border-radius:3px;padding:1.5rem;margin-bottom:2rem;display:flex;flex-direction:column;gap:12px; }
-.batch-row { display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap; }
-.batch-field { display:flex;flex-direction:column;gap:5px;flex:1;min-width:140px; }
-.batch-field label { font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink3); }
-.batch-field input,.batch-field select { background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:8px 10px;font-family:var(--f);font-size:11px;color:var(--ink);outline:none;transition:border-color 0.15s; }
-.batch-field input:focus,.batch-field select:focus { border-color:var(--border-dark); }
-.batch-status { font-size:10px;color:var(--ink3);letter-spacing:0.06em; }
-.batch-status span { font-weight:700;color:var(--ink); }
-.batch-list { display:flex;flex-direction:column;gap:16px; }
-.batch-card { border:1px solid var(--border);border-radius:3px;overflow:hidden; }
-.batch-header { display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--surface);border-bottom:1px solid var(--border); }
-.batch-title { font-size:11px;font-weight:700;letter-spacing:0.06em; }
-.batch-meta { font-size:9px;color:var(--ink3);letter-spacing:0.04em; }
-.batch-actions { display:flex;gap:6px; }
-.batch-thumbs { display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;padding:10px; }
-.batch-thumb { position:relative;border-radius:2px;overflow:hidden;border:1px solid var(--border);cursor:default; }
-.batch-thumb img { width:100%;display:block; }
-.batch-thumb-label { font-size:8px;font-family:var(--f);color:var(--ink3);padding:3px 5px;background:var(--bg);letter-spacing:0.04em; }
-.batch-thumb-del { position:absolute;top:4px;right:4px;background:rgba(255,255,255,0.85);border:none;cursor:pointer;color:var(--ink3);font-size:11px;width:20px;height:20px;border-radius:2px;display:flex;align-items:center;justify-content:center;transition:color 0.12s; }
-.batch-thumb-del:hover { color:var(--red); }
-/* MODAL */
-.overlay { position:fixed;inset:0;background:rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;z-index:200;padding:1rem;opacity:0;pointer-events:none;transition:opacity 0.18s; }
+
+/* ── LOTES ── */
+.batch-list { display:flex;flex-direction:column;gap:8px; }
+.batch-card { border:1px solid var(--line);border-radius:var(--r);background:#fff; }
+.batch-header { display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px; }
+.batch-title { font-family:var(--geo);font-size:14px;font-weight:600; }
+.batch-meta { font-size:10px;color:var(--mut);margin-top:2px;line-height:1.5; }
+.batch-items { font-size:10px;color:var(--mut);padding:0 12px 10px;display:flex;flex-wrap:wrap;gap:4px 10px; }
+.batch-actions { display:flex;gap:6px;flex-wrap:wrap; }
+
+/* ── SITIO ── */
+.settings-form { display:flex;flex-direction:column;gap:14px;max-width:640px; }
+.field label { display:block;font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:lowercase;color:var(--mut);margin-bottom:5px; }
+.field input,.field textarea { width:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:9px 11px;font-family:var(--mono);font-size:12px;color:var(--ink);outline:none; }
+.field input:focus,.field textarea:focus { border-color:var(--line2);background:#fff; }
+.field textarea { resize:vertical;line-height:1.6; }
+.tools { display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin-top:10px; }
+.tool { border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;background:#fff;text-decoration:none;display:block; }
+.tool:hover { border-color:var(--ink); }
+.tool-name { font-family:var(--geo);font-size:14px;font-weight:600; }
+.tool-desc { font-size:10px;color:var(--mut);line-height:1.55;margin-top:3px; }
+.rule { border:1px solid var(--line2);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:8px;background:#fff; }
+
+/* ── MODAL ── */
+.overlay { position:fixed;inset:0;background:rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;z-index:200;padding:16px;opacity:0;pointer-events:none;transition:opacity 0.18s; }
 .overlay.open { opacity:1;pointer-events:all; }
-.modal { background:var(--bg);border:1px solid var(--border-dark);border-radius:3px;padding:1.8rem;width:100%;max-width:420px;max-height:90vh;overflow-y:auto;transform:translateY(8px);opacity:0;transition:transform 0.2s,opacity 0.18s; }
-.overlay.open .modal { transform:translateY(0);opacity:1; }
-.modal-header { display:flex;align-items:center;justify-content:space-between;margin-bottom:1.4rem; }
-.modal h2 { font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase; }
-.modal-close { background:none;border:none;cursor:pointer;color:var(--ink3);font-size:18px; }
-.modal-close:hover { color:var(--ink); }
+.modal { background:var(--paper);border:1px solid var(--line2);border-radius:var(--r);padding:20px;width:100%;max-width:440px;max-height:90vh;overflow-y:auto; }
+.modal-header { display:flex;align-items:center;justify-content:space-between;margin-bottom:14px; }
+.modal h2 { font-family:var(--geo);font-size:15px;font-weight:700; }
+.modal .field { margin-bottom:12px; }
+.modal-close { background:none;border:none;cursor:pointer;color:var(--mut);font-size:20px; }
 .color-chips { display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;min-height:4px; }
-.chip { display:flex;align-items:center;gap:4px;background:var(--surface);border:1px solid var(--border);border-radius:2px;padding:3px 8px 3px 6px;font-size:10px; }
-.chip-dot { width:10px;height:10px;border-radius:50%;border:1px solid rgba(0,0,0,0.1);flex-shrink:0; }
-.chip-rm { border:none;background:none;cursor:pointer;color:var(--ink3);font-size:13px;padding:0;transition:color 0.12s; }
+.cchip { display:flex;align-items:center;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:3px 8px 3px 6px;font-size:10px; }
+.chip-dot { width:10px;height:10px;border-radius:50%;border:1px solid rgba(0,0,0,0.1); }
+.chip-rm { border:none;background:none;cursor:pointer;color:var(--mut);font-size:13px;padding:0; }
 .chip-rm:hover { color:var(--red); }
 .add-row { display:flex;gap:6px;align-items:center; }
-.add-row input[type="color"] { width:34px;height:34px;border:1px solid var(--border);border-radius:var(--r);padding:2px;background:var(--surface);cursor:pointer;flex-shrink:0; }
-.add-row input[type="text"] { flex:1;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:8px 10px;font-family:var(--f);font-size:11px;color:var(--ink);outline:none; }
-.add-row input[type="text"]:focus { border-color:var(--border-dark); }
-.btn-add-color { font-family:var(--f);font-weight:700;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;background:var(--surface);border:1px solid var(--border-dark);border-radius:var(--r);padding:8px 12px;cursor:pointer;color:var(--ink);white-space:nowrap; }
-.btn-add-color:hover { border-color:var(--ink); }
-.preview-strip { height:10px;border-radius:2px;border:1px solid var(--border);overflow:hidden;display:flex;margin-top:8px; }
+.add-row input[type="color"] { width:34px;height:34px;border:1px solid var(--line);border-radius:var(--r);padding:2px;background:var(--surface);cursor:pointer;flex-shrink:0; }
+.add-row input[type="text"] { flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:8px 10px;font-family:var(--mono);font-size:11px;color:var(--ink);outline:none; }
+.preview-strip { height:10px;border-radius:2px;border:1px solid var(--line);overflow:hidden;display:flex;margin-top:8px; }
 .preview-strip span { flex:1; }
-.modal-actions { display:flex;gap:8px;justify-content:flex-end;margin-top:1.4rem;padding-top:1rem;border-top:1px solid var(--border); }
-.pwd-form { max-width:300px;display:flex;flex-direction:column;gap:10px; }
-.toast { position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(6px);background:var(--ink);color:#fff;font-family:var(--f);font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:9px 18px;border-radius:2px;opacity:0;pointer-events:none;transition:all 0.2s;z-index:300; }
+.modal-actions { display:flex;gap:8px;justify-content:flex-end;margin-top:16px;padding-top:12px;border-top:1px solid var(--line); }
+.toast { position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(6px);background:var(--ink);color:#fff;font-family:var(--mono);font-size:11px;padding:9px 16px;border-radius:3px;opacity:0;pointer-events:none;transition:all 0.2s;z-index:300;max-width:calc(100vw - 32px); }
 .toast.show { opacity:1;transform:translateX(-50%) translateY(0); }
-.empty-state { padding:3rem 0;text-align:center;font-size:11px;color:var(--ink3);letter-spacing:0.06em; }
 
-.work-card { border:1px solid var(--border); border-radius:3px; overflow:hidden; }
-.work-card-header { display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--surface);border-bottom:1px solid var(--border); }
-.work-card-name { font-size:12px;font-weight:700;letter-spacing:0.06em;flex:1; }
-.work-card-slug { font-size:9px;color:var(--ink3);letter-spacing:0.1em;text-transform:uppercase; }
-.work-card-body { padding:14px; }
-.work-card-desc { font-size:10px;color:var(--ink3);letter-spacing:0.04em;margin-bottom:12px;line-height:1.6; }
-.work-meta { display:flex;gap:1.5rem;margin-bottom:12px; }
-.work-meta-item { font-size:9px;color:var(--ink3);letter-spacing:0.06em;text-transform:uppercase; }
-.work-meta-item span { color:var(--ink);font-weight:700; }
-.code-editor-wrap { position:relative; }
-.code-editor {
-  width:100%;min-height:180px;max-height:400px;
-  background:#1a1a1a;color:#e8e8e8;
-  font-family:var(--f);font-size:11px;line-height:1.6;
-  border:1px solid #333;border-radius:2px;
-  padding:12px;resize:vertical;outline:none;
-  tab-size:2;
-}
-.code-actions { display:flex;gap:8px;margin-top:8px;align-items:center; }
-.btn-preview { font-family:var(--f);font-size:9px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;background:none;border:1px solid var(--border-dark);border-radius:var(--r);padding:6px 12px;cursor:pointer;color:var(--ink);transition:all 0.15s; }
-.btn-preview:hover { border-color:var(--ink); }
-.preview-canvas-wrap { margin-top:12px;display:none; }
-.preview-canvas-wrap canvas { width:180px;height:180px;border:1px solid var(--border);border-radius:2px;display:block; }
-.preview-label { font-size:9px;color:var(--ink3);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:6px; }
+/* avisos, cambios sin guardar, herramientas de lista */
+.warnchip { font-size:10px;color:var(--red);border:1px solid rgba(192,57,43,0.35);border-radius:20px;padding:1px 7px;white-space:nowrap;margin-right:4px;display:inline-block;margin-top:4px; }
+.todo { font-size:10px;color:var(--mut);margin-top:4px; }
+.dirty { background:var(--acid) !important;color:var(--ink) !important;border-color:var(--acid) !important; }
+.list-tools { display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px; }
+.list-tools input, .list-tools select { font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(--line2);border-radius:var(--r);padding:7px 10px;color:var(--ink);outline:none; }
+.list-tools input { flex:1;min-width:160px; }
+.linkbtn { background:none;border:none;font-family:var(--mono);font-size:11px;color:var(--mut);text-decoration:underline;cursor:pointer;padding:0; }
+.linkbtn:hover { color:var(--ink); }
+.toast.err { background:var(--red);pointer-events:auto;cursor:pointer;white-space:normal; }
 
-
-/* ── MOBILE ── */
-@media (max-width: 768px) {
-  header { padding: 0 1rem; }
-  .header-right { gap: 0.8rem; }
-  .tabs { padding: 0 1rem; }
-  .tab-content { padding: 1rem; }
-  .section-header { flex-direction: column; align-items: flex-start; gap: 8px; }
-  .palette-row { flex-wrap: wrap; gap: 8px; }
-  .palette-row .swatches { width: 100%; }
-  .batch-row { flex-direction: column; }
-  .batch-field { min-width: unset; width: 100%; }
-  .batch-thumbs { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); }
-  .work-card { padding: 12px; }
-  .work-card-header { flex-wrap: wrap; gap: 8px; }
-  .modal-body { padding: 1rem; }
-  .modal { max-width: 95vw; max-height: 90vh; overflow-y: auto; }
+@media (max-width: 640px) {
+  .header-right .btn-line.wide { display:none; }
+  .palette-row { grid-template-columns:minmax(0,1fr) auto auto;row-gap:6px; }
+  .palette-row .pal-swatches { grid-column:1 / -1; }
+  .palette-row .pal-stat { grid-column:1 / 2;text-align:left; }
+  .fam > summary { grid-template-columns:14px minmax(0,1fr) auto; }
+  .gallery-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
 </style>
 </head>
@@ -197,10 +218,10 @@ header { position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-item
 <div id="login-screen">
   <h1>hoks · admin</h1>
   <div class="login-form">
-    <input type="password" id="pwd-input" placeholder="GitHub token" autocomplete="off">
-    <button onclick="tryLogin()">Enter</button>
+    <input type="password" id="pwd-input" placeholder="llave de GitHub" autocomplete="off">
+    <button class="btn" style="justify-content:center" onclick="tryLogin()">entrar</button>
     <span class="login-error" id="login-error">token not valid for Joxemari/hoks</span>
-    <span style="font-size:9px;color:var(--ink3);letter-spacing:0.04em;line-height:1.6;text-align:center">Ya no hay contraseña: se entra con la llave de GitHub. Si este navegador ya la tiene guardada, deja la casilla vacía y pulsa Enter.<br>Para crear una: GitHub → Settings → Developer settings → <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="color:var(--ink)">Fine-grained tokens</a>, solo este repo, permiso <i>Contents: Read and write</i>.</span>
+    <span class="login-help">Ya no hay contraseña: se entra con la llave de GitHub. Si este navegador ya la tiene guardada, deja la casilla vacía y pulsa entrar.<br>Para crear una: GitHub → Settings → Developer settings → <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Fine-grained tokens</a>, solo este repo, permiso <i>Contents: Read and write</i>.</span>
   </div>
 </div>
 
@@ -209,109 +230,102 @@ header { position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-item
     <div class="header-logo">
       <span class="header-dot"></span>
       <span class="header-badge">admin</span>
+      <span class="saving-indicator" id="saving">guardando…</span>
     </div>
     <div class="header-right">
-      <nav class="header-nav"><a href="index.html" target="_blank">↗ site</a><a href="wall-studies.html" target="_blank" style="margin-left:14px">↗ wall studies</a><a href="post.html" target="_blank" style="margin-left:14px">↗ post del día</a></nav>
-      <span class="saving-indicator" id="saving">saving…</span>
-      <button class="btn-logout" onclick="logout()">Log out</button>
+      <a class="btn-line btn-sm" href="index.html" target="_blank">web ↗</a>
+      <a class="btn-line btn-sm wide" href="sketches/dtkrt/" target="_blank">laboratorio ↗</a>
+      <button class="btn-line btn-sm" onclick="logout()">salir</button>
     </div>
   </header>
 
   <div class="admin-layout">
-    <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('works')">Works</button>
-      <button class="tab-btn" onclick="switchTab('palettes')">Palettes</button>
-      <button class="tab-btn" onclick="switchTab('gallery')">Gallery</button>
-      <button class="tab-btn" onclick="switchTab('batches')">Batches</button>
-      <button class="tab-btn" onclick="switchTab('impresion')">Impresión</button>
-      <button class="tab-btn" onclick="switchTab('site')">Site</button>
-      <button class="tab-btn" onclick="switchTab('security')">Security</button>
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="works" onclick="switchTab('works')">familias<span class="n" id="works-count"></span></button>
+      <button class="tab-btn" data-tab="batches" onclick="switchTab('batches')">lotes<span class="n" id="batch-count"></span></button>
+      <button class="tab-btn" data-tab="palettes" onclick="switchTab('palettes')">paletas<span class="n" id="pal-count"></span></button>
+      <button class="tab-btn" data-tab="site" onclick="switchTab('site')">sitio y taller</button>
     </div>
 
-
-    <!-- WORKS -->
+    <!-- FAMILIAS -->
     <div class="tab-panel active" id="tab-works">
-      <div class="section-header">
-        <span class="section-title">Work Families (<span id="works-count">0</span>)</span>
-        <button class="btn" onclick="openAddWorkModal()">+ Add Family</button>
+      <div class="overview" id="works-overview"></div>
+      <div class="fam-list" id="works-list"></div>
+      <div style="margin-top:20px;display:flex;justify-content:flex-end">
+        <button class="btn-line" onclick="openAddWorkModal()">+ añadir familia</button>
       </div>
-      <div id="works-list" style="display:flex;flex-direction:column;gap:12px;"></div>
     </div>
 
-    <!-- PALETTES -->
-    <div class="tab-panel" id="tab-palettes">
+    <!-- LOTES -->
+    <div class="tab-panel" id="tab-batches">
       <div class="section-header">
-        <span class="section-title">Palettes (<span id="pal-count">0</span>)</span>
-        <div style="display:flex;gap:8px;align-items:center;">
-          <!-- La rejilla de uso solo se ve con sesión admin. -->
-          <a class="btn btn-outline" href="palettes.html" target="_blank" style="text-decoration:none;">Usage grid</a>
-          <button class="btn" onclick="openPalModal()">+ New Palette</button>
+        <p class="help">Un lote guarda <b>recetas</b> (obra + seed + parámetros), no imágenes. Se abre aquí y se llena en el laboratorio (botón derecho sobre una miniatura → a qué lote va). <b>Publicar</b> un lote es lo único que pone obra en la web; se hace desde el laboratorio.</p>
+        <button class="btn" onclick="createBatch()">+ nuevo lote</button>
+      </div>
+      <div class="batch-list" id="batch-list"></div>
+      <details class="sub-details" style="margin-top:24px">
+        <summary>lotes antiguos · solo en este navegador (<span id="legacy-count">0</span>)</summary>
+        <p class="help" style="margin:8px 0">Del sistema anterior, guardados como imágenes en localStorage. Solo lectura: descárgalos si te sirven.</p>
+        <div class="batch-list" id="legacy-list"></div>
+      </details>
+    </div>
+
+    <!-- PALETAS -->
+    <div class="tab-panel" id="tab-palettes">
+      <div class="overview" id="pal-overview"></div>
+      <div class="section-header">
+        <p class="help" id="pal-help"></p>
+        <div class="row">
+          <a class="btn-line" href="palettes.html" target="_blank">rejilla de uso ↗</a>
+          <button class="btn" onclick="openPalModal()">+ nueva paleta</button>
         </div>
+      </div>
+      <div class="list-tools">
+        <input type="search" id="pal-q" placeholder="buscar por nombre o etiqueta" oninput="renderPalettes()">
+        <select id="pal-f" onchange="renderPalettes()">
+          <option value="all">todas</option>
+          <option value="used">con obra</option>
+          <option value="unused">activas sin obra</option>
+          <option value="off">retiradas</option>
+        </select>
+        <select id="pal-o" onchange="renderPalettes()">
+          <option value="cat">orden del catálogo</option>
+          <option value="uso">más usadas primero</option>
+          <option value="name">por nombre</option>
+        </select>
       </div>
       <div class="palette-list" id="palette-list"></div>
     </div>
 
-    <!-- GALLERY -->
-    <div class="tab-panel" id="tab-gallery">
-      <div style="font-size:10px;color:var(--ink3);letter-spacing:0.04em;line-height:1.7;margin-bottom:1.4rem;">
-        La galería es la obra <b>publicada</b>: lo que se ve en la web (<code>data/&lt;obra&gt;.json</code>).
-        <b>No se llena a mano aquí.</b> Se llena <b>publicando un lote</b> desde el laboratorio: apartas piezas
-        en el grid → van a un lote (pestaña <b>Batches</b>) → cuando el lote está listo, <b>Publicar</b> lo
-        renderiza a la galería. En esta pestaña solo se <b>revisa y se borra</b> (borrar quita la pieza de la web).
-        <br><b>En una línea:</b> <b>Batches</b> = tu selección de recetas (aún no en la web); <b>Gallery</b> = lo
-        publicado que el sitio enseña. Enviar obra a la web = publicar un lote, no subir nada aquí.
-      </div>
-      <div id="gallery-sections"><div class="empty-state">Abre esta pestaña para cargar las galerías.</div></div>
-    </div>
-
-    <!-- BATCHES -->
-    <div class="tab-panel" id="tab-batches">
-      <div style="font-size:10px;color:var(--ink3);letter-spacing:0.04em;line-height:1.7;margin-bottom:1.4rem;">
-        Un lote se abre aquí y se llena en el <b>laboratorio</b>, sobre el grid de obras:
-        ahí es donde se mira y donde se decide. Con el botón derecho sobre cualquier miniatura
-        se elige a cuál de los lotes abiertos va. Aquí se abren, se renombran, se cierran y se
-        borran. Un lote guarda <b>recetas</b> (obra + seed + parámetros), no imágenes: la pieza
-        se regenera a cualquier resolución cuando hace falta.
-        <a href="sketches/dtkrt/" target="_blank" style="color:var(--ink);">Abrir laboratorio →</a>
+    <!-- SITIO Y TALLER -->
+    <div class="tab-panel" id="tab-site">
+      <div class="section-title" style="margin-bottom:12px">contenido del sitio</div>
+      <div class="settings-form" id="site-form">
+        <div class="field"><label>about · en</label><textarea id="about-text-input" rows="5"></textarea></div>
+        <div class="field"><label>about · es</label><textarea id="about-text-es" rows="5"></textarea></div>
+        <div class="field"><label>about · eu</label><textarea id="about-text-eu" rows="5"></textarea></div>
+        <div class="field"><label>email de contacto</label><input type="email" id="email-input"></div>
+        <div class="field"><label>instagram (url)</label><input type="url" id="instagram-input"></div>
+        <div class="field"><label>x / twitter (url)</label><input type="url" id="x-input"></div>
+        <div><button class="btn" id="btn-site" onclick="saveSiteContent()">guardar y publicar</button></div>
       </div>
 
-      <div class="section-header">
-        <span class="section-title">Lotes (<span id="batch-count">0</span>)</span>
-        <button class="btn" onclick="createBatch()">+ Nuevo lote</button>
-      </div>
-      <div class="batch-list" id="batch-list"></div>
-
-      <div style="margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--border)">
-        <div class="section-header">
-          <span class="section-title">Lotes antiguos · solo en este navegador (<span id="legacy-count">0</span>)</span>
-        </div>
-        <div style="font-size:9px;color:var(--ink3);letter-spacing:0.04em;margin-bottom:10px;">
-          Del sistema anterior, guardados como imágenes en localStorage. Solo lectura: descárgalos si te sirven.
-        </div>
-        <div class="batch-list" id="legacy-list"></div>
-      </div>
-    </div>
-
-    <!-- IMPRESIÓN -->
-    <div class="tab-panel" id="tab-impresion">
-      <div style="font-size:10px;color:var(--ink3);letter-spacing:0.04em;line-height:1.7;margin-bottom:1.4rem;">
-        Cómo sale una obra del laboratorio al papel, y del papel a la pared. Recordatorio
-        para no volver a decidirlo cada vez: por qué se imprime <b>a sangre</b>, qué es
-        exactamente el margen interno de cada familia, los tres montajes comparados y la
-        ficha para llevar al marquista. Los ejemplos se renderizan en vivo con los
-        algoritmos reales y la página se mide a sí misma, así que sigue al día sola.
-        <a href="impresion.html" target="_blank" style="color:var(--ink);">Abrir la nota →</a>
+      <div class="section-title" style="margin:36px 0 4px">taller</div>
+      <p class="help">Páginas de trabajo que no son el panel. Ninguna escribe en el repo.</p>
+      <div class="tools">
+        <a class="tool" href="impresion.html" target="_blank"><div class="tool-name">nota de impresión ↗</div><div class="tool-desc">A sangre, margen interno por familia, montajes y ficha para el marquista. Se mide sola con los algoritmos reales.</div></a>
+        <a class="tool" href="sketches/_wall/" target="_blank"><div class="tool-name">muro ↗</div><div class="tool-desc">La pieza a escala sobre una pared (figura de 1,70 m, los cinco pliegos). Desde el lab se abre con la receta de la pieza.</div></a>
+        <a class="tool" href="post.html" target="_blank"><div class="tool-name">post del día ↗</div><div class="tool-desc">Candidatos sueltos para redes con la maqueta de _social/kit.js. Seeds al azar: lo que sale de aquí no queda registrado como obra.</div></a>
+        <a class="tool" href="wall-studies.html" target="_blank"><div class="tool-name">wall studies ↗</div><div class="tool-desc">Estudios de agosto de 2026 para la sala de la landing (dense, contact, mosaic…). Lleva copias antiguas de los algoritmos.</div></a>
       </div>
 
-      <div class="section-header">
-        <span class="section-title">Regla</span>
-      </div>
-      <div style="border:1px solid var(--border-dark);border-radius:2px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;">
-        <div style="font-size:13px;font-weight:700;line-height:1.5;">
+      <div class="section-title" style="margin:36px 0 10px">regla de impresión</div>
+      <div class="rule">
+        <div style="font-family:var(--geo);font-size:15px;font-weight:600;line-height:1.4;">
           No hay margen blanco impreso. El fondo va a sangre: se imprime sobre el pliego
           siguiente, al 100 %, y se guillotina a medida DIN.
         </div>
-        <div style="font-size:11px;color:var(--ink3);line-height:1.7;">
+        <div class="help">
           El fondo llega siempre al canto —<code>fillRect(0,0,W,H)</code>— en todas las
           familias: 25 obras guardadas, 150 puntos de borde muestreados, cero píxeles blancos.
           El margen interno de las familias con retículo es de los <b>elementos</b>, no del
@@ -320,58 +334,39 @@ header { position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-item
           Nunca el «sin bordes» del driver — escala la imagen y recorta.
         </div>
       </div>
-    </div>
 
-    <!-- SITE -->
-    <div class="tab-panel" id="tab-site">
-      <div class="section-title" style="margin-bottom:1.5rem">Site Content</div>
-      <div class="settings-form">
-        <div class="field"><label>About Text (EN)</label><textarea id="about-text-input" rows="5"></textarea></div>
-        <div class="field"><label>About Text (ES)</label><textarea id="about-text-es" rows="5"></textarea></div>
-        <div class="field"><label>About Text (EU)</label><textarea id="about-text-eu" rows="5"></textarea></div>
-        <div class="field"><label>Contact Email</label><input type="email" id="email-input"></div>
-        <div class="field"><label>Instagram URL</label><input type="url" id="instagram-input"></div>
-        <div class="field"><label>X (Twitter) URL</label><input type="url" id="x-input"></div>
-        <button class="btn" onclick="saveSiteContent()" style="width:fit-content">Save & Publish</button>
-      </div>
-    </div>
-
-    <!-- SECURITY -->
-    <div class="tab-panel" id="tab-security">
-      <div style="margin-top:2rem;padding-top:2rem;border-top:1px solid var(--border)">
-        <div class="section-title" style="margin-bottom:1rem">GitHub Token</div>
-        <div class="pwd-form">
-          <div class="field"><label>Personal Access Token</label><input type="password" id="gh-token-input" placeholder="ghp_…"></div>
-          <button class="btn btn-outline" onclick="saveToken()" style="width:fit-content">Update Token</button>
-        </div>
+      <div class="section-title" style="margin:36px 0 10px">llave de GitHub</div>
+      <div class="settings-form" style="max-width:340px">
+        <div class="field"><label>personal access token</label><input type="password" id="gh-token-input" placeholder="ghp_… o github_pat_…"></div>
+        <div><button class="btn-line" onclick="saveToken()">cambiar llave</button></div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- Palette Modal -->
+<!-- Modal de paleta -->
 <div class="overlay" id="overlay" onclick="closeIfBg(event)">
   <div class="modal">
     <div class="modal-header">
-      <h2 id="modal-title">New Palette</h2>
+      <h2 id="modal-title">nueva paleta</h2>
       <button class="modal-close" onclick="closePalModal()">×</button>
     </div>
-    <div class="field"><label>Name</label><input type="text" id="pal-name" placeholder="Palette name…"></div>
-    <div class="field"><label>Tags (comma separated)</label><input type="text" id="pal-tags"></div>
+    <div class="field"><label>nombre</label><input type="text" id="pal-name" placeholder="nombre de la paleta…"></div>
+    <div class="field"><label>etiquetas (separadas por comas)</label><input type="text" id="pal-tags"></div>
     <div class="field">
-      <label>Colors</label>
+      <label>colores</label>
       <div class="color-chips" id="color-chips"></div>
       <div class="add-row">
         <input type="color" id="color-picker" value="#226699">
         <input type="text" id="hex-input" placeholder="#226699" maxlength="7">
-        <button class="btn-add-color" onclick="addColor()">Add</button>
+        <button class="btn-line" onclick="addColor()">añadir</button>
       </div>
       <div class="preview-strip" id="preview" style="display:none"></div>
     </div>
-    <div class="field"><label>Notes</label><input type="text" id="pal-notes"></div>
+    <div class="field"><label>notas</label><input type="text" id="pal-notes"></div>
     <div class="modal-actions">
-      <button class="btn btn-outline" onclick="closePalModal()">Cancel</button>
-      <button class="btn" onclick="savePalette()">Save & Publish</button>
+      <button class="btn-line" onclick="closePalModal()">cancelar</button>
+      <button class="btn" onclick="savePalette()">guardar y publicar</button>
     </div>
   </div>
 </div>
@@ -384,6 +379,10 @@ header { position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-item
      publicado. Ver CLAUDE.md § Buscadores y agentes. -->
 <script src="static-gen.js"></script>
 <script src="gh-store.js"></script>
+<!-- El motor, solo por las dos reglas de paleta (PAL_DRAW, PAL_RARITY): el
+     interruptor vive en un solo sitio y el panel enseña lo que el laboratorio
+     hace. Mismo motivo que static-gen.js. No pinta nada ni pide nada al cargar. -->
+<script src="sketches/_engine.js"></script>
 <script>
 const SESSION_KEY='hoks-admin-session', TOKEN_KEY='hoks-gh-token';
 const BATCH_KEY='hoks-batches';   // solo lectura: lotes del sistema anterior
@@ -398,10 +397,10 @@ function getToken(){return localStorage.getItem(TOKEN_KEY)||'';}
 // publicó, otra pestaña guardó), GitHub responde conflicto y no se pisa nada.
 // Antes se pedía el sha justo antes de escribir y ganaba siempre el último.
 const SHAS={};
-function needToken(){toast('Add your GitHub token first — Security tab');try{switchTab('security');const el=$('gh-token-input');if(el){el.scrollIntoView({block:'center'});el.focus();}}catch(e){}}
+function needToken(){toast('Falta la llave de GitHub — pestaña sitio y taller');try{switchTab('site');const el=$('gh-token-input');if(el){el.scrollIntoView({block:'center'});el.focus();}}catch(e){}}
 function ghError(e){
-  if(e&&e.code==='conflict')toast('Este archivo ha cambiado desde que abriste el panel. Recarga la página y vuelve a hacer el cambio.');
-  else toast('GitHub error: '+(e&&e.message||e));
+  if(e&&e.code==='conflict')toast('Este archivo ha cambiado desde que abriste el panel. Recarga la página y vuelve a hacer el cambio.',true);
+  else toast('GitHub error: '+(e&&e.message||e),true);
 }
 // Formularios (familias, paletas, contenido): "este es el archivo entero".
 async function ghFetch(path,content,msg){
@@ -442,7 +441,7 @@ async function ghPutText(path,text,msg,sha){
   if(sha)body.sha=sha;
   const r=await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`,{method:'PUT',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)});
   showSaving(false);
-  if(!r.ok){const d=await r.json().catch(()=>({}));toast('GitHub error: '+(d.message||r.status));return false;}
+  if(!r.ok){const d=await r.json().catch(()=>({}));toast('GitHub error: '+(d.message||r.status),true);return false;}
   return true;
 }
 
@@ -518,65 +517,182 @@ const GRADUATED = ['plls','krrtk','dtk','dtkrt','eclps','trzs','evol','hrrs','pt
 // tenga sección. Copia de la regla de nav.js: admin.html es un panel autónomo y
 // no carga scripts del sitio — al cambiarla, tocar las dos.
 function workHref(w) { return w.page || ('work.html?w=' + encodeURIComponent(w.slug)); }
+
+// Qué desplegables están abiertos: guardar re-pinta la lista y no puede
+// cerrarle a uno la familia en la que está trabajando.
+const OPEN_FAMS = new Set();
+function famToggled(el) { const s = el.dataset.slug; if (el.open) OPEN_FAMS.add(s); else OPEN_FAMS.delete(s); }
+
+// Resumen de una familia para la cabecera del desplegable. Sale de dos índices
+// pequeños (palette-usage.json, batches.json), NO de data/<obra>.json, que pesa
+// hasta 18 MB: el número de obras es el del índice de uso, que tiene una fila
+// por obra publicada. Al abrir la galería se cuenta de verdad y se avisa si no
+// coincide (el índice es derivado y puede quedar desfasado).
+function famStats(slug) {
+  const pub = (usage.works || []).filter(r => r.family === slug).length;
+  const mine = batches.filter(b => (b.items || []).some(i => i.work === slug))
+    .sort((a, b) => (b.created || 0) - (a.created || 0));
+  const last = mine[0] || null;
+  const lastN = last ? last.items.filter(i => i.work === slug) : [];
+  return { pub, last, lastN: lastN.length, lastPub: lastN.filter(i => i.published).length, lotes: mine };
+}
+function fmtShort(ms){if(!ms||ms<1000)return'—';return new Date(ms).toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'});}
+
 function renderWorks() {
-  const el = $('works-count');
-  if (el) el.textContent = works.length;
   const list = $('works-list');
   if (!list) return;
-  if (!works.length) {
-    list.innerHTML = '<div style="color:var(--ink3);font-size:10px;letter-spacing:0.06em;padding:1rem 0;">No work families yet. Click + Add Family.</div>';
-    return;
-  }
-  list.innerHTML = works.map((w,i) => `
-    <div class="work-card">
-      <div class="work-card-header">
-        <div style="flex:1;">
-          <div style="font-size:12px;font-weight:700;letter-spacing:0.06em;">${esc(w.name)} <span style="font-size:9px;color:var(--ink3);font-weight:400;">${esc(w.slug)}</span></div>
-          <div style="font-size:9px;color:var(--ink3);margin-top:2px;">${esc(w.canvas||'')} &middot; ${esc(workHref(w))}</div>
-        </div>
-        <label style="display:flex;align-items:center;gap:6px;font-size:9px;color:var(--ink3);text-transform:uppercase;letter-spacing:0.08em;">
-          Year <input type="number" id="year-${i}" value="${esc(w.year||'')}" placeholder="—" min="2000" max="2099" onchange="saveWorkYear(${i})" style="width:62px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:5px 7px;font-family:var(--f);font-size:10px;color:var(--ink);outline:none;">
-        </label>
-        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:9px;color:var(--ink3);text-transform:uppercase;letter-spacing:0.08em;">
-          <input type="checkbox" ${w.active?'checked':''} onchange="toggleWork(${i},this.checked)"> Active
-        </label>
-        ${GRADUATED.includes(w.slug)?`<a href="sketches/${esc(w.slug)}/" target="_blank" style="font-family:var(--f);font-size:9px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink);text-decoration:none;border:1px solid var(--border-dark);border-radius:2px;padding:5px 10px;">&#9638; Lab</a>`:''}
-        <a href="${esc(workHref(w))}" target="_blank" style="font-family:var(--f);font-size:9px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink);text-decoration:none;border:1px solid var(--border-dark);border-radius:2px;padding:5px 10px;">&#8599; Open</a>
-        <button onclick="deleteWork(${i})" style="background:none;border:none;cursor:pointer;color:var(--ink3);font-size:14px;padding:0 4px;" title="Delete">&times;</button>
-      </div>
-      <div class="work-card-body">
-        <div style="font-size:9px;color:var(--ink3);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;">
-          <span>Description</span>
-          <button onclick="saveWorkDesc(${i})" class="btn-preview">Save</button>
-        </div>
-        <textarea id="desc-${i}" class="code-editor" style="min-height:52px;background:var(--surface);color:var(--ink);border-color:var(--border);" placeholder="Describe this work...">${esc(w.description||'')}</textarea>
-${GRADUATED.includes(w.slug)?`
-        <div style="font-size:9px;color:var(--ink3);text-transform:uppercase;letter-spacing:0.1em;margin:14px 0 6px;display:flex;justify-content:space-between;align-items:center;">
-          <span>Wall label &middot; the rule, said</span>
-          <button onclick="saveWorkCartela(${i})" class="btn-preview">Save</button>
-        </div>
-        <div style="font-size:9px;color:var(--ink3);line-height:1.7;margin-bottom:8px;">One line per line of the label. The code fragment is not edited here &mdash; it is read from <code>sketches/${esc(w.slug)}/algo.js</code>. Leave a language empty to fall back to the sentence written next to the code.</div>
-        ${['eu','es','en'].map(lg=>`
-        <div style="margin-bottom:6px;">
-          <div style="font-size:9px;color:var(--ink3);letter-spacing:0.1em;margin-bottom:3px;">${lg.toUpperCase()}</div>
-          <textarea id="cart-${lg}-${i}" class="code-editor" style="min-height:44px;background:var(--surface);color:var(--ink);border-color:var(--border);" placeholder="—">${esc((w.cartela&&w.cartela[lg])||'')}</textarea>
-        </div>`).join('')}`:''}
-        <div style="font-size:9px;color:var(--ink3);text-transform:uppercase;letter-spacing:0.1em;margin:14px 0 6px;">
-          <span>Formats &middot; the proportions this family exists in</span>
-        </div>
-        <div style="font-size:9px;color:var(--ink3);line-height:1.7;margin-bottom:8px;">A family need not exist in every proportion: a row needs run, and in a square it stops being a row. Applies to graduated families and to legacy pages alike &mdash; both read it. Unchecking them all falls back to the engine default (or, for a graduated work, to what its <code>algo.js</code> declares). <b>double</b> is two landscape sheets side by side &mdash; the only entry that is not a single DIN sheet, so it prints on two and drops A1 (an A1 double is 139 Mpx, the A0 ceiling).</div>
-        <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        ${FORMAT_IDS.map(f=>`
-          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:10px;letter-spacing:0.06em;">
-            <input type="checkbox" id="fmt-${f}-${i}" ${(w.formats||[]).includes(f)?'checked':''} onchange="saveWorkFormats(${i})"> ${f}
-          </label>`).join('')}
-        </div>
-      </div>
-    </div>`).join('');
+  $('works-count').textContent = works.length;
+  const on = works.filter(w => w.active).length;
+  const openB = batches.filter(b => b.status !== 'closed').length;
+  $('works-overview').innerHTML = `<span><b>${on}</b> en la web</span><span><b>${works.length - on}</b> apagadas</span>` +
+    `<span><b>${(usage.works||[]).length}</b> obras publicadas</span><span><b>${openB}</b> lotes abiertos</span>` +
+    `<span style="margin-left:auto"><button class="linkbtn" onclick="allFams(true)">abrir todas</button> · <button class="linkbtn" onclick="allFams(false)">cerrar todas</button></span>`;
+  if (!works.length) { list.innerHTML = '<div class="empty-state">Aún no hay familias. Añade una abajo.</div>'; return; }
+  // Lo frecuente arriba: primero las que están en la web, luego las apagadas,
+  // cada grupo en el orden del catálogo. Solo cambia el orden en pantalla: el de
+  // works.json (que decide el nav y la landing) no se toca.
+  const order = works.map((w, i) => ({ w, i })).sort((a, b) => (!!b.w.active - !!a.w.active) || (a.i - b.i));
+  // Repintar (al guardar otra cosa) no puede tirar lo que se está escribiendo:
+  // los textos con cambios sin guardar se recogen y se devuelven a su sitio.
+  const keep = {};
+  list.querySelectorAll('textarea[data-dirty]').forEach(t => { if (DIRTY.has(t.dataset.dirty)) keep[t.id] = t.value; });
+  list.innerHTML = order.map(({ w, i }) => famCard(w, i)).join('');
+  for (const id in keep) { const t = $(id); if (t) t.value = keep[id]; }
+  markDirty();
+  // las galerías ya cargadas se vuelven a pintar en su sitio
+  for (const s of Object.keys(GAL)) if (Array.isArray(GAL[s])) renderGallery(s);
 }
+
+function famCard(w, i) {
+  const st = famStats(w.slug);
+  const grad = GRADUATED.includes(w.slug);
+  const lastTxt = st.last
+    ? `último lote: <b>${esc(st.last.name)}</b> · ${fmtShort(st.last.created)} · ${st.lastN} pieza${st.lastN===1?'':'s'}, ${st.lastPub===st.lastN?(st.lastN===1?'publicada':'todas publicadas'):st.lastPub?st.lastPub+' publicadas':'sin publicar'}`
+    : 'sin lotes';
+  const d = w.description;
+  const isObj = d && typeof d === 'object';
+  const falta = famMissing(w, st);
+  const descVal = lg => isObj ? (d[lg] || '') : (lg === 'en' ? (d || '') : '');
+  return `
+  <details class="fam" data-slug="${esc(w.slug)}" ${OPEN_FAMS.has(w.slug)?'open':''} ontoggle="famToggled(this)">
+    <summary>
+      <div style="min-width:0">
+        <div><span class="fam-name">${esc(w.name)}</span><span class="fam-slug">${esc(w.slug)}${w.year?' · '+esc(w.year):''}</span></div>
+        <div class="fam-sum"><b>${st.pub}</b> obra${st.pub===1?'':'s'} publicada${st.pub===1?'':'s'} · ${lastTxt}</div>
+        ${falta.length ? (w.active
+          ? `<div>${falta.map(f=>`<span class="warnchip">falta ${esc(f)}</span>`).join('')}</div>`
+          : `<div class="todo">para ponerla en la web le falta: ${falta.map(esc).join(' · ')}</div>`) : ''}
+      </div>
+      <span class="chip ${w.active?'chip-on':'chip-off'}">${w.active?'en la web':'apagada'}</span>
+    </summary>
+    <div class="fam-body">
+
+      <div class="blk">
+        <div class="row" style="justify-content:space-between">
+          <div class="row">
+            <label class="fld" title="Interruptor de la web: landing, menú Work y sección propia">
+              <span class="toggle"><input type="checkbox" ${w.active?'checked':''} onchange="toggleWork(${i},this.checked)"><span class="toggle-track"></span><span class="toggle-thumb"></span></span>
+              en la web
+            </label>
+            <label class="fld">año <input type="number" id="year-${i}" value="${esc(w.year||'')}" placeholder="—" min="2000" max="2099" onchange="saveWorkYear(${i})"></label>
+          </div>
+          <div class="row">
+            ${grad?`<a class="btn-line btn-sm" href="sketches/${esc(w.slug)}/" target="_blank">lab ↗</a>`:''}
+            <a class="btn-line btn-sm" href="${esc(workHref(w))}" target="_blank">ver página ↗</a>
+          </div>
+        </div>
+        <div class="help" style="margin-top:6px">${esc(w.canvas||'')} · ${esc(workHref(w))}${grad?'':' · página heredada, sin laboratorio'}</div>
+      </div>
+
+      <div class="blk">
+        <details class="sub-details" ontoggle="if(this.open)loadGallery('${esc(w.slug)}')">
+          <summary>obra publicada <span style="color:var(--mut)">· ${st.pub} según el índice de uso · se carga al abrir</span></summary>
+          <p class="help" style="margin-top:8px">Lo que enseña la web (<code>data/${esc(w.slug)}.json</code>). No se llena aquí: se llena publicando un lote desde el laboratorio. Aquí solo se revisa y se borra; borrar quita la pieza de la web y su fila del índice de uso.</p>
+          <div id="gal-${esc(w.slug)}"></div>
+        </details>
+      </div>
+
+      ${st.lotes.length?`<div class="blk">
+        <div class="blk-title" style="margin-bottom:6px">lotes con piezas de ${esc(w.name)}</div>
+        <div class="help">${st.lotes.map(b=>{const n=b.items.filter(x=>x.work===w.slug);const p=n.filter(x=>x.published).length;return `${esc(b.name)} · ${n.length} pieza${n.length===1?'':'s'}${p?' · '+(p===n.length?(p===1?'publicada':'todas publicadas'):p+' publicadas'):''}${b.status==='closed'?' · cerrado':''}`;}).join('<br>')}</div>
+      </div>`:''}
+
+      <div class="blk">
+        <details class="sub-details">
+          <summary>textos · descripción y cartela</summary>
+          <div class="blk-head" style="margin-top:12px"><span class="blk-title">descripción</span><button class="btn btn-sm" id="btn-desc-${i}" onclick="saveWorkDesc(${i})">guardar descripción</button></div>
+          ${isObj||!d?'':'<p class="help">Hoy está en una sola lengua (texto en inglés). Si rellenas las otras, se guarda en las tres.</p>'}
+          ${['eu','es','en'].map(lg=>`<div class="lang">${lg}</div><textarea id="desc-${lg}-${i}" data-dirty="desc-${i}" class="txt" placeholder="—">${esc(descVal(lg))}</textarea>`).join('')}
+          ${grad?`
+          <div class="blk-head" style="margin-top:18px"><span class="blk-title">cartela · la regla, dicha</span><button class="btn btn-sm" id="btn-cart-${i}" onclick="saveWorkCartela(${i})">guardar cartela</button></div>
+          <p class="help">Una línea por línea de la cartela. El fragmento de código no se edita aquí: se lee de <code>sketches/${esc(w.slug)}/algo.js</code>. Deja una lengua vacía para que caiga a la frase escrita junto al código.</p>
+          ${['eu','es','en'].map(lg=>`<div class="lang">${lg}</div><textarea id="cart-${lg}-${i}" data-dirty="cart-${i}" class="txt" placeholder="—">${esc((w.cartela&&w.cartela[lg])||'')}</textarea>`).join('')}`:''}
+        </details>
+      </div>
+
+      <div class="blk">
+        <details class="sub-details">
+          <summary>formatos · ${esc((w.formats||[]).join(', ')||'los del algo.js')}</summary>
+          <p class="help" style="margin:8px 0">Una familia no tiene por qué existir en todas las proporciones. Sin ninguna marcada cae a lo que declara su <code>algo.js</code> (o al defecto del motor). <b>double</b> son dos pliegos apaisados juntos: se imprime en dos y no admite A1.</p>
+          <div class="row">${FORMAT_IDS.map(f=>`<label class="fld"><input type="checkbox" id="fmt-${f}-${i}" ${(w.formats||[]).includes(f)?'checked':''} onchange="saveWorkFormats(${i})"> ${f}</label>`).join('')}</div>
+        </details>
+      </div>
+
+      <div class="blk">
+        <details class="sub-details">
+          <summary style="color:var(--red)">zona de borrado</summary>
+          <div class="row" style="margin-top:10px">
+            <button class="btn-danger btn-sm" onclick="clearGallery('${esc(w.slug)}')">vaciar obra publicada</button>
+            <button class="btn-danger btn-sm" onclick="deleteWork(${i})">quitar la familia del registro</button>
+          </div>
+        </details>
+      </div>
+    </div>
+  </details>`;
+}
+
+// Lo que le falta a una familia para estar bien en la web. En una activa es un
+// aviso (rojo); en una apagada, la lista de lo que habría que hacer antes de
+// encenderla. Solo se mira lo que el panel puede saber sin bajar la galería.
+function famMissing(w, st) {
+  const f = [];
+  if (!w.year) f.push('año');
+  const d = w.description;
+  if (!d) f.push('descripción');
+  else if (typeof d === 'string') f.push('descripción en eu y es');
+  else { const m = ['eu','es','en'].filter(l => !d[l]); if (m.length) f.push('descripción en ' + m.join(' y ')); }
+  if (!st.pub) f.push('obra publicada');
+  if (!w.ogImage) f.push('tarjeta para redes (og)');
+  return f;
+}
+function allFams(open) { document.querySelectorAll('details.fam').forEach(d => { d.open = open; famToggled(d); }); }
+
+// Cambios sin guardar. Un texto editado marca su botón en ácido y, si se
+// intenta cerrar o recargar la página con algo pendiente, el navegador avisa.
+const DIRTY = new Set();
+function markDirty() {
+  document.querySelectorAll('[id^=btn-desc-],[id^=btn-cart-],#btn-site').forEach(b => {
+    const k = b.id.replace(/^btn-/, '').replace(/^desc-/, 'desc-').replace(/^cart-/, 'cart-');
+    b.classList.toggle('dirty', DIRTY.has(k));
+  });
+  const n = DIRTY.size; document.title = (n ? '• ' : '') + 'hoks — admin';
+}
+function clean(k) { DIRTY.delete(k); markDirty(); }
+document.addEventListener('input', e => {
+  const t = e.target; if (!t || !t.closest) return;
+  const k = t.dataset && t.dataset.dirty ? t.dataset.dirty : (t.closest('#site-form') ? 'site' : null);
+  if (!k) return; DIRTY.add(k); markDirty();
+});
+window.addEventListener('beforeunload', e => { if (DIRTY.size) { e.preventDefault(); e.returnValue = ''; } });
 
 async function toggleWork(i, val) {
   const name = works[i].name;
+  // Es el interruptor de la web entera: un clic suelto no puede publicar ni
+  // despublicar una familia sin decir qué va a pasar.
+  const msg = val
+    ? '¿Poner ' + name + ' en la web?\n\nAparece en la landing, en el menú Work y con su página, y entra en el sitemap.'
+    : '¿Quitar ' + name + ' de la web?\n\nDesaparece de la landing y del menú Work; su página queda fuera de los buscadores (noindex). La obra publicada no se borra.';
+  if (!confirm(msg)) { renderWorks(); return; }
   works[i].active = val;
   // Al activar, si la familia aún no tiene año de creación se pide: dejar de
   // estar "en curso" es justo esto. (Mismo gesto que el botón del lab.)
@@ -585,7 +701,7 @@ async function toggleWork(i, val) {
     const yi = parseInt(y, 10);
     if (yi >= 2000 && yi <= 2099) works[i].year = yi;
   }
-  if (await saveWorks()) { renderWorks(); toast(name + (val ? ' activated' : ' deactivated')); }
+  if (await saveWorks()) { renderWorks(); toast(name + (val ? ' en la web' : ' apagada')); }
   else { works[i].active = !val; renderWorks(); }   // no se guardó: la casilla vuelve al estado real
 }
 // Año de creación de la familia. Las familias en curso no lo llevan; se rellena
@@ -593,18 +709,33 @@ async function toggleWork(i, val) {
 async function saveWorkYear(i) {
   const v = parseInt($('year-'+i).value, 10);
   if (v >= 2000 && v <= 2099) works[i].year = v; else delete works[i].year;
-  if (await saveWorks()) toast(works[i].name + ' · year ' + (works[i].year || 'cleared'));
+  if (await saveWorks()) toast(works[i].name + ' · año ' + (works[i].year || 'borrado'));
 }
 async function deleteWork(i) {
-  if (!confirm('Delete ' + works[i].name + '?')) return;
+  if (!confirm('¿Quitar ' + works[i].name + ' del registro de familias? (No borra su obra publicada ni su laboratorio.)')) return;
   works.splice(i, 1);
   if (!await saveWorks()) return;
   renderWorks();
-  toast('Deleted');
+  toast('Familia quitada');
 }
+// La descripción es una cadena (familias viejas) o {eu,es,en}; static-gen.js y
+// work-page.js leen las dos. Antes el panel la metía tal cual en un textarea:
+// un objeto salía como "[object Object]" y Save escribía ESA cadena encima de
+// los tres idiomas. Ahora se edita por lengua y se guarda en la misma forma que
+// tenía: cadena si era cadena y solo hay inglés; objeto en cuanto hay otra
+// lengua. Una lengua vacía se borra en vez de guardarse en blanco.
 async function saveWorkDesc(i) {
-  works[i].description = $('desc-'+i).value.trim();
-  if (await saveWorks()) toast('Description saved');
+  const was = works[i].description;
+  // en el orden de lenguas que ya tenía el archivo: guardar sin tocar nada no
+  // puede producir un diff
+  const order = (was && typeof was === 'object') ? [...new Set([...Object.keys(was), 'eu', 'es', 'en'])] : ['eu','es','en'];
+  const v = {};
+  for (const lg of order) { const el = $('desc-'+lg+'-'+i); const t = el ? el.value.trim() : String(was[lg]||'').trim(); if (t) v[lg] = t; }
+  const keys = Object.keys(v);
+  if (!keys.length) works[i].description = '';
+  else if ((was == null || typeof was === 'string') && keys.length === 1 && v.en) works[i].description = v.en;
+  else works[i].description = v;
+  if (await saveWorks()) { clean('desc-'+i); toast('Descripción guardada'); }
 }
 // El texto de la cartela: escritura, y la escritura se corrige. Por eso vive
 // aquí y no en el algo.js. El fragmento de código NO: ese es la obra.
@@ -621,7 +752,7 @@ async function saveWorkFormats(i) {
   const picked = FORMAT_IDS.filter(f => $('fmt-'+f+'-'+i).checked);
   const name = works[i].name;
   if (picked.length) works[i].formats = picked; else delete works[i].formats;
-  if (await saveWorks()) toast(name + ' · formats: ' + (picked.length ? picked.join(', ') : 'from algo.js'));
+  if (await saveWorks()) { renderWorks(); toast(name + ' · formatos: ' + (picked.length ? picked.join(', ') : 'los del algo.js')); }
 }
 async function saveWorkCartela(i) {
   const c = {};
@@ -630,19 +761,19 @@ async function saveWorkCartela(i) {
     if (v) c[lg] = v;
   }
   if (Object.keys(c).length) works[i].cartela = c; else delete works[i].cartela;
-  if (await saveWorks()) toast('Wall label saved');
+  if (await saveWorks()) { clean('cart-'+i); toast('Cartela guardada'); }
 }
 function openAddWorkModal() {
-  const name = prompt('Family name (e.g. BZRSG):'); if (!name) return;
-  const slug = prompt('Slug (e.g. bzrsg):'); if (!slug) return;
-  const canvasSize = prompt('Canvas size:', '600x600');
+  const name = prompt('Nombre de la familia (p. ej. BZRSG):'); if (!name) return;
+  const slug = prompt('Slug (p. ej. bzrsg):'); if (!slug) return;
+  const canvasSize = prompt('Tamaño de lienzo:', '600x600');
   // Sin `page`: una familia nueva no tiene página propia, y no hace falta que la
   // tenga. Cae a work.html?w=<slug>, así que activarla ya le da sección y sitio
   // en la landing. Se le pone `page` el día que se le escriba un cascarón.
   works.push({id:slug, name:name.toUpperCase(), slug, active:false, description:'', canvas:canvasSize||'600x600', formats:['square','horizontal'], created:Date.now()});
   saveWorks();
   renderWorks();
-  toast('Family added — graduate it in the Lab, then activate when ready');
+  toast('Familia añadida — gradúala en el lab y actívala cuando esté lista');
 }
 
 // ── AUTH ──────────────────────────────────────────────
@@ -681,59 +812,96 @@ async function tryLogin(){
 }
 // Cerrar sesión borra el token de este navegador.
 function logout(){sessionStorage.removeItem(SESSION_KEY);localStorage.removeItem(SESSION_KEY);localStorage.removeItem(TOKEN_KEY);location.reload();}
-function showAdmin(){$('login-screen').style.display='none';$('admin-screen').style.display='block';loadAll();switchTab('works');}
+function showAdmin(){$('login-screen').style.display='none';$('admin-screen').style.display='block';loadAll();switchTab(tabFromHash());}
 $('pwd-input').addEventListener('keydown',e=>{if(e.key==='Enter')tryLogin();});
 
 // ── TABS ──────────────────────────────────────────────
-const TAB_NAMES=['works','palettes','gallery','batches','impresion','site','security'];
+// La pestaña va en la dirección (#lotes, #paletas…): recargar o guardar un
+// enlace devuelve al mismo sitio.
+const TAB_HASH={works:'familias',batches:'lotes',palettes:'paletas',site:'sitio'};
+function tabFromHash(){const h=location.hash.slice(1);return Object.keys(TAB_HASH).find(k=>TAB_HASH[k]===h)||'works';}
 function switchTab(name){
-  document.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('active',TAB_NAMES[i]===name));
+  if(!TAB_HASH[name])name='works';
+  try{history.replaceState(null,'','#'+TAB_HASH[name]);}catch(e){}
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
   $('tab-'+name).classList.add('active');
-  if(name==='gallery'&&!galleriesLoaded)loadGalleries();
 }
 
 // ── LOAD ──────────────────────────────────────────────
-let pals=[],site={};
+// palette-usage.json (≈6 KB) y batches.json (≈20 KB) se leen al entrar: dan el
+// resumen de cada familia sin bajar las galerías.
+let pals=[],site={},usage={works:[]};
 var works=[];
 async function loadAll(){
-  [pals,site]=await Promise.all([
+  [pals,site,usage,batches]=await Promise.all([
     ghRead('palettes.json').then(d=>d||[]),
     ghRead('site.json').then(d=>d||{}),
+    ghRead('palette-usage.json').then(d=>(d&&Array.isArray(d.works))?d:{works:[]}).catch(()=>({works:[]})),
+    ghRead('batches.json').then(d=>Array.isArray(d)?d:[]).catch(()=>[]),
   ]);
-  loadWorks();renderPalettes();loadBatches();renderLegacyBatches();loadSiteForm();
+  loadWorks();renderPalettes();renderBatches();renderLegacyBatches();loadSiteForm();
 }
 
 // ── PALETTE PROB ──────────────────────────────────────
+// Dos reglas con interruptor, las dos en sketches/_engine.js (PAL_DRAW,
+// PAL_RARITY). Con los interruptores en su valor de siempre ('age', 'prob'),
+// esto calcula y enseña exactamente lo mismo que antes.
+const ENG = window.HOKS || {};
+const PAL_DRAW = ENG.PAL_DRAW || 'age', PAL_RARITY = ENG.PAL_RARITY || 'prob';
 function ageWeight(c){if(!c||c<1000000000000)return 4;const d=(Date.now()-c)/86400000;if(d<30)return 4;if(d<90)return 2;if(d<180)return 1;if(d<365)return 0.4;return 0.15;}
 function computeProbs(data){
+  if(PAL_DRAW==='uniform'&&ENG.normalizePalettes)return ENG.normalizePalettes(data,'uniform');
   const active=data.filter(p=>p.active!==false);
   const totalW=active.reduce((s,p)=>s+ageWeight(p.created),0);
   return data.map(p=>({...p,prob:p.active!==false?ageWeight(p.created)/totalW:0}));
 }
 function probRarity(prob){if(prob>0.08)return{label:'Common',cls:'common'};if(prob>0.03)return{label:'Uncommon',cls:'uncommon'};if(prob>0.01)return{label:'Rare',cls:'rare'};if(prob>0.003)return{label:'Super Rare',cls:'superrare'};return{label:'Legendary',cls:'legendary'};}
-function fmtDate(ms){if(!ms||ms<1000)return'—';return new Date(ms).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});}
+function fmtDate(ms){if(!ms||ms<1000)return'sin fecha';return new Date(ms).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});}
+// Obras publicadas por paleta, del índice de uso (una fila por obra).
+function usageCounts(){const m={};for(const r of (usage.works||[])){if(r.paletteId==null)continue;m[r.paletteId]=(m[r.paletteId]||0)+1;}return m;}
+const pct=(n,t)=>t?(100*n/t).toFixed(0)+' %':'—';
 
 // ── PALETTES ──────────────────────────────────────────
 function renderPalettes(){
-  const data=computeProbs(pals);
+  const data=computeProbs(pals), cnt=usageCounts(), total=(usage.works||[]).length;
   $('pal-count').textContent=data.length;
+  const act=data.filter(p=>p.active!==false), sinObra=act.filter(p=>!cnt[p.id]).length;
+  $('pal-overview').innerHTML=`<span><b>${act.length}</b> activas</span><span><b>${data.length-act.length}</b> retiradas</span><span><b>${total}</b> obras publicadas</span><span><b>${act.length-sinObra}</b> paletas con obra · <b>${sinObra}</b> activas sin ninguna</span>`;
+  $('pal-help').innerHTML = (PAL_DRAW==='uniform'
+      ? 'Sorteo en automático: <b>a partes iguales entre las activas</b> (no depende de la fecha).'
+      : 'Sorteo en automático: <b>por antigüedad</b> (<code>ageWeight</code>; depende de la fecha de hoy).')
+    + ' ' + (PAL_RARITY==='count'
+      ? 'Rareza: <b>lo que se ha producido</b> — obras publicadas con cada paleta y su cuota.'
+      : 'Rareza: etiqueta sacada de la probabilidad del sorteo; a la derecha, cuántas obras publicadas la usan.')
+    + ' Los dos interruptores están en <code>sketches/_engine.js</code>.';
   const list=$('palette-list');
-  if(!data.length){list.innerHTML='<div class="empty-state">No palettes yet</div>';return;}
-  list.innerHTML=data.map((p,i)=>{
-    const active=p.active!==false;
+  if(!data.length){list.innerHTML='<div class="empty-state">Aún no hay paletas</div>';return;}
+  // Filtro y orden solo de pantalla: cada fila guarda su índice en pals, que es
+  // el que usan activar, editar y borrar.
+  const q=($('pal-q')&&$('pal-q').value||'').toLowerCase().trim(), f=$('pal-f')?$('pal-f').value:'all', o=$('pal-o')?$('pal-o').value:'cat';
+  let rows=data.map((p,i)=>({p,i})).filter(({p})=>{
+    const on=p.active!==false, n=cnt[p.id]||0;
+    if(q&&!(p.name.toLowerCase().includes(q)||(p.tags||[]).some(t=>String(t).toLowerCase().includes(q))))return false;
+    return f==='used'?n>0:f==='unused'?(on&&!n):f==='off'?!on:true;
+  });
+  if(o==='uso')rows.sort((a,b)=>(cnt[b.p.id]||0)-(cnt[a.p.id]||0)||a.i-b.i);
+  if(o==='name')rows.sort((a,b)=>a.p.name.localeCompare(b.p.name));
+  if(!rows.length){list.innerHTML='<div class="empty-state">Ninguna paleta con ese filtro</div>';return;}
+  list.innerHTML=rows.map(({p,i})=>{
+    const active=p.active!==false, n=cnt[p.id]||0;
     const rarity=active?probRarity(p.prob):null;
+    let stat;
+    if(PAL_RARITY==='count') stat = n ? `${n} obra${n===1?'':'s'} · ${pct(n,total)}` : '<span class="z">sin obras</span>';
+    else stat = (active?`${(p.prob*100).toFixed(1)} % chance<span class="prob-badge prob-${rarity.cls}">${rarity.label}</span>`:'<span class="z">retirada</span>') + `<div class="z" style="margin-top:3px">${n?'×'+n+' obra'+(n===1?'':'s'):'sin obras'}</div>`;
     return`<div class="palette-row${active?'':' inactive-row'}">
       <div class="pal-swatches">${p.colors.slice(0,8).map(c=>`<span class="pal-swatch" style="background:${esc(c)}"></span>`).join('')}</div>
-      <div class="pal-info">
-        <div class="pal-name">${esc(p.name)}</div>
-        <div class="pal-meta">${fmtDate(p.created)}${active&&rarity?' · '+(p.prob*100).toFixed(1)+'% chance':' · inactive'}</div>
-      </div>
-      ${rarity?`<span class="prob-badge prob-${rarity.cls}">${rarity.label}</span>`:`<span class="prob-badge prob-common" style="opacity:0.4">Inactive</span>`}
-      <label class="toggle"><input type="checkbox" ${active?'checked':''} onchange="togglePal(${i},this.checked)"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+      <div style="min-width:0"><div class="pal-name">${esc(p.name)}</div><div class="pal-meta">${fmtDate(p.created)}${active?'':' · retirada'}</div></div>
+      <div class="pal-stat">${stat}</div>
+      <label class="toggle" title="${active?'activa: entra en el sorteo':'retirada'}"><input type="checkbox" ${active?'checked':''} onchange="togglePal(${i},this.checked)"><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
       <div class="pal-actions">
-        <button class="icon-btn" onclick="editPal(${i})">✎</button>
-        <button class="icon-btn del" onclick="deletePal(${i})">✕</button>
+        <button class="icon-btn" title="editar" onclick="editPal(${i})">✎</button>
+        <button class="icon-btn del" title="borrar" onclick="deletePal(${i})">✕</button>
       </div>
     </div>`}).join('');
 }
@@ -744,22 +912,22 @@ async function persistPals(msg){
   renderPalettes();
   return ok;
 }
-async function togglePal(i,val){const n=pals[i].name;pals[i].active=val;if(await persistPals(`toggle palette: ${n}`))toast(val?'Palette activated':'Deactivated');}
-async function deletePal(i){if(!confirm('Delete this palette?'))return;const name=pals[i].name;pals.splice(i,1);if(await persistPals(`delete: ${name}`))toast('Deleted');}
+async function togglePal(i,val){const n=pals[i].name;pals[i].active=val;if(await persistPals(`toggle palette: ${n}`))toast(val?'Paleta activada':'Paleta retirada');}
+async function deletePal(i){if(!confirm('¿Borrar esta paleta?'))return;const name=pals[i].name;pals.splice(i,1);if(await persistPals(`delete: ${name}`))toast('Borrada');}
 
 let editIdx=null,tmpColors=[];
-function openPalModal(idx){editIdx=idx!==undefined?idx:null;const p=editIdx!==null?pals[editIdx]:null;$('modal-title').textContent=p?'Edit Palette':'New Palette';$('pal-name').value=p?.name||'';$('pal-tags').value=(p?.tags||[]).join(', ');$('pal-notes').value=p?.notes||'';tmpColors=p?[...p.colors]:[];refreshChips();$('overlay').classList.add('open');setTimeout(()=>$('pal-name').focus(),100);}
+function openPalModal(idx){editIdx=idx!==undefined?idx:null;const p=editIdx!==null?pals[editIdx]:null;$('modal-title').textContent=p?'editar paleta':'nueva paleta';$('pal-name').value=p?.name||'';$('pal-tags').value=(p?.tags||[]).join(', ');$('pal-notes').value=p?.notes||'';tmpColors=p?[...p.colors]:[];refreshChips();$('overlay').classList.add('open');setTimeout(()=>$('pal-name').focus(),100);}
 function closePalModal(){$('overlay').classList.remove('open');}
 function closeIfBg(e){if(e.target===$('overlay'))closePalModal();}
-function addColor(){let h=$('hex-input').value.trim()||$('color-picker').value;if(!h.startsWith('#'))h='#'+h;if(!/^#[0-9a-fA-F]{6}$/.test(h)){toast('Invalid hex');return;}if(tmpColors.length>=12){toast('Max 12');return;}tmpColors.push(h.toLowerCase());$('hex-input').value='';refreshChips();}
+function addColor(){let h=$('hex-input').value.trim()||$('color-picker').value;if(!h.startsWith('#'))h='#'+h;if(!/^#[0-9a-fA-F]{6}$/.test(h)){toast('Hex no válido');return;}if(tmpColors.length>=12){toast('Máximo 12');return;}tmpColors.push(h.toLowerCase());$('hex-input').value='';refreshChips();}
 $('color-picker').addEventListener('input',()=>$('hex-input').value=$('color-picker').value);
 $('hex-input').addEventListener('input',()=>{let v=$('hex-input').value.trim();if(!v.startsWith('#'))v='#'+v;if(/^#[0-9a-fA-F]{6}$/.test(v))$('color-picker').value=v;});
 $('hex-input').addEventListener('keydown',e=>{if(e.key==='Enter')addColor();});
-function refreshChips(){$('color-chips').innerHTML=tmpColors.map((c,i)=>`<div class="chip"><span class="chip-dot" style="background:${c}"></span><span>${c}</span><button class="chip-rm" onclick="rmColor(${i})">×</button></div>`).join('');const prev=$('preview');if(tmpColors.length){prev.style.display='flex';prev.innerHTML=tmpColors.map(c=>`<span style="background:${c}"></span>`).join('');}else prev.style.display='none';}
+function refreshChips(){$('color-chips').innerHTML=tmpColors.map((c,i)=>`<div class="cchip"><span class="chip-dot" style="background:${c}"></span><span>${c}</span><button class="chip-rm" onclick="rmColor(${i})">×</button></div>`).join('');const prev=$('preview');if(tmpColors.length){prev.style.display='flex';prev.innerHTML=tmpColors.map(c=>`<span style="background:${c}"></span>`).join('');}else prev.style.display='none';}
 function rmColor(i){tmpColors.splice(i,1);refreshChips();}
 function editPal(i){openPalModal(i);}
 async function savePalette(){
-  const name=$('pal-name').value.trim();if(!name){toast('Add a name');return;}if(!tmpColors.length){toast('Add at least one color');return;}
+  const name=$('pal-name').value.trim();if(!name){toast('Ponle nombre');return;}if(!tmpColors.length){toast('Añade al menos un color');return;}
   const tags=$('pal-tags').value.split(',').map(t=>t.trim()).filter(Boolean),notes=$('pal-notes').value.trim();
   const editing=editIdx!==null;
   if(editing){pals[editIdx]={...pals[editIdx],name,colors:[...tmpColors],tags,notes};}
@@ -768,59 +936,54 @@ async function savePalette(){
   // commit fallara. Y si falla no se cierra el modal, para no tirar el trabajo.
   if(!await persistPals((editing?'update':'add')+' palette: '+name))return;
   closePalModal();
-  toast(editing?'Palette updated':'Palette saved');
+  toast(editing?'Paleta actualizada':'Paleta guardada');
 }
 
 // ── GALLERY ───────────────────────────────────────────
-// Una sección por familia del registro, no una lista escrita a mano (le
-// faltaba TRZS y cargaba KRRTK y DTK dos veces, así que un borrado deshacía
-// el otro). Las galerías pesan decenas de MB: se cargan al abrir la pestaña.
-const GAL={};let galleriesLoaded=false;
-async function loadGalleries(){
-  const el=$('gallery-sections');
-  if(!works||!works.length){el.innerHTML='<div class="empty-state">Aún no ha cargado el registro de familias. Vuelve a abrir la pestaña.</div>';return;}
-  galleriesLoaded=true;
-  el.innerHTML='<div class="empty-state">Cargando galerías…</div>';
-  const fams=(works||[]).map(w=>w.slug).filter(s=>/^[a-z0-9-]{1,24}$/.test(s||''));
-  await Promise.all(fams.map(async s=>{try{GAL[s]=await ghRead(s+'.json');}catch(e){GAL[s]=null;}}));
-  renderGallery();
+// Dentro de cada familia, y solo al abrir su desplegable: las galerías pesan
+// decenas de MB entre todas (dtkrt.json y trzs.json, unos 18 MB cada una), y
+// antes se bajaban todas a la vez al abrir la pestaña. Ahora se baja la que se
+// mira. Una sección por familia del registro, no una lista escrita a mano.
+const GAL={};
+async function loadGallery(slug){
+  if(!/^[a-z0-9-]{1,24}$/.test(slug||''))return;
+  if(GAL[slug]!==undefined){renderGallery(slug);return;}
+  const el=$('gal-'+slug); if(el) el.innerHTML='<div class="empty-state">Cargando…</div>';
+  try{GAL[slug]=await ghRead(slug+'.json');}catch(e){GAL[slug]=null;}
+  renderGallery(slug);
 }
-function renderGallery(){
-  const el=$('gallery-sections');if(!el)return;
-  const fams=Object.keys(GAL).filter(s=>Array.isArray(GAL[s]));
-  if(!fams.length){el.innerHTML='<div class="empty-state">No hay galerías publicadas</div>';return;}
-  el.innerHTML=fams.map((s,k)=>{
-    const g=GAL[s];
-    const items=g.length?g.map((item,i)=>`<div class="gallery-item"><img src="${esc(item.dataUrl)}" loading="lazy"><div class="gallery-item-footer"><span>#${esc(item.seed)}</span><div style="display:flex;gap:4px;"><button class="gallery-del" onclick="deleteGalleryItem('${s}',${i})">✕</button></div></div></div>`).join(''):'<div class="empty-state" style="grid-column:1/-1">No saved iterations</div>';
-    return `<div${k?' style="margin-top:2rem;padding-top:2rem;border-top:1px solid var(--border)"':''}>
-      <div class="section-header"><span class="section-title">${esc(s.toUpperCase())} Gallery (${g.length})</span>
-      <button class="btn btn-danger" onclick="clearGallery('${s}')">Clear All</button></div>
-      <div class="gallery-grid">${items}</div></div>`;
-  }).join('');
+function renderGallery(slug){
+  const el=$('gal-'+slug);if(!el)return;
+  const g=GAL[slug];
+  if(!Array.isArray(g)){el.innerHTML='<div class="empty-state">No hay galería publicada para esta familia (data/'+esc(slug)+'.json)</div>';return;}
+  const idx=(usage.works||[]).filter(r=>r.family===slug).length;
+  const warn=idx!==g.length?`<div class="warn">El índice de uso cuenta ${idx} y la galería tiene ${g.length}: hay filas de más o de menos en palette-usage.json.</div>`:'';
+  el.innerHTML=warn+(g.length?`<div class="gallery-grid">${g.map((item,i)=>`<div class="gallery-item"><img src="${esc(item.dataUrl)}" loading="lazy" alt="${esc(slug)} #${esc(item.seed)}"><div class="gallery-item-footer"><span>#${esc(item.seed)}${item.recipe&&item.recipe.palette?' · '+esc(item.recipe.palette.name):''}</span><button class="gallery-del" title="borrar de la web" onclick="deleteGalleryItem('${slug}',${i})">✕</button></div></div>`).join('')}</div>`:'<div class="empty-state">Sin obra publicada</div>');
 }
 // Borrar quita la pieza de la galería y su fila del índice de uso de paletas,
 // que antes quedaba huérfana y había que quitar a mano. Se identifica por
 // seed + savedAt, no por posición: la lista de main puede haber cambiado.
 async function deleteGalleryItem(slug,i){
-  const it=(GAL[slug]||[])[i];if(!it||!confirm('Delete '+slug.toUpperCase()+' #'+it.seed+'?'))return;
+  const it=(GAL[slug]||[])[i];if(!it||!confirm('¿Borrar '+slug.toUpperCase()+' #'+it.seed+' de la web?'))return;
   const same=x=>x&&x.seed===it.seed&&x.savedAt===it.savedAt;
   const r=await ghUpdate('data/'+slug+'.json',cur=>{
     if(!Array.isArray(cur))throw new Error(slug+'.json no es una lista');
     const n=cur.filter(x=>!same(x));return n.length===cur.length?undefined:n;
   },'delete '+slug+' #'+it.seed);
   if(!r)return;
-  GAL[slug]=r.data;renderGallery();
+  GAL[slug]=r.data;renderGallery(slug);
   const u=await ghUpdate('data/palette-usage.json',cur=>{
     if(!cur||!Array.isArray(cur.works))return undefined;
     const n=cur.works.filter(w=>!(w.family===slug&&w.seed===it.seed&&w.savedAt===it.savedAt));
     return n.length===cur.works.length?undefined:Object.assign({},cur,{works:n});
   },'palette usage: − '+slug+' #'+it.seed);
-  toast(u?'Deleted':'Deleted — pero revisa palette-usage.json');
+  if(u&&u.data&&Array.isArray(u.data.works)){usage=u.data;renderWorks();renderPalettes();}
+  toast(u?'Borrada':'Borrada — pero revisa palette-usage.json');
 }
 async function clearGallery(slug){
-  if(!confirm('Clear all '+slug.toUpperCase()+' gallery?'))return;
+  if(!confirm('¿Vaciar TODA la obra publicada de '+slug.toUpperCase()+'? Desaparece de la web.'))return;
   const r=await ghUpdate('data/'+slug+'.json',()=>[],'clear '+slug+' gallery');
-  if(!r)return;GAL[slug]=[];renderGallery();toast('Cleared — las filas de palette-usage.json de '+slug.toUpperCase()+' quedan: quítalas si ya no aplican');
+  if(!r)return;GAL[slug]=[];renderGallery(slug);toast('Vaciada — las filas de palette-usage.json de '+slug.toUpperCase()+' quedan: quítalas si ya no aplican');
 }
 
 
@@ -831,7 +994,7 @@ function getBatches(){try{return JSON.parse(localStorage.getItem(BATCH_KEY)||'[]
 // ── LOTES ─────────────────────────────────────────────
 // Viven en data/batches.json y se llenan desde el laboratorio. Aquí se revisan.
 let batches = [];
-function loadBatches(){ ghRead('batches.json').then(d => { batches = Array.isArray(d) ? d : []; renderBatches(); }); }
+function loadBatches(){ ghRead('batches.json').then(d => { batches = Array.isArray(d) ? d : []; renderBatches(); renderWorks(); }); }
 // Cada acción del panel es una operación sobre lo que hay en main, no una
 // copia entera: el laboratorio escribe en el mismo archivo (piezas apartadas,
 // publicadas) y no se puede pisar.
@@ -841,7 +1004,7 @@ async function batchOp(fn, msg){
     const list = cur || []; return fn(list) === false ? undefined : list;
   }, msg);
   if (r && Array.isArray(r.data)) batches = r.data;
-  renderBatches();
+  renderBatches(); renderWorks();
   return !!r;
 }
 // Un lote se abre normalmente aquí: es una decisión de tirada, no de sesión de
@@ -875,25 +1038,31 @@ async function deleteBatch(id){
 function renderBatches(){
   const el = $('batch-list'); if(!el) return;
   $('batch-count').textContent = batches.length;
-  el.innerHTML = batches.length ? batches.map(b => {
-    const works = [...new Set((b.items||[]).map(i => i.work))].filter(w => /^[a-z0-9-]{1,24}$/.test(w||''));
+  // abiertos arriba (es donde se trabaja), cerrados después; dentro, lo más reciente primero
+  const order = batches.slice().sort((a,b) => ((a.status==='closed') - (b.status==='closed')) || ((b.created||0) - (a.created||0)));
+  el.innerHTML = order.length ? order.map(b => {
+    const items = b.items || [];
+    const works = [...new Set(items.map(i => i.work))].filter(w => /^[a-z0-9-]{1,24}$/.test(w||''));
     const lab = 'sketches/' + encodeURIComponent(works[0] || 'dtkrt') + '/';
+    const pub = items.filter(i => i.published).length;
     return `<div class="batch-card">
       <div class="batch-header">
-        <div>
-          <span class="batch-title">${esc(b.name)}</span>
-          <span class="batch-meta" style="margin-left:10px;">${(b.items||[]).length} piezas · ${works.map(w=>w.toUpperCase()).join(' + ')||'vacío'} · ${fmtDate(b.created)}${b.status==='closed'?' · cerrado':''}</span>
+        <div style="min-width:0">
+          <div class="batch-title">${esc(b.name)} ${b.status==='closed'?'<span class="chip chip-off">cerrado</span>':''}</div>
+          <div class="batch-meta">${items.length} pieza${items.length===1?'':'s'} · ${pub?pub+' publicadas · ':''}${works.map(w=>w.toUpperCase()).join(' + ')||'vacío'} · ${fmtShort(b.created)}</div>
         </div>
         <div class="batch-actions">
-          <a class="btn btn-ghost" href="${lab}" target="_blank">Lab</a>
-          <button class="btn btn-ghost" onclick="renameBatch(${b.id})">Renombrar</button>
-          <button class="btn btn-ghost" onclick="toggleBatch(${b.id})">${b.status==='closed'?'Reabrir':'Cerrar'}</button>
-          <button class="btn btn-danger" onclick="deleteBatch(${b.id})">Borrar</button>
+          <a class="btn-line btn-sm" href="${lab}" target="_blank">lab ↗</a>
+          <button class="btn-line btn-sm" onclick="renameBatch(${b.id})">renombrar</button>
+          <button class="btn-line btn-sm" onclick="toggleBatch(${b.id})">${b.status==='closed'?'reabrir':'cerrar'}</button>
+          <button class="btn-danger btn-sm" onclick="deleteBatch(${b.id})">borrar</button>
         </div>
       </div>
-      <div class="batch-meta" style="padding:8px 14px;display:flex;flex-wrap:wrap;gap:8px;">${(b.items||[]).map(i=>`<span>${esc(i.work)}#${esc(i.seed)}</span>`).join('') || 'vacío'}</div>
+      <details class="sub-details" style="padding:0 12px 10px"><summary>seeds</summary>
+        <div class="batch-items" style="padding:6px 0 0">${items.map(i=>`<span>${esc(i.work)}#${esc(i.seed)}${i.palName?' · '+esc(i.palName):''}${i.published?' ✓':''}</span>`).join('') || 'vacío'}</div>
+      </details>
     </div>`;
-  }).join('') : '<div class="empty-state">Sin lotes — abre uno con + Nuevo lote</div>';
+  }).join('') : '<div class="empty-state">Sin lotes — abre uno con + nuevo lote</div>';
 }
 // Lo del sistema anterior: imágenes en localStorage. Solo lectura.
 function renderLegacyBatches(){
@@ -902,9 +1071,9 @@ function renderLegacyBatches(){
   $('legacy-count').textContent = old.length;
   el.innerHTML = old.length ? old.map(b => `<div class="batch-card">
       <div class="batch-header">
-        <div><span class="batch-title">${esc(b.name)}</span>
-        <span class="batch-meta" style="margin-left:10px;">${(b.items||[]).length} imágenes · ${String(b.work||'').toUpperCase()} · ${fmtDate(b.created)}</span></div>
-        <div class="batch-actions"><button class="btn btn-ghost" onclick="downloadLegacy(${b.id})">Descargar</button></div>
+        <div><div class="batch-title">${esc(b.name)}</div>
+        <div class="batch-meta">${(b.items||[]).length} imágenes · ${esc(String(b.work||'').toUpperCase())} · ${fmtShort(b.created)}</div></div>
+        <div class="batch-actions"><button class="btn-line btn-sm" onclick="downloadLegacy(${b.id})">descargar</button></div>
       </div>
     </div>`).join('') : '<div class="empty-state">Nada guardado en este navegador</div>';
 }
@@ -917,24 +1086,6 @@ function downloadLegacy(id){
   }, i*200));
   toast('Descargando ' + b.items.length + ' archivos…');
 }
-function saveBatches(b){localStorage.setItem(BATCH_KEY,JSON.stringify(b));}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 // ── SITE ──────────────────────────────────────────────
 function loadSiteForm(){
@@ -946,18 +1097,21 @@ function loadSiteForm(){
 }
 async function saveSiteContent(){
   const data={aboutText:{en:$('about-text-input').value.trim(),es:$('about-text-es').value.trim(),eu:$('about-text-eu').value.trim()},footerEmail:$('email-input').value.trim(),footerInstagram:$('instagram-input').value.trim(),footerX:$('x-input').value.trim()};
-  const ok=await ghFetch('data/site.json',data,'update site content');if(ok)toast('Published ✓ — live in ~30s');
+  const ok=await ghFetch('data/site.json',data,'update site content');if(ok){clean('site');toast('Publicado ✓ — en la web en ~30 s');}
 }
 
 // ── SECURITY ──────────────────────────────────────────
-async function saveToken(){const t=$('gh-token-input').value.trim();if(!t){toast('Token cannot be empty');return;}const v=await tokenCanWrite(t);if(!v.ok){toast(v.why);return;}localStorage.setItem(TOKEN_KEY,t);$('gh-token-input').value='';toast('Token saved');}
+async function saveToken(){const t=$('gh-token-input').value.trim();if(!t){toast('La llave no puede ir vacía');return;}const v=await tokenCanWrite(t);if(!v.ok){toast(v.why);return;}localStorage.setItem(TOKEN_KEY,t);$('gh-token-input').value='';toast('Llave guardada');}
 
 // ── UTILS ─────────────────────────────────────────────
 // Escapa también comillas: se usa dentro de atributos (href, style, value).
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
+// Los errores se quedan hasta que se pulsan (o 12 s): un fallo al guardar no
+// puede pasar en 2,6 segundos mientras se mira a otro sitio.
+let toastT=null;
+function toast(msg,isErr){const t=$('toast');t.textContent=msg+(isErr?'  ✕':'');t.classList.toggle('err',!!isErr);t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),isErr?12000:2600);t.onclick=()=>t.classList.remove('show');}
 
-// ── AUTO-LOGIN (al final: TAB_NAMES y el resto del estado ya están inicializados) ──
+// ── AUTO-LOGIN (al final: el resto del estado ya está inicializado) ──
 // La contraseña vieja se borra de los navegadores donde quedó guardada.
 try{localStorage.removeItem('hoks-admin-pwd');}catch(e){}
 // Con token guardado se entra directo, pero solo si GitHub lo sigue aceptando.
