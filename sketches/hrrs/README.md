@@ -6073,6 +6073,15 @@ Lo que lo rompía, por orden de peso:
 **Batería** (`gesto` ×3): solape 0 de 150; auto-pisado 0 de 99; pelo 0 por debajo de g en 30 (mínimo 1,21 g); canto 0
 de 30; determinismo 20 de 20 y misma huella a tres resoluciones 20 de 20.
 
+**Vuelta 146 — `corte` deja de ser ortogonal (solo laboratorio).** El autor: en la obra de Chillida los ángulos y la
+orientación de los trazos son mucho menos uniformes que aquí (casi todo a 90° con algún 45°). Girar cada pieza no sirve: rompe
+la distancia con la vecina. En la referencia los vecinos comparten la línea de corte y se inclinan juntos. Eso ya existía en el
+motor —la cizalla por bandas de la vuelta 52, con el ensanche 1/cos θ que no deja juntarse a las oblicuas— y `corte` no la
+usaba: ahora sí, 6–14° entre filas y 5–12° entre columnas, una banda de cada siete sin inclinar.
+**Medido** (30 obras ×3): solape 0 de 150; pelo 0 por debajo de g. **Coste:** pares con aire de más de 118 a 252 (el ensanche
+se nota donde la banda va recta). Con ángulos menores (5–10°) baja solo a 227: el aire de `corte` viene sobre todo del corte, no
+de la cizalla, y se trata aparte.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

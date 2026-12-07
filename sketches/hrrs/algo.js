@@ -3129,7 +3129,7 @@
     // ellas. Aquí la silueta se reparte entera en pocas piezas LARGAS Y DOBLADAS (`cortar`): cada pieza es una ele, una
     // ese o una u; la línea blanca es la incisión entre dos piezas, no un hueco. Banda gruesa, canal de pelo, pocas celdas.
     corte: { ancho: [0.086, 0.1], gam: [0.045, 0.07], celdas: [42, 58], cobertura: [0.36, 0.46], aspect: [0.9, 1.25],
-             racha: [2, 4], rachaE: [3, 6], trozo: [6, 12], lleno: 0.985, retira: 0, rama: 0, ventanas: [0, 2], hueco: true, bifurca: [1, 2], cruza: 0, ladeo: [0.06, 0.16], caja: true, aspectoFijo: true, materiaMin: 0.55, ventanaMax: 0.15, borde: 0, boca: 0.6, cabos: 0.9, mano: 2.5, deriva: 0, escuadra: [-2, 3], tope: 12, dentro: true, anchoVar: [0.92, 1], gubia: true, corte: true, largoC: [4, 8], largoMayor: [11, 16], muerde: [2, 5], jogC: 0.85, jogF: [0.3, 0.5], papel: { pequena: 0.4, media: 0.6 } },
+             racha: [2, 4], rachaE: [3, 6], trozo: [6, 12], lleno: 0.985, retira: 0, rama: 0, ventanas: [0, 2], hueco: true, bifurca: [1, 2], cruza: 0, ladeo: [0.06, 0.16], caja: true, aspectoFijo: true, materiaMin: 0.55, ventanaMax: 0.15, borde: 0, boca: 0.6, cabos: 0.9, mano: 2.5, deriva: 0, escuadra: [-2, 3], tope: 12, dentro: true, anchoVar: [0.92, 1], gubia: true, corte: true, largoC: [4, 8], largoMayor: [11, 16], muerde: [2, 5], jogC: 0.85, jogF: [0.3, 0.5], zigzag: [6, 14], zigzag2: [5, 12], zigCero: 0.15, zigAlto: [2, 4], papel: { pequena: 0.4, media: 0.6 } },
     // MACIZO (diciembre de 2026, solo laboratorio): el bloque con tres reglas más —
     // tope de trazos, una ventana que manda y contorno a eje—. Mismo paseo, mismos mandos.
     macizo: { ancho: [0.09, 0.104], gam: [0.07, 0.10], celdas: [40, 56], cobertura: [0.38, 0.48], aspect: [0.8, 1.5],
