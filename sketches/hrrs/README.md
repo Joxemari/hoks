@@ -5972,6 +5972,32 @@ un lado) y el ancho de banda, que en la referencia varía de pieza a pieza más 
 **Batería** (`corte` ×3): solape 0 de 450; auto-pisado 0 de 150; pelo 0 por debajo de g en 60; canto 0
 de 90; determinismo 6 de 6.
 
+**Vuelta 142 — el nudo de lazos por CORTE (`bucle`, solo laboratorio).** El mismo principio que `corte`,
+llevado a la línea fina. Los `lazos` de anoche ponían polígonos sueltos en fila con bandas dobles que la
+referencia no tiene. Mirada otra vez con los tres criterios, la referencia es:
+- **composición:** una cadena que entra por el canto izquierdo casi horizontal, se dobla y baja en
+  diagonal hacia la derecha; el tercio de abajo queda vacío;
+- **relación entre trazos:** celdas vecinas con DOS paredes paralelas a un pelo (cada celda tiene la
+  suya), contornos que se cierran muriendo a un pelo contra su propio arranque, un trazo dentro de la
+  celda mayor que corre junto a su pared y se quiebra hacia el fondo (el «7»), y una pata que baja;
+- **orientación:** casi todo oblicuo, ángulos obtusos, pocas escuadras.
+`bucle` construye eso así: un eje curvo (bézier) que entra tendido y baja; tres o cuatro cortes
+ladeados a lo largo del eje, cada uno con un quiebro; cada celda (el espacio entre dos cortes, con un
+vértice sacado arriba y abajo) se dibuja con su contorno METIDO media distancia hacia dentro, así que
+dos celdas vecinas quedan con la pared doble a un pelo sin buscarla. El contorno arranca en el vértice
+más cercano a la escuadra y muere a un pelo contra su primer lado; la primera celda entra desde el canto
+por la prolongación de su lado más tendido; la última sale en pata desde su vértice más bajo; la celda
+mayor lleva el «7» a D de su lado de arriba más largo, con un giro de 110–130°.
+Una prueba al final del motor quita el trazo que se arrime a otro a menos de D (o de un pelo, en un cabo)
+o que se pise a sí mismo: `pon` no compara entre sí los trozos que salen de UNA misma polilínea, y la pata
+que cruzaba su propia celda daba solapes (8 de 450) y el «7» cerrado en punta, auto-pisados (9 de 300).
+**Juicio:** es el primer motor que se lee como la referencia en estructura —cola, cadena, pared doble,
+«7», pata—. **Sigue lejos en:** las celdas parecen rebanadas (cortes casi paralelos entre sí; en la
+referencia las celdas son más redondas y una envuelve a la siguiente), la pared doble no sigue por fuera
+de la cadena como en la referencia, y la diagonal final baja menos.
+**Batería** (`bucle` ×3): solape 0 de 450; auto-pisado 0 de 300; pelo 0 por debajo de g en 90; canto 0 de
+90; determinismo 6 de 6.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
