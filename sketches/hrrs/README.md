@@ -5787,6 +5787,21 @@ El `colgado` baja más: fondo 0,30–0,62 de la altura (era 0,24–0,44); ocupa 
 **Batería:** solape 0 de 700 (defecto, bloque, recinto, haz, colgado ×3); pelo 0 por debajo
 de g en 150.
 
+**Vuelta 127 — una avería propia que la batería tapaba, y la batería completa.** Al pasar
+`solape.js` por todas las configuraciones, una línea que hasta ahora se había leído por
+encima: «45 obras con error» en `sin-halo`. Es el modelo libre antiguo (solo laboratorio y
+batería), que no tiene receta para los tipos nuevos: desde que el sorteo los incluye, caía en
+tres de cada cuatro obras. **Lo introdujeron los motores nuevos de esta rama y llevaba así
+desde ayer**; en la batería de la tarde ya figuraba como «sin-halo 0/14» y no se miró. La
+consecuencia no era solo esa configuración: `canal.js` avisaba «ninguna obra SIN halo — la
+regla D no se ha comprobado», es decir, la regla del canal exacto llevaba sin veredicto todo
+ese tiempo. Arreglado: en el modelo libre los tipos nuevos usan la receta del bloque.
+Comprobado ahora: `sin-halo` 0 errores y 0 solapes en 120; `canal.js` SIN halo, **0 rendijas
+en 100**, mínimo 1,000.
+**Batería completa tras las vueltas 110–127:** `solape.js` 0 de 3.895 en las 58
+configuraciones (por partes: 1.095 + 120 + 1.500 + 880 + 300); `pelo.js` 0 por debajo de g en
+580 (mínimo 1,05 g).
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

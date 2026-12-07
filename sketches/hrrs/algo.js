@@ -5397,7 +5397,9 @@
   }
 
   function tramarLibre(rng, fw, fh, tipo, params) {
-    const t = TIPOS[tipo], lb = t.libre, ej = t.ejes || {};
+    // (vuelta 127) los tipos nuevos no traen receta para el modelo libre —es el antiguo, solo de laboratorio y de la batería
+    // `sin-halo`—: caía con un error en tres de cada cuatro obras desde que el sorteo los incluye. Usan la del bloque.
+    const t0 = TIPOS[tipo], t = t0.libre && t0.libre.ancho ? t0 : Object.assign({}, t0, { libre: TIPOS.bloque.libre, ejes: TIPOS.bloque.ejes, w: TIPOS.bloque.w, reja: TIPOS.bloque.reja, n: TIPOS.bloque.n, cerco: TIPOS.bloque.cerco }), lb = t.libre, ej = t.ejes || {};
     const S = min(fw, fh);
     const rr = (v, def) => rng.range((v || def)[0], (v || def)[1]);
     const W = params.ancho ? S * W_MAX * params.ancho : S * rr(lb.ancho);
