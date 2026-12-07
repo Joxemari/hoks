@@ -169,6 +169,7 @@ if [ "$BLOQUE" = todo ] || [ "$BLOQUE" = distancia ]; then
   # Control: `aire` (la segunda hebra del haz de gesto, un 30 % mas lejos).
   linea "distancia · una sola distancia entre trazos y nadie suelto · gesto"
   node distancia.js hrrs_test.js 300 760 "gesto,gesto-h,gesto-v" 2>/dev/null | grep -E "pelo \(|SUELTOS|OBRAS"
+  node paralelo.js hrrs_test.js 90 760 "gesto,corte" 2>/dev/null | grep -E "DE LOS"
   build aire t_aire.js && {
     printf '\n  CONTROL aire (tiene que disparar):\n'
     node distancia.js t_aire.js 60 760 "gesto,gesto-h,gesto-v" 2>/dev/null | grep -E "OBRAS"

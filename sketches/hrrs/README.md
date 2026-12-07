@@ -6082,6 +6082,25 @@ usaba: ahora sí, 6–14° entre filas y 5–12° entre columnas, una banda de c
 se nota donde la banda va recta). Con ángulos menores (5–10°) baja solo a 227: el aire de `corte` viene sobre todo del corte, no
 de la cizalla, y se trata aparte.
 
+**Vuelta 147 — la distancia común, punto a punto (`corte`; `verificacion/paralelo.js`).** El autor lo precisó: un trazo es
+un conjunto de puntos; los que están paralelizados con los de otro trazo quedan a la distancia COMÚN, la misma en toda la obra;
+cuando un punto se separa, el trazo ya es libre. Lo que está mal es lo de en medio: dos cuerpos que van juntos con un hueco que
+cambia. `paralelo.js` lo mide así: cada punto del eje (cada W/4), su blanco hasta la tinta ajena (secciones de cabo plano); a
+pelo, libre (una banda o más) o ENTRE MEDIAS. La cifra: de los puntos que van junto a otro, qué parte está a la distancia común.
+Antes de tocar nada: `corte` 8,8 %, `bloque` (el del dado) 30 %, `gesto` 67 %, `bucle` 88 %, `tejido` 92 %.
+En `corte` el hueco se emborronaba por cuatro sitios, medidos quitándolos uno a uno: la anchura al azar por pieza (`anchoVar`),
+la gubia, y sobre todo el ensanche 1/cos θ de la cizalla —que es para el peor caso y en la banda recta es aire—. Ahora:
+- **la anchura la da el corte** (`anchoTilt`): la rejilla no se ensancha, y cada tramo toma la distancia a su vecina a eje,
+  P·det J/|J·e| con J el jacobiano de la deformación, menos el hueco. La anchura respira con la inclinación; el hueco no. Llega
+  al pintor como un perfil de anchura a lo largo del trazo (`gubia.perfil`, entero, sin la mitad que se aplica al temblor);
+- sin anchura al azar ni gubia;
+- **el hueco del bloque es el del bloque:** en las dos referencias el blanco entre bandas es cerca de un tercio de la banda, no un
+  pelo (el pelo venía del cartel de la travesía). `gam` 0,28–0,38.
+**Medido** (30 obras ×3): a la distancia común 68 % de los puntos juntos (entre medias 28 %, todo entre 1,35 y 3 huecos);
+trazos sueltos 0; solape 0 de 90.
+**Sigue mal:** alguna obra se deshace en bloques separados más que la distancia común (en la hoja, la sexta); queda un 28 % entre
+medias que no he localizado aún.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

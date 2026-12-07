@@ -848,6 +848,9 @@
   // onda; el filo de una gubia no es periódico.
   function anchoEn(u, W, gub) {
     if (!gub) return W;
+    // EL PERFIL (vuelta 147, `corte`): la anchura la da la rejilla deformada, tramo a tramo. No es temblor: es lo que queda
+    // entre dos líneas de corte inclinadas menos el pelo. Se interpola el factor [u, f] a lo largo del trazo.
+    if (gub.perfil) { const P = gub.perfil; let i = 0; while (i + 2 < P.length && P[i + 1][0] <= u) i++; const a = P[i], b = P[i + 1] || a, t = clamp((u - a[0]) / ((b[0] - a[0]) || 1e-9), 0, 1); return W * (a[1] + (b[1] - a[1]) * t); }
     // DOS COSAS Y NO UNA: el temblor rápido de la gubia, y la DERIVA — que el trazo
     // engorde y adelgace a lo largo de su recorrido.
     //
@@ -1146,7 +1149,7 @@
       let i = 0; while (i + 2 < K.length && K[i + 1][0] <= s) i++; const a = K[i], b = K[i + 1], t = clamp((s - a[0]) / ((b[0] - a[0]) || 1e-9), 0, 1); return a[1] + (b[1] - a[1]) * t; };
     // y el factor de borde del eje (1 dentro, 0 en el contorno): la vibración se apaga ahí
     const fb = (i, t) => { const a = pts[i].borde, b = pts[i + 1].borde; if (a == null && b == null) return 1; return (a == null ? 1 : a) * (1 - t) + (b == null ? 1 : b) * t; };
-    const hEn = f => (Wt + (anchoEn(f, Wt, gub) - Wt) * 0.5) / 2;
+    const hEn = f => gub && gub.perfil ? anchoEn(f, Wt, gub) / 2 : (Wt + (anchoEn(f, Wt, gub) - Wt) * 0.5) / 2;   // (el perfil entero: es geometría, no temblor)
     for (let i = 0; i + 1 < n; i++) {
       const L = Ls[i]; if (L < 1e-9) continue;
       const a = pts[i], b = pts[i + 1], nn = normal(i);
@@ -3128,8 +3131,8 @@
     // CORTA. El paseo de siempre camina la silueta y luego trocea lo andado, y de ahí salen barras rectas con aire entre
     // ellas. Aquí la silueta se reparte entera en pocas piezas LARGAS Y DOBLADAS (`cortar`): cada pieza es una ele, una
     // ese o una u; la línea blanca es la incisión entre dos piezas, no un hueco. Banda gruesa, canal de pelo, pocas celdas.
-    corte: { ancho: [0.086, 0.1], gam: [0.045, 0.07], celdas: [42, 58], cobertura: [0.36, 0.46], aspect: [0.9, 1.25],
-             racha: [2, 4], rachaE: [3, 6], trozo: [6, 12], lleno: 0.985, retira: 0, rama: 0, ventanas: [0, 2], hueco: true, bifurca: [1, 2], cruza: 0, ladeo: [0.06, 0.16], caja: true, aspectoFijo: true, materiaMin: 0.55, ventanaMax: 0.15, borde: 0, boca: 0.6, cabos: 0.9, mano: 2.5, deriva: 0, escuadra: [-2, 3], tope: 12, dentro: true, anchoVar: [0.92, 1], gubia: true, corte: true, largoC: [4, 8], largoMayor: [11, 16], muerde: [2, 5], jogC: 0.85, jogF: [0.3, 0.5], zigzag: [6, 14], zigzag2: [5, 12], zigCero: 0.15, zigAlto: [2, 4], papel: { pequena: 0.4, media: 0.6 } },
+    corte: { ancho: [0.086, 0.1], gam: [0.28, 0.38], celdas: [42, 58], cobertura: [0.36, 0.46], aspect: [0.9, 1.25],
+             racha: [2, 4], rachaE: [3, 6], trozo: [6, 12], lleno: 0.985, retira: 0, rama: 0, ventanas: [0, 2], hueco: true, bifurca: [1, 2], cruza: 0, ladeo: [0.06, 0.16], caja: true, aspectoFijo: true, materiaMin: 0.55, ventanaMax: 0.15, borde: 0, boca: 0.6, cabos: 0.9, mano: 2.5, deriva: 0, escuadra: [-2, 3], tope: 12, dentro: true, anchoVar: [1, 1], gubia: false, corte: true, largoC: [4, 8], largoMayor: [11, 16], muerde: [2, 5], jogC: 0.85, jogF: [0.3, 0.5], zigzag: [6, 14], zigzag2: [5, 12], zigCero: 0.15, zigAlto: [2, 4], anchoTilt: true, papel: { pequena: 0.4, media: 0.6 } },
     // MACIZO (diciembre de 2026, solo laboratorio): el bloque con tres reglas más —
     // tope de trazos, una ventana que manda y contorno a eje—. Mismo paseo, mismos mandos.
     macizo: { ancho: [0.09, 0.104], gam: [0.07, 0.10], celdas: [40, 56], cobertura: [0.38, 0.48], aspect: [0.8, 1.5],
@@ -3457,7 +3460,7 @@
       // dos escalas se suben juntas hasta que la distancia entre dos oblicuas vecinas, en el peor
       // caso (las dos inclinaciones del mismo signo), vuelve a ser la de la rejilla
       let e1 = 1 / Math.cos(th), e2 = 1 / Math.cos(th2); for (let n = 0; n < 60 && (e1 * e2 - t * t2 < hypot(t, e2) || e1 * e2 - t * t2 < hypot(t2, e1)); n++) { e1 *= 1.004; e2 *= 1.004; }
-      zig.esc = e1; zig.escB = e2; }
+      zig.esc = e1; zig.escB = e2; if (O.anchoTilt) { zig.esc = 1; zig.escB = 1; } }   // (con `anchoTilt` la rejilla no se ensancha: la inclinación la absorbe la anchura)
     // la inclinación por bandas, aparte del campo: NO se atenúa junto al contorno (el campo sí).
     // Atenuada a medias, el ensanche que conserva el margen quedaba a medias y las bandas se
     // pisaban (45 de 50 bloques con solape).
@@ -3874,6 +3877,16 @@
     // como protagonista, otra vez: el contorno es la regla y el interior, la mano.
     const bordeDe = (x, y) => { let d = 0; for (; d <= 2; d++) { let fuera = false; for (const [a, b] of DIRS) { const q = { x: x + a * P * (d + 1), y: y + b * P * (d + 1) }; if (!inside(q.x, q.y) || !cabeBorde(q.x, q.y)) { fuera = true; break; } } if (fuera) break; } return d; };
     const despB = (q, liso) => { const f = min(1, bordeDe(q.x, q.y) / 2), fw2 = liso ? 0 : (O.marco ? 1 : f); const r = desp(q), z = liso ? { x: 0, y: 0 } : zigDe(q); return { x: q.x + (r.x - q.x) * fw2 + z.x, y: q.y + (r.y - q.y) * fw2 + z.y, borde: liso ? 0 : f }; };
+    // LA ANCHURA LA DA EL CORTE (vuelta 147, `anchoTilt`). El autor: entre dos cuerpos paralelizados la distancia es SIEMPRE la
+    // misma, y lo que cambia es la anchura. Con la cizalla, dos vecinas a eje quedan a P·det J/|J·e| la una de la otra (e, la
+    // dirección del tramo en la rejilla): la banda es eso menos el pelo. Antes se ensanchaba la rejilla entera 1/cos θ para el
+    // peor caso y, donde la banda iba recta, ese ensanche era aire (paralelo.js: 8 % de los puntos juntos a un pelo).
+    const factorTramo = (a, b) => { if (!O.anchoTilt) return 1; const l = hypot(b.x - a.x, b.y - a.y) || 1e-9, ex = (b.x - a.x) / l, ey = (b.y - a.y) / l;
+      if (abs(ex * ux + ey * uy) < 0.95 && abs(ex * vx + ey * vy) < 0.95) return 1;   // (el escalón oblicuo no tiene vecina a eje)
+      const m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, J = jac(m.x, m.y), det = J[0] * J[3] - J[1] * J[2], jx = J[0] * ex + J[1] * ey, jy = J[2] * ex + J[3] * ey;
+      return clamp((P * det / (hypot(jx, jy) || 1e-9) - g) / W, 0.6, 1.1); };
+    const densaF = (pl, liso) => { const out = [despB(pl[0], liso)], fac = [factorTramo(pl[0], pl[1] || pl[0])]; for (let i = 1; i < pl.length; i++) { const a = pl[i - 1], b = pl[i], f = factorTramo(a, b), n = max(1, Math.round(hypot(b.x - a.x, b.y - a.y) / (W * 0.8))); for (let m = 1; m <= n; m++) { out.push(despB({ x: a.x + (b.x - a.x) * m / n, y: a.y + (b.y - a.y) * m / n }, liso)); fac.push(f); } }
+      if (fac.length > 1) fac[0] = fac[1]; return { out, fac }; };
     const densa = (pl, liso) => { const out = [despB(pl[0], liso)]; for (let i = 1; i < pl.length; i++) { const a = pl[i - 1], b = pl[i], n = max(1, Math.round(hypot(b.x - a.x, b.y - a.y) / (W * 0.8))); for (let m = 1; m <= n; m++) out.push(despB({ x: a.x + (b.x - a.x) * m / n, y: a.y + (b.y - a.y) * m / n }, liso)); } return out; };
     const ctx = { fw, fh, S, W, g, D: P, mg: S * MARGEN, trazos: [], gubAmp: params.gubia != null ? params.gubia : (rng.bool(P_GUBIA) ? rng.range(GUB_AMP[0], GUB_AMP[1]) : 0), relleno: 1,
                   halo: max(g, params.halo != null ? params.halo * W : g) };
@@ -3905,12 +3918,13 @@
       // ser paralelas exactas: el ángulo entre ellas ya no es 90, es 88–93.
       const rot = O.mano ? rng.range(-1, 1) * min(O.mano * RAD, 0.5 * g / max(P, pz.length * P / 2)) : 0;
       const cen = pts.reduce((a, q) => ({ x: a.x + q.x / pts.length, y: a.y + q.y / pts.length }), { x: 0, y: 0 });
-      pts = densa(giraYdesvia(pts, rot, cen.x, cen.y), !!pz.marco && !zig);   // (con zigzag el marco se deforma con la rejilla: por encima de la zona sigue recto, porque ahí el zigzag vale cero)
+      const dF = densaF(giraYdesvia(pts, rot, cen.x, cen.y), !!pz.marco && !zig); pts = dF.out;
+      let perfil = null; if (O.anchoTilt) { let L = 0; const acc = [0]; for (let k = 1; k < pts.length; k++) { L += hypot(pts[k].x - pts[k - 1].x, pts[k].y - pts[k - 1].y); acc.push(L); } perfil = pts.map((q, k) => [L ? acc[k] / L : 0, dF.fac[k]]); }   // (con zigzag el marco se deforma con la rejilla: por encima de la zona sigue recto, porque ahí el zigzag vale cero)
       const ramas = (pz.ramas || []).map(rc => densa(giraYdesvia(ejeDe(rc, true), rot, cen.x, cen.y)));
       const hWp = W * 0.6, fuera = pts.some(q => q.x < hWp || q.y < hWp || q.x > fw - hWp || q.y > fh - hWp);   // (vuelta 125: sangra quien toca el canto con su tinta, como en la hebra)
       // GROSOR HOMOGÉNEO (el autor): sin gubia —la deriva de anchura abría cuñas entre
       // paralelas— y ±2 % por pieza
-      ctx.trazos.push({ pts, segs: segsDe(pts), ramas, W: W * (O.anchoVar ? O.anchoVar[0] + (O.anchoVar[1] - O.anchoVar[0]) * Math.sqrt(rng.range(0, 1)) : rng.range(0.98, 1.02)),   /* (`anchoVar`, vuelta 117: piezas de distinto ancho, SIEMPRE hacia abajo — la pieza fina deja más blanco a sus lados, nunca menos) */ rel: pz === vivas[0] ? 'espina' : 'paseo', sangra: fuera, gubia: params.gubia || O.gubia ? gubiaDe(rng, ctx) : null, fin: 'paseo', celdas: pz.length, cruza: !!pz.cruza, marco: !!pz.marco });
+      ctx.trazos.push({ pts, segs: segsDe(pts), ramas, W: W * (O.anchoVar ? O.anchoVar[0] + (O.anchoVar[1] - O.anchoVar[0]) * Math.sqrt(rng.range(0, 1)) : rng.range(0.98, 1.02)),   /* (`anchoVar`, vuelta 117: piezas de distinto ancho, SIEMPRE hacia abajo — la pieza fina deja más blanco a sus lados, nunca menos) */ rel: pz === vivas[0] ? 'espina' : 'paseo', sangra: fuera, gubia: perfil ? { perfil } : params.gubia || O.gubia ? gubiaDe(rng, ctx) : null, fin: 'paseo', celdas: pz.length, cruza: !!pz.cruza, marco: !!pz.marco });
     }
     // EL MACIZO SE RECENTRA: lo pintado, no la caja prevista, es lo que se pone en el centro
     // del pliego (las ventanas y las celdas que no se llenan lo descentraban).
