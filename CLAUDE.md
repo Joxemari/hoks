@@ -77,15 +77,24 @@ no carga `nav.js`**, así que cada harness define sus propios tokens `:root`
   narrativa de escasez fuera de la web. Sin sesión no se pinta ni se llega a
   pedir `palette-usage.json`: el uso es dato interno, y por eso ese bloque va en
   inglés y fuera de i18n, como el resto de la operativa. Enlace desde el panel:
-  pestaña *Palettes* → **Usage grid**.
+  pestaña *paletas* → **rejilla de uso**.
 - **`admin.html`** — Panel. **Se entra con el token de GitHub**, que se
   comprueba contra GitHub (permiso de escritura en este repo); no hay
   contraseña: la que hubo estaba escrita en este archivo público y se
   comprobaba en el navegador, así que no protegía nada. Cerrar sesión borra el
   token del navegador. Gestiona paletas, familias (`works.json`), contenido
   (`site.json`), lotes y galerías. Escribe commiteando directamente a `main`
-  por la Contents API, siempre a través de `gh-store.js`. La galería sale del
-  registro de familias y se carga al abrir su pestaña (pesa decenas de MB);
+  por la Contents API, siempre a través de `gh-store.js`. Cuatro pestañas
+  (familias · lotes · paletas · sitio y taller). Cada familia es un desplegable
+  cerrado cuya cabecera dice si está en la web, cuántas obras tiene publicadas
+  (del índice `palette-usage.json`, no de la galería) y su último lote; dentro,
+  lo frecuente arriba (en la web, año, lab) y lo raro abajo (textos, formatos,
+  zona de borrado). La galería de cada familia se carga solo al abrir su
+  desplegable (entre todas pesan decenas de MB) y avisa si no cuadra con el
+  índice. La descripción se edita por lengua y se guarda en la forma que tenía
+  (cadena o `{eu,es,en}`); antes un objeto salía como «[object Object]» y
+  guardarlo borraba los tres idiomas. Carga `sketches/_engine.js` solo por los
+  interruptores de paleta (ver § Motor común);
   borrar una pieza quita también su fila de `palette-usage.json`. En cada familia
   graduada muestra un enlace **Lab** (`sketches/<slug>/`), solo visible desde el
   panel y presente también en las apagadas —el lab las abre igual—. El check
@@ -274,6 +283,17 @@ redeploy de Pages.
   mismo resultado. Helpers: `int, range, bool, pickFrom, weighted`.
 - **Paletas ponderadas**: `ageWeight()` da más probabilidad a las recientes;
   `getActivePalette(rng)` elige por peso (o fija una si el admin la bloquea).
+  Ojo: solo Tango y Hoks tienen fecha real en `created`; las otras 36 llevan su
+  id (1…99) y pesan 4 siempre, así que en la práctica la regla solo baja a las
+  dos más nuevas, y cambia sola con la fecha (al cumplir 30/90/180/365 días se
+  mueven todos los tramos y la misma seed saca otra paleta). **Dos
+  interruptores en `_engine.js`**, apagados: `PAL_DRAW` (`'age'` | `'uniform'`:
+  a partes iguales entre activas, sin fecha) y `PAL_RARITY` (`'prob'` |
+  `'count'`: enseñar obras publicadas y cuota en vez de la etiqueta). Los lee
+  el panel (`palettes.html` ya no enseña probabilidad ni rareza); `bzrs.html` (congelada) y `wall-studies.html`
+  llevan sus copias y no los ven. La paleta sale siempre de la **primera
+  tirada**, así que cambiar de regla no mueve la composición, solo el color;
+  las obras publicadas no dependen de esto (`rerender` usa su paleta guardada).
 - **Familias base**: PLLS (cápsulas/pills con arquetipos de densidad y *finishes*),
   KRRTK (subdivisión recursiva de cuadrados), DTK (rejilla de círculos), BZRS
   (cientos de curvas Bézier con degradado entre dos colores).
