@@ -21,34 +21,36 @@
   'use strict';
   const E = global.HOKS;
 
-  const THRESHOLD  = 0.6;   // probabilidad de NO dibujar un cuadrado (rng.next() > threshold dibuja)
-  const RECT_ALPHA = 0.61;  // 155/255 — cuadrados semitransparentes sobre el gradiente
+  // Cada cuadrado tira un número y aparece si lo supera. El umbral depende del
+  // tamaño: el grande y los pequeños aparecen el 40% de las veces, los medianos
+  // el 50%. Con todos al 40% los «solo sueltos» —pequeños sin grande ni medianos,
+  // donde la subdivisión no se lee— eran la voz normal de la obra (1 de cada 8);
+  // con los medianos al 50%, 1 de cada 13. No se corrige nada después de tirar:
+  // cambia la regla, y lo raro sigue saliendo, solo que más raro.
+  const THRESHOLD     = 0.6;   // grande y pequeños: rng.next() > 0.6 dibuja (40%)
+  const THRESHOLD_MID = 0.5;   // medianos: 50% (dic 2026; antes 0.6 como el resto)
+  // Si no pasa ninguno, el umbral baja este paso y se vuelve a mirar, hasta que
+  // algo pase; pasan TODOS los que lo superan. No se tira otro dado: cuántos
+  // vuelven (casi siempre 1–4) depende de lo cerca que se quedaron. La cercanía
+  // se mide contra el umbral de cada cuadrado, que ya no es el mismo para todos.
+  const RESCUE_STEP   = 0.1;
+  // Los cantos caen en píxeles enteros. En un pliego DIN el paso del retículo no
+  // es entero y entre dos cuadrados vecinos quedaba una línea de un píxel: no la
+  // decidía la regla, la decidía el redondeo. En cuadrado a 600/760 px y A3 el
+  // paso ya es entero y no cambia nada.
+  const SNAP          = true;
+  const RECT_ALPHA = 0.6;   // opacidad de los cuadrados (dic 2026; antes 0.61, 155/255)
   const REF        = 600;   // lado corto de referencia (calibra el grano)
   const BG_GRADIENT = 30;   // % de degradado cuando el fondo va en 'auto' (el resto, plano)
-  const P_WIDE     = 0.5;   // en DIN: un campo con mucho aire vs dos ceñidos
-  // Depuración (dic 2026), PENDIENTES DE APROBAR: apagadas, la obra es la de siempre.
-  //   STRUCT_MIN — cada campo enseña su subdivisión: si no sale ni el cuadrado
-  //                grande ni ningún mediano, pasa el mediano que más cerca estuvo.
-  //   INK_OVER   — la tinta se mide contra lo que de verdad tiene debajo (suelo,
-  //                degradado y cuadrados ya pintados), no solo contra el suelo plano.
-  //   SNAP       — los cantos de los cuadrados caen en píxeles enteros. En un
-  //                pliego DIN el paso del retículo no es entero y dos cuadrados
-  //                vecinos dejaban entre los dos una línea de un píxel.
-  // Evaluadas sobre 600 seeds y hojas de contactos (ver verificacion/README.md):
-  //   STRUCT_MIN admite true (todos los campos) o 'pocos' (solo hojas de uno o
-  //   dos campos: en un mosaico de seis la estructura ya la dan los vecinos y
-  //   forzarla cambia cuatro de cada diez piezas sin que se note).
-  //   INK_OVER admite true (el umbral del sistema, 0,08) o 'suave' (INK_SOFT):
-  //   solo lo que de verdad no se ve. Con 0,08 se recolorea también el tono
-  //   sobre tono que sí se lee —un cuadrado sobre su propio color—, que es de
-  //   lo mejor que hace la transparencia en esta obra.
-  const STRUCT_MIN = false;
-  const INK_OVER   = false;
-  const INK_SOFT   = 0.05;  // ×0,61 de opacidad = 0,03 de salto en el píxel: por debajo no hay borde
-  const SNAP       = false;
+  // En DIN, cuántos campos de alto: 1 (29% de aire), 2 (8,6%) o 3 (18,9%).
+  // Dic 2026; antes 1 y 2 al 50% y el 3 solo forzándolo en el laboratorio.
+  const FIELD_PROBS = [0.4, 0.4, 0.2];
 
   // ── Entrada principal ───────────────────────────────────────────────────────
-  // opts: { palettes, locked, lockedIdx, params:{ grainScale, threshold, rectAlpha } }
+  // opts: { palettes, locked, lockedIdx,
+  //         params:{ grainScale, threshold, thresholdMid, rescueStep, snap, rectAlpha, fieldProbs } }
+  // La regla de antes de diciembre de 2026, al píxel:
+  //   { thresholdMid: 0.6, rescueStep: 0, snap: false, rectAlpha: 0.61, fieldProbs: [0.5, 0.5] }.
   function render(ctx, W, H, seed, opts) {
     opts = opts || {};
     const params = opts.params || {};
@@ -56,10 +58,8 @@
     const grainScale = params.grainScale == null ? 1 : params.grainScale;
     const threshold  = params.threshold  == null ? THRESHOLD  : params.threshold;
     const rectAlpha  = params.rectAlpha  == null ? RECT_ALPHA : params.rectAlpha;
-    const structMinP = params.structMin  == null ? STRUCT_MIN : params.structMin;
-    const inkOverP   = params.inkOver    == null ? INK_OVER   : params.inkOver;
-    const inkOver    = !!inkOverP && inkOverP !== 'off';
-    const inkMin     = inkOverP === 'suave' ? INK_SOFT : E.INK_MIN;
+    const thresholdMid = params.thresholdMid == null ? THRESHOLD_MID : params.thresholdMid;
+    const rescueStep = params.rescueStep == null ? RESCUE_STEP : params.rescueStep;
     const snap       = params.snap == null ? SNAP : (!!params.snap && params.snap !== 'off');
     const rng = new E.Rng(seed);
 
@@ -83,17 +83,21 @@
     // obliga a un 29%, el doble que sus hermanas. Así KRRTK, DTK y DTKRT se
     // retiran del papel lo mismo y leen como una sola serie.
     // El laboratorio lo fuerza con fieldsShort cuando interesa mirar otra cosa.
-    // Dos lecturas del mismo pliego, y las dos son la obra: UN campo grande con
-    // mucho aire alrededor, o DOS campos más pequeños ceñidos al papel. Con la
-    // unidad cuadrada el margen no se elige, se deduce —29% con uno, 8,6% con
-    // dos—, así que elegir cuántos campos ES elegir cuánto aire. Lo decide la
-    // tirada, como el resto de la obra; el laboratorio lo fuerza con fieldsShort.
+    // Tres lecturas del mismo pliego, y las tres son la obra: UN campo de alto,
+    // con mucho aire alrededor (40%); DOS, ceñidos al papel (40%); o TRES, una
+    // rejilla menuda con aire medio (20%). Con la unidad cuadrada el margen no se
+    // elige, se deduce —29%, 8,6% y 18,9%—, así que elegir cuántos campos ES
+    // elegir cuánto aire. Lo decide UNA tirada, como antes la de uno o dos, así
+    // que el resto del azar no se mueve; el laboratorio lo fuerza con fieldsShort.
     // Se sortea siempre, aunque en cuadrado no se use: así el stream no depende
     // del formato más de lo imprescindible.
-    const wide = rng.bool(P_WIDE);
+    const fieldProbs = params.fieldProbs || FIELD_PROBS;
+    const vAir = rng.next();
+    let nDin = 1;
+    for (let k = 0, acc = 0; k < fieldProbs.length; k++) { acc += fieldProbs[k]; if (vAir < acc) { nDin = k + 1; break; } nDin = k + 1; }
     const squareSheet = Math.abs(W - H) < 1 || E.fieldMode(params) === 'square';
     const n = params.fieldsShort ? Math.max(1, params.fieldsShort)
-            : squareSheet ? 1 : (wide ? 1 : 2);
+            : squareSheet ? 1 : nDin;
     const G = E.fieldGrid(W, H, n, params);
     const { pitch: side, cols, rows, ox, oy } = G;
 
@@ -115,13 +119,15 @@
     // 2. Construir cuadrados (algoritmo KRRTK fiel, splice incluido). Cada campo
     //    de la rejilla se subdivide por su cuenta: el sistema no sabe que hay
     //    otros, y por eso ninguno repite al de al lado.
-    const squares = [], toDraw = [], roll = [];
+    const squares = [], toDraw = [], roll = [], thrOf = [];
     for (let row = 0; row < rows; row++) {
       for (let col = 0; col < cols; col++) {
-  // ⟨esaldia:eu⟩ Karratu bat, behin eta berriz, zatitu ala ez erabakitzen.
-  // ⟨esaldia:eu⟩ Lauetan zatitzen da, eta laugarrena beti botatzen: hutsune hori da serieak esaten duena.
-  // ⟨esaldia:en⟩ A square deciding, again and again, whether to divide.
-  // ⟨esaldia:en⟩ It splits in four and always discards the fourth: that missing quarter is what the series says.
+  // ⟨esaldia:eu⟩ Karratu bat lautan zatitua, eta berriro lautan; laugarrena, beti kanpoan.
+  // ⟨esaldia:eu⟩ Zati bakoitzak bere agerpena jokatzen du: araua finkoa da, ikusten dena atalasea gainditu duena da.
+  // ⟨esaldia:es⟩ Un cuadrado partido en cuatro, y otra vez en cuatro; el cuarto, siempre fuera.
+  // ⟨esaldia:es⟩ Cada parte se juega su aparición: la regla es fija, lo que se ve es lo que pasó el umbral.
+  // ⟨esaldia:en⟩ A square split in four, and again in four; the fourth, always left out.
+  // ⟨esaldia:en⟩ Each part stakes its appearance: the rule is fixed, what is seen is what crossed the threshold.
         // ⟨gramatika⟩
         // Tinta que se vea: sobre suelo plano, un cuadrado del color del suelo no
         // es un cuadrado — y con pocos cuadrados dibujados se llevaba la obra
@@ -145,82 +151,38 @@
           }
           pending++;
         }
+        // Cada campo son 13 cuadrados en el mismo orden: 0 el grande, 1–3 los
+        // medianos, 4–12 los pequeños. Cada uno tira y aparece si supera el
+        // umbral de su tamaño.
+        for (let i = 0; i < field.length; i++) {
+          const v = rng.next(); roll.push(v);
+          const thr = (i >= 1 && i <= 3) ? thresholdMid : threshold;
+          thrOf.push(thr); toDraw.push(v > thr);
+        }
         // ⟨/gramatika⟩
         for (const sq of field) squares.push(sq);
-        for (let i = 0; i < field.length; i++) { const v = rng.next(); roll.push(v); toDraw.push(v > threshold); }
       }
     }
-    // Cada campo son 13 cuadrados en el mismo orden: 0 el grande, 1–3 los
-    // medianos, 4–12 los pequeños (de tres en tres, hijos del mediano 1, 2 y 3).
-    const PER = 13;
-    const parentOf = j => j === 0 ? -1 : j <= 3 ? 0 : 1 + Math.floor((j - 4) / 3);
 
-    // STRUCT_MIN — la subdivisión tiene que leerse. Sin el grande ni ningún
-    // mediano quedan pequeños sueltos y la regla no se ve: pasa el mediano que más
-    // cerca estuvo del umbral. No tira dados: usa las tiradas que ya había, así
-    // que una seed que ya enseñaba su estructura sale idéntica al píxel.
-    const structMin = structMinP === 'pocos' ? cols * rows <= 2 : (!!structMinP && structMinP !== 'off');
-    if (structMin) {
-      for (let f = 0; f * PER < toDraw.length; f++) {
-        const b = f * PER;
-        if (toDraw[b] || toDraw[b + 1] || toDraw[b + 2] || toDraw[b + 3]) continue;
-        let m = b + 1;
-        for (let k = b + 2; k <= b + 3; k++) if (roll[k] > roll[m]) m = k;
+    // La obra siempre deja una marca. Que ningún cuadrado pase es raro —en
+    // cuadrado, 1 de cada 1.300— pero no imposible, y entonces no hay
+    // subdivisión que leer: hay papel. El umbral baja un paso y se vuelve a
+    // mirar, hasta que algo pase; pasan todos los que lo superan. Vuelven uno o
+    // varios según lo cerca que se quedaron: el rango lo da la tirada, no otro dado.
+    if (!toDraw.some(Boolean) && roll.length) {
+      if (rescueStep > 0) {
+        for (let k = 1; !toDraw.some(Boolean); k++)
+          for (let i = 0; i < roll.length; i++) toDraw[i] = roll[i] > thrOf[i] - k * rescueStep;
+      } else {
+        // La regla de antes: solo el de la tirada más alta.
+        let m = 0;
+        for (let i = 1; i < roll.length; i++) if (roll[i] > roll[m]) m = i;
         toDraw[m] = true;
       }
     }
-
-    // La obra siempre deja una marca. Que ningún cuadrado pase el umbral es raro
-    // —una de cada tres mil— pero no imposible, y entonces no hay subdivisión que
-    // leer: hay papel. Pasa el que más cerca estuvo.
-    if (!toDraw.some(Boolean) && roll.length) {
-      let m = 0;
-      for (let i = 1; i < roll.length; i++) if (roll[i] > roll[m]) m = i;
-      toDraw[m] = true;
-    }
     const drawCount = toDraw.filter(Boolean).length;
     const a0 = side;   // lado del campo: la profundidad se mide contra él
-
-    // INK_OVER — la tinta tiene que verse sobre lo que tiene DEBAJO, no solo
-    // sobre el suelo plano. Es la regla de E.pickInk —el color de la tinta a más
-    // de un borde (E.INK_MIN) de lo de debajo—, con lo de debajo de verdad: el
-    // suelo o el degradado en ese punto, con los cuadrados mayores ya pintados
-    // encima (los hermanos no se solapan). Mismo número que el resto del sistema;
-    // con la transparencia del 61%, en el píxel queda un salto de ~0,05. Se mira en las cuatro esquinas y el centro, porque sobre un
-    // degradado el fondo cambia dentro del propio cuadrado.
-    // Como E.pickInk: no tira dados, avanza por la paleta desde el color que salió
-    // hasta el primero que se vea. Si ninguno se ve en todo el cuadrado, el que
-    // más se separe en su peor punto: el sistema cede antes que dejar de hablar.
-    if (inkOver) {
-      const rgb = h => E.hexToRgb(h);
-      const over = (ink, below) => below.map((v, k) => rectAlpha * ink[k] + (1 - rectAlpha) * v);
-      const dist = (a, b) => (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2])) / 765;
-      const flat = ground && !Array.isArray(ground) ? rgb(ground) : null;
-      const baseAt = (px, py) => flat ? flat.slice()
-        : corners ? rgb(E.meshAt(corners, px / Math.max(1, W - 1), py / Math.max(1, H - 1)))
-        : rgb(ground[0]);
-      const below = new Array(squares.length);        // lo de debajo de cada cuadrado, en sus 5 puntos
-      for (let i = 0; i < squares.length; i++) {
-        const f = Math.floor(i / PER) * PER, j = i - f, p = parentOf(j);
-        const sq = squares[i], x0 = ox + sq.x, y0 = oy + sq.y, e = sq.size * 0.02;
-        const pts = [[x0 + e, y0 + e], [x0 + sq.size - e, y0 + e], [x0 + e, y0 + sq.size - e],
-                     [x0 + sq.size - e, y0 + sq.size - e], [x0 + sq.size / 2, y0 + sq.size / 2]];
-        // Debajo: el fondo, y encima la cadena de antepasados pintados, del mayor al menor.
-        const chain = [];
-        for (let q = p; q >= 0; q = parentOf(q)) if (toDraw[f + q]) chain.unshift(f + q);
-        below[i] = pts.map(([px, py]) => chain.reduce((c, a) => over(rgb(squares[a].color), c), baseAt(px, py)));
-        if (!toDraw[i]) continue;
-        const worst = c => Math.min(...below[i].map(b => dist(rgb(c), b)));
-        const start = colors.indexOf(sq.color);
-        let pick = null, best = sq.color;
-        for (let k = 0; k < colors.length && !pick; k++) {
-          const c = colors[(start + k) % colors.length];
-          if (worst(c) > inkMin) pick = c;
-          else if (worst(c) > worst(best)) best = c;
-        }
-        sq.color = pick || best;                       // los descendientes ya miden contra este
-      }
-    }
+    const PER = 13;
 
     // 3. Dibujar cuadrados con alpha sobre el gradiente.
     for (let i = 0; i < squares.length; i++) {
@@ -250,7 +212,7 @@
     const bg = corners && !E.meshGround(corners) ? 'gradient' : 'solid';
     return { pal, squares: squares.length, drawCount, depthLevel, coveragePct,
              sizes: sizes.size, bg, grain: grainScale > 0,
-             fields: cols * rows, air: cols * rows > 1 ? 'Tight' : 'Wide' };
+             fields: cols * rows, air: cols * rows === 1 || n === 1 ? 'Wide' : n === 2 ? 'Tight' : 'Medium' };
   }
 
   // Traits + rareza global a partir de un resultado de render().
@@ -281,5 +243,5 @@
     };
   }
 
-  (global.HOKS = global.HOKS || {}).KRRTK = { render, traits, THRESHOLD, RECT_ALPHA, BG_GRADIENT };
+  (global.HOKS = global.HOKS || {}).KRRTK = { render, traits, THRESHOLD, THRESHOLD_MID, RESCUE_STEP, SNAP, RECT_ALPHA, FIELD_PROBS, BG_GRADIENT };
 })(typeof window !== 'undefined' ? window : globalThis);

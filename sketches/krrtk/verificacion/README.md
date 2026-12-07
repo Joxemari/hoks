@@ -1,14 +1,42 @@
 # KRRTK · verificación
 
-Lo que se midió y se miró para decidir las propuestas de la depuración de
-diciembre de 2026. No se publica: se ejecuta a mano cuando alguien toca
-`../algo.js`. Requiere Playwright (`NODE_PATH=$(npm root -g)`).
+Lo que se midió y se miró en la depuración de diciembre de 2026. No se
+publica: se ejecuta a mano cuando alguien toca `../algo.js`. Requiere
+Playwright (`NODE_PATH=$(npm root -g)`).
+
+## Lo que se decidió (7 de diciembre de 2026)
+
+El criterio: se evita lo defectuoso, no lo raro, y no se corrige el resultado
+después de tirar. Con eso:
+
+- **Medianos al 50 %** (`THRESHOLD_MID`); el grande y los pequeños siguen al
+  40 %. «Solo sueltos» pasa de 1 de cada 8 a 1 de cada 13 en cuadrado.
+- **Rescate por rebaja del umbral** (`RESCUE_STEP = 0.1`): si no pasa ningún
+  cuadrado, el umbral baja 0,1 y se vuelve a mirar; pasan todos los que lo
+  superan. Vuelven 1 (25 %), 2 (31 %), 3 (24 %), 4 (13 %) o más (7 %).
+- **Cantos a píxel entero** (`SNAP`): quita la línea entre vecinos en DIN.
+- **Descartadas**: «estructura mínima» (P1) y «tinta sobre lo de debajo» (P2).
+  Las dos corregían el resultado; un cuadrado que no se ve lo descarta la
+  selección. Su código ya no está; queda en el historial de git.
+
+La regla de antes sigue disponible al píxel con
+`{ thresholdMid: 0.6, rescueStep: 0, snap: false, rectAlpha: 0.61, fieldProbs: [0.5, 0.5] }`. Es lo que usa `igual.mjs`.
+
+### Resultado (300 semillas por formato, paleta sorteada, sin grano)
+
+| Formato | Piezas que cambian | Sueltos antes → ahora | Escasas | Línea entre vecinos |
+| --- | --- | --- | --- | --- |
+| Cuadrado | 79 de 300 | 37 → 22 | 24 → 13 | 0 → 0 |
+| Horizontal | 300 de 300 (cantos a medio píxel) | 121 → 75 | 74 → 47 | 186 → 0 |
+
+«No se ve» sube un poco (29 → 32 en cuadrado) porque salen más cuadrados. Las
+dos piezas publicadas pintan igual con la regla nueva, también en el laboratorio.
 
 | Guion | Qué hace |
 | --- | --- |
-| `igual.mjs [N] [ref]` | Con todo apagado, ¿pinta este `algo.js` lo mismo que el de `main`? Al píxel, con grano, N semillas × tres formatos. Sale con error si no. |
-| `medir.mjs [N] [salida.json]` | Los defectos del diagnóstico, contados sobre N semillas × tres formatos × dos paletas (sorteada y Poet fija) × cada variante. |
-| `hojas.mjs <dir> [paleta] [hojas]` | Hojas de contactos, una opción al lado de la otra, 12 piezas por formato. |
+| `igual.mjs [N] [ref]` | Con la regla de antes escrita en params, ¿pinta este `algo.js` lo mismo que el de `main`? Al píxel, con grano, N semillas × tres formatos. Sale con error si no. |
+| `medir.mjs [N] [salida.json]` | Los defectos del diagnóstico, contados sobre N semillas × tres formatos × dos paletas (sorteada y Poet fija) × antes y ahora. |
+| `hojas.mjs <dir> [paleta] [hojas]` | Hojas de contactos, antes al lado de ahora, 12 piezas por formato. |
 | `rig.mjs` | Lo común: Chromium sin interfaz con el `_engine.js` y el `algo.js` del repo, y la medición sobre el píxel. |
 
 Las semillas salen de un hash del índice (`seedAt`), no de sumar un paso: el LCG
@@ -28,7 +56,7 @@ perímetro tiene salto contra lo de al lado). La segunda no usa el criterio de
 ninguna propuesta: mide lo que queda en el papel, y es la que vale para juzgar
 la propuesta 2, que por construcción deja a cero la primera.
 
-## Resultado del 6 de diciembre de 2026
+## Resultado del 6 de diciembre de 2026 (las propuestas, antes de decidir)
 
 600 semillas, paleta sorteada como en producción, sin grano.
 
