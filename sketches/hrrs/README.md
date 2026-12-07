@@ -6101,6 +6101,23 @@ trazos sueltos 0; solape 0 de 90.
 **Sigue mal:** alguna obra se deshace en bloques separados más que la distancia común (en la hoja, la sexta); queda un 28 % entre
 medias que no he localizado aún.
 
+**Vuelta 148 — el primer trazo de la travesía, protagonista (`gesto`); `paralelo.js` afinado.** El autor: le falta alma; quizá
+el número de curvas y los ángulos; es importantísimo que el primer trazo sea de interés. El de antes quebraba dos o tres veces,
+siempre 35–60°, alternando lado, y luego se estiraba en vertical. Ahora (`madre`): un tramo recto de salida bajo la barra y tres
+a cinco QUIEBROS —el trazo sale de lado con su propio ángulo (la mayoría 15–30°, otros 35–55°, alguno 60–72°) y su propio largo,
+y vuelve a bajar—; los tramos de bajada ladeados 3–10°; el lado lo decide la deriva, no la alternancia; se encaja escalando igual
+en los dos ejes (los ángulos quedan). Un primer intento dejaba vagar el rumbo y los ángulos pequeños se sumaban en una curva hacia
+un lado: descartado. Se rechaza el trazo si sus paralelas (a D y 2D, a los dos lados) pierden o invierten un tramo. Los brazos se
+separan solo donde el haz tuerce 35° o más. Sin temblor de anchura por trazo en `gesto`, `bucle` y `tejido`.
+**`paralelo.js`, tres arreglos de la propia medida** (comprobados a mano sobre la geometría, no supuestos): el inglete de cada
+esquina entra como tinta; cada punto toma lo más cercano de su vecindad (±media banda: junto a un quiebro su sección no es la
+parte más cercana de la banda); y lo que tiene delante el CABO de otro trazo es un contacto, no dos cuerpos que van juntos.
+**Medido** (30 obras ×3, a la distancia común de los puntos que van junto a otro): `gesto` 91 %; `corte` 85 %; `bucle` 95 %;
+`tejido` 94 %; `bloque` (el del dado) 55 %. Control `aire` en `gesto`: 37 %. `gesto`: solape 0 de 90, auto-pisado 0 de 60, pelo 0
+por debajo de g, canto 0 de 30, determinismo 12 de 12 a tres resoluciones, trazos sueltos 0.
+**Sigue mal:** el marco (barra de arriba a todo lo ancho, línea fina de arriba abajo, barra de abajo) hace una puerta; en el cartel
+las barras salen del haz hacia el canto y no veo la línea fina. Pendiente de que lo confirme el autor.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

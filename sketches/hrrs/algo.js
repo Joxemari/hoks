@@ -5295,7 +5295,33 @@
       // 0. el corchete manda la composición: barra de arriba que pasa POR ENCIMA del haz, línea fina al canto, barra de abajo
       const conC = rng.bool(0.85), xC = fw * rng.range(0.85, 0.89), xF = xC - W * 0.38, yB = yS1 - W * rng.range(0, 1.5);
       // 1. el haz: arranca a un pelo bajo la barra de arriba (sus cabos mueren contra ella) y acaba dentro del pliego, cortado en plano
-      const y0 = conC ? yA + mB : yA; let S0 = rio({ x: xS, y: y0 }, Math.PI / 2, yS1 - y0, rng.int(2, 3));
+      // EL PRIMER TRAZO ES EL PROTAGONISTA (vuelta 148; el autor: «le falta alma… quizá el número de curvas y los ángulos; es
+      // importantísimo que el primer trazo sea de interés»). En el cartel el trazo principal quiebra seis o siete veces, con
+      // ángulos de toda clase —suaves, medios y uno fuerte— y tramos largos y cortos sin ritmo; tras cada quiebro VUELVE a bajar. El de antes quebraba
+      // dos o tres veces, siempre 35–60° y alternando lado (un vaivén previsible), y luego se estiraba en vertical, que
+      // igualaba aún más. (Un primer intento dejaba vagar el rumbo: los ángulos pequeños se sumaban y el haz se curvaba hacia un lado.) Ahora: tres
+      // a cinco quiebros, cada uno con su ángulo y su largo; el lado lo decide la deriva, no la alternancia; y se encaja
+      // escalando IGUAL en los dos ejes (los ángulos quedan).
+      const madre = (p0, alto) => { for (let intento = 0; intento < 40; intento++) {
+          // tramos casi verticales (ladeados 3–10°, cada uno a su lado) unidos por QUIEBROS: el trazo sale de lado con un ángulo
+          // propio (15–70°, la mayoría suaves, alguno fuerte) y una longitud propia, y vuelve a bajar. Así quiebra y no se curva.
+          const nJ = rng.int(3, 5), pts = [{ x: 0, y: 0 }]; let x = 0, y = 0, deriva = 0;
+          for (let i = 0; i <= nJ; i++) { const lad = i === 0 ? 0 : rng.range(3, 10) * RAD * (rng.bool(0.5) ? 1 : -1), L = i === 0 ? W * rng.range(1.7, 3) : W * Math.exp(rng.range(Math.log(1.3), Math.log(3.6)));   /* (el primer tramo, recto y vertical: sale de la barra en perpendicular, y así nada lo retoca después) */
+            x += Math.sin(lad) * L; y += Math.cos(lad) * L; pts.push({ x, y }); if (i === nJ) break;
+            const r = rng.range(0, 1), ang = (r < 0.45 ? rng.range(15, 30) : r < 0.85 ? rng.range(35, 55) : rng.range(60, 72)) * RAD;
+            const lado = abs(deriva) > W * 2.2 ? -Math.sign(deriva) : (rng.bool(0.5) ? 1 : -1), Lj = W * rng.range(1.2, 2.8);
+            x += lado * Math.sin(ang) * Lj; y += Math.cos(ang) * Lj; deriva += lado * Math.sin(ang) * Lj; pts.push({ x, y }); }
+          const yl = pts[pts.length - 1].y; if (yl < W) continue; const k = alto / yl; if (k < 0.7 || k > 1.6) continue; let ok = true; const q = pts.map(v => ({ x: p0.x + v.x * k, y: p0.y + v.y * k }));
+          for (let i = 1; i < q.length; i++) if (hypot(q[i].x - q[i - 1].x, q[i].y - q[i - 1].y) < W * 1.15) ok = false;
+          let lo = Infinity, hi = -Infinity; for (const v of q) { lo = min(lo, v.x); hi = max(hi, v.x); } if (hi - lo > fw * 0.34) ok = false;
+          // y sus paralelas (a D y a 2D, a los dos lados) tienen que seguir siendo el mismo trazo: en un quiebro cerrado el lado de
+          // dentro se acorta D·tan(θ/2) por esquina, y un quiebro corto se quedaba en nada o se daba la vuelta; se fundía y la
+          // paralela dejaba de serlo (paralelo.js: la mitad del «entre medias» era el propio haz)
+          if (ok) for (const dd of [D, -D, 2 * D, -2 * D]) { const pq = paralela(q, dd); if (!pq || pq.length !== q.length) { ok = false; break; }
+            for (let i = 1; i < q.length; i++) { const ax = q[i].x - q[i - 1].x, ay = q[i].y - q[i - 1].y, bx = pq[i].x - pq[i - 1].x, by = pq[i].y - pq[i - 1].y; if (ax * bx + ay * by <= 0 || hypot(bx, by) < W * 0.9) { ok = false; break; } } if (!ok) break; }
+          if (ok) return q; }
+        return rio(p0, Math.PI / 2, alto, rng.int(2, 3)); };
+      const y0 = conC ? yA + mB : yA; let S0 = madre({ x: xS, y: y0 }, yS1 - y0);
       // el haz SALE DE LA BARRA EN PERPENDICULAR: si el primer quiebro cae arriba del todo, las paralelas arrancan escalonadas y en
       // diagonal, por debajo de la barra, y sus cabos no la miran de frente (quedaban a 0,8 bandas). Un tramo recto de al menos 1,5 bandas antes.
       { const rect = abs(S0[1].x - S0[0].x) < W * 0.05, l1 = rect ? S0[1].y - S0[0].y : 0;
@@ -5310,8 +5336,11 @@
       // 2. el brazo que se va: la paralela al otro lado hasta un vértice donde el haz tuerce; desde ahí sigue recto un poco —ahí se
       //    separa—, se abre hacia fuera en oblicuo y acaba tendido, cortado en plano (en la referencia: a la izquierda, a media altura)
       const lado = (q, pl) => { let best = Infinity, bx = q.x; for (let i = 0; i + 1 < pl.length; i++) { const a = pl[i], b = pl[i + 1], d = pointSegDist(q.x, q.y, a.x, a.y, b.x, b.y); if (d < best) { best = d; bx = (a.x + b.x) / 2; } } return Math.sign(q.x - bx) || 1; };
+      // un brazo solo se separa donde el haz TUERCE FUERTE (35° o más): con el trazo nuevo hay quiebros suaves, y ahí el brazo, que
+      // sigue recto, se apartaba despacio y pasaba bandas enteras a media distancia (paralelo.js: 36 % de puntos entre medias)
+      const giroEn = (pl, k) => { const a = pl[k - 1], b = pl[k], c = pl[k + 1], ux = b.x - a.x, uy = b.y - a.y, vx = c.x - b.x, vy = c.y - b.y; return Math.acos(clamp((ux * vx + uy * vy) / ((hypot(ux, uy) * hypot(vx, vy)) || 1e-9), -1, 1)); };
       const Lp = paralela(S0, sL * D); let brazo = null;
-      if (Lp && Lp.length >= 3) { const ks = []; for (let k = 1; k + 1 < Lp.length; k++) if (Lp[k].y > y0 + (yS1 - y0) * 0.25 && Lp[k].y < y0 + (yS1 - y0) * 0.75) ks.push(k); ks.sort(() => rng.range(-1, 1));
+      if (Lp && Lp.length >= 3) { const ks = []; for (let k = 1; k + 1 < Lp.length; k++) if (Lp[k].y > y0 + (yS1 - y0) * 0.25 && Lp[k].y < y0 + (yS1 - y0) * 0.75 && giroEn(Lp, k) > 35 * RAD) ks.push(k); ks.sort(() => rng.range(-1, 1));
         for (const k of ks) { const a0 = Lp[k - 1], b0 = Lp[k], dx = b0.x - a0.x, dy = b0.y - a0.y, L = hypot(dx, dy) || 1e-9, e = { x: b0.x + dx / L * W * rng.range(1.5, 2.5), y: b0.y + dy / L * W * rng.range(1.5, 2.5) };
           const sx = -1, an = rng.range(10, 30) * RAD, L2 = fw * rng.range(0.08, 0.14), m = { x: e.x + sx * Math.cos(an) * L2, y: e.y + Math.sin(an) * L2 }, fin = { x: max(W * 2, m.x - fw * rng.range(0.05, 0.1)), y: m.y + W * rng.range(-0.3, 0.3) };
           if (m.x - fin.x < W) continue;
@@ -5319,7 +5348,7 @@
       // 3. el brazo que llega: del otro lado, tendido desde lejos (o desde la línea fina, contra la que muere a un pelo), baja en
       //    oblicuo y se junta al haz a 2D por la prolongación de un tramo de su paralela, y sigue con él hacia abajo
       const Rp = paralela(S0, sR * 2 * D); let llega = null;
-      if (Rp && Rp.length >= 3) { const ks = []; for (let k = 1; k + 1 < Rp.length; k++) if (Rp[k].y > y0 + (yS1 - y0) * 0.15 && Rp[k].y < y0 + (yS1 - y0) * 0.6) ks.push(k); ks.sort(() => rng.range(-1, 1));
+      if (Rp && Rp.length >= 3) { const ks = []; for (let k = 1; k + 1 < Rp.length; k++) if (Rp[k].y > y0 + (yS1 - y0) * 0.15 && Rp[k].y < y0 + (yS1 - y0) * 0.6 && giroEn(Rp, k) > 35 * RAD) ks.push(k); ks.sort(() => rng.range(-1, 1));
         for (const k of ks) { const b0 = Rp[k], c0 = Rp[k + 1], dx = c0.x - b0.x, dy = c0.y - b0.y, L = hypot(dx, dy) || 1e-9, e = { x: b0.x - dx / L * W * rng.range(1.5, 2.5), y: b0.y - dy / L * W * rng.range(1.5, 2.5) };
           const sx = 1, an = rng.range(15, 35) * RAD, L2 = min(fw * rng.range(0.07, 0.12), ((conC ? xF - mF : fw - W * 2) - W * 0.6 - e.x) / Math.cos(an)), m = { x: e.x + sx * Math.cos(an) * L2, y: e.y - Math.sin(an) * L2 };
           if (L2 < W) continue;
@@ -5385,7 +5414,7 @@
       // (la anchura varía ±2 % por trazo; en la travesía, con el pelo a 0,04 W, eso se
       // comía medio canal, y aun ±0,5 % de una banda de 82 px es medio píxel por filo:
       // ahí la anchura es la misma en todos los trazos)
-      ctx.trazos.push({ pts: t.pts, segs: t.segs, ramas: t.ramas || [], W: W * (t.wk || 1) * (TRAV || t.wk ? 1 : rng.range(0.98, 1.02)), rel: t.rel, sangra: fuera, gubia: null, fin: 'hebra', celdas: 0, cruza: false, marco: t.rel === 'marco', caras: [null, null] }); }
+      ctx.trazos.push({ pts: t.pts, segs: t.segs, ramas: t.ramas || [], W: W * (t.wk || 1) * (TRAV || t.wk || O.gesto || O.bucle || O.tejido ? 1 : rng.range(0.98, 1.02)),   /* (sin temblor de anchura en los tipos de distancia común: ±2 % por trazo movía el hueco medio g) */ rel: t.rel, sangra: fuera, gubia: null, fin: 'hebra', celdas: 0, cruza: false, marco: t.rel === 'marco', caras: [null, null] }); }
     holguras(ctx);
     const med = ctx.trazos.length ? medir(ctx.trazos, W, fw, fh) : { ojos: [], ocupacion: 0 };
     const pas = pasillos(ctx.trazos, W, D);
