@@ -3119,7 +3119,7 @@
     // que es el que garantiza el encaje. Es el `bloque` de siempre (silueta libre, rejilla cizallada por bandas: de ahí sus
     // oblicuas) con las medidas del macizo: banda gruesa, pocas piezas y largas, tope de nueve.
     trabado: { ancho: [0.07, 0.084], gam: [0.08, 0.11], celdas: [58, 78], cobertura: [0.36, 0.46], aspect: [0.95, 1.3],
-               racha: [2, 4], rachaE: [3, 6], trozo: [6, 12], lleno: 0.985, retira: 0, rama: 0.3, ventanas: [1, 3], hueco: true, bifurca: [1, 2], cruza: 0, ladeo: [0.06, 0.16], caja: true, aspectoFijo: true, ventanaMax: 0.055, borde: 0, boca: 0.5, cabos: 0.8, mano: 2.5, deriva: 0.5, escuadra: [-2, 3], tope: 11, dentro: true, anchoVar: [0.62, 1], gubia: true, papel: { pequena: 0.4, media: 0.6 } },
+               racha: [2, 4], rachaE: [3, 6], trozo: [6, 12], lleno: 0.985, retira: 0, rama: 0.3, ventanas: [1, 3], hueco: true, bifurca: [1, 2], cruza: 0, ladeo: [0.06, 0.16], caja: true, aspectoFijo: true, materiaMin: 0.55, ventanaMax: 0.055, borde: 0, boca: 0.5, cabos: 0.8, mano: 2.5, deriva: 0.5, escuadra: [-2, 3], tope: 11, dentro: true, anchoVar: [0.62, 1], gubia: true, papel: { pequena: 0.4, media: 0.6 } },
     // MACIZO (diciembre de 2026, solo laboratorio): el bloque con tres reglas más —
     // tope de trazos, una ventana que manda y contorno a eje—. Mismo paseo, mismos mandos.
     macizo: { ancho: [0.09, 0.104], gam: [0.07, 0.10], celdas: [40, 56], cobertura: [0.38, 0.48], aspect: [0.8, 1.5],
@@ -3981,7 +3981,7 @@
     // gramática: es el cauce visto DE CERCA — banda de un sexto del pliego, pelo fino, un haz de tres que entra por un canto
     // y dobla casi a escuadra, un segundo haz, y una barra corta que le llega a escuadra. Tres a seis tintas y mucho canto.
     detalle: { ancho: [0.098, 0.132], gam: [0.035, 0.055], margenZ: 0.4, cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
-               bandas: [2, 3], tramo: [1.2, 2.6], paso: [0.7, 1.4], jog: [30, 55], giros: [2, 4], cauces: [2, 2], zona: [1, 1], lazo: 0, companeras: [0, 0], acompana: 0, puente: 0,
+               bandas: [2, 2], tramo: [1.2, 2.6], paso: [0.7, 1.4], jog: [30, 55], giros: [2, 4], cauces: [2, 2], zona: [1, 1], lazo: 0, companeras: [0, 0], acompana: 0, puente: 0,
                barras: [1, 2], corte: 0.25, parte: 0.15, pJog: 0.45, pCodo: 0.4, papel: { llena: 1 }, minTrazos: 3, maxTrazos: 7, minHaces: 1 },
     cauce: { ancho: [0.062, 0.092], gam: [0.07, 0.11], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
              bandas: [2, 4], tramo: [2.4, 6], paso: [1.3, 2.8], jog: [28, 56], giros: [4, 8], cauces: [2, 3], zona: [0.72, 0.95], lazo: 0.3, companeras: [0, 1], acompana: 0.3, puente: 0.3, papel: { pequena: 0.42, llena: 0.40, media: 0.18 } },
@@ -5738,7 +5738,7 @@
     const paramsObra = dadoObra ? Object.assign({}, params, { _boca: dadoObra.bool(OP.boca || 0), _deriva: dadoObra.bool(OP.deriva || 0),
       // LA MATERIA (vuelta 85; `params.materia`, no `relleno`, que ya es el de esquina): cuánta materia lleva la caja se sortea una vez por obra, de aireada (0) a densa (1).
       // Antes todas salían igual de llenas: la caja se repartía entera menos una ventana de tamaño casi fijo.
-      _relleno: params.materia != null && params.materia >= 0 ? +params.materia : dadoObra.range(0, 1),
+      _relleno: params.materia != null && params.materia >= 0 ? +params.materia : (OP.materiaMin || 0) + (1 - (OP.materiaMin || 0)) * dadoObra.range(0, 1),   /* (`materiaMin`, vuelta 128: el trabado nunca sale ralo — su referencia es siempre densa) */
       // EL PAPEL (vuelta 91): la obra es PEQUEÑA en mucho papel, o LLENA el pliego y sangra, y casi nunca lo de en medio.
       // Se sortea una vez por obra (si no, la selección se quedaba siempre con el mismo régimen).
       _papel: params.papel || (OP.papel ? dadoObra.weighted(Object.keys(OP.papel).map(n => ({ n, prob: OP.papel[n] }))).n : null),

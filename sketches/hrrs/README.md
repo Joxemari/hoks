@@ -5802,6 +5802,16 @@ en 100**, mínimo 1,000.
 configuraciones (por partes: 1.095 + 120 + 1.500 + 880 + 300); `pelo.js` 0 por debajo de g en
 580 (mínimo 1,05 g).
 
+**Vuelta 128 — el trabado nunca ralo; el detalle, de dos bandas.** En la hoja de comparación
+nueva, dos de cuatro trabados salían como palos sueltos: el dado de materia de la obra (0–1)
+vaciaba la caja. Su referencia es siempre densa, así que `materiaMin` 0,55 acota el dado para
+este tipo. En doce obras, doce bloques. Y el `detalle` pasa a haz de dos bandas (con tres, en
+cuadrado, alguna obra seguía casi negra).
+**Aviso:** con esto el `trabado` da de forma estable bloques del mismo género que su
+referencia. Está en el sorteo con peso 0,14 desde antes de esta noche; si el autor quiere
+tratarlo como a `peine` y `masa` (los que salen muy cerca de su referencia), es su decisión.
+**Batería:** solape 0 de 300 (trabado ×3) y 0 de 900 (detalle ×3); pelo 0 por debajo de g en 160.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
