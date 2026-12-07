@@ -5711,6 +5711,20 @@ entero ni a 1000: la muestra va entre paréntesis.
 **Batería tras el recorte de cabos:** solape 0 de 1500 (doce configuraciones de los tipos de
 hebra); pelo 0 por debajo de g en 240.
 
+**Vuelta 120 — el detalle (tipo de laboratorio).** El recorte de la travesía gruesa es una de
+las tres referencias que mandan, y la vuelta 118 dejó dicho que su motor es el cauce. Lo que
+le faltaba no era otra gramática sino otra DISTANCIA: es el cauce visto de cerca. `detalle`:
+banda de 0,115–0,15 del lado corto, pelo de 0,035–0,055 anchuras, un haz de dos o tres bandas
+que entra por un canto, un segundo haz, una o dos barras cortas que le llegan a escuadra, y
+casi todo sangrando. De tres a siete tintas.
+(La banda de 0,15–0,20 que pide el recorte medido tal cual no cabe: con tres bandas el haz
+ocupa más de medio pliego y la espina no encuentra sitio — doce obras vacías de doce.)
+Medido (vertical): 4,8 tintas, mediana 5,9 anchuras, 78 % a eje, 29 % de quiebros a escuadra.
+**Flojo:** sin la esquina interior roma de la referencia (pendiente de preguntar al autor); la
+orientación sale de pie en el 64 % en pliego vertical, y la referencia es un haz tumbado que
+baja. Se parece a su referencia: **no entra en el sorteo**.
+**Batería:** solape 0 de 1200 (detalle ×3 formatos, cauce); pelo 0 por debajo de g en 240.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

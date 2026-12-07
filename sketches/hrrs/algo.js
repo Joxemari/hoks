@@ -475,6 +475,7 @@
     peine:   { prob: 0.04, n: [1, 1], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     colgado: { prob: 0, n: [2, 4], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     lazos:   { prob: 0, n: [5, 12], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
+    detalle: { prob: 0, n: [3, 7], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     nudo:    { prob: 0.22, n: [6, 13], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     linea:   { prob: 0, n: [5, 7], cerco: [1, 1], w: {}, ejes: {}, reja: {}, libre: {} },
     haz:     { prob: 0, n: [5, 8], cerco: [0, 3],
@@ -3976,6 +3977,12 @@
     // su rumbo— y un haz de dos a cuatro bandas que son sus paralelas a un pelo: quiebran todas a la vez. Pocas
     // piezas y largas, con cabos que se sueltan del haz y acaban en el blanco o salen del pliego. No es un guion
     // de una obra (la travesía lo es: su ele, su relevo, sus barras): es una gramática.
+    // EL DETALLE (vuelta 120, lab): el recorte de la travesía gruesa, una de las tres referencias que mandan. No es otra
+    // gramática: es el cauce visto DE CERCA — banda de un sexto del pliego, pelo fino, un haz de tres que entra por un canto
+    // y dobla casi a escuadra, un segundo haz, y una barra corta que le llega a escuadra. Tres a seis tintas y mucho canto.
+    detalle: { ancho: [0.115, 0.15], gam: [0.035, 0.055], margenZ: 0.4, cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
+               bandas: [2, 3], tramo: [1.2, 2.6], paso: [0.7, 1.4], jog: [30, 55], giros: [2, 4], cauces: [2, 2], zona: [1, 1], lazo: 0, companeras: [0, 0], acompana: 0, puente: 0,
+               barras: [1, 2], corte: 0.25, parte: 0.15, pJog: 0.45, pCodo: 0.4, papel: { llena: 1 }, minTrazos: 3, maxTrazos: 7, minHaces: 1 },
     cauce: { ancho: [0.062, 0.092], gam: [0.07, 0.11], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
              bandas: [2, 4], tramo: [2.4, 6], paso: [1.3, 2.8], jog: [28, 56], giros: [4, 8], cauces: [2, 3], zona: [0.72, 0.95], lazo: 0.3, companeras: [0, 1], acompana: 0.3, puente: 0.3, papel: { pequena: 0.42, llena: 0.40, media: 0.18 } },
     portico: { ancho: [0.046, 0.06], gam: [0.1, 0.16], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true, portico: true, escuadraP: 0.5, esbelto: [0.74, 0.92],
@@ -4246,7 +4253,7 @@
       const zona0 = rr(O.zona), zona = papel === 'pequena' ? 0.34 + 0.14 * pU : zona0;
       let zw = S * zona * Math.pow(fw / S, 0.75) / 2, zh = S * zona * Math.pow(fh / S, 0.75) / 2;
       if (papel === 'pequena') { const k = rng.range(1.05, 1.35); if (fh > fw) { zw *= k; zh /= k; } else if (fw > fh) { zh *= 1.1; zw /= 1.1; } }   // a contrapelo del papel
-      if (papel === 'llena') { zw = fw / 2 - W * 2.2; zh = fh / 2 - W * 2.2; }
+      if (papel === 'llena') { const mz = O.margenZ != null ? O.margenZ : 2.2; zw = fw / 2 - W * mz; zh = fh / 2 - W * mz; }
       const zx0 = fw / 2 + rng.range(-1, 1) * (fw / 2 - zw) * 0.5, zy0 = fh / 2 + rng.range(-1, 1) * (fh / 2 - zh) * 0.5 - (O.arriba || 0) * fh;
       const zx = papel === 'pequena' ? fw * (0.5 + (pV - 0.5) * 0.16) : papel === 'llena' ? fw / 2 : zx0, zy = papel === 'pequena' ? fh * (0.40 + 0.06 * pV) : papel === 'llena' ? fh / 2 : zy0;   // la pequeña, con el centro por encima de la mitad   // el cuerpo no va centrado
       const enZona = (x, y, m) => abs(x - zx) < zw + m && abs(y - zy) < zh + m;
