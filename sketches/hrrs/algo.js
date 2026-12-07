@@ -4115,7 +4115,14 @@
     // el recorte puede dejar en un cabo un muñón de menos de 0,9 W antes del primer
     // quiebro: es una uña, y se quita (el trazo empieza en el quiebro)
     const sinMunon = pz => { while (pz.length > 2 && hypot(pz[1].x - pz[0].x, pz[1].y - pz[0].y) < W * 0.9) pz.shift(); while (pz.length > 2 && hypot(pz[pz.length - 1].x - pz[pz.length - 2].x, pz[pz.length - 1].y - pz[pz.length - 2].y) < W * 0.9) pz.pop(); return pz; };
-    const pon = (pts0, rel, minL) => { const pts = sinCortos(pts0); for (const pz0 of recortar(pts, minL != null ? minL : W * 2.5)) { const pz = sinMunon(pz0); if (largoDe(pz) < (minL != null ? minL : W * 2.5)) continue; trazos.push({ pts: pz, segs: segsDe(pz), rel }); } };
+    // UN TRAZO NO SE PISA A SÍ MISMO (vuelta 132). La paralela de un giro cerrado puede volver sobre sí misma a menos de una
+    // anchura: dos tramos de la misma pieza pegados, un borrón de tinta que `solape.js` no veía porque compara piezas de dos
+    // en dos. Se mira el eje: un punto a menos de una anchura de otro tramo del mismo trazo que esté a más de 2,2 de recorrido.
+    const sePisa = pl => { const ac = arco(pl); for (let i = 0; i + 1 < pl.length; i++) { const L = ac[i + 1] - ac[i], n = max(1, Math.ceil(L / (W / 3)));
+        for (let m = 0; m <= n; m++) { const u = m / n, px = pl[i].x + (pl[i + 1].x - pl[i].x) * u, py = pl[i].y + (pl[i + 1].y - pl[i].y) * u, sp = ac[i] + L * u;
+          for (let k = 0; k + 1 < pl.length; k++) { if (k === i) continue; const dx = pl[k + 1].x - pl[k].x, dy = pl[k + 1].y - pl[k].y, l2 = dx * dx + dy * dy || 1e-12, t = max(0, min(1, ((px - pl[k].x) * dx + (py - pl[k].y) * dy) / l2));
+            if (abs(ac[k] + Math.sqrt(l2) * t - sp) < 2.2 * W) continue; if (hypot(pl[k].x + dx * t - px, pl[k].y + dy * t - py) < W) return true; } } } return false; };
+    const pon = (pts0, rel, minL) => { const pts = sinCortos(pts0); for (const pz0 of recortar(pts, minL != null ? minL : W * 2.5)) { const pz = sinMunon(pz0); if (largoDe(pz) < (minL != null ? minL : W * 2.5)) continue; if (pz.length > 3 && sePisa(pz)) continue; trazos.push({ pts: pz, segs: segsDe(pz), rel }); } };
     // gemelo: una polilínea y un trazo puesto que corren paralelos el uno al otro en el 65 % o más
     const fracPar = (A, B) => { const ms = muestrear(A, W / 3); let n = 0; for (const q of ms) { let ok = false; for (let i = 0; i + 1 < B.length && !ok; i++) { const d = pointSegDist(q.x, q.y, B[i].x, B[i].y, B[i + 1].x, B[i + 1].y); if (d > 0.75 * D && d < 1.4 * D) ok = true; } if (ok) n++; } return n / (ms.length || 1); };
     const esGemelo = pts => trazos.some(t => fracPar(pts, t.pts) >= 0.62 && fracPar(t.pts, pts) >= 0.62);
@@ -4323,7 +4330,7 @@
       // lado al de enfrente. Se pone la última, en el lazo que la admita, a pelo y medio de las paredes.
       if (O.dentroL && lzs.length && rng.bool(O.dentroL)) for (let intento = 0; intento < 30; intento++) { const v = lzs[rng.int(0, lzs.length - 1)], n = v.length, i = rng.int(0, n - 2), j = (i + rng.int(2, max(2, n - 3))) % (n - 1); if (abs(i - j) < 2) continue;
         const pa = { x: (v[i].x + v[i + 1].x) / 2, y: (v[i].y + v[i + 1].y) / 2 }, pb = { x: (v[j].x + v[j + 1].x) / 2, y: (v[j].y + v[j + 1].y) / 2 }, l = hypot(pb.x - pa.x, pb.y - pa.y); if (l < W * 7) continue;
-        const m = D * 1.9 + W / 2, a2 = { x: pa.x + (pb.x - pa.x) * m / l, y: pa.y + (pb.y - pa.y) * m / l }, b2 = { x: pb.x - (pb.x - pa.x) * (m + W * rng.range(0, 3)) / l, y: pb.y - (pb.y - pa.y) * (m + W * rng.range(0, 3)) / l }, pl = [a2, b2];
+        const m = D * 1.9 + W / 2, eA = m + W * rng.range(0.8, 2.6), eB = m + W * rng.range(0.8, 2.6),   /* (vuelta 132: los dos cabos se quedan lejos de la pared; a un pelo y medio la recta se leía como un lado más del lazo) */ a2 = { x: pa.x + (pb.x - pa.x) * eA / l, y: pa.y + (pb.y - pa.y) * eA / l }, b2 = { x: pb.x - (pb.x - pa.x) * eB / l, y: pb.y - (pb.y - pa.y) * eB / l }, pl = [a2, b2];
         if (hypot(b2.x - a2.x, b2.y - a2.y) < W * 4 || muestrear(pl, W / 2).some(q => distA(q.x, q.y) < D * 1.12)) continue;
         trazos.push({ pts: pl, segs: segsDe(pl), rel: 'hebra' }); break; }
       // EL PÓRTICO (vuelta 96; familia B de las referencias): dos postes —o un dintel con sus dos jambas— y, entre ellos, un

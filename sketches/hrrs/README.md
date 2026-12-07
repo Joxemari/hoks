@@ -5840,6 +5840,20 @@ son del modelo viejo y marcan como defecto piezas que los tipos nuevos llevan a 
 de 232 en obra sana). El bloque `obra` hay que rehacerlo por tipo; lo único suyo que sigue valiendo
 es «escapado» (7 de 232), que sí tiene control (`margen`).
 
+**Vuelta 132 — un trazo que se pisaba a sí mismo, y la batería no lo veía.** Buscando por qué la
+recta interior de los lazos casi no se ve, apareció en la hoja un borrón: una banda que da la vuelta
+sobre sí misma y vuelve pegada, dos tramos de la MISMA pieza a menos de una anchura. `solape.js`
+compara piezas de dos en dos y no mira dentro de una: llevaba toda la sesión diciendo cero con esto
+dentro. Detector nuevo, `verificacion/auto.js` (recorre el eje de cada trazo). Medido antes del
+arreglo: pórtico 5 de 150, lazos 1 de 150, 0 en los demás tipos del dado (2.900 obras; `linea` y
+`sin-halo` cruzan o pliegan a propósito y no cuentan). El arreglo va en `pon`: la pieza que se pisa
+no se pone (`sePisa`). Después: 0 de 1.500 en pórtico y lazos. **El control dispara** (`mktest.py
+pisa`, la comprobación quitada: 13 de 600) y está en `mil.sh` como bloque `auto`.
+De paso, la recta interior del lazo deja los dos cabos a 0,8–2,6 anchuras de la pared: a pelo y
+medio se leía como un lado más. **Flojo:** sigue saliendo poco y corta; no resuelto.
+**Batería:** solape 0 de 2.750 (55 configuraciones, todo menos `trabado`, que no pasa por `pon`);
+pelo 0 por debajo de g en 420; determinismo 58 de 58.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

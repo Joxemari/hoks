@@ -138,6 +138,17 @@ if [ "$BLOQUE" = todo ] || [ "$BLOQUE" = obra ]; then
   done
 fi
 
+if [ "$BLOQUE" = todo ] || [ "$BLOQUE" = auto ]; then
+  # UN TRAZO NO SE PISA A SI MISMO. `solape` compara piezas de dos en dos y no mira dentro de una.
+  # Control: `pisa` (la comprobacion de `pon` quitada); dispara en el portico y en los lazos.
+  linea "auto · un trazo no se pisa a si mismo · $N obras"
+  corre auto.js hrrs_test.js "$N" 760 ""
+  build pisa t_pisa.js && {
+    printf '\n  CONTROL pisa (tiene que disparar):\n'
+    node auto.js t_pisa.js 600 760 "portico,portico-h,portico-v,lazos-v" 2>/dev/null | grep -E "PISA"
+  }
+fi
+
 if [ "$BLOQUE" = todo ] || [ "$BLOQUE" = det ]; then
   # Menos obras: cada una son SEIS renders, dos de ellos a 2400 y 4200 de lado
   # corto. No tiene control porque no puede tenerlo — un control de determinismo

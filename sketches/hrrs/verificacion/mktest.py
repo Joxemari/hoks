@@ -229,6 +229,12 @@ elif roto == 'rizo':
     assert src.count(b) == 1, 'no encuentro los giros de la espina'
     src = src.replace(b, "const nG = 4 * rng.int(O.giros[0], O.giros[1]) + 8;   /* ROTO A PROPOSITO */")
 
+elif roto == 'pisa':
+    # EL TRAZO QUE SE PISA A SI MISMO (vuelta 132): se quita la comprobacion de `pon`. Control de `auto.js`.
+    a = "if (pz.length > 3 && sePisa(pz)) continue; "
+    assert src.count(a) == 1, 'no encuentro la comprobacion de auto-pisado'
+    src = src.replace(a, "/* ROTO A PROPOSITO: sin sePisa */ ")
+
 elif roto:
     raise SystemExit('averia desconocida: ' + roto)
 
