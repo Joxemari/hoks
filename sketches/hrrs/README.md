@@ -5752,6 +5752,15 @@ de pie; sale más ancho que alto y arriba, como la referencia — de pie baja de
 la banda del `detalle` baja a 0,098–0,132 (en cuadrado alguna obra era casi toda negra).
 **Batería:** solape 0 de 300 (trabado ×3) y 0 de 900 (detalle ×3); pelo 0 por debajo de g en 180.
 
+**Vuelta 123 — los lazos comparten pared.** Lo que la vuelta 114 dejó apuntado como flojo: en
+la referencia dos lazos vecinos no están uno junto a otro, comparten un lado — el par de
+líneas a un pelo ES la pared de los dos. Ahora (`pared` 0,75) el lazo siguiente toma el lado
+del anterior que mira al eje de la cadena, lo copia a un pelo por fuera y abre el resto de su
+polígono en abanico. Línea algo más fina (0,019–0,027).
+**Flojo:** sigue faltando la línea que cruza por dentro de un lazo sin tocarlo, y algún lazo
+abierto (todos cierran con su cabo a escuadra).
+**Batería:** solape 0 de 900 (lazos ×3 formatos); pelo 0 por debajo de g en 180 (mínimo 1,04 g).
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

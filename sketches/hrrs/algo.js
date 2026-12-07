@@ -4002,8 +4002,8 @@
              bandas: [2, 3], tramo: [1.8, 4.4], paso: [1.2, 2.6], jog: [22, 50], giros: [13, 21], cauces: [3, 4], zona: [0.6, 0.78], patas: [2, 3], ejeH: 0.8, arriba: 0.1, minTrazos: 6, maxTrazos: 12, minHaces: 3, minL: 6.5, lazo: 0.85, companeras: [1, 2], acompana: 0.35, puente: 0.6, puentes: [2, 4], puenteL: [3, 7], puenteQ: 0.75, papel: { pequena: 0.6, media: 0.4 } },
     // LOS LAZOS (vuelta 114, lab): el nudo de lazos de la referencia. Línea fina, dos o tres lazos encadenados en diagonal,
     // cada uno con su compañera paralela a un pelo ancho (el par de líneas), cabos sueltos, sin patas ni puentes.
-    lazos: { ancho: [0.022, 0.03], gam: [0.5, 0.8], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
-             bandas: [2, 2], tramo: [2.2, 5], paso: [1.2, 2.6], jog: [22, 50], giros: [6, 11], cauces: [3, 4], zona: [0.78, 0.92], arriba: 0.07, minTrazos: 5, maxTrazos: 12, minHaces: 1, minL: 5, lazo: 1, lazosN: [2, 3], companeras: [1, 2], acompana: 0.5, puente: 0, papel: { media: 1 } },
+    lazos: { ancho: [0.019, 0.027], gam: [0.5, 0.8], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
+             bandas: [2, 2], tramo: [2.2, 5], paso: [1.2, 2.6], jog: [22, 50], giros: [6, 11], cauces: [3, 4], zona: [0.78, 0.92], arriba: 0.07, minTrazos: 5, maxTrazos: 12, minHaces: 1, minL: 5, lazo: 1, lazosN: [2, 3], pared: 0.75, companeras: [1, 2], acompana: 0.5, puente: 0, papel: { media: 1 } },
   };
   // la paralela de una polilínea a distancia d (positiva: a la izquierda del avance),
   // con las esquinas VIVAS (inglete) y sin los bucles que deja el lado de dentro
@@ -4291,6 +4291,17 @@
         if (O.lazosN) { const ux0 = Math.cos(ejeLz) * sLz, uy0 = Math.sin(ejeLz); if (!prevLz) { cxL = zx - ux0 * zw * 0.55 + rng.range(-0.08, 0.08) * zw; cyL = zy - uy0 * zh * 0.55 + rng.range(-0.08, 0.08) * zh; }
           else { const sep = (prevLz.r + (rx + ry) / 2) * (0.8 + 0.05 * nLejos), des = rng.range(-0.25, 0.25); cxL = prevLz.x + (ux0 - uy0 * des) * sep; cyL = prevLz.y + (uy0 + ux0 * des) * sep; } }
         for (let k = 0; k < nV; k++) { const an = (a0 + sent * (k + rng.range(-0.28, 0.28)) * 360 / nV) * RAD, rad = rng.range(0.74, 1.16); vs.push({ x: cxL + Math.cos(an) * rx * rad, y: cyL + Math.sin(an) * ry * rad }); }
+        // LA PARED COMÚN (vuelta 123): en la referencia dos lazos vecinos comparten un lado —el par de líneas a un pelo es la
+        // pared de los dos—. El lazo siguiente toma el lado del anterior que mira al eje de la cadena, lo copia a un pelo
+        // por fuera, y abre el resto de su polígono hacia fuera en abanico.
+        let pared = false;
+        if (O.pared && prevLz && prevLz.vs && rng.bool(O.pared)) { const pv = prevLz.vs, ux0 = Math.cos(ejeLz) * sLz, uy0 = Math.sin(ejeLz); let mk = -1, mv = -Infinity;
+          for (let k = 0; k + 1 < pv.length; k++) { const mx = (pv[k].x + pv[k + 1].x) / 2 - prevLz.x, my = (pv[k].y + pv[k + 1].y) / 2 - prevLz.y, l = hypot(pv[k + 1].x - pv[k].x, pv[k + 1].y - pv[k].y), sc = (mx * ux0 + my * uy0) / (hypot(mx, my) || 1e-9) + rng.range(-0.25, 0.25); if (l > W * 4 && sc > mv) { mv = sc; mk = k; } }
+          if (mk >= 0) { const A0 = pv[mk], B0 = pv[mk + 1], l = hypot(B0.x - A0.x, B0.y - A0.y), tx = (B0.x - A0.x) / l, ty = (B0.y - A0.y) / l; let nx = -ty, ny = tx; if ((A0.x + B0.x) / 2 * nx + (A0.y + B0.y) / 2 * ny - (prevLz.x * nx + prevLz.y * ny) < 0) { nx = -nx; ny = -ny; }
+            const e0 = l * rng.range(0.02, 0.18), e1 = l * rng.range(0.02, 0.18), A1 = { x: A0.x + tx * e0 + nx * D, y: A0.y + ty * e0 + ny * D }, B1 = { x: B0.x - tx * e1 + nx * D, y: B0.y - ty * e1 + ny * D }, r = (rx + ry) / 2, cx2 = (A1.x + B1.x) / 2 + nx * r * rng.range(0.7, 1.05), cy2 = (A1.y + B1.y) / 2 + ny * r * rng.range(0.7, 1.05);
+            let aB = Math.atan2(B1.y - cy2, B1.x - cx2), aA = Math.atan2(A1.y - cy2, A1.x - cx2), giro = (tx * (cy2 - A1.y) - ty * (cx2 - A1.x)) > 0 ? 1 : -1, barr = ((aA - aB) * giro + 12.566) % 6.2832; if (barr < 2.2) barr += 6.2832;
+            const nM = nV - 2; vs.length = 0; vs.push(A1, B1); for (let k = 1; k <= nM; k++) { const an = aB + giro * barr * (k + rng.range(-0.25, 0.25)) / (nM + 1.6), rad = r * rng.range(0.78, 1.15); vs.push({ x: cx2 + Math.cos(an) * rad, y: cy2 + Math.sin(an) * rad }); }
+            cxL = cx2; cyL = cy2; pared = true; } }
         let corto = false; for (let k = 0; k + 1 < nV; k++) if (hypot(vs[k + 1].x - vs[k].x, vs[k + 1].y - vs[k].y) < W * 2.6) corto = true; if (corto) continue;
         const v0 = vs[0], v1 = vs[1], vn = vs[nV - 1], m01 = hypot(v1.x - v0.x, v1.y - v0.y), ux = (v1.x - v0.x) / m01, uy = (v1.y - v0.y) / m01;
         const tu = ((vn.x - v0.x) * ux + (vn.y - v0.y) * uy) / m01; if (tu < 0.18 || tu > 0.85) continue;                       // el cabo cae a escuadra sobre el primer lado
@@ -4299,8 +4310,8 @@
         const pl = [cola, ...vs, fin], poli = [...vs, T];
         if (pl.some(q => !dentroH(q.x, q.y, -W))) continue;
         const dentro = q => { let c = false; for (let i = 0, j = poli.length - 1; i < poli.length; j = i++) { const a = poli[i], b = poli[j]; if ((a.y > q.y) !== (b.y > q.y) && q.x < (b.x - a.x) * (q.y - a.y) / (b.y - a.y) + a.x) c = !c; } return c; };
-        if (li > 0 && muestrear(pl, W / 2).some(q => distA(q.x, q.y) < D * 1.05)) { nLejos++; continue; }   // el lazo siguiente, en blanco limpio (se arrima intento a intento)
-        trazos.push({ pts: pl, segs: segsDe(pl), rel: 'hebra', lazo: true, principal: true }); lazos++; hechoLz = true; prevLz = { x: cxL, y: cyL, r: (rx + ry) / 2 }; puestos.add('lazo');
+        if (li > 0 && muestrear(pl, W / 2).some(q => distA(q.x, q.y) < D * (pared ? 0.985 : 1.05))) { nLejos++; continue; }   // el lazo siguiente, en blanco limpio (se arrima intento a intento)
+        trazos.push({ pts: pl, segs: segsDe(pl), rel: 'hebra', lazo: true, principal: true }); lazos++; hechoLz = true; prevLz = { x: cxL, y: cyL, r: (rx + ry) / 2, vs: vs.slice() }; puestos.add('lazo');
         // las compañeras, por fuera: la paralela del lado que no mira al centro, a tramos
         const cen = { x: cxL, y: cyL }, pA = paralela(vs, D), pB = paralela(vs, -D),   /* (las compañeras siguen la vuelta v0…vn, sin la cola ni el cabo que cierra: la paralela de la polilínea entera se cruzaba consigo misma en el cierre y `pon` no compara dos trozos de una misma pieza) */ fuera = pA && pA.length > 2 && hypot(pA[2].x - cen.x, pA[2].y - cen.y) > hypot(pB[2].x - cen.x, pB[2].y - cen.y) ? 1 : -1;
         const nComp = rng.int(O.companeras ? O.companeras[0] : 0, O.companeras ? O.companeras[1] : 2);
