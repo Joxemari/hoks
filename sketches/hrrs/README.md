@@ -5820,6 +5820,15 @@ leía ralo frente a su referencia, que es una maraña de PAREJAS de líneas. Un 
 un pelo, alguna cruza—; la referencia concentra cuatro o cinco cruces en un punto.
 **Batería:** solape 0 de 900 (nudo ×3 formatos); pelo 0 por debajo de g en 150.
 
+**Vuelta 130 — la travesía, del pliego entero.** En la hoja salían travesías con medio papel vacío o
+con tres trozos sin trazo que mandase. No se toca la construcción: se toca el JUICIO. De los 24
+candidatos se queda el que pisa al menos siete de las nueve casillas del pliego (3×3), lleva un
+trazo más largo que el lado corto y ocupa al menos el 20 %. En la hoja de doce cambian cuatro: las
+dos medio vacías se llenan. **Flojo, y no resuelto:** dos de las cuatro nuevas siguen leyéndose
+como piezas repartidas, no como un haz cruzado por otro; el juicio elige mejor, pero la gramática
+sigue sin ENTRETEJER los brazos con el haz. Eso pide construcción, no selección.
+**Batería:** solape 0 de 900 (travesía ×3 formatos + defecto); pelo 0 por debajo de g en 150.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
