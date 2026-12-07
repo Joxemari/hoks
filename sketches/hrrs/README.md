@@ -5914,6 +5914,17 @@ pliego, mínimo 1,7 %); es el régimen «pequeña en mucho papel», pedido, no u
 **Batería:** solape 0 de 1.000 (travesía ×3 formatos + mezcla del dado ×2); auto-pisado 0 de 600;
 pelo 0 por debajo de g en 150.
 
+**Vuelta 139 — «escapado» rehecho sobre el píxel, y ahora sí con control.** Detector nuevo,
+`verificacion/canto.js`: pinta la obra de verdad y mira el anillo de un píxel del borde del lienzo; si
+ningún trazo declara que sangra, ahí no puede haber tinta. No depende de la geometría sin centrar ni
+de la anchura nominal, que eran las dos causas de los falsos positivos de `obra.js`. **Sano: 1 de
+1.160**, y esa una es de la configuración `sin-halo` (el modelo de trazos sueltos, que no se
+publica); en los motores del dado y del laboratorio, cero. **Control `mudo`** (la hebra deja de
+declarar el sangrado): **63 de 232**. Está en `mil.sh` como bloque `canto`. No mide las obras con
+fondo en degradado (20 de 1.160: no hay un color de fondo que restar) ni lo contrario —un trazo que
+declara sangrar y no llega—, que no se ve. Del bloque `obra` quedan sin control garabatos, pizcas y
+muestrario. No se toca el algoritmo.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

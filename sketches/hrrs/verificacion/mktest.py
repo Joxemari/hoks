@@ -235,6 +235,13 @@ elif roto == 'pisa':
     assert src.count(a) == 1, 'no encuentro la comprobacion de auto-pisado'
     src = src.replace(a, "/* ROTO A PROPOSITO: sin sePisa */ ")
 
+elif roto == 'mudo':
+    # EL SANGRADO QUE NO SE DECLARA (vuelta 139): la hebra deja de decir que sus trazos salen del pliego. Control de
+    # `canto.js`: la tinta sigue llegando al canto y nadie la ha declarado.
+    a = "sangra: fuera, gubia: null, fin: 'hebra'"
+    assert src.count(a) == 1, 'no encuentro la declaracion de sangrado de la hebra'
+    src = src.replace(a, "sangra: false /* ROTO A PROPOSITO */, gubia: null, fin: 'hebra'")
+
 elif roto:
     raise SystemExit('averia desconocida: ' + roto)
 

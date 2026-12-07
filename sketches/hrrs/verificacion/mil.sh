@@ -152,6 +152,17 @@ if [ "$BLOQUE" = todo ] || [ "$BLOQUE" = auto ]; then
   }
 fi
 
+if [ "$BLOQUE" = todo ] || [ "$BLOQUE" = canto ]; then
+  # TINTA EN EL CANTO SIN DECLARARLO, sobre el pixel (vuelta 139). Sustituye a «escapado» de `obra`, que mide la
+  # geometria antes del centrado del pintado y cuyo control no dispara. Control: `mudo` (la hebra calla el sangrado).
+  linea "canto · nadie llega al canto del papel sin declararlo · $N obras"
+  corre canto.js hrrs_test.js "$N" 760 ""
+  build mudo t_mudo.js && {
+    printf '\n  CONTROL mudo (tiene que disparar):\n'
+    node canto.js t_mudo.js 232 760 "" 2>/dev/null | grep -E "CANTO"
+  }
+fi
+
 if [ "$BLOQUE" = todo ] || [ "$BLOQUE" = det ]; then
   # Menos obras: cada una son SEIS renders, dos de ellos a 2400 y 4200 de lado
   # corto. No tiene control porque no puede tenerlo — un control de determinismo
