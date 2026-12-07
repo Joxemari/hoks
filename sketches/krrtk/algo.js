@@ -122,10 +122,12 @@
     const squares = [], toDraw = [], roll = [], thrOf = [];
     for (let row = 0; row < rows; row++) {
       for (let col = 0; col < cols; col++) {
-  // ⟨esaldia:eu⟩ Karratu bat, behin eta berriz, zatitu ala ez erabakitzen.
-  // ⟨esaldia:eu⟩ Lauetan zatitzen da, eta laugarrena beti botatzen: hutsune hori da serieak esaten duena.
-  // ⟨esaldia:en⟩ A square deciding, again and again, whether to divide.
-  // ⟨esaldia:en⟩ It splits in four and always discards the fourth: that missing quarter is what the series says.
+  // ⟨esaldia:eu⟩ Karratu bat lautan zatitua, eta berriro lautan; laugarrena, beti kanpoan.
+  // ⟨esaldia:eu⟩ Zati bakoitzak bere agerpena jokatzen du: araua finkoa da, ikusten dena atalasea gainditu duena da.
+  // ⟨esaldia:es⟩ Un cuadrado partido en cuatro, y otra vez en cuatro; el cuarto, siempre fuera.
+  // ⟨esaldia:es⟩ Cada parte se juega su aparición: la regla es fija, lo que se ve es lo que pasó el umbral.
+  // ⟨esaldia:en⟩ A square split in four, and again in four; the fourth, always left out.
+  // ⟨esaldia:en⟩ Each part stakes its appearance: the rule is fixed, what is seen is what crossed the threshold.
         // ⟨gramatika⟩
         // Tinta que se vea: sobre suelo plano, un cuadrado del color del suelo no
         // es un cuadrado — y con pocos cuadrados dibujados se llevaba la obra
@@ -149,8 +151,6 @@
           }
           pending++;
         }
-        // ⟨/gramatika⟩
-        for (const sq of field) squares.push(sq);
         // Cada campo son 13 cuadrados en el mismo orden: 0 el grande, 1–3 los
         // medianos, 4–12 los pequeños. Cada uno tira y aparece si supera el
         // umbral de su tamaño.
@@ -159,6 +159,8 @@
           const thr = (i >= 1 && i <= 3) ? thresholdMid : threshold;
           thrOf.push(thr); toDraw.push(v > thr);
         }
+        // ⟨/gramatika⟩
+        for (const sq of field) squares.push(sq);
       }
     }
 
