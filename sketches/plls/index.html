@@ -137,14 +137,17 @@
 <div class="group">
       <span class="lbl">Grosor cápsula (×) · <span id="thickV">1.0</span></span>
       <input type="range" id="thick" min="0.5" max="1.5" step="0.05" value="1">
+      <span class="hintline">Multiplica el grosor de todas las cápsulas. En producción es 1: la cápsula mide de ancho el 70 % de su tamaño y de largo 1,71 veces el ancho, en todas las piezas (la píldora es siempre la misma; solo cambia el tamaño). Por encima de 1 una cápsula grande puede salirse del papel.</span>
     </div>
 <div class="group">
       <span class="lbl">Pesos · Arquetipo (editable)</span>
       <div id="archW"></div>
+      <span class="hintline" style="display:block">Con qué frecuencia sale cada arquetipo cuando el arquetipo va en auto. Scattered 5–8 cápsulas · Dense 11–22 · Solo 2–3 · Monumental 1. El arquetipo decide también cuánto pueden solaparse; en Solo casi nunca caben y caen donde caen.</span>
     </div>
 <div class="group">
       <span class="lbl">Pesos · Acabado (editable)</span>
       <div id="finW"></div>
+      <span class="hintline" style="display:block">Con qué frecuencia sale cada acabado; cada cápsula sortea el suyo. Blnd y translucent se funden con lo que tienen debajo, y alguna puede no verse.</span>
       <div class="row">
         <button class="ghost sm" id="resetW">↺ Reset pesos</button>
         <button class="ghost sm" id="copyW">⎘ Copiar para algo.js</button>
@@ -219,7 +222,7 @@
 <script src="../_batch.js?v=11"></script>
 <script src="../_cartela.js?v=7"></script>
 <script src="../_engine.js?v=7"></script>
-<script src="./algo.js?v=6"></script>
+<script src="./algo.js?v=7"></script>
 <script>
 // Guardia: si el motor o el algoritmo no cargaron, dilo en pantalla (no fallo mudo).
 if (typeof HOKS === 'undefined' || !HOKS.PLLS || !HOKS.loadAllPalettes) {
@@ -264,6 +267,11 @@ function params() {
     bgProbs: { gradient: parseInt($('bgP').value, 10) },
     count: parseInt($('count').value, 10) || 0,
     thickness: parseFloat($('thick').value),
+    // La forma de la píldora y la escala de Monumental son constantes de la
+    // obra (dic 2026), pero van ESCRITAS en la receta: una pieza publicada no
+    // puede depender del defecto del código, que cambia.
+    pillRatio: WORK.PILL_RATIO,
+    monoScale: WORK.MONO_SCALE,
     archProbs: { ...archProbs },
     finishProbs: { ...finishProbs },
   };
@@ -326,7 +334,12 @@ function renderSheet() {
   // mirando. El grid sale de esta seed: que se vea.
   $('seed').value = base;
   for (let i = 0; i < SHEET_N; i++) {
-    const s = (base + i * 0x9E3779B1) >>> 0;
+    // Sumando un paso fijo (base + i·0x9E3779B1) la primera tirada del LCG
+    // avanzaba solo 0,022 por pieza, y la primera tirada es el arquetipo (o la
+    // paleta): una hoja de 12 enseñaba casi siempre uno o dos arquetipos —8 de
+    // cada 20 hojas, 11 o 12 del mismo—. Mezcladas, las doce son independientes.
+    // Lo mismo que en KRRTK.
+    const s = i === 0 ? base : HOKS.seedMix((base + i) >>> 0);
     const c = document.createElement('canvas');
     c.width = ROT ? SHEET_H : SHEET_W; c.height = ROT ? SHEET_W : SHEET_H;
     try { paint(c.getContext('2d'), c.width, c.height, s, { ...palOpts(), params: params() }); } catch (e) {}
