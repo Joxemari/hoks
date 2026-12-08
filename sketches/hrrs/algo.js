@@ -5264,7 +5264,7 @@
         const dOt = q => { let d = Infinity; for (const t of trazos) d = min(d, dPl(q, t.pts)); return d; };
         let lo = 0, hi = 1; if (dOt(a) < quiere) return; for (let k = 0; k < 20; k++) { const m = (lo + hi) / 2, q = { x: a.x + (b.x - a.x) * m, y: a.y + (b.y - a.y) * m }; if (dOt(q) > quiere) lo = m; else hi = m; }
         out[out.length - 1] = { x: a.x + (b.x - a.x) * lo, y: a.y + (b.y - a.y) * lo, corto: true }; cortoN++; };
-      const vaga = (p, a, n, primero, viaja, lejosDe, busca) => { const out = [], cierra = rng.bool(0.85); let q = p, ang = a, sgP = rng.bool(0.5) ? 1 : -1; for (let k = 0; k < n; k++) {
+      const vaga = (p, a, n, primero, viaja, lejosDe, busca) => { const out = [], cierra = rng.bool(0.85); let q = p, ang = a, sgP = rng.bool(0.5) ? 1 : -1, murio = false; for (let k = 0; k < n; k++) {
           if (k > 0 || primero) { let sg = rng.bool(viaja ? 0.45 : (cierra && lejosDe ? 0.7 : 0.53)) ? sgP : -sgP;
             // (la primera separación se aleja del anfitrión: al azar, la mitad de las veces torcía hacia él, lo tocaba y el trazo se quedaba en nada)
             if (k === 0 && primero && lejosDe) { const L1 = W * 1.5, t1 = { x: q.x + Math.cos(ang + 0.6) * L1, y: q.y + Math.sin(ang + 0.6) * L1 }, t2 = { x: q.x + Math.cos(ang - 0.6) * L1, y: q.y + Math.sin(ang - 0.6) * L1 }; sg = dPl(t1, lejosDe) > dPl(t2, lejosDe) ? 1 : -1; }
@@ -5280,11 +5280,19 @@
                 const at = Math.atan2(r.y - q.y, r.x - q.x), dA = abs(Math.atan2(Math.sin(at - ang), Math.cos(at - ang))); if (dA > 75 * RAD) return;
                 const r2 = t.pts[ir + 1] || t.pts[ir - 1]; if (r2) { const tx = r2.x - r.x, ty = r2.y - r.y, cosc = abs(tx * Math.cos(at) + ty * Math.sin(at)) / (hypot(tx, ty) || 1e-9); if (cosc > Math.cos(35 * RAD)) return; }
                 if (dd < bd) { bd = dd; best = r; } });
-              if (best) { const at = Math.atan2(best.y - q.y, best.x - q.x), dA = Math.atan2(Math.sin(at - ang), Math.cos(at - ang)); ang += Math.sign(dA) * min(abs(dA), giroM()); sgP = Math.sign(dA) || sgP; const L = W * Math.exp(rng.range(Math.log(1.8), Math.log(6))); const qa = q; q = { x: q.x + Math.cos(ang) * L, y: q.y + Math.sin(ang) * L }; if (q.x < mg * 0.5 || q.x > fw - mg * 0.5 || q.y < mg * 0.5 || q.y > fh - mg * 0.5 || (nudo && enNudo(q) > 1.32)) break; { const tp = tope(qa, q, k === 0 ? W * 1.5 : 0); q = tp.q; out.push(q); if (tp.choca || !libreQ(q)) { corta(out); break; } } continue; } } const fuera = q.x < mg * 1.5 || q.x > fw - mg * 1.5 || q.y < mg * 1.5 || q.y > fh - mg * 1.5 || (nudo && fueraNudo(q));   // (y el NUDO: una elipse tumbada, vuelta 159)
+              if (best) { const at = Math.atan2(best.y - q.y, best.x - q.x), dA = Math.atan2(Math.sin(at - ang), Math.cos(at - ang)); ang += Math.sign(dA) * min(abs(dA), giroM()); sgP = Math.sign(dA) || sgP; const L = W * Math.exp(rng.range(Math.log(1.8), Math.log(6))); const qa = q; q = { x: q.x + Math.cos(ang) * L, y: q.y + Math.sin(ang) * L }; if (q.x < mg * 0.5 || q.x > fw - mg * 0.5 || q.y < mg * 0.5 || q.y > fh - mg * 0.5 || (nudo && enNudo(q) > 1.32)) break; { const tp = tope(qa, q, k === 0 ? W * 1.5 : 0); q = tp.q; out.push(q); if (tp.choca || !libreQ(q)) { murio = true; corta(out); break; } } continue; } } const fuera = q.x < mg * 1.5 || q.x > fw - mg * 1.5 || q.y < mg * 1.5 || q.y > fh - mg * 1.5 || (nudo && fueraNudo(q));   // (y el NUDO: una elipse tumbada, vuelta 159)
             if (fuera) { const hc = Math.atan2(cy0 - q.y, cx0 - q.x), dA = Math.atan2(Math.sin(hc - ang), Math.cos(hc - ang)); sg = dA > 0 ? 1 : -1; }
             ang += sg * (k === 0 && primero ? rng.range(25, 60) * RAD : giroM() * (viaja ? 0.7 : 1)); sgP = sg; }
           const L = W * Math.exp(rng.range(Math.log(1.8), Math.log(6))), qa = q; q = { x: q.x + Math.cos(ang) * L, y: q.y + Math.sin(ang) * L }; if (q.x < mg * 0.5 || q.x > fw - mg * 0.5 || q.y < mg * 0.5 || q.y > fh - mg * 0.5 || (nudo && enNudo(q) > 1.32)) break;
-          { const tp = tope(qa, q, k === 0 ? W * 1.5 : 0); q = tp.q; out.push(q); if (tp.choca || !libreQ(q)) { corta(out); break; } } }   // (encuentra otro: ahí acaba; `pon` lo deja muerto a un pelo en vez de partirlo en trozos)
+          { const tp = tope(qa, q, k === 0 ? W * 1.5 : 0); q = tp.q; out.push(q); if (tp.choca || !libreQ(q)) { murio = true; corta(out); break; } } }   // (encuentra otro: ahí acaba; `pon` lo deja muerto a un pelo en vez de partirlo en trozos)
+        // EL ÚLTIMO TRAMO VA A MORIR (vuelta 170). Medido: el 45 % de los cabos se quedaba en el aire —se acababan los tramos sin encontrar a
+        // nadie—; en el original, el 19 %. Si el que busca acaba libre, mira delante —a menos de 70° de su rumbo y de 10 bandas— el trazo más
+        // cercano al que llegue de frente (cruzándolo a 35° o más), y va recto hasta él.
+        if (busca && !murio && out.length >= 2) { let best = null, bd = Infinity; const q0 = out[out.length - 1], a0 = Math.atan2(q0.y - out[out.length - 2].y, q0.x - out[out.length - 2].x);
+          for (const t of trazos) t.pts.forEach((r, ir) => { const dd = hypot(r.x - q0.x, r.y - q0.y); if (dd < W * 1.5 || dd > W * 10) return; const at = Math.atan2(r.y - q0.y, r.x - q0.x); if (abs(Math.atan2(Math.sin(at - a0), Math.cos(at - a0))) > 70 * RAD) return;
+            const r2 = t.pts[ir + 1] || t.pts[ir - 1]; if (r2) { const tx = r2.x - r.x, ty = r2.y - r.y, cosc = abs(tx * Math.cos(at) + ty * Math.sin(at)) / (hypot(tx, ty) || 1e-9); if (cosc > Math.cos(35 * RAD)) return; }
+            if (dd < bd) { bd = dd; best = r; } });
+          if (best) { const qf = { x: q0.x + (best.x - q0.x) * (1 + W / bd), y: q0.y + (best.y - q0.y) * (1 + W / bd) }, tp = tope(q0, qf, 0); if (tp.choca) { out.push(tp.q); corta(out); } } }
         return out; };
       // EL NUDO TUMBADO (vuelta 159). Medido en el original (composicion.py): el conjunto es un nudo alargado 2,1 veces a 32° —más
       // tumbado que de pie— que cruza el 93 % del ancho y el 74 % del alto; la otra estampa de la familia, tumbada en horizontal (1,6).
@@ -5337,7 +5345,7 @@
           if (libre && pr.every(q => q.x > mg && q.x < fw - mg && q.y > mg && q.y < fh - mg)) { par = pr; break; } }
         if (!par) continue;
         const a1 = Math.atan2(par[par.length - 1].y - par[par.length - 2].y, par[par.length - 1].x - par[par.length - 2].x), a0 = Math.atan2(par[0].y - par[1].y, par[0].x - par[1].x);
-        const cola = vaga(par[par.length - 1], a1, rng.int(3, 8), true, false, hp, rng.bool(0.8)), cabeza = vaga(par[0], a0, rng.int(2, 6), true, false, hp, rng.bool(0.7));   // (vuelta 167: el autor, «ramas tipo araña: mal; lazos que se cierran: bien». El cabo que sale casi siempre vuelve a buscar dónde morir: 8 y 7 de cada 10, antes 5,5 y 4,5)   // (menos tramos: ahora son el doble de largos)
+        const cola = vaga(par[par.length - 1], a1, rng.int(3, 8), true, false, hp, rng.bool(0.9)), cabeza = vaga(par[0], a0, rng.int(2, 6), true, false, hp, rng.bool(0.85));   // (vuelta 167: el autor, «ramas tipo araña: mal; lazos que se cierran: bien». El cabo que sale casi siempre vuelve a buscar dónde morir: 8 y 7 de cada 10, antes 5,5 y 4,5)   // (menos tramos: ahora son el doble de largos)
         // (en el original NINGÚN cabo acaba aún en paralelo —0 de 16—: todo tramo paralelo se separa antes de acabar. Aquí acababan así una
         //  cuarta parte, cuando la separación chocaba al primer paso y el trazo se quedaba en su paralela pelada. Si no se separa por los
         //  dos cabos, no nace)

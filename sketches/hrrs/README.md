@@ -6328,6 +6328,15 @@ común: 91,5 %. Batería limpia.
 
 Además, los cabos cortos se mueven con el conjunto al centrarlo. Distancia común: 91,7 %. Sueltos: 0 de 238. Batería limpia.
 
+**Vuelta 170 — el último tramo va a morir.** El 45 % de los cabos se quedaba en el aire (en el original, el 19 %): se les acababan los
+tramos sin encontrar a nadie.
+- **Último tramo recto.** Si un cabo que busca acaba libre, va recto al trazo más cercano que tenga delante, a menos de 70° de su rumbo y
+  de 10 bandas, siempre que lo cruce a 35° o más.
+- **Más cabos que buscan.** Ahora buscan 9 y 8,5 de cada 10.
+
+Al morir contra otros, los cabos cierran lazos y el nudo crece. Cabos libres: del 45 al 36 %. Largo total: de 139 a 173 bandas. Trazos: de 7
+a 8, como el original. Acierto medio: del 66,7 al 70,9 %. Distancia común: 92,4 %. Sueltos: 0. Batería limpia.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
