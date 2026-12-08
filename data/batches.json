@@ -4,7 +4,30 @@
     "name": "drop · PLLS · todas · 2026-12-08",
     "status": "open",
     "created": 1796749786928,
-    "items": [],
+    "items": [
+      {
+        "work": "plls",
+        "seed": 386890308,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Edit",
+        "drop": 1796749786928,
+        "palId": 20,
+        "palColors": [
+          "#1c1c1c",
+          "#f47a9d",
+          "#f4ea7a",
+          "#f2f2f2"
+        ],
+        "addedAt": 1796749795316,
+        "code": {
+          "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      }
+    ],
     "drop": {
       "work": "plls",
       "format": "horizontal",
