@@ -43,6 +43,9 @@ code { font-family: var(--mono); font-size: 0.95em; }
    .btn-line   ir a otro sitio o acción secundaria (lab, ver, renombrar)
    .btn-danger borrar (siempre abajo, siempre con confirmación) */
 .btn, .btn-line, .btn-danger { font-family:var(--geo);font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:lowercase;border-radius:var(--r);padding:8px 14px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:6px;line-height:1;transition:background 0.12s,color 0.12s,border-color 0.12s; }
+/* Iconos: SVG a 1em, centrados con el texto. Los caracteres ▶ + ⟲ caen en otra
+   fuente con otra línea base y nunca quedan centrados. */
+.ico { width: .95em; height: .95em; flex: 0 0 auto; display: inline-block; vertical-align: -0.12em; }
 .btn { background:var(--ink);color:#fff;border:1px solid var(--ink); }
 .btn:hover { background:var(--blue);border-color:var(--blue); }
 .btn-line { background:#fff;color:var(--ink);border:1px solid var(--line2); }
@@ -252,7 +255,7 @@ header { position:sticky;top:0;z-index:100;display:flex;align-items:center;justi
       <div class="overview" id="works-overview"></div>
       <div class="fam-list" id="works-list"></div>
       <div style="margin-top:20px;display:flex;justify-content:flex-end">
-        <button class="btn-line" onclick="openAddWorkModal()">+ añadir familia</button>
+        <button class="btn-line" onclick="openAddWorkModal()"><svg class="ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.5v7M1.5 5h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>añadir familia</button>
       </div>
     </div>
 
@@ -260,8 +263,8 @@ header { position:sticky;top:0;z-index:100;display:flex;align-items:center;justi
     <div class="tab-panel" id="tab-batches">
       <div class="section-header">
         <p class="help">Un lote guarda <b>recetas</b> (obra + seed + parámetros), no imágenes. Se abre aquí y se llena en el laboratorio (botón derecho sobre una miniatura → a qué lote va). <b>Publicar</b> un lote es lo único que pone obra en la web; se hace desde el laboratorio.</p>
-        <a class="btn" href="sketches/_drop/" style="text-decoration:none">▶ lanzar drop</a>
-        <button class="btn" onclick="createBatch()">+ nuevo lote</button>
+        <a class="btn" href="sketches/_drop/"><svg class="ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 1.2 8.6 5 2.2 8.8Z" fill="currentColor"/></svg>lanzar drop</a>
+        <button class="btn" onclick="createBatch()"><svg class="ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.5v7M1.5 5h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>nuevo lote</button>
       </div>
       <div class="batch-list" id="batch-list"></div>
       <details class="sub-details" style="margin-top:24px">
@@ -278,7 +281,7 @@ header { position:sticky;top:0;z-index:100;display:flex;align-items:center;justi
         <p class="help" id="pal-help"></p>
         <div class="row">
           <a class="btn-line" href="palettes.html" target="_blank">rejilla de uso ↗</a>
-          <button class="btn" onclick="openPalModal()">+ nueva paleta</button>
+          <button class="btn" onclick="openPalModal()"><svg class="ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.5v7M1.5 5h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>nueva paleta</button>
         </div>
       </div>
       <div class="list-tools">

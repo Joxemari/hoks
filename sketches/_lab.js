@@ -530,7 +530,8 @@
 .lab-seed input#seed { width:15ch; padding:6px 7px; font-size:12px; border:1px solid var(--border,#e7e5df);
   background:var(--paper,#fbfbfa); border-radius:2px; }
 .lab-bar .lab-push { margin-left:auto; }
-.lab-bar .lab-drop { margin-left:auto; align-self:center; font-family:var(--geo,system-ui); font-size:11px; font-weight:700; letter-spacing:.06em;
+.lab-bar .lab-drop .ico { width:.9em; height:.9em; }
+.lab-bar .lab-drop { display:inline-flex; align-items:center; gap:7px; line-height:1; margin-left:auto; align-self:center; font-family:var(--geo,system-ui); font-size:11px; font-weight:700; letter-spacing:.06em;
   color:#fff; background:var(--blue,#000ef7); text-decoration:none; padding:7px 12px; border-radius:2px; }
 .lab-bar .lab-drop:hover { opacity:.85; }
 .lab-bar #hb-add { width:auto; padding:7px 14px; }
@@ -704,7 +705,7 @@ details.afinado > .hintline.lab-legend { margin:6px 0 2px; }
     // Se lleva lo que ya se ha decidido —familia, formato, paleta— para no
     // volver a elegirlo.
     const dropA = document.createElement('a');
-    dropA.className = 'lab-drop'; dropA.textContent = '▶ Drop con esto';
+    dropA.className = 'lab-drop'; dropA.innerHTML = '<svg class="ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 1.2 8.6 5 2.2 8.8Z" fill="currentColor"/></svg>Drop con esto';
     dropA.title = 'Lanzar un drop de esta familia, formato y paleta: la regla en auto, muchas piezas, eliges las que se quedan';
     const dropHref = () => {
       const q = new URLSearchParams();
