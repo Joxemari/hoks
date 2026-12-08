@@ -281,9 +281,9 @@ redeploy de Pages.
   gradient se equivoca. Es un índice **derivado**: si se borran obras de una
   galería, sus filas quedan huérfanas y hay que quitarlas a mano.
 
-> ⚠️ Los `*.json` que quedan en la **raíz** (`bzrs.json`, `dtk.json`, `krrtk.json`,
-> `dtkg.json`, `krrtkg.json`, `gallery_krrtk.json`, `plls.json`) son restos
-> heredados (`[]` o casi). La fuente real es `data/`. No los uses.
+> Los `*.json` que quedaban en la **raíz** (`bzrs.json`, `dtk.json`, …) eran
+> restos heredados (`[]`) y se borraron en diciembre de 2026: nada los leía. La
+> fuente real es `data/`.
 
 ## Motor común (cómo funcionan las obras)
 
