@@ -253,17 +253,16 @@ function resumen() {
     `Todo lo demás, la regla en auto.`;
   schedulePreview();
 }
-// Antes de lanzar se ve cómo sale: las 24 primeras con lo elegido arriba. No
-// se guarda nada ni se puede elegir; elegir es del drop lanzado.
-let prevT = null;
+// Sin vista previa (decidido el 8 de diciembre de 2026): ver piezas antes de
+// lanzar invita a enamorarse de una que todavía no es de ningún drop. Hasta
+// lanzar, el grid dice qué se va a tirar y nada más.
 function schedulePreview() {
-  if (drop && !drop.preview) return;          // con un drop abierto, el grid es suyo
-  clearTimeout(prevT);
-  prevT = setTimeout(() => {
-    if (!E[form.fam.toUpperCase()]) return;
-    openDrop({ id: null, preview: true, name: 'Vista previa',
-               drop: { work: form.fam, format: form.fmt, pal: palMetaFromPicker(), n: Math.min(24, form.n), base: form.base, params: {} } });
-  }, 250);
+  if (drop) return;
+  $('grid').innerHTML = `<div class="empty"><b>Lanza el drop</b>${$('resumen').innerHTML}<br><br>
+    Las piezas aparecen al lanzar: todas a la vez, para elegir entre todas.<br><br>
+    <span class="keys"><kbd>clic</kbd> o <kbd>espacio</kbd> elige · <kbd>←↑→↓</kbd> se mueve · <kbd>intro</kbd> lupa · <kbd>e</kbd> solo elegidas</span></div>`;
+  $('ttl').firstChild.textContent = 'Sin drop'; $('sub').textContent = ''; $('count').innerHTML = '';
+  $('newDrop').style.display = 'none';
 }
 $('newDrop').onclick = () => { drop = null; batch.openLot(null); listDrops(); schedulePreview(); };
 
@@ -309,11 +308,11 @@ function drawThumb(f) {
 }
 
 function openDrop(b) {
-  drop = b; if (!b.preview) { clearTimeout(prevT); batch.openLot(b.id); }
+  drop = b; batch.openLot(b.id);
   const d = b.drop, A = E[d.work.toUpperCase()];
   $('ttl').firstChild.textContent = b.name;
-  $('newDrop').style.display = b.preview ? 'none' : '';
-  $('sub').textContent = (b.preview ? 'así sale · ' : '') + `${famName(d.work)} · ${FMT_LABEL[d.format] || d.format} · ${palText(d.pal)} · ${d.n} piezas · base ${d.base}`;
+  $('newDrop').style.display = '';
+  $('sub').textContent = `${famName(d.work)} · ${FMT_LABEL[d.format] || d.format} · ${palText(d.pal)} · ${d.n} piezas · base ${d.base}`;
   const grid = $('grid'); grid.innerHTML = ''; queue.length = 0; figs = [];
   if (!A) { grid.innerHTML = `<div class="empty"><b>No carga ${famName(d.work)}</b>Su algo.js no está.</div>`; return; }
   const dims = E.fmtDims(d.format, THUMB);
@@ -338,14 +337,12 @@ function openDrop(b) {
   focusI = 0; marks(); listDrops();
 }
 function toggle(f) {
-  if (drop.preview) { $('count').innerHTML = '<span class="acid">vista previa</span> · lanza el drop para elegir'; return; }
   batch.toggle(drop.drop.work, f.seed);
   marks();
 }
 // Lo elegido es el lote: se lee de ahí cada vez, no se lleva aparte.
 function marks() {
   if (!drop) return;
-  if (drop.preview) { $('count').innerHTML = `vista previa · ${figs.length} de ${form.n}`; return; }
   const lot = batch.all.find(b => b.id === drop.id) || drop;
   const by = new Map((lot.items || []).map(it => [it.seed >>> 0, it]));
   let n = 0;
