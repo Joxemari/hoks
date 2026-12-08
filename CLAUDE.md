@@ -160,7 +160,7 @@ No hay otro CSS/JS global: cada página trae su propio `<style>`.
 **El laboratorio es la mesa de estudio; la producción es el drop** (diciembre de
 2026). Cada laboratorio tiene el mismo panel, que monta `_lab.js` sobre los ids
 comunes sin tocar el HTML de cada harness: **1 · Obra** (familia, formato, campo),
-**2 · Paleta** (todas, una o varias: lo que se decide antes de tirar), **3 · La
+**2 · Paleta y fondo** (paleta todas, una o varias; fondo los dos, liso o degradado: lo que se decide antes de tirar), **3 · La
 regla** (todo mando que cambia la imagen —tipo, arquetipo, modo, fondo, grano,
 afinado, pesos—, cada uno con su chip de auto y «Todo a auto»; el % de
 degradado no es un mando, es `BG_GRADIENT` y se clava en su valor exacto) y
@@ -197,7 +197,7 @@ mando nuevo tiene que arrancar ahí. **Dos descargas que no son lo mismo:**
 de impresión sale del lote, «↓ Impresión», re-renderizado al pliego a 300 dpi.
 Publicar va con texto y confirmación porque escribe en `main`. **Producir es elegir, no componer** (diciembre de 2026): lo que se publica
 sale con la regla en auto. Antes de tirar, el autor decide la paleta (el
-capítulo), el formato y el campo; después solo elige entre lo que sale. Si al
+capítulo), el fondo (liso, degradado o los dos, como dice la regla), el formato y el campo; después solo elige entre lo que sale. Si al
 apartar hay otro mando fuera de su auto (arquetipo, fondo, grano, afinado,
 pesos), la pieza es un **estudio**: entra en el lote marcada en rojo y publicar
 no la deja pasar (`HOKSLAB.offRule()`, `item.offRule`). Lo que un estudio

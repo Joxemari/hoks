@@ -609,6 +609,7 @@ details.afinado > .hintline.lab-legend { margin:6px 0 2px; }
     const first = det.querySelector(':scope > .group');
     [...tir.querySelectorAll(':scope > .group')].forEach(g => {
       if (g === palGroup || g.contains(det)) return;
+      if (g.querySelector('#bg')) return;   // el fondo se queda con la paleta: es decisión, no regla
       if (!g.querySelector('select, input[type=range]')) return;
       det.insertBefore(g, first);
     });
@@ -634,7 +635,7 @@ details.afinado > .hintline.lab-legend { margin:6px 0 2px; }
     const s3 = document.createElement('section'); s3.className = 'sec';
     const h3 = document.createElement('h2'); h3.textContent = '3 · La regla';
     s3.appendChild(h3); s3.appendChild(det); tir.parentNode.insertBefore(s3, tir.nextSibling);
-    const h2 = tir.querySelector('h2'); if (h2) h2.textContent = '2 · Paleta';
+    const h2 = tir.querySelector('h2'); if (h2) h2.textContent = '2 · Paleta y fondo';
     const sum = det.querySelector(':scope > summary'); if (sum) sum.textContent = 'Estudio';
     const hint = det.querySelector(':scope > .hintline');
     if (hint) hint.textContent = 'auto = lo que hace la obra sola. Mover un mando es estudiar: lo que salga así no se publica; si convence, se escribe en algo.js.';
@@ -717,6 +718,7 @@ details.afinado > .hintline.lab-legend { margin:6px 0 2px; }
         if (pp && P && pp.selection !== 'auto' && P[pp.selection]) q.set('pal', P[pp.selection].name);
         else if (pp && pp.marcadas && pp.marcadas.length) q.set('pals', pp.marcadas.join('|'));
       } catch (e) {}
+      const bg = $('bg'); if (bg && (bg.value === 'solid' || bg.value === 'gradient')) q.set('bg', bg.value);
       return '../_drop/?' + q.toString();
     };
     dropA.href = '../_drop/';
@@ -867,7 +869,7 @@ details.afinado > .hintline.lab-legend { margin:6px 0 2px; }
   // apartar, pero la pieza queda marcada y el lote no la publica. Si lo que
   // se estudia convence, se vuelve regla en algo.js y entonces sale en auto.
   // Se mide sobre el HTML: el valor de partida de cada mando es su auto.
-  const RULE_FREE = new Set(['fmt', 'field', 'seed']);
+  const RULE_FREE = new Set(['fmt', 'field', 'seed', 'bg']);   // el fondo, como la paleta, se decide antes de tirar
   function offRule() {
     const panel = document.querySelector('.panel'); if (!panel) return [];
     const out = [];

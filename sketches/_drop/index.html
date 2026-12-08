@@ -122,13 +122,18 @@
     <div id="palPicker"></div>
     <span class="hint">Todas = la regla de producción · una = el capítulo · varias = el azar solo entre las marcadas.</span>
   </div>
+  <div class="step" id="bgStep">
+    <h2><span class="n">4</span> Fondo</h2>
+    <div class="seg" id="bgSeg"></div>
+    <span class="hint" id="bgHint"></span>
+  </div>
   <div class="step">
-    <h2><span class="n">4</span> Cuántas</h2>
+    <h2><span class="n">5</span> Cuántas</h2>
     <div class="seg" id="qty"></div>
     <div class="row"><input type="number" id="qtyN" min="12" max="1000" step="12" value="96"></div>
   </div>
   <div class="step">
-    <h2><span class="n">5</span> Nombre</h2>
+    <h2><span class="n">6</span> Nombre</h2>
     <input type="text" id="name" placeholder="drop · …">
     <div class="row"><span class="hint" style="flex:1">seed base <b id="baseV">—</b></span>
       <button class="ghost" id="reroll" style="width:auto;padding:5px 8px" title="Otra seed base: otras piezas"><svg class="ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M8.2 5A3.2 3.2 0 1 1 7.1 2.6M8.3 1.2v2.3H6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>otra</button></div>
@@ -194,7 +199,7 @@ const BASE = 1000;          // lo mismo que mandan los harnesses en la receta
 
 let PALETTES = E.normalizePalettes(E.DEFAULTS);
 let WORKS = [];
-let form = { fam: null, fmt: null, n: 96, base: newBase() };
+let form = { fam: null, fmt: null, n: 96, base: newBase(), bg: 'auto' };
 let drop = null;            // el drop abierto: { id, name, drop:{work, format, pal, n, base} }
 let figs = [];              // una por seed del drop
 let focusI = 0, lupaI = -1;
@@ -247,8 +252,23 @@ function fillFormats() {
   if (!list.includes(form.fmt)) form.fmt = list[0];
   $('fmt').innerHTML = list.map(f => `<button data-f="${f}" class="${f === form.fmt ? 'on' : ''}">${FMT_LABEL[f] || f}</button>`).join('');
   $('fmt').querySelectorAll('button').forEach(b => b.onclick = () => { form.fmt = b.dataset.f; fillFormats(); });
+  fillBg();
+}
+// El fondo es decisión del drop, como la paleta (8 de diciembre de 2026): la
+// familia conserva sus dos fondos, pero un drop puede ir solo con uno para que
+// el grid se lea como una serie. «Los dos» es la regla tal cual.
+const BG_LABEL = { auto: 'los dos', solid: 'liso', gradient: 'degradado' };
+function bgRule() { const A = E[(form.fam || '').toUpperCase()]; return A && A.BG_GRADIENT != null ? A.BG_GRADIENT : null; }
+function fillBg() {
+  const g = bgRule(), has = g != null && g > 0 && g < 100;
+  $('bgStep').style.display = has || g == null ? '' : 'none';   // sin algo cargado aún, no se decide nada
+  if (!has && g != null) form.bg = 'auto';
+  $('bgSeg').innerHTML = ['auto', 'solid', 'gradient'].map(k => `<button data-b="${k}" class="${k === form.bg ? 'on' : ''}">${BG_LABEL[k]}</button>`).join('');
+  $('bgSeg').querySelectorAll('button').forEach(b => b.onclick = () => { form.bg = b.dataset.b; fillBg(); });
+  $('bgHint').textContent = has ? `Los dos = la regla: liso ${100 - g} % · degradado ${g} %, con grano.` : '';
   resumen();
 }
+const bgText = b => b && b !== 'auto' ? 'fondo ' + BG_LABEL[b] : '';
 function fillQty() {
   $('qty').innerHTML = QTY.map(q => `<button data-q="${q}" class="${q === form.n ? 'on' : ''}">${q}</button>`).join('');
   $('qty').querySelectorAll('button').forEach(b => b.onclick = () => { form.n = +b.dataset.q; $('qtyN').value = form.n; fillQty(); });
@@ -261,13 +281,13 @@ $('name').oninput = () => resumen();
 
 function defaultName() {
   const m = palMetaFromPicker(), d = new Date().toISOString().slice(0, 10);
-  return `drop · ${famName(form.fam)} · ${m.modo === 'una' ? m.name : m.modo === 'varias' ? 'varias' : 'todas'} · ${d}`;
+  return `drop · ${famName(form.fam)} · ${m.modo === 'una' ? m.name : m.modo === 'varias' ? 'varias' : 'todas'}${form.bg !== 'auto' ? ' · ' + BG_LABEL[form.bg] : ''} · ${d}`;
 }
 function resumen() {
   $('baseV').textContent = form.base;
   $('name').placeholder = defaultName();
   const m = palMetaFromPicker();
-  $('resumen').innerHTML = `<b>${form.n}</b> piezas de <b>${famName(form.fam)}</b>, en <b>${(FMT_LABEL[form.fmt] || form.fmt || '').replace(/^\S+\s/, '')}</b>, paleta <b>${palText(m)}</b>. ` +
+  $('resumen').innerHTML = `<b>${form.n}</b> piezas de <b>${famName(form.fam)}</b>, en <b>${(FMT_LABEL[form.fmt] || form.fmt || '').replace(/^\S+\s/, '')}</b>, paleta <b>${palText(m)}</b>${form.bg !== 'auto' ? `, fondo <b>${BG_LABEL[form.bg]}</b>` : ''}. ` +
     `Todo lo demás, la regla en auto.`;
   schedulePreview();
 }
@@ -324,7 +344,7 @@ $('newDrop').onclick = () => { drop = null; batch.openLot(null); listDrops(); sc
 // ── Lanzar ───────────────────────────────────────────────────────────────────
 $('launch').onclick = () => {
   if (!getToken()) { if (!confirm('Sin sesión de admin el drop no se guarda en GitHub: se puede mirar y elegir, pero se queda en este navegador. ¿Seguir?')) return; }
-  const meta = { work: form.fam, format: form.fmt, pal: palMetaFromPicker(), n: form.n, base: form.base, params: {} };
+  const meta = { work: form.fam, format: form.fmt, pal: palMetaFromPicker(), n: form.n, base: form.base, params: form.bg !== 'auto' ? { bg: form.bg } : {} };
   const name = $('name').value.trim() || defaultName();
   const b = batch.createDrop(name, meta);
   openDrop(b);
@@ -367,7 +387,7 @@ function openDrop(b) {
   const d = b.drop, A = E[d.work.toUpperCase()];
   $('ttl').firstChild.textContent = b.name;
   $('newDrop').style.display = '';
-  $('sub').textContent = `${famName(d.work)} · ${FMT_LABEL[d.format] || d.format} · ${palText(d.pal)} · ${d.n} piezas · base ${d.base}`;
+  $('sub').textContent = `${famName(d.work)} · ${FMT_LABEL[d.format] || d.format} · ${palText(d.pal)}${d.params && d.params.bg ? ' · ' + bgText(d.params.bg) : ''} · ${d.n} piezas · base ${d.base}`;
   const grid = $('grid'); grid.innerHTML = ''; queue.length = 0; figs = [];
   if (!A) { grid.innerHTML = `<div class="empty"><b>No carga ${famName(d.work)}</b>Su algo.js no está.</div>`; return; }
   const dims = E.fmtDims(d.format, THUMB);
@@ -511,12 +531,13 @@ const addBtn = $('batchPanel').querySelector('#hb-add'); if (addBtn) addBtn.styl
 const Q = new URLSearchParams(location.search);
 if (Q.get('w') && HOKSLAB.GRADUATED.includes(Q.get('w'))) form.fam = Q.get('w');
 if (Q.get('f')) form.fmt = Q.get('f');
+if (['solid', 'gradient'].includes(Q.get('bg'))) form.bg = Q.get('bg');
 function palFromQuery() {
   const one = Q.get('pal'), many = (Q.get('pals') || '').split('|').filter(Boolean);
   if (one) { const i = PALETTES.findIndex(p => p.name === one); if (i >= 0) palPicker.select(i); }
   else if (many.length && palPicker.mark) palPicker.mark(many.filter(n => PALETTES.some(p => p.name === n)));
 }
-HOKSLAB.loadAlgos(() => { if (drop) openDrop(drop); else schedulePreview(); });
+HOKSLAB.loadAlgos(() => { fillBg(); if (drop) openDrop(drop); else schedulePreview(); });
 HOKSLAB.loadWorks().then(w => { WORKS = w || []; fillFamilies(); listDrops(); });
 E.loadAllPalettes().then(p => { if (p && p.length) { PALETTES = p; palPicker.setPalettes(p); palFromQuery(); resumen(); } }).catch(() => {});
 palFromQuery();
