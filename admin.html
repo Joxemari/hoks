@@ -245,7 +245,7 @@ header { position:sticky;top:0;z-index:100;display:flex;align-items:center;justi
   <div class="admin-layout">
     <div class="tabs" role="tablist">
       <button class="tab-btn active" data-tab="works" onclick="switchTab('works')">familias<span class="n" id="works-count"></span></button>
-      <button class="tab-btn" data-tab="batches" onclick="switchTab('batches')">lotes<span class="n" id="batch-count"></span></button>
+      <button class="tab-btn" data-tab="batches" onclick="switchTab('batches')">drops<span class="n" id="batch-count"></span></button>
       <button class="tab-btn" data-tab="palettes" onclick="switchTab('palettes')">paletas<span class="n" id="pal-count"></span></button>
       <button class="tab-btn" data-tab="site" onclick="switchTab('site')">sitio y taller</button>
     </div>
@@ -262,9 +262,8 @@ header { position:sticky;top:0;z-index:100;display:flex;align-items:center;justi
     <!-- LOTES -->
     <div class="tab-panel" id="tab-batches">
       <div class="section-header">
-        <p class="help">Un lote guarda <b>recetas</b> (obra + seed + parámetros), no imágenes. Se abre aquí y se llena en el laboratorio (botón derecho sobre una miniatura → a qué lote va). <b>Publicar</b> un lote es lo único que pone obra en la web; se hace desde el laboratorio.</p>
+        <p class="help">Un drop es una tirada: familia, formato, paleta, fondo y cuántas, con la regla en auto. Se lanza y se elige en <b>▶ lanzar drop</b>; lo elegido son <b>recetas</b>, no imágenes, y <b>publicar</b> es lo único que pone obra en la web. Aquí se renombran y se borran: borrar un drop quita de la web lo que publicó.</p>
         <a class="btn" href="sketches/_drop/"><svg class="ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 1.2 8.6 5 2.2 8.8Z" fill="currentColor"/></svg>lanzar drop</a>
-        <button class="btn" onclick="createBatch()"><svg class="ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.5v7M1.5 5h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>nuevo lote</button>
       </div>
       <div class="batch-list" id="batch-list"></div>
       <details class="sub-details" style="margin-top:24px">
@@ -1079,14 +1078,21 @@ function renderBatches(){
     const works = [...new Set(items.map(i => i.work))].filter(w => /^[a-z0-9-]{1,24}$/.test(w||''));
     const lab = 'sketches/' + encodeURIComponent(works[0] || 'dtkrt') + '/';
     const pub = items.filter(i => i.published).length;
+    const d = b.drop;
+    // Un drop dice lo que se tiró y cuántas se eligieron; un lote viejo, lo de antes.
+    const meta = d
+      ? `${esc((d.work||'').toUpperCase())} · ${items.length} elegida${items.length===1?'':'s'} de ${d.n}${pub?' · '+pub+' publicadas':''} · ${esc(d.format||'')}${d.pal&&d.pal.modo==='una'?' · '+esc(d.pal.name):''}${d.params&&d.params.bg?' · fondo '+(d.params.bg==='solid'?'liso':'degradado'):''} · ${fmtShort(b.created)}`
+      : `${items.length} pieza${items.length===1?'':'s'} · ${pub?pub+' publicadas · ':''}${works.map(w=>w.toUpperCase()).join(' + ')||'vacío'} · ${fmtShort(b.created)}`;
+    const open = d ? `<a class="btn-line btn-sm" href="sketches/_drop/?open=${Number(b.id)}" target="_blank">abrir ↗</a>`
+                   : `<a class="btn-line btn-sm" href="${lab}" target="_blank">lab ↗</a>`;
     return `<div class="batch-card">
       <div class="batch-header">
         <div style="min-width:0">
-          <div class="batch-title">${esc(b.name)} ${b.status==='closed'?'<span class="chip chip-off">cerrado</span>':''}</div>
-          <div class="batch-meta">${items.length} pieza${items.length===1?'':'s'} · ${pub?pub+' publicadas · ':''}${works.map(w=>w.toUpperCase()).join(' + ')||'vacío'} · ${fmtShort(b.created)}</div>
+          <div class="batch-title">${esc(b.name)} ${d?'':'<span class="chip chip-off">lote antiguo</span>'} ${b.status==='closed'?'<span class="chip chip-off">cerrado</span>':''}</div>
+          <div class="batch-meta">${meta}</div>
         </div>
         <div class="batch-actions">
-          <a class="btn-line btn-sm" href="${lab}" target="_blank">lab ↗</a>
+          ${open}
           <button class="btn-line btn-sm" onclick="renameBatch(${b.id})">renombrar</button>
           <button class="btn-line btn-sm" onclick="toggleBatch(${b.id})">${b.status==='closed'?'reabrir':'cerrar'}</button>
           <button class="btn-danger btn-sm" onclick="deleteBatch(${b.id})">borrar</button>
@@ -1096,7 +1102,7 @@ function renderBatches(){
         <div class="batch-items" style="padding:6px 0 0">${items.map(i=>`<span>${esc(i.work)}#${esc(i.seed)}${i.palName?' · '+esc(i.palName):''}${i.published?' ✓':''}</span>`).join('') || 'vacío'}</div>
       </details>
     </div>`;
-  }).join('') : '<div class="empty-state">Sin lotes — abre uno con + nuevo lote</div>';
+  }).join('') : '<div class="empty-state">Sin drops: lánzalo con ▶ lanzar drop</div>';
 }
 // Lo del sistema anterior: imágenes en localStorage. Solo lectura.
 function renderLegacyBatches(){
