@@ -157,7 +157,25 @@ No hay otro CSS/JS global: cada página trae su propio `<style>`.
 
 ### Laboratorio (`sketches/`)
 
-**Aquí se genera y aquí se elige.** Motor compartido (`_engine.js`: Rng, mesh
+**El laboratorio es la mesa de estudio; la producción es el drop** (diciembre de
+2026). Cada laboratorio tiene el mismo panel, que monta `_lab.js` sobre los ids
+comunes sin tocar el HTML de cada harness: **1 · Obra** (familia, formato, campo),
+**2 · Paleta** (todas, una o varias: lo que se decide antes de tirar), **3 · La
+regla** (todo mando que cambia la imagen —tipo, arquetipo, modo, fondo, grano,
+afinado, pesos—, cada uno con su chip de auto y «Todo a auto»; el % de
+degradado no es un mando, es `BG_GRADIENT` y se clava en su valor exacto) y
+**4 · Sacar** (PNG de pantalla, copiar imagen, receta, muro). En el laboratorio
+**no hay lote ni publicación**: `HOKSBATCH.mount` devuelve un lote mudo salvo que
+se pida con `lots: true`. Lo que se estudia moviendo mandos no se publica; si
+convence, se escribe en `algo.js`. «▶ Drop con esto», en la barra, lleva
+familia, formato y paleta a **`sketches/_drop/`**: se elige cuántas (48–300 o
+las que sean), se ve la vista previa de 24, se lanza (crea el lote con
+`lote.drop`, la receta de la tirada), y se repasan todas en el grid —clic o
+espacio elige, intro abre la lupa— para quedarse con las que valen. Lo elegido es
+el lote: impresión, cartelas y publicar salen de ahí. **Lo publicado sale de
+los lotes**: borrar un lote en el panel quita sus piezas de la web.
+
+Motor compartido (`_engine.js`: Rng, mesh
 gradient, grano, paletas) + `_lab.js` (selector de obra y de paleta) +
 `_batch.js` (lotes) + `_wall/` (el muro) + `_firma.js` (el sitio de la firma) +
 una carpeta por obra graduada con `algo.js` (el algoritmo, fuente única) y un
