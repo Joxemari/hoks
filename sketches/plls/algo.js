@@ -227,14 +227,14 @@
     const FW = square ? Sm : W, FH = square ? Sm : H;
     const fx0 = (W - FW) / 2, fy0 = (H - FH) / 2;
     const monoScale = params.monoScale == null ? MONO_SCALE : params.monoScale;
-    const maxSize = Math.sqrt(FW * FH) * SPREAD / Math.sqrt(num) * (arch.name === 'Monumental' ? monoScale : 1);
+    let maxSize = Math.sqrt(FW * FH) * SPREAD / Math.sqrt(num) * (arch.name === 'Monumental' ? monoScale : 1);
     // La tirada del grosor se sigue haciendo aunque la proporción vaya fija, para
     // que la regla de antes siga siendo reproducible con un parámetro. Ojo: no
     // basta para dejar quietos colores y acabados, porque la búsqueda de sitio
     // gasta más o menos azar según el grosor.
     const thickRoll = rng.range(0.62, 0.78);
     const ratio = params.pillRatio == null ? PILL_RATIO : params.pillRatio;
-    const thick = maxSize * (ratio > 0 ? ratio : thickRoll) * (params.thickness || 1);
+    let thick = maxSize * (ratio > 0 ? ratio : thickRoll) * (params.thickness || 1);
     const tol = OL_TOL[arch.name] * Math.min(1.0, num / 8);
 
     // La opción transversal manda sobre el modo propio de la obra.
@@ -246,11 +246,22 @@
     const { pair: bgColors, suelos } = drawBg(ctx, W, H, colors, rng, bgForce, pGrad);
 
     // Margen = extensión máxima de la cápsula desde su centro (hl + radio del cap).
-    // Así todas caben sin recortes → todas conservan la MISMA proporción. El
-    // margen se recorta a medio campo si la cápsula no cabe; desde MONO_SCALE
-    // eso ya no pasa con ningún arquetipo en producción (sí con el mando de
-    // grosor del laboratorio por encima de 1).
-    const reach = maxSize / 4 + thick / 2, mx = Math.min(reach, FW / 2), my = Math.min(reach, FH / 2);
+    // Así todas caben sin recortes → todas conservan la MISMA proporción.
+    // NINGUNA cápsula se sale del papel, ni con su trazo. `reach` es su extensión
+    // máxima desde el centro en cualquier giro (media longitud + radio) y `sw`, lo
+    // que el contorno pinta por fuera. Si no cabe en el lado corto del campo, la
+    // pieza entera se reduce —todas sus cápsulas igual, la proporción se queda—
+    // en vez de recortar el margen: con una sola cápsula pasaba en 1 de cada 4
+    // verticales. Las que ya cabían no cambian: no se gasta ni una tirada más.
+    // `aa`: 1,5 px como mínimo, porque el antialias ya pinta el píxel del canto y
+    // una cápsula que lo roza se lee como cortada.
+    const aa = Math.max(1.5, 2 * u), sw = Math.max(3 * u, thick * 0.035) + aa;
+    let reach = maxSize / 4 + thick / 2;
+    const lim = Math.min(FW, FH) / 2 - sw;
+    if (reach > lim) { const k = lim / reach; maxSize *= k; thick *= k; reach = lim; }
+    const mx = Math.min(reach, FW / 2), my = Math.min(reach, FH / 2);
+    const inX = (x, m) => Math.min(Math.max(x, reach + m), FW - reach - m);
+    const inY = (y, m) => Math.min(Math.max(y, reach + m), FH - reach - m);
     // ⟨esaldia:eu⟩ Arauak toki bat bilatzen dio bakoitzari; aurkitzen ez badu, berdin kokatzen du.
     // ⟨esaldia:es⟩ La regla busca sitio a cada una; si no lo encuentra, la coloca igual.
     // ⟨esaldia:en⟩ The rule looks for a place for each; if it finds none, it places it anyway.
@@ -290,7 +301,12 @@
       const bgL = bgColors.map(c => E.luma(c)), cOk = c => bgL.every(bl => Math.abs(E.luma(c) - bl) > 0.12);
       const pc = colors.filter(cOk).length ? colors.filter(cOk)
         : (colors.filter(c => !bgColors.includes(c)).length ? colors.filter(c => !bgColors.includes(c)) : colors);
-      pills.push({ cx, cy, hl: halfLength, angle, col: E.pickInk(rng, pc, suelos), style: pickFinish(rng, params.finishProbs), thick });
+      const col = E.pickInk(rng, pc, suelos), style = pickFinish(rng, params.finishProbs);
+      // Solo se mueven las que tocarían el canto: el contorno pinta por fuera de la
+      // cápsula y se aparta lo que mide su trazo; las demás, el píxel del antialias.
+      const m = style === 'outline' ? sw : aa;
+      cx = inX(cx, m); cy = inY(cy, m);
+      pills.push({ cx, cy, hl: halfLength, angle, col, style, thick });
     }
     // ⟨/gramatika⟩
 
