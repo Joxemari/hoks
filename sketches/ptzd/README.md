@@ -797,6 +797,24 @@ o una C abrazando algo).
   silueta general sigue siendo de escaleras a escuadra. Batería: bien, pero la
   cuña de verdad subió a 1 de 200 (0,5%, justo el listón): vigilar.
 
+- **Vuelta 4 — la cámara: el vacío metido dentro.** Lo más suyo que le faltaba a
+  la familia. La sajadura dice «casi se suelta»; lo que no tenía equivalente es
+  el **hueco interior al que se llega desde fuera**: el vaciado del alabastro y
+  del granito, la habitación de Tindaya, el blanco rectangular encerrado en el
+  negro de muchos grabados, siempre unido al exterior. Un pasillo de la anchura
+  de la gubia entra por el canto de una placa y acaba en una sala a escuadra
+  (0,10–0,20 del bloque por lado). No es el `calado` —agujero sin salida, de
+  EVOL—: la cámara siempre tiene pasillo, así que el vacío de dentro y el de
+  fuera son el mismo espacio. Guardas: carne alrededor de la sala y a los lados
+  del pasillo (el mismo suelo de 4,6 gubias), la sala no corta la placa, y no se
+  acerca a una sajadura. Las tres salieron mirando: un pasillo pegado a un corte
+  (se leía como el corte que seguía) y dos que la batería cazó como **cinco
+  manchas para cuatro placas**. Medido: **20–23%** de las obras llevan cámara
+  (se intenta en el 22%). Batería: bien. Riesgo con nombre: con gubia fina y a
+  tamaño de miniatura el pasillo casi no se ve y la sala se lee como un agujero
+  suelto; y una sala con pasillo puede leerse como **cerradura** — un signo, que
+  es lo que la familia prohíbe con la cruz. Mirar en grande antes de decidir.
+
 ## Medido
 
 **2000 tiradas** para las cuñas y el reparto, 1200 para la mancha, cuadrado y

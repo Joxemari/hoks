@@ -192,6 +192,9 @@
   // entrenamiento la puso en −18 en las dos vueltas: no es que sobre, es que
   // sobraba tanta. Con las exigencias de arriba, la que queda es la que viaja.
   const P_SAJADURA = 0.22;
+  // La cámara (vuelta 4): un pasillo corto y una sala a escuadra, en fracción del
+  // lado del bloque. Una de cada cinco obras la intenta; no todas tienen sitio.
+  const P_CAMARA = 0.22, CAMARA_PASILLO = [0.08, 0.20], CAMARA_LADO = [0.10, 0.20];
   // Una sajadura APUNTA a otro borde y se queda corta: ni pega en él (sería un
   // corte que suelta) ni se muere en campo abierto (no diría nada). El aire que
   // le queda por delante, en anchuras de gubia.
@@ -1164,6 +1167,81 @@
       sajaduras.push({ pts: cut.pts, poly: cinta(cut.pts, gubia.w * S, rng), drift: pc.drift });
     }
 
+    /* LA CÁMARA. *(vuelta 4)* La sajadura dice «casi se suelta»; lo que en su
+     * obra no tenía equivalente aquí es el VACÍO INTERIOR al que se llega desde
+     * fuera: el hueco tallado dentro del bloque de alabastro o de granito, la
+     * habitación de Tindaya, el blanco rectangular encerrado en el negro de tantos
+     * grabados, unido al papel por un pasillo. No es el `calado` —que es un
+     * agujero sin salida y es de EVOL—: la cámara SIEMPRE tiene su pasillo, así
+     * que el vacío de dentro y el de fuera son el mismo espacio. Es lo más suyo
+     * que le faltaba a la familia: el espacio metido DENTRO de la materia.
+     *
+     * Un pasillo de la anchura de la gubia que entra por el canto de una placa,
+     * corto y recto, y al final una sala a escuadra. La sala tiene que dejar
+     * carne alrededor (el mismo suelo que todo lo demás) y no puede tocar otro
+     * blanco: si tocara, dejaría de ser una sala y sería otro corte. */
+    const camaras = [];
+    const nCam = params.camaras != null ? params.camaras : (rng.bool(P_CAMARA) ? 1 : 0);
+    for (let t = 0; camaras.length < nCam && t < 40; t++) {
+      const cand = piezas.filter(p => Math.abs(area(p.poly)) > areaBloque * 0.16);
+      if (!cand.length) break;
+      const pc = cand[rng.int(0, cand.length - 1)];
+      const ent = entrada(rng, pc, foco, true);
+      const m = pc.poly.length, a = pc.poly[ent.e], b = pc.poly[(ent.e + 1) % m];
+      const p0 = lerp2(a, b, ent.t);
+      let n = norm([-(b[1] - a[1]), b[0] - a[0]]);
+      if (!inside(pc.poly, add(p0, mul(n, 1e-4)))) n = mul(n, -1);
+      const d = dirVec((((snapDir(n, ladeo) + 1) >> 1) << 1) & 7, ladeo), nd = [-d[1], d[0]];
+      const g = gubia.w * S;
+      const pasillo = rng.range(CAMARA_PASILLO[0], CAMARA_PASILLO[1]) * S;
+      const hondo = rng.range(CAMARA_LADO[0], CAMARA_LADO[1]) * S, ancho = rng.range(CAMARA_LADO[0], CAMARA_LADO[1]) * S;
+      const off = rng.range(-0.35, 0.35) * Math.max(0, ancho - 3 * g);   // el pasillo no tiene por qué llegar al centro
+      const q1 = add(p0, mul(d, pasillo));
+      const c0 = add(q1, mul(nd, -ancho / 2 + off)), c1 = add(q1, mul(nd, ancho / 2 + off));
+      const sala = [c0, c1, add(c1, mul(d, hondo)), add(c0, mul(d, hondo))];
+      // Dentro de la placa y con carne alrededor, salvo por el canto de entrada.
+      if (!sala.every(v => inside(pc.poly, v))) continue;
+      // Las esquinas dentro no bastan en una placa cóncava: un lado de la sala
+      // puede salir y volver a entrar, y entonces parte la placa en dos (lo cazó
+      // la batería: cinco manchas para cuatro placas).
+      let corta = false;
+      for (let k = 0; k < 4 && !corta; k++)
+        for (let i = 0; i < pc.poly.length && !corta; i++)
+          if (cross(sala[k], sala[(k + 1) % 4], pc.poly[i], pc.poly[(i + 1) % pc.poly.length])) corta = true;
+      if (corta) continue;
+      let carne = Infinity;
+      for (let i = 0; i < m; i++) {
+        const dd = Math.abs(i - ent.e) % m; if (Math.min(dd, m - dd) <= 6) continue;
+        for (let k = 0; k < 4; k++) {
+          const A = sala[k], B = sala[(k + 1) % 4];
+          for (let s2 = 0; s2 <= 4; s2++) carne = Math.min(carne, distSeg(lerp2(A, B, s2 / 4), pc.poly[i], pc.poly[(i + 1) % m]));
+        }
+      }
+      if (carne < GROSOR_MIN * g) continue;
+      // Y el PASILLO también deja carne a los lados. La primera versión no lo
+      // miraba, y en la hoja salió un pasillo que corría pegado a un corte: se
+      // leía como el corte que seguía, y la sala como un agujero suelto.
+      const tramo = []; for (let k = 0; k <= 12; k++) tramo.push(lerp2(p0, q1, k / 12));
+      const mE = pc.poly.length;
+      if (hilo(pc.poly, tramo, i => { const dd = Math.abs(i - ent.e) % mE; return Math.min(dd, mE - dd) <= 6; })
+          < HILO_MIN * g) continue;
+      // Ni sajadura ni otra sala en medio, NI CERCA: entre la sala y una
+      // sajadura vecina quedaba una tira de carne que se soltaba sola (cinco
+      // manchas para cuatro placas, en la batería). Mismo suelo que el hilo.
+      const bordes = [[p0, q1]].concat(sala.map((v, k) => [v, sala[(k + 1) % 4]]));
+      const lejos = v => !inside(sala, v) && bordes.every(([A, B]) => distSeg(v, A, B) >= HILO_MIN * g);
+      const otros = sajaduras.concat(camaras).filter(o => o.drift === pc.drift);
+      if (otros.some(o => {
+        const pts = o.sala ? o.pts.concat(o.sala) : o.pts, dens = [];
+        for (let k = 0; k < pts.length - 1; k++) for (let j = 0; j < 6; j++) dens.push(lerp2(pts[k], pts[k + 1], j / 6));
+        return !dens.concat([pts[pts.length - 1]]).every(lejos);
+      })) continue;
+      // Un poco de mano: las esquinas de la sala no están a regla.
+      const mano = sala.map(v => add(v, [rng.range(-0.25, 0.25) * g, rng.range(-0.25, 0.25) * g]));
+      const pas = cinta([p0, add(q1, mul(d, g * 0.6))], g, rng);
+      camaras.push({ pts: [p0, q1], sala: mano, pasillo: pas, drift: pc.drift });
+    }
+
     // ── Dibujo ───────────────────────────────────────────────────────────────
     // El orden importa: se rellenan TODAS las placas, después entra la veta
     // recortada contra ellas, y sólo entonces se repasan los contornos. Así el
@@ -1218,13 +1296,23 @@
       ctx.fill();
     }
 
+    // Las cámaras, igual: el pasillo y la sala son suelo.
+    for (const c of camaras) {
+      for (const poly of [c.pasillo, c.sala]) {
+        if (!poly) continue;
+        ctx.beginPath();
+        poly.forEach((p, i) => { const q = toPx(add(p, c.drift)); if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); });
+        ctx.closePath(); ctx.fill();
+      }
+    }
+
     E.grain(ctx, W, H, tintas.concat([col.ground]), grainScale, u, seed);
 
     // Lo medido, que es lo que manda sobre lo declarado.
     const mancha = piezas.reduce((s, p) => s + Math.abs(area(p.poly)), 0) / (FW * FH);
     return {
       pal, tipo: tipo.key, gubia: gubia.key, col, inks: tintas,
-      piezas: piezas.length, sajaduras: sajaduras.length, cortes: cortes.length,
+      piezas: piezas.length, sajaduras: sajaduras.length, camaras: camaras.length, cortes: cortes.length,
       faltan, escalones, tintas: tintas.length, seguir: +seguir.toFixed(2), pulso: +(pulso / S).toFixed(4), morfa: +morfa.toFixed(3),
       pedidos: nCortes,
       hondura: piezas.reduce((m, p) => Math.max(m, p.hondura), 0),
@@ -1288,6 +1376,7 @@
       { key: 'Gubia',    val: res.gubia, rarity: rar(pGubia) },
       { key: 'Piezas',   val: String(res.piezas), rarity: rar(pPz) },
       { key: 'Sajadura', val: res.sajaduras ? String(res.sajaduras) : '—', rarity: rar(pSj) },
+      { key: 'Cámara',   val: res.camaras ? String(res.camaras) : '—', rarity: rar(res.camaras ? 0.21 : 0.79) },
       { key: 'Faltan',   val: res.faltan ? String(res.faltan) : '—', rarity: rar(pFl) },
       { key: 'Escalones', val: String(res.escalones), rarity: rar(pEs) },
       { key: 'Tintas',   val: String(res.tintas), colors: res.inks, rarity: rar(pTn) },
