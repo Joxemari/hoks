@@ -421,7 +421,7 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
         wrap.appendChild(c); wrap.appendChild(x); strip.appendChild(wrap);
       });
     }
-    function render() { renderSelect(); renderStrip(); }
+    function render() { renderSelect(); renderStrip(); if (opts.onChange) { try { opts.onChange(); } catch (e) {} } }
 
     // ── Acciones ─────────────────────────────────────────────────────────────
     // Apartar una pieza no tiene por qué ir al lote que esté abierto: mirando
@@ -730,7 +730,39 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
 
     // El pliego se elige una sola vez y aquí: la descarga de la obra y la de su
     // cartela tienen que hablar del mismo papel.
+    // ── Drops (diciembre de 2026) ───────────────────────────────────────────
+    // Un drop es un lote con su receta de tirada: familia, formato, paleta,
+    // cuántas y desde qué seed. Las piezas se eligen en sketches/_drop/; lo
+    // elegido son los items del lote, así que apartar, sacar y publicar son
+    // los de siempre.
+    function createDrop(name, drop) {
+      const b = { id: Date.now(), name: String(name || '').trim() || 'drop', status: 'open', created: Date.now(), items: [], drop };
+      batches.unshift(b); openId = b.id; localStorage.setItem(OPEN_KEY, String(openId));
+      schedulePush(b.id); render();
+      return b;
+    }
+    function openLot(id) {
+      openId = id; if (id) localStorage.setItem(OPEN_KEY, String(id)); else localStorage.removeItem(OPEN_KEY);
+      render();
+    }
+    function has(work, seed) {
+      const b = openBatch();
+      return !!(b && b.items.some(it => it.work === work && (it.seed >>> 0) === (seed >>> 0)));
+    }
+    // Elegir y deselegir con el mismo gesto. Lo publicado no se quita desde aquí:
+    // despublicar es otra decisión.
+    function toggle(work, seed) {
+      const b = openBatch(); if (!b) return false;
+      const i = b.items.findIndex(it => it.work === work && (it.seed >>> 0) === (seed >>> 0));
+      if (i < 0) return addTo(b.id, seed);
+      if (b.items[i].published) { toast('Publicada: no se quita desde aquí'); return true; }
+      b.items.splice(i, 1); schedulePush(b.id); render();
+      return false;
+    }
+
     return { add, addTo, attach, refresh: render, renderFull, sheet: () => $('hb-res').value,
+             createDrop, openLot, has, toggle,
+             get all() { return batches; },
              get open() { return openBatch(); } };
   }
 

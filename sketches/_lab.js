@@ -631,6 +631,11 @@ details.afinado > .hintline.lab-legend { margin:6px 0 2px; }
     const add = $('hb-add');
     if (add) { add.classList.add('lab-push'); add.innerHTML = '+ Al lote<kbd>a</kbd>';
       add.addEventListener('mousedown', e => e.preventDefault()); bar.appendChild(add); }
+    // Y producir: el drop tira en auto y se elige en su propia página.
+    const dropA = document.createElement('a');
+    dropA.href = '../_drop/'; dropA.textContent = '▶ drop'; dropA.title = 'Lanzar un drop: la regla en auto, muchas piezas, eliges las que se quedan';
+    dropA.style.cssText = 'font-size:10px;letter-spacing:.08em;color:inherit;text-decoration:none;border-bottom:1px solid currentColor;margin-left:8px;align-self:center';
+    bar.appendChild(dropA);
 
     // La sección de la columna que era "mirar y elegir" se queda en el lote.
     const bp = $('batchPanel'), sec = bp && bp.closest('.sec');
@@ -782,7 +787,7 @@ details.afinado > .hintline.lab-legend { margin:6px 0 2px; }
     const panel = document.querySelector('.panel'); if (!panel) return [];
     const out = [];
     panel.querySelectorAll('select, input[type=range]').forEach(c => {
-      if (RULE_FREE.has(c.id) || c.closest('#palPicker') || c.closest('.hb-row, .hb-exprow')) return;
+      if (RULE_FREE.has(c.id) || c.closest('#palPicker, [data-free]') || c.closest('.hb-row, .hb-exprow')) return;
       if (/^hb-/.test(c.id)) return;
       // El % de degradado en auto: el harness lo pone al cargar desde
       // WORK.BG_GRADIENT, así que su auto es ese, no el value del HTML.

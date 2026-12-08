@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>drop · lab — hoks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700&display=swap">
+<style>
+  /* EL DROP. Producir es elegir, no componer: se decide qué se tira (familia,
+     formato, paleta, cuántas), la regla tira con todo en auto y aquí se
+     repasan todas y se elige. Lo elegido es el lote: sacar y publicar son los
+     de siempre. El laboratorio de cada familia sigue siendo la mesa de trabajo;
+     esto es la producción. */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --ink:#0a0a0a; --ink3:#8a8983; --border:#e7e5df; --surface:#f3f1ec; --paper:#fbfbfa; --blue:#000ef7; --acid:#dcff32; --red:#c0392b;
+          --f:'Courier New',Courier,monospace; --geo:"League Spartan","Century Gothic",Futura,system-ui,sans-serif; }
+  body { font-family: var(--f); background: var(--paper); color: var(--ink); display: grid; grid-template-columns: 290px 1fr; height: 100vh; overflow: hidden; }
+  .panel { border-right: 1px solid var(--border); padding: 1.2rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; }
+  .lab-title { font-family: var(--geo); font-size: 20px; font-weight: 700; letter-spacing: 0.02em; }
+  .lab-title small { display:block; font-family:var(--f); font-size:9px; font-weight:400; color:var(--ink3); letter-spacing:0.1em; margin-top:3px; }
+  a.back { font-size: 10px; color: var(--ink); letter-spacing: 0.06em; text-decoration: none; border-bottom: 1px solid var(--border); padding-bottom: 3px; align-self: flex-start; }
+  .step { display: flex; flex-direction: column; gap: 6px; }
+  .step h2 { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; display: flex; gap: 6px; align-items: baseline; }
+  .step h2 .n { font-family: var(--geo); font-size: 15px; }
+  .hint { font-size: 9px; color: var(--ink3); letter-spacing: 0.04em; line-height: 1.6; }
+  select, input[type=number], input[type=text] { font-family: var(--f); font-size: 11px; padding: 7px; border: 1px solid var(--border); border-radius: 2px; background: #fff; color: var(--ink); width: 100%; }
+  button { font-family: var(--f); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid var(--ink); background: var(--ink); color: #fff; border-radius: 2px; padding: 8px; cursor: pointer; width: 100%; }
+  button.ghost { background: transparent; color: var(--ink); border-color: var(--border); }
+  button:disabled { opacity: .35; cursor: default; }
+  button:not(:disabled):hover { opacity: 0.8; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .seg { display: flex; gap: 4px; flex-wrap: wrap; }
+  .seg button { flex: 1; width: auto; font-size: 9px; background: transparent; color: var(--ink3); border-color: var(--border); padding: 7px 4px; }
+  .seg button.on { border-color: var(--ink); color: var(--ink); background: #fff; }
+  .row { display: flex; gap: 6px; align-items: center; }
+  .launch { background: var(--blue); border-color: var(--blue); font-size: 12px; padding: 12px; }
+  .resumen { font-size: 10px; line-height: 1.7; border: 1px solid var(--border); border-radius: 2px; padding: 8px; background: #fff; }
+  .resumen b { font-weight: 700; }
+  .drops { display: flex; flex-direction: column; gap: 4px; max-height: 180px; overflow-y: auto; }
+  .drops button { text-align: left; text-transform: none; letter-spacing: .02em; font-weight: 400; background: transparent; color: var(--ink); border-color: var(--border); }
+  .drops button.on { border-color: var(--ink); font-weight: 700; }
+  hr { border: 0; border-top: 1px solid var(--border); }
+
+  /* ── Escenario ─────────────────────────────────────────────────────────── */
+  .stage { display: flex; flex-direction: column; min-width: 0; background: var(--surface); }
+  .bar { display: flex; gap: 10px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--paper); flex-wrap: wrap; }
+  .bar .ttl { font-family: var(--geo); font-size: 17px; font-weight: 700; margin-right: auto; }
+  .bar .ttl small { display: block; font-family: var(--f); font-size: 10px; font-weight: 400; color: var(--ink3); margin-top: 2px; }
+  .bar .seg button { flex: 0 0 auto; padding: 6px 10px; }
+  .count { font-family: var(--geo); font-size: 15px; font-weight: 700; }
+  .count .acid { background: var(--acid); padding: 1px 6px; }
+  .bar input[type=range] { width: 110px; }
+  .grid { flex: 1; overflow-y: auto; padding: 16px; display: grid; gap: 14px; align-content: start;
+          grid-template-columns: repeat(auto-fill, minmax(var(--cell, 200px), 1fr)); }
+  .empty { margin: auto; text-align: center; color: var(--ink3); font-size: 11px; line-height: 1.8; padding: 4rem; }
+  .empty b { font-family: var(--geo); color: var(--ink); font-size: 22px; display: block; margin-bottom: 6px; }
+  figure { position: relative; cursor: pointer; outline: none; }
+  figure .frame { background: #fff; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; }
+  figure canvas { display: block; width: 100%; height: auto; }
+  figure .ph { width: 100%; background: repeating-linear-gradient(45deg, #ece9e3 0 6px, #f3f1ec 6px 12px); }
+  figure figcaption { font-size: 9px; color: var(--ink3); letter-spacing: .04em; margin-top: 4px; display: flex; justify-content: space-between; gap: 6px; }
+  figure:focus-visible .frame { outline: 2px solid var(--blue); outline-offset: 2px; }
+  figure.pick .frame { border: 4px solid var(--acid); box-shadow: 0 0 0 1px var(--ink); }
+  figure.pick figcaption .st { color: var(--ink); font-weight: 700; }
+  figure.pub figcaption .st { color: var(--blue); }
+  figure .tick { position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 50%; background: var(--acid); border: 1px solid var(--ink);
+                 display: none; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; }
+  figure.pick .tick { display: flex; }
+  .grid.only-picks figure:not(.pick) { display: none; }
+
+  /* La lupa: la pieza grande, con sus rasgos, sin salir del grid. */
+  .lupa { position: fixed; inset: 0; background: rgba(251,251,250,.97); display: none; grid-template-columns: 1fr 280px; z-index: 50; }
+  .lupa.on { display: grid; }
+  .lupa .big { display: flex; align-items: center; justify-content: center; padding: 2rem; min-width: 0; }
+  .lupa .big canvas { max-width: 100%; max-height: calc(100vh - 4rem); box-shadow: 0 2px 24px rgba(0,0,0,.08); }
+  .lupa aside { border-left: 1px solid var(--border); padding: 1.2rem; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; background: var(--paper); }
+  .lupa .t { display: flex; justify-content: space-between; gap: 8px; font-size: 10px; }
+  .lupa .t .k { color: var(--ink3); text-transform: uppercase; font-size: 9px; letter-spacing: .06em; }
+  .lupa .t .v { font-weight: 700; text-align: right; }
+  .keys { font-size: 9px; color: var(--ink3); line-height: 1.9; }
+  kbd { font-family: var(--f); font-size: 9px; border: 1px solid var(--border); border-radius: 2px; padding: 0 4px; background: #fff; color: var(--ink); }
+</style>
+</head>
+<body>
+<aside class="panel" data-free>
+  <a class="back" href="../../admin.html#lotes">← panel</a>
+  <div class="lab-title">Drop<small>se decide qué se tira · la regla tira en auto · tú eliges</small></div>
+
+  <div class="step">
+    <h2><span class="n">1</span> Familia</h2>
+    <select id="fam"></select>
+  </div>
+  <div class="step">
+    <h2><span class="n">2</span> Formato</h2>
+    <div class="seg" id="fmt"></div>
+    <span class="hint">Uno por drop: así el grid se compara de verdad.</span>
+  </div>
+  <div class="step">
+    <h2><span class="n">3</span> Paleta</h2>
+    <div id="palPicker"></div>
+    <span class="hint">Todas = la regla de producción · una = el capítulo · varias = el azar solo entre las marcadas.</span>
+  </div>
+  <div class="step">
+    <h2><span class="n">4</span> Cuántas</h2>
+    <div class="seg" id="qty"></div>
+    <div class="row"><input type="number" id="qtyN" min="12" max="1000" step="12" value="96"></div>
+  </div>
+  <div class="step">
+    <h2><span class="n">5</span> Nombre</h2>
+    <input type="text" id="name" placeholder="drop · …">
+    <div class="row"><span class="hint" style="flex:1">seed base <b id="baseV">—</b></span>
+      <button class="ghost" id="reroll" style="width:auto;padding:5px 8px" title="Otra seed base: otras piezas">⟲ otra</button></div>
+  </div>
+  <div class="resumen" id="resumen"></div>
+  <button class="launch" id="launch">▶ Lanzar drop</button>
+  <span class="hint">Lanzar crea el lote del drop (se guarda en GitHub con tu sesión de admin). No publica nada: publicar es el botón del lote, con lo elegido.</span>
+
+  <hr>
+  <div class="step">
+    <h2>Drops</h2>
+    <div class="drops" id="drops"><span class="hint">—</span></div>
+  </div>
+  <hr>
+  <div class="step">
+    <h2>Lo elegido</h2>
+    <div id="batchPanel"></div>
+  </div>
+</aside>
+
+<main class="stage">
+  <div class="bar">
+    <div class="ttl" id="ttl">Sin drop<small id="sub"></small></div>
+    <div class="count" id="count"></div>
+    <div class="seg" id="view">
+      <button class="on" data-v="all">Todas</button>
+      <button data-v="picks">Elegidas</button>
+    </div>
+    <button class="ghost" id="newDrop" style="width:auto;padding:6px 10px;display:none">+ drop nuevo</button>
+    <label class="hint">tamaño <input type="range" id="cell" min="120" max="360" step="20" value="200"></label>
+  </div>
+  <div class="grid" id="grid">
+    <div class="empty"><b>Lanza un drop</b>Elige familia, formato, paleta y cuántas.<br>Luego repásalas aquí y marca las que se quedan.<br><br>
+      <span class="keys"><kbd>clic</kbd> o <kbd>espacio</kbd> elige · <kbd>←↑→↓</kbd> se mueve · <kbd>intro</kbd> lupa · <kbd>e</kbd> solo elegidas</span></div>
+  </div>
+</main>
+
+<div class="lupa" id="lupa">
+  <div class="big" id="lupaBig"></div>
+  <aside>
+    <div class="lab-title" id="lupaT" style="font-size:16px"></div>
+    <div id="lupaTraits"></div>
+    <button id="lupaPick">Elegir</button>
+    <a class="back" id="lupaLab" href="#" target="_blank">abrir en su laboratorio ↗</a>
+    <div class="keys"><kbd>espacio</kbd> elige · <kbd>←</kbd><kbd>→</kbd> anterior / siguiente · <kbd>esc</kbd> vuelve al grid</div>
+  </aside>
+</div>
+
+<script src="../../palette-picker.js?v=6"></script>
+<script src="../../gh-store.js"></script>
+<script src="../../usage.js?v=7"></script>
+<script src="../_lab.js?v=13"></script>
+<script src="../_batch.js?v=13"></script>
+<script src="../_cartela.js?v=7"></script>
+<script src="../_engine.js?v=8"></script>
+<script>
+const $ = id => document.getElementById(id);
+const E = HOKS;
+const FMT_LABEL = { square: '□ cuadrado', horizontal: '▭ apaisado', vertical: '▯ vertical', double: '▭▭ doble' };
+const QTY = [48, 96, 144, 300];
+const THUMB = 240;          // lado corto de la miniatura, en px de lienzo
+const BASE = 1000;          // lo mismo que mandan los harnesses en la receta
+
+let PALETTES = E.normalizePalettes(E.DEFAULTS);
+let WORKS = [];
+let form = { fam: null, fmt: null, n: 96, base: newBase() };
+let drop = null;            // el drop abierto: { id, name, drop:{work, format, pal, n, base} }
+let figs = [];              // una por seed del drop
+let focusI = 0, lupaI = -1;
+
+function newBase() { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] >>> 0; }
+const seedAt = (base, i) => HOKSLAB.sheetSeed(base, i);
+const famName = slug => { const w = WORKS.find(x => x.slug === slug); return w ? w.name : slug.toUpperCase(); };
+
+// ── La paleta del drop ───────────────────────────────────────────────────────
+// Se guarda por NOMBRE, no por índice: la lista cambia (se retiran paletas) y
+// el drop tiene que poder abrirse otro día.
+const palPicker = HOKSLAB.mountPalettePicker($('palPicker'), { palettes: PALETTES, onChange: () => resumen() });
+function palMetaFromPicker() {
+  const sel = palPicker.selection;
+  if (sel !== 'auto') return { modo: 'una', name: PALETTES[sel] ? PALETTES[sel].name : null };
+  const m = palPicker.marcadas;
+  return m.length ? { modo: 'varias', names: m } : { modo: 'todas' };
+}
+function palOpts(meta) {
+  if (meta.modo === 'una') {
+    const i = PALETTES.findIndex(p => p.name === meta.name);
+    return i >= 0 ? { palettes: PALETTES, locked: true, lockedIdx: i } : { palettes: PALETTES };
+  }
+  if (meta.modo === 'varias') {
+    const sub = PALETTES.filter(p => (meta.names || []).includes(p.name));
+    if (sub.length) return { palettes: sub.map(p => Object.assign({}, p, { prob: 1 / sub.length })) };
+  }
+  return { palettes: PALETTES };
+}
+function palSel(meta) {
+  if (meta.modo !== 'una') return 'auto';
+  const i = PALETTES.findIndex(p => p.name === meta.name);
+  return i >= 0 ? i : 'auto';
+}
+const palText = m => m.modo === 'una' ? m.name : m.modo === 'varias' ? (m.names || []).length + ' paletas: ' + (m.names || []).join(', ') : 'todas, al azar';
+
+// ── Formulario ───────────────────────────────────────────────────────────────
+function fillFamilies() {
+  const sel = $('fam');
+  sel.innerHTML = HOKSLAB.GRADUATED.map(s => {
+    const w = WORKS.find(x => x.slug === s);
+    return `<option value="${s}">${famName(s)}${w && w.active ? '' : ' · (fuera de la web)'}</option>`;
+  }).join('');
+  if (!form.fam) form.fam = (WORKS.find(w => w.active && HOKSLAB.GRADUATED.includes(w.slug)) || { slug: HOKSLAB.GRADUATED[0] }).slug;
+  sel.value = form.fam;
+  fillFormats();
+}
+function fillFormats() {
+  const list = E.formatsFor(form.fam, WORKS) || (E[form.fam.toUpperCase()] && E[form.fam.toUpperCase()].FORMATS) || E.FORMATS;
+  if (!list.includes(form.fmt)) form.fmt = list[0];
+  $('fmt').innerHTML = list.map(f => `<button data-f="${f}" class="${f === form.fmt ? 'on' : ''}">${FMT_LABEL[f] || f}</button>`).join('');
+  $('fmt').querySelectorAll('button').forEach(b => b.onclick = () => { form.fmt = b.dataset.f; fillFormats(); });
+  resumen();
+}
+function fillQty() {
+  $('qty').innerHTML = QTY.map(q => `<button data-q="${q}" class="${q === form.n ? 'on' : ''}">${q}</button>`).join('');
+  $('qty').querySelectorAll('button').forEach(b => b.onclick = () => { form.n = +b.dataset.q; $('qtyN').value = form.n; fillQty(); });
+  resumen();
+}
+$('qtyN').oninput = () => { form.n = Math.max(12, Math.min(1000, parseInt($('qtyN').value, 10) || 96)); fillQty(); };
+$('fam').onchange = () => { form.fam = $('fam').value; fillFormats(); };
+$('reroll').onclick = () => { form.base = newBase(); resumen(); };
+$('name').oninput = () => resumen();
+
+function defaultName() {
+  const m = palMetaFromPicker(), d = new Date().toISOString().slice(0, 10);
+  return `drop · ${famName(form.fam)} · ${m.modo === 'una' ? m.name : m.modo === 'varias' ? 'varias' : 'todas'} · ${d}`;
+}
+function resumen() {
+  $('baseV').textContent = form.base;
+  $('name').placeholder = defaultName();
+  const m = palMetaFromPicker();
+  $('resumen').innerHTML = `<b>${form.n}</b> piezas de <b>${famName(form.fam)}</b>, en <b>${(FMT_LABEL[form.fmt] || form.fmt || '').replace(/^\S+\s/, '')}</b>, paleta <b>${palText(m)}</b>. ` +
+    `Todo lo demás, la regla en auto.`;
+  schedulePreview();
+}
+// Antes de lanzar se ve cómo sale: las 24 primeras con lo elegido arriba. No
+// se guarda nada ni se puede elegir; elegir es del drop lanzado.
+let prevT = null;
+function schedulePreview() {
+  if (drop && !drop.preview) return;          // con un drop abierto, el grid es suyo
+  clearTimeout(prevT);
+  prevT = setTimeout(() => {
+    if (!E[form.fam.toUpperCase()]) return;
+    openDrop({ id: null, preview: true, name: 'Vista previa',
+               drop: { work: form.fam, format: form.fmt, pal: palMetaFromPicker(), n: Math.min(24, form.n), base: form.base, params: {} } });
+  }, 250);
+}
+$('newDrop').onclick = () => { drop = null; batch.openLot(null); listDrops(); schedulePreview(); };
+
+// ── Lanzar ───────────────────────────────────────────────────────────────────
+$('launch').onclick = () => {
+  if (!getToken()) { if (!confirm('Sin sesión de admin el drop no se guarda en GitHub: se puede mirar y elegir, pero se queda en este navegador. ¿Seguir?')) return; }
+  const meta = { work: form.fam, format: form.fmt, pal: palMetaFromPicker(), n: form.n, base: form.base, params: {} };
+  const name = $('name').value.trim() || defaultName();
+  const b = batch.createDrop(name, meta);
+  openDrop(b);
+  form.base = newBase(); $('name').value = ''; resumen();
+};
+function getToken() { try { return localStorage.getItem('hoks-gh-token') || ''; } catch (e) { return ''; } }
+
+// ── El grid ──────────────────────────────────────────────────────────────────
+// Trescientas piezas no se pintan de golpe: se pinta lo que está a la vista,
+// en una cola, una pieza por vuelta, para que el scroll no se trabe.
+const queue = [];
+let pumping = false;
+function pump() {
+  if (pumping) return; pumping = true;
+  const step = () => {
+    const f = queue.shift();
+    if (!f) { pumping = false; return; }
+    if (!f.drawn) drawThumb(f);
+    setTimeout(step, 0);
+  };
+  step();
+}
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { const f = e.target.__fig; if (e.isIntersecting && f && !f.drawn && !queue.includes(f)) { queue.push(f); } });
+  pump();
+}, { root: $('grid'), rootMargin: '600px' });
+
+function drawThumb(f) {
+  const d = drop.drop, A = E[d.work.toUpperCase()];
+  const dims = E.fmtDims(d.format, THUMB);
+  const c = document.createElement('canvas'); c.width = dims.W; c.height = dims.H;
+  try { f.res = A.render(c.getContext('2d'), dims.W, dims.H, f.seed, { ...palOpts(d.pal), params: d.params || {} }); }
+  catch (e) { f.res = null; }
+  f.frame.innerHTML = ''; f.frame.appendChild(c); f.drawn = true;
+  f.pal.textContent = f.res && f.res.pal ? f.res.pal.name : '';
+}
+
+function openDrop(b) {
+  drop = b; if (!b.preview) { clearTimeout(prevT); batch.openLot(b.id); }
+  const d = b.drop, A = E[d.work.toUpperCase()];
+  $('ttl').firstChild.textContent = b.name;
+  $('newDrop').style.display = b.preview ? 'none' : '';
+  $('sub').textContent = (b.preview ? 'así sale · ' : '') + `${famName(d.work)} · ${FMT_LABEL[d.format] || d.format} · ${palText(d.pal)} · ${d.n} piezas · base ${d.base}`;
+  const grid = $('grid'); grid.innerHTML = ''; queue.length = 0; figs = [];
+  if (!A) { grid.innerHTML = `<div class="empty"><b>No carga ${famName(d.work)}</b>Su algo.js no está.</div>`; return; }
+  const dims = E.fmtDims(d.format, THUMB);
+  for (let i = 0; i < d.n; i++) {
+    const seed = seedAt(d.base, i);
+    const fig = document.createElement('figure'); fig.tabIndex = -1;
+    const frame = document.createElement('div'); frame.className = 'frame';
+    const ph = document.createElement('div'); ph.className = 'ph'; ph.style.aspectRatio = dims.W + ' / ' + dims.H; frame.appendChild(ph);
+    const tick = document.createElement('span'); tick.className = 'tick'; tick.textContent = '✓';
+    const cap = document.createElement('figcaption');
+    const l = document.createElement('span'); l.textContent = (i + 1) + ' · #' + seed;
+    const pal = document.createElement('span');
+    const st = document.createElement('span'); st.className = 'st';
+    cap.appendChild(l); cap.appendChild(pal); cap.appendChild(st);
+    fig.appendChild(frame); fig.appendChild(tick); fig.appendChild(cap);
+    const f = { i, seed, fig, frame, pal, st, drawn: false, res: null };
+    fig.__fig = f;
+    fig.onclick = ev => { setFocus(i); toggle(f); };
+    fig.ondblclick = ev => { ev.preventDefault(); openLupa(i); };
+    grid.appendChild(fig); figs.push(f); io.observe(fig);
+  }
+  focusI = 0; marks(); listDrops();
+}
+function toggle(f) {
+  if (drop.preview) { $('count').innerHTML = '<span class="acid">vista previa</span> · lanza el drop para elegir'; return; }
+  batch.toggle(drop.drop.work, f.seed);
+  marks();
+}
+// Lo elegido es el lote: se lee de ahí cada vez, no se lleva aparte.
+function marks() {
+  if (!drop) return;
+  if (drop.preview) { $('count').innerHTML = `vista previa · ${figs.length} de ${form.n}`; return; }
+  const lot = batch.all.find(b => b.id === drop.id) || drop;
+  const by = new Map((lot.items || []).map(it => [it.seed >>> 0, it]));
+  let n = 0;
+  figs.forEach(f => {
+    const it = by.get(f.seed);
+    f.fig.classList.toggle('pick', !!it); f.fig.classList.toggle('pub', !!(it && it.published));
+    f.st.textContent = it ? (it.published ? 'publicada' : 'elegida') : '';
+    if (it) n++;
+  });
+  $('count').innerHTML = `<span class="acid">${n}</span> elegidas de ${figs.length}`;
+  if (lupaI >= 0) lupaPickBtn();
+}
+function setFocus(i) {
+  if (!figs.length) return;
+  focusI = Math.max(0, Math.min(figs.length - 1, i));
+  figs[focusI].fig.focus({ preventScroll: false });
+}
+function cols() {
+  if (figs.length < 2) return 1;
+  const top = figs[0].fig.offsetTop; let c = 0;
+  while (c < figs.length && figs[c].fig.offsetTop === top) c++;
+  return Math.max(1, c);
+}
+
+// ── La lupa ──────────────────────────────────────────────────────────────────
+function openLupa(i) {
+  lupaI = Math.max(0, Math.min(figs.length - 1, i));
+  const f = figs[lupaI], d = drop.drop, A = E[d.work.toUpperCase()];
+  const dims = E.previewDims(d.format);
+  const c = document.createElement('canvas'); c.width = dims.W; c.height = dims.H;
+  const res = A.render(c.getContext('2d'), dims.W, dims.H, f.seed, { ...palOpts(d.pal), params: d.params || {} });
+  $('lupaBig').innerHTML = ''; $('lupaBig').appendChild(c);
+  $('lupaT').textContent = `${famName(d.work)} #${f.seed}`;
+  let t = null; try { t = A.traits(res); } catch (e) {}
+  $('lupaTraits').innerHTML = t ? t.list.map(x => `<div class="t"><span class="k">${x.key}</span><span class="v">${x.val}${x.freqText ? ` <span style="font-weight:400;color:var(--ink3)">· ${x.freqText}</span>` : ''}</span></div>`).join('') +
+    `<div class="t" style="border-top:1px solid var(--border);padding-top:5px"><span class="k">Overall</span><span class="v">${t.overall}</span></div>` : '';
+  $('lupaLab').href = '../' + d.work + '/?seed=' + f.seed;
+  $('lupa').classList.add('on'); lupaPickBtn();
+}
+function lupaPickBtn() {
+  const f = figs[lupaI]; if (!f) return;
+  const on = f.fig.classList.contains('pick');
+  $('lupaPick').textContent = on ? '✓ Elegida · quitar' : 'Elegir';
+}
+$('lupaPick').onclick = () => { if (lupaI >= 0) toggle(figs[lupaI]); };
+function closeLupa() { $('lupa').classList.remove('on'); if (lupaI >= 0) setFocus(lupaI); lupaI = -1; }
+
+// ── Teclado ──────────────────────────────────────────────────────────────────
+document.addEventListener('keydown', e => {
+  if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement && document.activeElement.tagName)) return;
+  if (!figs.length) return;
+  const lupaOn = lupaI >= 0;
+  if (e.key === 'Escape') { if (lupaOn) closeLupa(); return; }
+  if (e.key === ' ' || e.key === 'x') { e.preventDefault(); toggle(figs[lupaOn ? lupaI : focusI]); return; }
+  if (lupaOn) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); openLupa(lupaI + 1); }
+    if (e.key === 'ArrowLeft')  { e.preventDefault(); openLupa(lupaI - 1); }
+    return;
+  }
+  const c = cols();
+  if (e.key === 'ArrowRight') { e.preventDefault(); setFocus(focusI + 1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); setFocus(focusI - 1); }
+  else if (e.key === 'ArrowDown') { e.preventDefault(); setFocus(focusI + c); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); setFocus(focusI - c); }
+  else if (e.key === 'Enter') { e.preventDefault(); openLupa(focusI); }
+  else if (e.key === 'e') { setView($('grid').classList.contains('only-picks') ? 'all' : 'picks'); }
+});
+function setView(v) {
+  $('grid').classList.toggle('only-picks', v === 'picks');
+  $('view').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+}
+$('view').querySelectorAll('button').forEach(b => b.onclick = () => setView(b.dataset.v));
+$('cell').oninput = () => $('grid').style.setProperty('--cell', $('cell').value + 'px');
+
+// ── Drops guardados ──────────────────────────────────────────────────────────
+function listDrops() {
+  const list = batch.all.filter(b => b.drop && b.status !== 'closed');
+  const host = $('drops');
+  if (!list.length) { host.innerHTML = '<span class="hint">Aún no hay drops.</span>'; return; }
+  host.innerHTML = '';
+  list.forEach(b => {
+    const pub = b.items.filter(i => i.published).length;
+    const bt = document.createElement('button');
+    bt.className = drop && drop.id === b.id ? 'on' : '';
+    bt.textContent = `${b.name} · ${b.items.length}/${b.drop.n}` + (pub ? ` · ${pub} publ.` : '');
+    bt.onclick = () => openDrop(b);
+    host.appendChild(bt);
+  });
+}
+
+// ── El lote ──────────────────────────────────────────────────────────────────
+// La receta de una seed del drop: la regla en auto, la paleta del drop.
+function recipeFor(seed) {
+  if (!drop) return null;
+  const d = drop.drop, A = E[d.work.toUpperCase()];
+  const c = document.createElement('canvas'); c.width = c.height = 8;
+  let palName = null;
+  try { const r = A.render(c.getContext('2d'), 8, 8, seed >>> 0, { ...palOpts(d.pal), params: d.params || {} }); palName = r && r.pal && r.pal.name; } catch (e) {}
+  return { work: d.work, seed: seed >>> 0, format: d.format, base: BASE, params: { ...(d.params || {}) }, palSel: palSel(d.pal), palName, drop: drop.id };
+}
+const batch = HOKSBATCH.mount($('batchPanel'), {
+  work: 'drop', getRecipe: recipeFor, getPalettes: () => PALETTES, getSeed: () => figs[focusI] && figs[focusI].seed,
+  toast: m => { $('sub').dataset.toast = m; },
+  onChange: () => { marks(); listDrops(); },
+});
+// En el drop se elige en el grid: el «+ al lote» del panel sobra.
+const addBtn = $('batchPanel').querySelector('#hb-add'); if (addBtn) addBtn.style.display = 'none';
+
+HOKSLAB.loadAlgos(() => { if (drop) openDrop(drop); else schedulePreview(); });
+HOKSLAB.loadWorks().then(w => { WORKS = w || []; fillFamilies(); listDrops(); });
+E.loadAllPalettes().then(p => { if (p && p.length) { PALETTES = p; palPicker.setPalettes(p); resumen(); } }).catch(() => {});
+fillFamilies(); fillQty(); resumen();
+</script>
+</body>
+</html>

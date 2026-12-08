@@ -260,6 +260,7 @@ header { position:sticky;top:0;z-index:100;display:flex;align-items:center;justi
     <div class="tab-panel" id="tab-batches">
       <div class="section-header">
         <p class="help">Un lote guarda <b>recetas</b> (obra + seed + parámetros), no imágenes. Se abre aquí y se llena en el laboratorio (botón derecho sobre una miniatura → a qué lote va). <b>Publicar</b> un lote es lo único que pone obra en la web; se hace desde el laboratorio.</p>
+        <a class="btn" href="sketches/_drop/" style="text-decoration:none">▶ lanzar drop</a>
         <button class="btn" onclick="createBatch()">+ nuevo lote</button>
       </div>
       <div class="batch-list" id="batch-list"></div>
@@ -979,6 +980,9 @@ async function deleteGalleryItem(slug,i){
     return n.length===cur.works.length?undefined:Object.assign({},cur,{works:n});
   },'palette usage: − '+slug+' #'+it.seed);
   if(u&&u.data&&Array.isArray(u.data.works)){usage=u.data;renderWorks();renderPalettes();}
+  // Y en su lote deja de constar como publicada: lo publicado sale de los lotes.
+  if(batches.some(b=>(b.items||[]).some(x=>x.published&&x.work===slug&&(x.seed>>>0)===(it.seed>>>0))))
+    await batchOp(list=>{let ch=false;list.forEach(b=>(b.items||[]).forEach(x=>{if(x.published&&x.work===slug&&(x.seed>>>0)===(it.seed>>>0)){x.published=false;ch=true;}}));return ch?undefined:false;},'unmark published '+slug+' #'+it.seed);
   toast(u?'Borrada':'Borrada — pero revisa palette-usage.json');
 }
 async function clearGallery(slug){
@@ -1030,11 +1034,37 @@ async function toggleBatch(id){
   if (await batchOp(list => { const x = list.find(v => v.id === id); if (!x) return false; x.status = to; }, (to === 'closed' ? 'close' : 'reopen') + ' batch ' + b.name))
     toast(to === 'closed' ? 'Lote cerrado' : 'Lote reabierto');
 }
+// Lo publicado sale de los lotes (diciembre de 2026): borrar un lote con piezas
+// publicadas las quita también de la web —su galería y su fila del índice de
+// uso—, para que no quede obra sin lote detrás. Si la misma pieza está
+// publicada desde otro lote, se queda.
 async function deleteBatch(id){
   const b = batches.find(x => x.id === id); if (!b) return;
-  if(!confirm('¿Borrar el lote "' + b.name + '" (' + b.items.length + ' piezas)?')) return;
+  const pub = b.items.filter(it => it.published);
+  const elsewhere = it => batches.some(o => o.id !== id && (o.items || []).some(x => x.published && x.work === it.work && (x.seed >>> 0) === (it.seed >>> 0)));
+  const off = pub.filter(it => !elsewhere(it));
+  const fams = [...new Set(off.map(it => it.work))];
+  const msg = '¿Borrar el lote "' + b.name + '" (' + b.items.length + ' piezas)?' +
+    (off.length ? '\n\n' + off.length + ' están publicadas (' + fams.map(f => f.toUpperCase()).join(', ') + ') y SE QUITAN DE LA WEB: lo publicado sale de los lotes.' : '');
+  if (!confirm(msg)) return;
+  for (const slug of fams) {
+    const seeds = new Set(off.filter(it => it.work === slug).map(it => it.seed >>> 0));
+    const r = await ghUpdate('data/' + slug + '.json', cur => {
+      if (!Array.isArray(cur)) throw new Error(slug + '.json no es una lista');
+      const n = cur.filter(x => !seeds.has(x.seed >>> 0)); return n.length === cur.length ? undefined : n;
+    }, 'unpublish ' + seeds.size + ' ' + slug + ' (batch ' + b.name + ' deleted)');
+    if (r === null) { toast('No se pudo despublicar ' + slug.toUpperCase() + ': el lote no se borra'); return; }
+    if (r && Array.isArray(r.data)) GAL[slug] = r.data;
+    const u = await ghUpdate('data/palette-usage.json', cur => {
+      if (!cur || !Array.isArray(cur.works)) return undefined;
+      const n = cur.works.filter(w => !(w.family === slug && seeds.has(w.seed >>> 0)));
+      return n.length === cur.works.length ? undefined : Object.assign({}, cur, { works: n });
+    }, 'palette usage: − ' + seeds.size + ' ' + slug);
+    if (u && u.data && Array.isArray(u.data.works)) usage = u.data;
+    if (Array.isArray(GAL[slug])) renderGallery(slug);
+  }
   if (await batchOp(list => { const k = list.findIndex(v => v.id === id); if (k < 0) return false; list.splice(k, 1); }, 'delete batch ' + b.name))
-    toast('Lote borrado');
+    toast(off.length ? 'Lote borrado y ' + off.length + ' pieza(s) fuera de la web' : 'Lote borrado');
 }
 function renderBatches(){
   const el = $('batch-list'); if(!el) return;
