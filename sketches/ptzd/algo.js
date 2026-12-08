@@ -129,7 +129,8 @@
   const AVANCE_MIN  = 0.20, AVANCE_MAX  = 0.44;   // tramo en el rumbo / lado del bloque
   const ESCALON_MIN = 0.045, ESCALON_MAX = 0.16;  // tramo al costado / lado del bloque
   const TRAMOS_CORTE = [5, 11], TRAMOS_SAJA = [3, 5];
-  const P_DOBLE_ESCALON = 0.24;  // dos escalones seguidos: la placa deja de ser una caja
+  const P_DOBLE_ESCALON = 0.24;
+  const P_ESCALON_HONDO = 0.34, ESCALON_HONDO = [0.20, 0.36];   // el brazo: ver walk()  // dos escalones seguidos: la placa deja de ser una caja
   /* EL BIES SE FUE. Hubo un escalón al bies (±45°) porque la referencia tiene
    * quiebros oblicuos, y era la única fuente de segmentos a 45° del sistema. El
    * problema es lo que hacía DESPUÉS: una arista al bies se convierte en el borde
@@ -487,7 +488,14 @@
         // El escalón sale a escuadra, y cambia de costado: eso último es lo que
         // impide que la escalera se convierta en una diagonal (la «cordillera»).
         d = (rumbo + lado) & 7;
-        L = rng.range(ESCALON_MIN, ESCALON_MAX) * S * k;
+        // EL ESCALÓN HONDO. Con escalones siempre cortos el corte era una
+        // escalera suave y las placas salían rectángulos con muescas: nada
+        // abrazaba a nada. En su gráfica las masas ENCAJAN — una mete un brazo
+        // en el hueco de la otra, y el blanco entre las dos es un recorrido en
+        // L o en C, no una línea con dientes. Un escalón hondo es eso: el corte
+        // se va de lado lo bastante para que una placa quede con brazo.
+        L = (rng.bool(P_ESCALON_HONDO) ? rng.range(ESCALON_HONDO[0], ESCALON_HONDO[1])
+                                        : rng.range(ESCALON_MIN, ESCALON_MAX)) * S * k;
         if (rng.bool(0.45)) lado = lado === 2 ? 6 : 2;
       }
       // El tramo no se emite de una pieza: se recorre a pasos cortos, y cada

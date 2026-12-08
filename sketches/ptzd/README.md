@@ -788,6 +788,15 @@ o una C abrazando algo).
   de 0,07 a 0,12 del lado corto); que la masa **toque** el borde —lo que él hace a
   menudo— queda como variante aparte, no como accidente.
 
+- **Vuelta 3 — el escalón hondo: que las placas encajen.** En su gráfica las
+  masas se abrazan: una mete un brazo en el hueco de otra y el blanco entre las
+  dos es una L o una C. Aquí los escalones eran siempre cortos y las placas
+  salían rectángulos con dientes. Un tercio de los escalones pasa a ser hondo
+  (0,20–0,36 del bloque). Medido: obras con alguna placa en L o en C (solidez
+  < 0,70) de **9/12/9% a 15/18/17%**. Es poco: se ve en la hoja (1, 3, 9) pero la
+  silueta general sigue siendo de escaleras a escuadra. Batería: bien, pero la
+  cuña de verdad subió a 1 de 200 (0,5%, justo el listón): vigilar.
+
 ## Medido
 
 **2000 tiradas** para las cuñas y el reparto, 1200 para la mancha, cuadrado y
