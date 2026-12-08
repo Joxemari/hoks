@@ -197,6 +197,9 @@ function applyFormat() {
   const d = HOKS.fmtDims(FORMAT, BASE);      W = d.W; H = d.H;
   const t = HOKS.fmtDims(FORMAT, SHEET_BASE); SHEET_W = t.W; SHEET_H = t.H;
   single.width = ROT ? H : W; single.height = ROT ? W : H;
+  // El aire (campos en el lado corto) solo existe en horizontal: en cuadrado el
+  // mando se ve, apagado, en vez de mover nada sin decirlo.
+  const fs = document.getElementById('fs'); if (fs) { fs.disabled = FORMAT === 'square'; const g = fs.closest('.group'); if (g) g.style.opacity = fs.disabled ? .45 : ''; }
 }
 
 const single = document.getElementById('single');

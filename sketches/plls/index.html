@@ -140,12 +140,7 @@
       <span class="hintline">Multiplica el grosor de todas las cápsulas. En producción es 1: la cápsula mide de ancho el 70 % de su tamaño y de largo 1,71 veces el ancho, en todas las piezas (la píldora es siempre la misma; solo cambia el tamaño). Por encima de 1 una cápsula grande puede salirse del papel.</span>
     </div>
 <div class="group">
-      <span class="lbl">Pesos · Arquetipo (editable)</span>
-      <div id="archW"></div>
-      <span class="hintline" style="display:block">Con qué frecuencia sale cada arquetipo cuando el arquetipo va en auto. Scattered 5–8 cápsulas · Dense 11–22 · Solo 2–3 · Monumental 1. El arquetipo decide también cuánto pueden solaparse; en Solo casi nunca caben y caen donde caen.</span>
-    </div>
-<div class="group">
-      <span class="lbl">Pesos · Acabado (editable)</span>
+      <span class="lbl">Acabado · pesos</span>
       <div id="finW"></div>
       <span class="hintline" style="display:block">Con qué frecuencia sale cada acabado; cada cápsula sortea el suyo. Blnd y translucent se funden con lo que tienen debajo, y alguna puede no verse.</span>
       <div class="row">
@@ -395,9 +390,9 @@ function updatePalTrigger() { if (palPicker) palPicker.select(palSel); }
 
 // ── PESOS EDITABLES ──
 function buildWeightSliders() {
-  $('archW').innerHTML = WORK.ARCHETYPES.map(a => wRow('a', a.name, archProbs[a.name])).join('');
+  // El arquetipo se estudia con su selector; sus pesos son la regla, en algo.js.
+  // Dos mandos para lo mismo sobraban (diciembre de 2026).
   $('finW').innerHTML = Object.keys(WORK.FINISH_PROBS).map(k => wRow('f', k, finishProbs[k])).join('');
-  $('archW').querySelectorAll('input').forEach(inp => inp.oninput = () => { archProbs[inp.dataset.k] = +inp.value; updatePcts(); refresh(); });
   $('finW').querySelectorAll('input').forEach(inp => inp.oninput = () => { finishProbs[inp.dataset.k] = +inp.value; updatePcts(); refresh(); });
   updatePcts();
 }
@@ -437,7 +432,7 @@ function applyRecipe(r) {
   $('count').value = r.count || 0; $('countV').textContent = (r.count ? r.count : 'auto');
   $('thick').value = r.thickness || 1; $('thickV').textContent = (r.thickness || 1).toFixed(2);
   $('grain').value = (r.grainScale === 0) ? '0' : '1';
-  if (r.archProbs) archProbs = { ...r.archProbs };
+  // Los pesos de arquetipo ya no tienen mando: una receta no puede dejarlos cambiados a escondidas.
   if (r.finishProbs) finishProbs = { ...r.finishProbs };
   buildWeightSliders(); updatePalTrigger();
   if (sheetMode) setSheet(false); else refresh();

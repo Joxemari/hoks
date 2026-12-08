@@ -343,7 +343,16 @@ $('seed').onchange = () => { seed = (parseInt($('seed').value, 10) || 0) >>> 0; 
 $('rot').onclick = () => { ROT = !ROT; applyFormat(); refresh(); };   // la etiqueta la pone formatControls
 $('field').onchange = refresh;
 $('mode').onchange = refresh;
-$('rhythm').onchange = refresh;
+// Racha solo cuenta en Cadence y el umbral solo en Scatter: con el ritmo
+// fijado, el mando que no hace nada se apaga (se ve, no se esconde).
+function syncRhythm() {
+  const r = $('rhythm').value;
+  [['run', r === 'Scatter'], ['thr', r === 'Cadence']].forEach(([id, off]) => {
+    const c = $(id); if (!c) return; c.disabled = off; const g = c.closest('.group'); if (g) g.style.opacity = off ? .45 : '';
+  });
+}
+$('rhythm').onchange = () => { syncRhythm(); refresh(); };
+syncRhythm();
 $('blend').onchange = refresh;
 $('slots').oninput = () => { $('slotsV').textContent = $('slots').value === '0' ? 'auto' : $('slots').value; refresh(); };
 $('dia').oninput   = () => { $('diaV').textContent = parseFloat($('dia').value) === 0 ? 'auto' : parseFloat($('dia').value).toFixed(2); refresh(); };

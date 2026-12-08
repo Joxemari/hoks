@@ -117,7 +117,10 @@
   // es el comportamiento de producción y por tanto el que debe venir por defecto.
   function mountPalettePicker(host, opts) {
     opts = opts || {};
-    const AUTO = { name: opts.autoLabel || 'Al azar entre todas (por peso)', auto: true, colors: [] };
+    // «Por peso» solo es verdad con la regla de antes (PAL_DRAW 'age'); con la
+    // uniforme, todas pesan igual.
+    const byWeight = global.HOKS && global.HOKS.PAL_DRAW === 'age';
+    const AUTO = { name: opts.autoLabel || ('Al azar entre todas' + (byWeight ? ' (por peso)' : '')), auto: true, colors: [] };
     let palettes = opts.palettes || [];
     let sel = 'auto';   // 'auto' | índice dentro de palettes
 
@@ -640,6 +643,8 @@ details.afinado > .hintline.lab-legend { margin:6px 0 2px; }
     panel.querySelectorAll('.sec > h2').forEach(h => { if (/Sacar/i.test(h.textContent)) { h.textContent = '4 · Sacar'; sacar = h.parentNode; } });
     det.querySelectorAll('.group').forEach(g => { const l = g.querySelector(':scope > .lbl'); if (sacar && l && /^receta$/i.test(l.textContent.trim())) sacar.appendChild(g); });
     const sub = panel.querySelector('.lab-title small'); if (sub) sub.textContent = 'mesa de estudio · producir es el drop';
+    const ph = palGroup && palGroup.querySelector('.hintline');
+    if (ph) ph.textContent = 'todas = la regla, al azar · una = el capítulo · varias = el azar solo entre las marcadas';
   }
 
   function mountStage() {
