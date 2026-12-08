@@ -120,7 +120,7 @@
    * incumpliendo. */
   const TECHO = { fina: 9, media: 7, ancha: 3 };
 
-  const BLOQUE_MIN = 0.58, BLOQUE_MAX = 0.70;   // lado del bloque / lado corto del campo
+  const BLOQUE_MIN = 0.68, BLOQUE_MAX = 0.80;   // lado del bloque / lado corto del campo (era 0,58–0,70: ver la vuelta 2)
 
   // Un corte CRUZA. Va por avances largos en su rumbo y escalones cortos a un
   // lado — la escalera que se ve en la referencia—, no por rachas del mismo
@@ -893,7 +893,14 @@
     if (FW >= FH) bw *= estira; else bh *= estira;
     const pulso = rng.range(PULSO_MIN, PULSO_MAX) * S;
     const morfa = rng.range(0.012, MORFA_MAX);
-    const holg = pulso * CANTO_PULSO + morfa * Math.max(bw, bh) + 0.012;
+    let holg = pulso * CANTO_PULSO + morfa * Math.max(bw, bh) + 0.012;
+    /* Y CABE. Con el bloque más grande (vuelta 2), un taco de 0,80 con la
+     * proporción tirada a 1,18 no cabía en el cuadrado con su holgura: el bloque
+     * nacía fuera del pliego. Se recorta lo que no cabe, y la holgura incluye lo
+     * que la deriva puede acumular (cinco pasos de media gubia larga). */
+    const AIRE_MIN = 0.035 + 5 * DERIVA_MAX * GUBIAS[2].w * S;
+    bw = Math.min(bw, FW - 2 * (holg + AIRE_MIN)); bh = Math.min(bh, FH - 2 * (holg + AIRE_MIN));
+    holg = pulso * CANTO_PULSO + morfa * Math.max(bw, bh) + 0.012 + AIRE_MIN;
     const bx = Math.min(FW - bw - holg, Math.max(holg, (FW - bw) / 2 + rng.range(-0.045, 0.045) * FW));
     const by = Math.min(FH - bh - holg, Math.max(holg, (FH - bh) / 2 + rng.range(-0.035, 0.020) * FH));
     const escalones = params.escalones != null ? params.escalones

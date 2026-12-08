@@ -778,6 +778,16 @@ o una C abrazando algo).
   Cuadrado y apaisado, **idénticos al píxel**. Batería: bien (0 cuñas, 0,8%
   cortos, huella 0, 0 soldadas, 0 recortadas).
 
+- **Vuelta 2 — la masa manda en la hoja.** En su gráfica el negro ocupa el
+  papel; aquí el bloque flotaba como un logotipo (mancha p50 26–28%). El lado del
+  bloque pasa de 0,58–0,70 a **0,68–0,80** del lado corto, y se recorta lo que no
+  cabe con su holgura —la primera prueba sin recorte sacó un bloque fuera del
+  pliego (2 de 300, la batería lo cazó)—. Medido: mancha p50 de 32/28/28% a
+  **36/35/34%** (cuadrado/vertical/apaisado), 0 recortadas, 0,3% cortos. Nota: la
+  holgura nueva es conservadora y aparta el bloque del borde más que antes (p05
+  de 0,07 a 0,12 del lado corto); que la masa **toque** el borde —lo que él hace a
+  menudo— queda como variante aparte, no como accidente.
+
 ## Medido
 
 **2000 tiradas** para las cuñas y el reparto, 1200 para la mancha, cuadrado y
