@@ -756,7 +756,19 @@ details.afinado > .hintline.lab-legend { margin:6px 0 2px; }
     else run();
   }
 
+  // La semilla de la pieza i del grid de 12. La primera es la que se estaba
+  // mirando; las demás salen de un hash. Con un paso fijo (base + i·0x9E3779B1)
+  // la primera tirada del LCG avanza casi en línea de una pieza a la siguiente,
+  // y como esa tirada decide la paleta, la rejilla o el arquetipo, la hoja salía
+  // en escalera: parecía una muestra y era una serie (medido en KRRTK, DTK, DTKRT
+  // y PLLS, diciembre de 2026). No cambia lo que dibuja ninguna semilla: solo
+  // qué doce se enseñan. Un harness nuevo la usa y no copia la cuenta.
+  function sheetSeed(base, i) {
+    const E = global.HOKS;
+    return i === 0 ? (base >>> 0) : E.seedMix(((base >>> 0) + i) >>> 0);
+  }
+
   global.HOKSLAB = { GRADUATED, mountWorkPicker, mountPalettePicker, mountFormatSelect, loadWorks,
                      initialSeed, loadAlgos, wallUrl, readRecipe, mountViewLinks,
-                     formatControls, launch, injectBack, injectCopy, mountStage };
+                     formatControls, launch, injectBack, injectCopy, mountStage, sheetSeed };
 })(typeof window !== 'undefined' ? window : globalThis);

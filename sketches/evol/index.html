@@ -215,7 +215,7 @@
 <script src="../../palette-picker.js?v=6"></script>
 <script src="../../gh-store.js"></script>
 <script src="../../usage.js?v=7"></script>
-<script src="../_lab.js?v=11"></script>
+<script src="../_lab.js?v=12"></script>
 <script src="../_batch.js?v=11"></script>
 <script src="../_cartela.js?v=7"></script>
 <script src="../_engine.js?v=7"></script>
@@ -312,7 +312,7 @@ function renderSheet() {
   const grid = $('sheetGrid'); grid.innerHTML = '';
   const base = seed >>> 0;
   for (let i = 0; i < SHEET_N; i++) {
-    const s = (base + i * 0x9E3779B1) >>> 0;
+    const s = HOKSLAB.sheetSeed(base, i);   // hash, no paso fijo: ver _lab.js
     const c = document.createElement('canvas');
     c.width = ROT ? SHEET_H : SHEET_W; c.height = ROT ? SHEET_W : SHEET_H;
     try { paint(c.getContext('2d'), c.width, c.height, s, { ...palOpts(), params: params() }); } catch (e) {}
