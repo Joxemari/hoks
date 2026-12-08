@@ -225,10 +225,10 @@
      marca y, al bajar, se recoge sobre el papel con su sello. -->
 <section class="hero" id="hero" aria-label="A piece painting itself, then becoming an object">
   <div class="hero-stage">
-    <canvas id="heroCv" role="img" aria-label="DTKRT, seed 2950288811, palette Poet"></canvas>
+    <canvas id="heroCv" role="img" aria-label="PLLS, seed 2084311110, palette Poet"></canvas>
     <div class="lockup" id="lockup"><div class="logo-mark" role="img" aria-label="hoks"></div><div class="enter">scroll <b>&#9662;</b></div></div>
     <div id="heroFrame"></div>
-    <div class="hero-seal" id="heroSeal" data-build="type" data-prog="seal">randomSeed(2950288811) · DTKRT · 1/1 <b>· Poet</b></div>
+    <div class="hero-seal" id="heroSeal" data-build="type" data-prog="seal">randomSeed(2084311110) · PLLS · 1/1 <b>· Poet</b></div>
   </div>
 </section>
 
@@ -242,7 +242,7 @@
   <div class="th">
     <div><div class="lbl" data-build="type">[02] — geometry</div><h2 data-build="type">geometry translates.</h2>
       <p data-build="type">each execution produces a possibility. a seed decides. selection determines which possibility is carried forward and translated into matter.</p></div>
-    <div class="th-vis" data-build="piece"><canvas id="thGeo" width="1040" height="1040"></canvas><div class="cap">the block, before the dots</div></div>
+    <div class="th-vis" data-build="piece"><canvas id="thGeo" width="1040" height="1040"></canvas><div class="cap">the capsules, one at a time</div></div>
   </div>
   <div class="th" id="thMatter">
     <div><div class="lbl" data-build="type">[03] — matter</div><h2 data-build="type">matter negotiates.</h2>
@@ -282,14 +282,23 @@
   var ease = function(t){ return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2; };
 
   // La obra del capítulo en curso: la misma pieza publicada y en Instagram.
-  var HERO = { fam:'DTKRT', seed:2950288811, fmt:'square', pal:'Poet' };
-  var ORDER = ['dtkrt','trzs','plls','krrtk'];   // la fila del perfil: retícula, línea, cápsula, campo
+  // Diciembre de 2026: en la web solo PLLS, KRRTK y DTK. La pieza es la de PLLS
+  // del capítulo 01 (seed y paleta), compuesta aquí en cuadrado.
+  var HERO = { fam:'PLLS', seed:2084311110, fmt:'square', pal:'Poet' };
+  var ORDER = ['plls','krrtk','dtk','dtkrt','trzs'];   // la fila del perfil: cápsula, campo, rejilla
   var EM = {plls:'💊',krrtk:'🟥',dtk:'🟥',dtkrt:'🔵',eclps:'🌑',trzs:'🪢',bzrs:'〰️'};
   var SHORT = { dtkrt:'one lattice, read twice — presence and belonging', trzs:'one continuous ribbon, crossing what it already wrote',
     plls:'a capsule is a distance between two points, given a thickness', krrtk:'a square divides, and divides again', dtk:'one number per cell, against a threshold', eclps:'two disks, one ground' };
-  var RULE = 'lattice = grid(cols, rows)\nmask[c]  = rand ≤ t       <i>// circle?</i>\nregion   = grow(cell→cell) <i>// shared</i>\nrole     = luma → floor / block / dot\nground   = flat 7/10 · mesh 3/10 + grain';
-  var FALLBACK = [{slug:'dtkrt',name:'DTKRT',page:'dtkrt.html',year:2025},{slug:'trzs',name:'TRZS',page:'trzs.html'},
-    {slug:'plls',name:'PLLS',page:'plls.html',year:2024},{slug:'krrtk',name:'KRRTK',page:'krrtk.html',year:2023}];
+  // La regla de la familia de la portada, en pseudocódigo: sale de su algo.js.
+  var RULES = {
+    PLLS: 'archetype = weighted(scattered · dense · solo · monumental)\nn         = range(archetype)  <i>// pills</i>\npill      = (a, b) + thickness  <i>// 0.70</i>\nfinish    = per pill: solid · blend · …\nground    = flat 7/10 · mesh 3/10 + grain',
+    DTKRT: 'lattice = grid(cols, rows)\nmask[c]  = rand ≤ t       <i>// circle?</i>\nregion   = grow(cell→cell) <i>// shared</i>\nrole     = luma → floor / block / dot\nground   = flat 7/10 · mesh 3/10 + grain' };
+  var RULE = RULES[HERO.fam] || '';
+  // Geometría: la pieza a medio montar. En DTKRT era «el bloque, sin círculos»;
+  // en las demás, la mitad de su montaje.
+  var GEO_CAP = { DTKRT: 'the block, before the dots', PLLS: 'the capsules, one at a time' };
+  var FALLBACK = [{slug:'plls',name:'PLLS',page:'plls.html',year:2024},{slug:'krrtk',name:'KRRTK',page:'krrtk.html',year:2023},
+    {slug:'dtk',name:'DTK',page:'dtk.html',year:2023}];
   function workHref(w){ return w.page ? w.page : ('work.html?w=' + w.slug); }
 
   function fetchJSON(url, ms){ return new Promise(function(res){
@@ -383,9 +392,11 @@
       set:function(o,k,val){ o[k]=val; return true; } });
     H[HERO.fam].render(px, n, n, HERO.seed, opts(PAL));
     var asm=HOKSPOST.assembly(function(c){ H[HERO.fam].render(c, n, n, HERO.seed, opts(PAL)); }, n, n);
-    g.getContext('2d').drawImage(asm.at(rects/asm.steps),0,0);
-    // el constructor la monta con el scroll: del suelo al bloque entero, paso a paso
-    GEO={ ctx:g.getContext('2d'), asm:asm, target:rects/asm.steps, n:n, last:-1 };
+    var target = HERO.fam === 'DTKRT' ? rects/asm.steps : .5;
+    g.getContext('2d').drawImage(asm.at(target),0,0);
+    var gc = g.parentNode.querySelector('.cap'); if (gc && GEO_CAP[HERO.fam]) gc.textContent = GEO_CAP[HERO.fam];
+    // el constructor la monta con el scroll: del suelo a la pieza a medio montar, paso a paso
+    GEO={ ctx:g.getContext('2d'), asm:asm, target:target, n:n, last:-1 };
     // materia: la pieza al tamaño de impresión y un recorte 1:1. Es el render más
     // caro de la página, así que espera a que la sección se acerque, y en una
     // pantalla pequeña se hace a A4 (2480 px) y no a A3 (3508 px).
