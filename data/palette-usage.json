@@ -1,7 +1,247 @@
 {
   "note": "Que paleta usa cada obra guardada. Las filas source:\"backfill\" se reconstruyeron re-renderizando cada seed con el algoritmo de su epoca (rescatado de git) y comparando pixel a pixel: los JSON de obras nunca guardaron la paleta. Las nuevas las escribe la propia pagina al Guardar (source:\"save\"). Regenerable; no editar a mano.",
-  "generated": 1786386195719,
+  "generated": 1796756539191,
   "works": [
+    {
+      "family": "plls",
+      "seed": 386890308,
+      "savedAt": 1796756494764,
+      "paletteId": 20,
+      "paletteName": "Edit",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 231200201,
+      "savedAt": 1796756494824,
+      "paletteId": 17,
+      "paletteName": "North",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 1949698851,
+      "savedAt": 1796756494868,
+      "paletteId": 29,
+      "paletteName": "Daily",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 2377702895,
+      "savedAt": 1796756494922,
+      "paletteId": 30,
+      "paletteName": "Podcast",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 2010923209,
+      "savedAt": 1796756494975,
+      "paletteId": 16,
+      "paletteName": "Repetition",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 3526644906,
+      "savedAt": 1796756495026,
+      "paletteId": 2,
+      "paletteName": "Mondrian",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 3326230797,
+      "savedAt": 1796756495074,
+      "paletteId": 3,
+      "paletteName": "Paint",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 835223615,
+      "savedAt": 1796756495128,
+      "paletteId": 7,
+      "paletteName": "Troll",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 4183132104,
+      "savedAt": 1796756495174,
+      "paletteId": 9,
+      "paletteName": "Splash",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 3363870033,
+      "savedAt": 1796756495219,
+      "paletteId": 9,
+      "paletteName": "Splash",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 330978103,
+      "savedAt": 1796756495273,
+      "paletteId": 23,
+      "paletteName": "Base",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 3120647464,
+      "savedAt": 1796756495324,
+      "paletteId": 28,
+      "paletteName": "Poet",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 1380652042,
+      "savedAt": 1796756495375,
+      "paletteId": 11,
+      "paletteName": "Her",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 1065542090,
+      "savedAt": 1796756495423,
+      "paletteId": 26,
+      "paletteName": "Right",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 4074813710,
+      "savedAt": 1796756495500,
+      "paletteId": 7,
+      "paletteName": "Troll",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 3864490007,
+      "savedAt": 1796756495547,
+      "paletteId": 28,
+      "paletteName": "Poet",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 304231694,
+      "savedAt": 1796756495596,
+      "paletteId": 100,
+      "paletteName": "Tango",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 2520662744,
+      "savedAt": 1796756495639,
+      "paletteId": 8,
+      "paletteName": "Meta",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 3659655042,
+      "savedAt": 1796756495684,
+      "paletteId": 17,
+      "paletteName": "North",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 2837471348,
+      "savedAt": 1796756495728,
+      "paletteId": 6,
+      "paletteName": "Marble",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 4144736583,
+      "savedAt": 1796756495774,
+      "paletteId": 100,
+      "paletteName": "Tango",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 3524704471,
+      "savedAt": 1796756495821,
+      "paletteId": 1,
+      "paletteName": "Science",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 1268745905,
+      "savedAt": 1796756495862,
+      "paletteId": 31,
+      "paletteName": "Itten I — Yellow & Violet",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 2268849481,
+      "savedAt": 1796756495908,
+      "paletteId": 14,
+      "paletteName": "Escape",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 772847713,
+      "savedAt": 1796756495955,
+      "paletteId": 10,
+      "paletteName": "Sheets",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 3150126062,
+      "savedAt": 1796756495999,
+      "paletteId": 10,
+      "paletteName": "Sheets",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 3848399647,
+      "savedAt": 1796756496045,
+      "paletteId": 33,
+      "paletteName": "Itten III — Red & Teal",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 2456910845,
+      "savedAt": 1796756496094,
+      "paletteId": 101,
+      "paletteName": "Hoks",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 2010029589,
+      "savedAt": 1796756496143,
+      "paletteId": 4,
+      "paletteName": "Morning",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 4021010757,
+      "savedAt": 1796756496191,
+      "paletteId": 28,
+      "paletteName": "Poet",
+      "source": "save"
+    },
     {
       "family": "bzrs",
       "seed": 2860483093,
