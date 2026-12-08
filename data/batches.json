@@ -233,6 +233,32 @@
           "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
           "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
         }
+      },
+      {
+        "work": "plls",
+        "seed": 330978103,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Base",
+        "drop": 1796749786928,
+        "palId": 23,
+        "palColors": [
+          "#f0f0f0",
+          "#8c8c8c",
+          "#0f0f0f",
+          "#0863d3",
+          "#f5d216",
+          "#f43809",
+          "#08b233",
+          "#9913bf"
+        ],
+        "addedAt": 1796749912817,
+        "code": {
+          "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
       }
     ],
     "drop": {
