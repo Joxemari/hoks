@@ -48,7 +48,12 @@
   .resumen b { font-weight: 700; }
   .drops { display: flex; flex-direction: column; gap: 4px; max-height: 180px; overflow-y: auto; }
   .drops button { text-align: left; text-transform: none; letter-spacing: .02em; font-weight: 400; background: transparent; color: var(--ink); border-color: var(--border); }
-  .drops button.on { border-color: var(--ink); font-weight: 700; }
+  .drow { display: flex; gap: 4px; align-items: stretch; }
+  .drow .dname { flex: 1; justify-content: flex-start; text-align: left; text-transform: none; letter-spacing: .02em; font-weight: 400; background: transparent; color: var(--ink); border-color: var(--border); min-width: 0; }
+  .drow.on .dname { border-color: var(--ink); font-weight: 700; }
+  .drow .dico { flex: 0 0 30px; width: 30px; padding: 0; background: transparent; color: var(--ink3); border-color: var(--border); }
+  .drow .dico:not(:disabled):hover { color: var(--ink); border-color: var(--ink); opacity: 1; }
+  .drow .dico.del:not(:disabled):hover { color: var(--red); border-color: var(--red); }
   hr { border: 0; border-top: 1px solid var(--border); }
 
   /* ── Escenario ─────────────────────────────────────────────────────────── */
@@ -192,6 +197,8 @@
 <script>
 const $ = id => document.getElementById(id);
 const E = HOKS;
+const Q = new URLSearchParams(location.search);
+let OPEN_ID = parseInt(Q.get('open'), 10) || null;   // ?open=<id>: el panel abre un drop
 const FMT_LABEL = { square: '□ cuadrado', horizontal: '▭ apaisado', vertical: '▯ vertical', double: '▭▭ doble' };
 const QTY = [48, 96, 144, 300];
 const THUMB = 240;          // lado corto de la miniatura, en px de lienzo
@@ -500,12 +507,28 @@ function listDrops() {
   host.innerHTML = '';
   list.forEach(b => {
     const pub = b.items.filter(i => i.published).length;
-    const bt = document.createElement('button');
-    bt.className = drop && drop.id === b.id ? 'on' : '';
+    const row = document.createElement('div'); row.className = 'drow' + (drop && drop.id === b.id ? ' on' : '');
+    const bt = document.createElement('button'); bt.className = 'dname';
     bt.textContent = `${b.name} · ${b.items.length}/${b.drop.n}` + (pub ? ` · ${pub} publ.` : '');
+    bt.title = 'Abrir este drop';
     bt.onclick = () => openDrop(b);
-    host.appendChild(bt);
+    const ren = document.createElement('button'); ren.className = 'dico'; ren.title = 'Renombrar';
+    ren.innerHTML = '<svg class="ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 8.5 2 6.6 6.8 1.8l1.4 1.4L3.4 8Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" fill="none"/></svg>';
+    ren.onclick = async () => { const n = prompt('Nombre del drop:', b.name); if (n && await batch.renameLot(b.id, n) && drop && drop.id === b.id) $('ttl').firstChild.textContent = n.trim(); };
+    const del = document.createElement('button'); del.className = 'dico del';
+    del.innerHTML = '<svg class="ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3h6M4 3V1.8h2V3M2.8 3l.5 5.4h3.4L7.2 3" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" fill="none"/></svg>';
+    if (pub) { del.disabled = true; del.title = 'Tiene piezas publicadas: se borra en el panel, que también las quita de la web'; }
+    else del.title = 'Borrar este drop';
+    del.onclick = async () => {
+      if (!confirm(`¿Borrar el drop «${b.name}»? ${b.items.length ? b.items.length + ' elegidas se pierden.' : 'No tiene ninguna elegida.'}`)) return;
+      const was = drop && drop.id === b.id;
+      if (await batch.removeLot(b.id) && was) { drop = null; figs = []; schedulePreview(); }
+      listDrops();
+    };
+    row.appendChild(bt); row.appendChild(ren); row.appendChild(del); host.appendChild(row);
   });
+  // ?open=<id>: el panel abre un drop concreto.
+  if (OPEN_ID && !drop) { const b = list.find(x => x.id === OPEN_ID); if (b) { OPEN_ID = null; openDrop(b); } }
 }
 
 // ── El lote ──────────────────────────────────────────────────────────────────
@@ -528,7 +551,7 @@ const addBtn = $('batchPanel').querySelector('#hb-add'); if (addBtn) addBtn.styl
 
 // Desde un laboratorio se llega con lo ya decidido: ?w=familia&f=formato y
 // ?pal=una o ?pals=a|b|c.
-const Q = new URLSearchParams(location.search);
+
 if (Q.get('w') && HOKSLAB.GRADUATED.includes(Q.get('w'))) form.fam = Q.get('w');
 if (Q.get('f')) form.fmt = Q.get('f');
 if (['solid', 'gradient'].includes(Q.get('bg'))) form.bg = Q.get('bg');

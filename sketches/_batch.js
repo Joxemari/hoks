@@ -760,6 +760,35 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
       const b = openBatch();
       return !!(b && b.items.some(it => it.work === work && (it.seed >>> 0) === (seed >>> 0)));
     }
+    // Renombrar y borrar un drop desde su página. Borrar solo si no ha
+    // publicado nada: despublicar toca las galerías y eso lo hace el panel.
+    // (El nombre y el estado los manda main al sincronizar, así que se
+    // escriben directamente, como hace el panel.)
+    async function renameLot(id, name) {
+      const b = batches.find(v => v.id === id); const n = String(name || '').trim();
+      if (!b || !n || n === b.name) return false;
+      try {
+        await GH().update('data/batches.json', cur => {
+          if (cur !== undefined && !Array.isArray(cur)) throw new Error('batches.json no es una lista');
+          const x = (cur || []).find(v => v.id === id); if (!x) return undefined; x.name = n; return cur;
+        }, 'rename drop ' + n);
+      } catch (e) { note('⚠ no se pudo renombrar: ' + e.message); return false; }
+      b.name = n; render(); return true;
+    }
+    async function removeLot(id) {
+      const b = batches.find(v => v.id === id); if (!b) return false;
+      if (b.items.some(it => it.published)) { toast('Tiene piezas publicadas: bórralo en el panel'); return false; }
+      try {
+        await GH().update('data/batches.json', cur => {
+          if (cur !== undefined && !Array.isArray(cur)) throw new Error('batches.json no es una lista');
+          const list = (cur || []).filter(v => v.id !== id); return list.length === (cur || []).length ? undefined : list;
+        }, 'delete drop ' + b.name);
+      } catch (e) { note('⚠ no se pudo borrar: ' + e.message); return false; }
+      batches = batches.filter(v => v.id !== id); touched.delete(id);
+      if (openId === id) { openId = null; localStorage.removeItem(OPEN_KEY); }
+      writeOutbox(batches, touched.keys());
+      render(); return true;
+    }
     // Elegir y deselegir con el mismo gesto. Lo publicado no se quita desde aquí:
     // despublicar es otra decisión.
     function toggle(work, seed) {
@@ -772,7 +801,7 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
     }
 
     return { add, addTo, attach, refresh: render, renderFull, sheet: () => $('hb-res').value,
-             createDrop, openLot, has, toggle,
+             createDrop, openLot, has, toggle, renameLot, removeLot,
              get all() { return batches; },
              get open() { return openBatch(); } };
   }
