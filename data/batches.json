@@ -576,6 +576,31 @@
           "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
           "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
         }
+      },
+      {
+        "work": "plls",
+        "seed": 3150126062,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Sheets",
+        "drop": 1796749786928,
+        "palId": 10,
+        "palColors": [
+          "#025760",
+          "#7fd0d3",
+          "#b3ead7",
+          "#eff7f5",
+          "#fae9c1",
+          "#f8ca75",
+          "#e88d44"
+        ],
+        "addedAt": 1796750002148,
+        "code": {
+          "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
       }
     ],
     "drop": {
