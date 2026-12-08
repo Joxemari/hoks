@@ -664,6 +664,30 @@
           "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
           "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
         }
+      },
+      {
+        "work": "plls",
+        "seed": 4021010757,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Poet",
+        "drop": 1796749786928,
+        "palId": 28,
+        "palColors": [
+          "#f4f3ed",
+          "#efc807",
+          "#ed5d53",
+          "#e2dbb5",
+          "#45291c",
+          "#080b0f"
+        ],
+        "addedAt": 1796756389728,
+        "code": {
+          "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
       }
     ],
     "drop": {
