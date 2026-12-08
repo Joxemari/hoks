@@ -6321,6 +6321,13 @@ paralelizado con algún otro». Tocar de cabo (una T) o pasar cerca no basta. Ca
 sus cabos, a la distancia común de otro (D ± 8 %). El que no lo tiene se quita, hasta 4 pasadas. Trazos sueltos: de 12 de 241 a 0. Distancia
 común: 91,5 %. Batería limpia.
 
+**Vuelta 169 — un solo nudo.** El autor: «sigue habiendo trazos no relacionados con el resto». Tres cambios:
+- **Pareja más larga.** El tramo paralelo exigido pasa de 2 a 3 bandas seguidas.
+- **Un solo grupo.** Los trazos que se tocan (a menos de 1,15 D) forman un grupo, y se queda solo el grupo más largo. El original es una pieza.
+- **Volver a crecer.** Si la limpieza deja el nudo por debajo del 90 % del largo buscado, vuelve a crecer sobre lo que queda (hasta 3 pasadas).
+
+Además, los cabos cortos se mueven con el conjunto al centrarlo. Distancia común: 91,7 %. Sueltos: 0 de 238. Batería limpia.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

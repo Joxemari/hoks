@@ -5308,6 +5308,9 @@
       // (crece hasta el LARGO TOTAL del original —229 bandas medidas, con su esqueleto—, no hasta un número de trazos: contando trazos
       //  se quedaba en 118 y salía ralo)
       const largoObj = W * rng.range(200, 240), largoTot = () => trazos.reduce((a, t) => { let L = 0; for (let i = 1; i < t.pts.length; i++) L += hypot(t.pts[i].x - t.pts[i - 1].x, t.pts[i].y - t.pts[i - 1].y); return a + L; }, 0);
+      // (vuelta 169: crecer, limpiar y, si la limpieza dejó el nudo corto —menos del 90 % del largo buscado—, volver a crecer sobre lo que
+      //  queda; hasta 3 pasadas. Las reglas del autor quitan trazos —sin pareja, sueltos, otro grupo— y el nudo se quedaba en 136 bandas.)
+      for (let pasada = 0; pasada < 3 && (pasada === 0 || largoTot() < largoObj * 0.9); pasada++) { if (pasada) { for (let k = puestos.length - 1; k >= 0; k--) if (!trazos.includes(puestos[k])) puestos.splice(k, 1); }
       for (let k = 1, guard = 0; largoTot() < largoObj && guard < 500; guard++) {
         if (!puestos.length) break;
         // (vuelta 166: solo anfitriones con sitio —5 vértices o más—; elegir un trozo corto gastaba la mitad de los intentos en nada)
@@ -5344,7 +5347,8 @@
         const n0 = trazos.length; if (pone(pl)) { for (let j = n0; j < trazos.length; j++) trazos[j].madre = host; k++; } }
       // el conjunto, al centro del pliego (se traslada entero: ninguna distancia cambia). Arrancaba arriba a la izquierda y ahí se quedaba.
       if (trazos.length) { let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; for (const t of trazos) for (const q of t.pts) { x0 = min(x0, q.x); x1 = max(x1, q.x); y0 = min(y0, q.y); y1 = max(y1, q.y); }
-        const dx = fw / 2 - (x0 + x1) / 2, dy = fh / 2 - (y0 + y1) / 2; for (const t of trazos) { t.pts = t.pts.map(q => ({ x: q.x + dx, y: q.y + dy })); t.segs = segsDe(t.pts); } }
+        const dx = fw / 2 - (x0 + x1) / 2, dy = fh / 2 - (y0 + y1) / 2; for (const t of trazos) { t.pts = t.pts.map(q => ({ x: q.x + dx, y: q.y + dy })); t.segs = segsDe(t.pts); }
+        for (const q of cortos) { q.x += dx; q.y += dy; } }   // (los cabos cortos se mueven con el conjunto, o el cierre no los reconoce)
       // 6b. LOS CABOS SUELTOS SE ALARGAN HASTA MORIR (vuelta 157). Medido contra el original: el 81 % de sus cabos muere contra otro trazo
       //     y por eso encierra celdas. Cada cabo que acaba en el aire avanza recto hasta 8 bandas; si por el camino encuentra un trazo de
       //     frente, muere contra él a un pelo (de eje a eje: la media banda del otro más g más nada, cabo plano); si no encuentra nada, o
@@ -5373,8 +5377,16 @@
       //  T— ni pasar cerca: cada trazo necesita un tramo seguido de 2 bandas o más, fuera de sus cabos, a la distancia común de otro (a D,
       //  con un 8 % de holgura). El que no lo tiene se quita, y se repite, porque quitar uno puede dejar sin pareja a otro.)
       const tienePareja = t => { const ms = muestrear(t.pts, W / 4), nE = 5; let racha = 0;
-        for (let n = nE; n < ms.length - nE; n++) { let pega = false; for (const o of trazos) { if (o === t) continue; const d = dPl(ms[n], o.pts); if (d > D * 0.92 && d < D * 1.08) { pega = true; break; } } racha = pega ? racha + 1 : 0; if (racha >= 8) return true; } return false; };
-      for (let r = 0; r < 4; r++) { let quita = false; for (let k = trazos.length - 1; k >= 0; k--) if (trazos.length > 2 && !tienePareja(trazos[k])) { trazos.splice(k, 1); quita = true; } if (!quita) break; } }   // (vuelta 165: sin migas; el original no tiene un trazo de menos de 17 bandas)
+        for (let n = nE; n < ms.length - nE; n++) { let pega = false; for (const o of trazos) { if (o === t) continue; const d = dPl(ms[n], o.pts); if (d > D * 0.92 && d < D * 1.08) { pega = true; break; } } racha = pega ? racha + 1 : 0; if (racha >= 12) return true; } return false; };   // (vuelta 169: 3 bandas seguidas; con 2 aún se veían trazos que parecían no ir con nadie)
+      for (let r = 0; r < 4; r++) { let quita = false; for (let k = trazos.length - 1; k >= 0; k--) if (trazos.length > 2 && !tienePareja(trazos[k])) { trazos.splice(k, 1); quita = true; } if (!quita) break; }
+      // (vuelta 169: UN SOLO NUDO. El original es un conjunto: todo trazo toca a otro y todos forman una pieza. Aquí, a veces, dos grupos
+      //  sin contacto. Se agrupan los trazos que se tocan —algún punto a menos de 1,15 D— y se queda el grupo más largo.)
+      { const n = trazos.length, gr = trazos.map((t, i) => i), raiz = i => gr[i] === i ? i : (gr[i] = raiz(gr[i]));
+        const toca = (a, b) => { for (const q of muestrear(a.pts, W / 2)) if (dPl(q, b.pts) < D * 1.15) return true; return false; };
+        for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) if (raiz(a) !== raiz(b) && toca(trazos[a], trazos[b])) gr[raiz(a)] = raiz(b);
+        const L2 = {}; trazos.forEach((t, i) => { const r = raiz(i); L2[r] = (L2[r] || 0) + largoDe(t.pts); }); let mejor = -1, mL = -1; for (const r in L2) if (L2[r] > mL) { mL = L2[r]; mejor = +r; }
+        for (let k = n - 1; k >= 0; k--) if (raiz(k) !== mejor) trazos.splice(k, 1); }
+      } }   // (vuelta 165: sin migas; el original no tiene un trazo de menos de 17 bandas)
     if (O.tejido) { trazos.length = 0;
       // LA ORIENTACIÓN DE LA REFERENCIA (vuelta 153). Medido por largo de filo (gramatica.py): en el nudo de líneas solo el 12 % de los
       // filos va a menos de 2° del eje; en `tejido`, el 71 %. El arreglo del bloque: una cizalla por bandas —x se corre con y, y con x—
