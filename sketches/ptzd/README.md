@@ -815,6 +815,14 @@ o una C abrazando algo).
   suelto; y una sala con pasillo puede leerse como **cerradura** — un signo, que
   es lo que la familia prohíbe con la cruz. Mirar en grande antes de decidir.
 
+- **Vuelta 5 — *fallida*: «la que falta» deja escombros.** En las hojas había
+  placas pequeñas que parecían flotar lejos de la masa, y la hipótesis era que
+  quitar una placa dejaba a otra sin vecina. Se midió antes de tocar nada:
+  conectando las placas por los cortes que comparten, sólo **0–2%** de las obras
+  quedan partidas en dos grupos. No es eso: lo que hace flotar a esas placas es
+  que son pequeñas y la deriva las aparta, no que estén sueltas. No se cambia
+  nada; queda como pista para la deriva (que una placa pequeña se aparte menos).
+
 ## Medido
 
 **2000 tiradas** para las cuñas y el reparto, 1200 para la mancha, cuadrado y
