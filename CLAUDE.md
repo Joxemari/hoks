@@ -177,7 +177,13 @@ de KRRTK). El valor inicial del mando en el HTML **es** su auto, así que un
 mando nuevo tiene que arrancar ahí. **Dos descargas que no son lo mismo:**
 «PNG de pantalla» saca la vista de 760 px (para mirar o compartir); el archivo
 de impresión sale del lote, «↓ Impresión», re-renderizado al pliego a 300 dpi.
-Publicar va con texto y confirmación porque escribe en `main`. **El afinado
+Publicar va con texto y confirmación porque escribe en `main`. **Producir es elegir, no componer** (diciembre de 2026): lo que se publica
+sale con la regla en auto. Antes de tirar, el autor decide la paleta (el
+capítulo), el formato y el campo; después solo elige entre lo que sale. Si al
+apartar hay otro mando fuera de su auto (arquetipo, fondo, grano, afinado,
+pesos), la pieza es un **estudio**: entra en el lote marcada en rojo y publicar
+no la deja pasar (`HOKSLAB.offRule()`, `item.offRule`). Lo que un estudio
+demuestre se vuelve regla en `algo.js`, y entonces sale en auto. **El afinado
 no se pliega**: un mando fijado y escondido cambia todas las piezas sin que se
 vea. Su cabecera dice cuántos hay fijados y trae «Todo a auto», y cada mando
 fijado se marca en ácido; las explicaciones largas de cada mando van en un ⓘ. En el grid se aparta desde el pie de cada pieza.
