@@ -768,7 +768,45 @@ details.afinado > .hintline.lab-legend { margin:6px 0 2px; }
     return i === 0 ? (base >>> 0) : E.seedMix(((base >>> 0) + i) >>> 0);
   }
 
+  // ── Producir es elegir, no componer (diciembre de 2026) ─────────────────
+  // La regla es la obra: lo que se publica sale con todo en auto. Lo que el
+  // autor decide antes de tirar es la paleta (el capítulo), el formato y el
+  // campo —del objeto, no de la tirada—; después solo elige entre lo que sale.
+  // Cualquier otro mando del panel fuera de su valor de partida (arquetipo,
+  // fondo, grano, afinado, pesos) es un ESTUDIO de la regla: se puede mirar y
+  // apartar, pero la pieza queda marcada y el lote no la publica. Si lo que
+  // se estudia convence, se vuelve regla en algo.js y entonces sale en auto.
+  // Se mide sobre el HTML: el valor de partida de cada mando es su auto.
+  const RULE_FREE = new Set(['fmt', 'field', 'seed']);
+  function offRule() {
+    const panel = document.querySelector('.panel'); if (!panel) return [];
+    const out = [];
+    panel.querySelectorAll('select, input[type=range]').forEach(c => {
+      if (RULE_FREE.has(c.id) || c.closest('#palPicker') || c.closest('.hb-row, .hb-exprow')) return;
+      if (/^hb-/.test(c.id)) return;
+      // El % de degradado en auto: el harness lo pone al cargar desde
+      // WORK.BG_GRADIENT, así que su auto es ese, no el value del HTML.
+      if (c.id === 'bgP' && typeof WORK !== 'undefined' && WORK && WORK.BG_GRADIENT != null) {
+        // (El slider va de 5 en 5: TRZS, con 22, arranca en 20. Eso es una
+        // divergencia del harness con producción, no un estudio.)
+        const st = parseFloat(c.step) || 1, auto = Math.round(WORK.BG_GRADIENT / st) * st;
+        if (parseFloat(c.value) !== auto) out.push('degradado ' + c.value + ' %');
+        return;
+      }
+      const fixed = c.tagName === 'SELECT'
+        ? c.selectedIndex !== Math.max(0, [...c.options].findIndex(o => o.defaultSelected))
+        : !(String(c.value) === String(c.defaultValue)
+            || parseFloat(c.value) === Math.min(Math.max(parseFloat(c.defaultValue), parseFloat(c.min)), parseFloat(c.max)));
+      if (!fixed) return;
+      const g = c.closest('.group'), l = g && g.querySelector('.lbl');
+      const name = c.dataset && c.dataset.k ? 'peso ' + c.dataset.k
+        : (l ? l.textContent.replace(/[·ⓘ].*$/s, '').trim() : c.id);
+      out.push(name || c.id);
+    });
+    return out;
+  }
+
   global.HOKSLAB = { GRADUATED, mountWorkPicker, mountPalettePicker, mountFormatSelect, loadWorks,
                      initialSeed, loadAlgos, wallUrl, readRecipe, mountViewLinks,
-                     formatControls, launch, injectBack, injectCopy, mountStage, sheetSeed };
+                     formatControls, launch, injectBack, injectCopy, mountStage, sheetSeed, offRule };
 })(typeof window !== 'undefined' ? window : globalThis);

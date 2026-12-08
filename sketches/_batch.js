@@ -205,6 +205,9 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
     return then && now && then !== now
       ? `se apartó con otro algo.js (${then.slice(0, 7)}; hoy ${now.slice(0, 7)}): puede no salir igual` : '';
   }
+  function ruleWarning(it) {
+    return it && it.offRule && it.offRule.length ? 'estudio, fuera de regla (' + it.offRule.join(', ') + '): no se publica' : '';
+  }
   function learnCode(items, then) {
     const works = [...new Set((items || []).filter(it => it.code && it.code.algo).map(it => it.work))]
       .filter(w => !(w in codeNow));
@@ -404,7 +407,7 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
         const c = document.createElement('canvas');
         const d = dimsFor(it, 64); c.width = d.W; c.height = d.H;
         const res = renderRecipe(c.getContext('2d'), d.W, d.H, it, palettes);
-        const warn = palWarning(it, res, palettes) || codeWarning(it);
+        const warn = palWarning(it, res, palettes) || codeWarning(it) || ruleWarning(it);
         if (warn) {
           wrap.classList.add('drift');
           wrap.title = `#${it.seed} · ${it.work.toUpperCase()} · ${warn}`;
@@ -432,6 +435,10 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
       if (!r) return false;
       if (b.items.some(it => it.work === r.work && it.seed === r.seed)) { toast('Ya estaba en ' + b.name); return false; }
       const item = { ...r, addedAt: Date.now() };
+      // Producir es elegir: con algún mando de la regla fijado, la pieza es un
+      // estudio. Se aparta igual, marcada, y publicar no la deja pasar.
+      const off = global.HOKSLAB && global.HOKSLAB.offRule ? global.HOKSLAB.offRule() : [];
+      if (off.length) item.offRule = off;
       b.items.push(item);
       schedulePush(b.id); render();
       // El código con que se aparta, en cuanto se sabe (es asíncrono). Si no se
@@ -440,7 +447,7 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
         if (!code || !code.algo || !b.items.includes(item)) return;
         item.code = code; codeNow[r.work] = codeNow[r.work] || code.algo; schedulePush(b.id);
       }).catch(() => {});
-      toast(`→ ${b.name} (${b.items.length}) · sincronizando`);
+      toast(`→ ${b.name} (${b.items.length}) · sincronizando` + (item.offRule ? ' · estudio, no se publica (' + item.offRule.join(', ') + ')' : ''));
       return true;
     }
     function add(seed) {
@@ -582,6 +589,14 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
       const b = openBatch(); if (!b || !b.items.length) return;
       const pending = b.items.filter(it => !it.published);
       if (!pending.length) { toast('Todo el lote ya está publicado'); return; }
+      // La regla es la obra: un estudio (algún mando fijado al apartar) no sale.
+      const studies = pending.filter(it => ruleWarning(it));
+      if (studies.length) {
+        note('⚠ ' + studies.length + ' pieza' + (studies.length > 1 ? 's son estudios' : ' es un estudio') +
+             ' (mandos fijados al apartar): quítala' + (studies.length > 1 ? 's' : '') + ' del lote o vuelve a apartarla' +
+             (studies.length > 1 ? 's' : '') + ' con todo en auto. No se publica nada.');
+        return;
+      }
       const fams = [...new Set(pending.map(it => it.work.toUpperCase()))].join(', ');
       const ya = b.items.length - pending.length;
       if (!confirm(`¿Publicar en la web ${pending.length} pieza${pending.length > 1 ? 's' : ''} de «${b.name}» (${fams})?\n\n` +
@@ -656,7 +671,7 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
         const d = dimsFor(it, 300);
         const c = document.createElement('canvas'); c.width = d.W; c.height = d.H;
         const res = renderRecipe(c.getContext('2d'), d.W, d.H, it, palettes);
-        const warn = palWarning(it, res, palettes) || codeWarning(it);
+        const warn = palWarning(it, res, palettes) || codeWarning(it) || ruleWarning(it);
         const cap = document.createElement('figcaption');
         cap.textContent = `${it.work.toUpperCase()} #${it.seed}` + (res && res.pal ? ' · ' + res.pal.name : '') +
           (it.published ? ' · publicada' : '') + (warn ? ' · ⚠ ' + warn : '');
