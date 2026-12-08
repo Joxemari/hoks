@@ -251,8 +251,9 @@
     // eso ya no pasa con ningún arquetipo en producción (sí con el mando de
     // grosor del laboratorio por encima de 1).
     const reach = maxSize / 4 + thick / 2, mx = Math.min(reach, FW / 2), my = Math.min(reach, FH / 2);
-    // ⟨esaldia:eu⟩ Kolokatzea ez da apaingarria: elkarren gainean zenbat egon daitezkeen erabakitzen du arauak.
-    // ⟨esaldia:en⟩ Placement is not arrangement: the rule decides how much they may overlap.
+    // ⟨esaldia:eu⟩ Arauak toki bat bilatzen dio bakoitzari; aurkitzen ez badu, berdin kokatzen du.
+    // ⟨esaldia:es⟩ La regla busca sitio a cada una; si no lo encuentra, la coloca igual.
+    // ⟨esaldia:en⟩ The rule looks for a place for each; if it finds none, it places it anyway.
     // ⟨gramatika⟩
     const pills = [], placed = [];
     for (let i = 0; i < num; i++) {
