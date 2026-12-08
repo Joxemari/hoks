@@ -1320,79 +1320,46 @@
     };
   }
 
-  /* La rareza global es PROBABILIDAD COMBINADA, no el máximo de los rasgos.
-   * Por máximo, con siete rasgos casi cualquier obra encuentra uno poco común y
-   * la familia entera sale rara: medido sobre 400 tiradas daba 6% common, 58%
-   * uncommon, 36% rare y CERO superrare o legendary. Un reparto en el que nada
-   * es común y nada es excepcional no dice nada — el mismo error que EVOL cometió
-   * con «desbocado», que etiquetaba al 88% de las piezas.
-   *
-   * Las frecuencias de abajo salen de esa misma medición, no de la intuición, y
-   * hay que volver a medirlas cada vez que se toque la gramática. Las de ahora
-   * están medidas sobre 2000 tiradas en `verificacion/`, que las imprime listas
-   * para pegar — incluidos los umbrales de `rarComb`, que son percentiles. */
-  const F_PIEZAS = { 2: .148, 3: .234, 4: .191, 5: .165, 6: .106, 7: .073, 8: .040, 9: .032, 10: .011 };
-  // La sajadura pasó de una de cada cuatro a una de cada trece: se sortea menos
-  // (22%) y de las sorteadas sólo pasa la que viaja de verdad por su placa. Ya no
-  // es un rasgo frecuente sino un suceso, y la rareza lo dice.
-  const F_SAJA   = { 0: .911, 1: .089, 2: .002 };
-  const F_FALTA  = { 0: .341, 1: .472, 2: .187 };
-  const F_ESCAL  = { 0: .210, 1: .554, 2: .236 };
-  /* Ojo con esta tabla: NO es el sorteo (74/20/6). La regla 1 exige que todas las
-   * tintas caigan del mismo lado del suelo, y dos de cada tres veces la paleta no
-   * da una segunda que lo cumpla, así que la pieza sale monócroma. Lo policromo es
-   * mucho más raro de lo que se pide — y esto sólo se vio al dispersar las seeds:
-   * con seeds seguidas salía 82/16/2, porque se medían tres paletas. */
-  const F_TINTA  = { 1: .902, 2: .086, 3: .012 };
-
-  function rar(p) { return p > 0.06 ? 'common' : p > 0.018 ? 'uncommon' : p > 0.005 ? 'rare' : p > 0.0012 ? 'superrare' : 'legendary'; }
-
-  // El producto de seis probabilidades es siempre un número diminuto, así que
-  // como valor absoluto no dice nada: cualquier umbral fijo mete al 100% de las
-  // obras en el mismo cajón. Lo que se compara es contra la obra MÁS PROBABLE de
-  // la familia — cuánto se aparta ésta de la que más sale. Así la escala es
-  // legible (1 = la más corriente posible) y no depende de cuántos rasgos haya.
-  const P_MAX = { tipo: 0.34, gubia: 0.50, pz: 0.234, sj: 0.911, papel: 0.685, pal: 0.12, fl: 0.472, es: 0.554, tn: 0.902 };
-  // Los cortes NO salen de la intuición: se midió la distribución real de `r`
-  // sobre 500 tiradas y se pusieron en los percentiles que la casa reparte
-  // (≈40/35/15/7/3). La paleta va aparte en el producto y sólo empuja hacia más
-  // raro, así que el reparto medido queda algo por debajo de esos números.
-  function rarComb(r) { return r > 0.0957 ? 'common' : r > 0.0222 ? 'uncommon' : r > 0.0081 ? 'rare' : r > 0.0020 ? 'superrare' : 'legendary'; }
+  /* LA RAREZA, CON LA ESCALA DE LA CASA (vuelta 6, diciembre de 2026). Cada
+   * rasgo lleva la etiqueta de su frecuencia MEDIDA (`E.rarityOf`: más de 1 de
+   * cada 12,5 common … por debajo de 1 de cada 333 legendary), y la pieza es tan
+   * rara como su rasgo más raro (`E.overallOf`, sin la paleta). Antes PTZD
+   * multiplicaba nueve probabilidades contra la obra más probable y cortaba en
+   * percentiles medidos a mano; con los pesos y las reglas nuevas esos cortes ya
+   * no valían (7% common, 13% legendary) y la familia era la única con su propia
+   * cuenta. Las tablas son frecuencias de 1500 obras (500 por formato, seeds
+   * mezcladas, catálogo real) y hay que volver a medirlas si se toca la gramática:
+   * `verificacion/` da el reparto. */
+  const F_TIPO   = { hendido: .144, partido: .358, arbol: .342, astillado: .156 };
+  const F_GUBIA  = { fina: .496, media: .414, ancha: .090 };
+  const F_PIEZAS = { 2: .124, 3: .259, 4: .208, 5: .148, 6: .111, 7: .069, 8: .044, 9: .029, 10: .009 };
+  const F_SAJA   = { 0: .929, 1: .071 };
+  const F_CAMARA = { 0: .801, 1: .199 };
+  const F_FALTA  = { 0: .299, 1: .509, 2: .191 };
+  const F_ESCAL  = { 0: .198, 1: .536, 2: .266 };
+  /* Ojo con ésta: NO es el sorteo (74/20/6). La regla 1 exige que todas las
+   * tintas caigan del mismo lado del suelo, y la paleta muchas veces no da una
+   * segunda que lo cumpla, así que la pieza sale monócroma. */
+  const F_TINTA  = { 1: .834, 2: .148, 3: .018 };
+  const F_PAPEL  = { blanco: .748, crudo: .252 };
+  const rar = f => E.rarityOf(f || 0.002);
 
   function traits(res) {
-    const pTipo  = (TIPOS.find(t => t.key === res.tipo)  || { p: 0.25 }).p;
-    const pGubia = (GUBIAS.find(g => g.key === res.gubia) || { p: 0.33 }).p;
-    const pPz    = F_PIEZAS[res.piezas] || 0.01;
-    const pSj    = F_SAJA[res.sajaduras] || 0.02;
-    const pPapel = res.crudo ? 0.32 : 0.68;
-    const pPal   = res.pal.prob || 0.05;
-    const pFl    = F_FALTA[res.faltan] || 0.02;
-    const pEs    = F_ESCAL[res.escalones] || 0.02;
-    const pTn    = F_TINTA[res.tintas] || 0.02;
-
     const list = [
-      { key: 'Palette',  val: res.pal.name, colors: res.pal.colors, rarity: E.palRarity(pPal) },
-      { key: 'Tipo',     val: res.tipo,  rarity: rar(pTipo) },
-      { key: 'Gubia',    val: res.gubia, rarity: rar(pGubia) },
-      { key: 'Piezas',   val: String(res.piezas), rarity: rar(pPz) },
-      { key: 'Sajadura', val: res.sajaduras ? String(res.sajaduras) : '—', rarity: rar(pSj) },
-      { key: 'Cámara',   val: res.camaras ? String(res.camaras) : '—', rarity: rar(res.camaras ? 0.21 : 0.79) },
-      { key: 'Faltan',   val: res.faltan ? String(res.faltan) : '—', rarity: rar(pFl) },
-      { key: 'Escalones', val: String(res.escalones), rarity: rar(pEs) },
-      { key: 'Tintas',   val: String(res.tintas), colors: res.inks, rarity: rar(pTn) },
+      { key: 'Palette',  val: res.pal.name, colors: res.pal.colors, rarity: E.palRarity(res.pal.prob || 0.05) },
+      { key: 'Tipo',     val: res.tipo,  rarity: rar(F_TIPO[res.tipo]) },
+      { key: 'Gubia',    val: res.gubia, rarity: rar(F_GUBIA[res.gubia]) },
+      { key: 'Piezas',   val: String(res.piezas), rarity: rar(F_PIEZAS[res.piezas]) },
+      { key: 'Sajadura', val: res.sajaduras ? String(res.sajaduras) : '—', rarity: rar(F_SAJA[res.sajaduras]) },
+      { key: 'Cámara',   val: res.camaras ? String(res.camaras) : '—', rarity: rar(F_CAMARA[res.camaras]) },
+      { key: 'Faltan',   val: res.faltan ? String(res.faltan) : '—', rarity: rar(F_FALTA[res.faltan]) },
+      { key: 'Escalones', val: String(res.escalones), rarity: rar(F_ESCAL[res.escalones]) },
+      { key: 'Tintas',   val: String(res.tintas), colors: res.inks, rarity: rar(F_TINTA[res.tintas]) },
       { key: 'Hondura',  val: String(res.hondura), rarity: 'common' },
       { key: 'Mancha',   val: (res.mancha * 100).toFixed(1) + '%', rarity: 'common' },
-      { key: 'Papel',    val: res.crudo ? 'crudo' : 'blanco', rarity: rar(pPapel) },
+      { key: 'Papel',    val: res.crudo ? 'crudo' : 'blanco', rarity: rar(F_PAPEL[res.crudo ? 'crudo' : 'blanco']) },
     ];
-    const r = Math.min(1, pTipo / P_MAX.tipo) * Math.min(1, pGubia / P_MAX.gubia) *
-              Math.min(1, pPz / P_MAX.pz) * Math.min(1, pSj / P_MAX.sj) *
-              Math.min(1, pPapel / P_MAX.papel) * Math.min(1, pPal / P_MAX.pal) *
-              Math.min(1, pFl / P_MAX.fl) * Math.min(1, pEs / P_MAX.es) *
-              Math.min(1, pTn / P_MAX.tn);
-    // `r` sale fuera a propósito: los umbrales de `rarComb` son percentiles de
-    // esta misma cifra, y sin ella la recalibración que el comentario de arriba
-    // exige no se puede hacer desde fuera. Se mide en `verificacion/`.
-    return { list, overall: rarComb(r), r };
+    return { list, overall: E.overallOf(list) };
   }
 
   (global.HOKS = global.HOKS || {}).PTZD = { render, traits, BG_GRADIENT, TIPOS, GUBIAS };

@@ -59,12 +59,9 @@ Interesa sobre todo **cortos**: obras que no llegan a los cortes de su tipo. Un
 y la rareza se calcula sobre la etiqueta. El listón está en el 3%.
 
 Lo demás son las frecuencias medidas, que **hay que copiar al algoritmo** cada
-vez que se toque la gramática: las tablas `F_PIEZAS`, `F_SAJA`, `F_FALTA`,
-`F_ESCAL`, `F_TINTA`, la `p` de cada `GUBIAS` y el `P_MAX`. La última línea da
-los umbrales de `rarComb` en los percentiles que la casa reparte
-(≈40/35/15/7/3), listos para pegar. Es circular a propósito y hay que darle dos
-vueltas: al cambiar las tablas cambia la cifra sobre la que se calculan los
-percentiles.
+vez que se toque la gramática: las tablas `F_*` de `algo.js`. Desde diciembre de
+2026 la rareza es la escala común de la casa (`E.rarityOf` por rasgo,
+`E.overallOf` para la pieza): ya no hay umbrales propios que recalibrar.
 
 ⚠ **Las seeds se mezclan antes de usarse, y hubo que descubrirlo por las malas.**
 El `Rng` del motor es un LCG: los primeros sorteos de seeds *consecutivas* no son

@@ -823,6 +823,19 @@ o una C abrazando algo).
   que son pequeñas y la deriva las aparta, no que estén sueltas. No se cambia
   nada; queda como pista para la deriva (que una placa pequeña se aparte menos).
 
+- **Vuelta 6 — la rareza, con la escala de la casa.** PTZD era la última familia
+  (con HRRS) con cuenta propia: nueve probabilidades multiplicadas contra la obra
+  más probable y cortes por percentil. Con las vueltas de arriba esos cortes ya no
+  valían: **7% common y 13% legendary**. Pasa a `E.rarityOf` por rasgo (con
+  tablas `F_*` medidas sobre 1500 obras) y `E.overallOf` para la pieza, como las
+  demás. Medido (batería, 400 obras): **common 68% · uncommon 25% · rare 6% ·
+  superrare 1,5% · legendary 0**. `tools/rasgos.mjs ptzd`: cuadran todos los
+  rasgos con etiqueta salvo tres que caen justo en un corte y cambian de lado
+  según el formato (9 placas ≈3%, una sajadura ≈8%, tres tintas ≈2–3,5%). La
+  cámara entra como rasgo. `Mancha` y `Hondura` son informativos (el script los
+  cuenta como valores sueltos y los marca; no son rareza). La batería ya no
+  imprime umbrales de `rarComb`, que no existe.
+
 ## Medido
 
 **2000 tiradas** para las cuñas y el reparto, 1200 para la mancha, cuadrado y
@@ -852,9 +865,8 @@ faltan      0 · 34%   1 · 47%   2 · 19%
 escalones   0 · 21%   1 · 55%   2 · 24%
 mancha      p05 16% · p50 26% · p95 40%
 flequillo   tres placas o más en el suelo de carne: 0,1% de las obras
-overall     common 40,1%  uncommon 35,2%  rare 14,9%  superrare 6,9%  legendary 2,9%
-            (el reparto de la casa es 40/35/15/7/3, y los umbrales son sus
-             percentiles medidos sobre esta misma muestra)
+overall     (hasta la 6ª vuelta de la 7ª revisión: 40/35/15/7/3 por percentiles
+             propios; hoy, escala común de la casa: ver la vuelta 6)
 huella      0 de 180 obras cambia a 760 / 2400 / 4200 px, en los tres formatos
 ms          ~30 por pieza a 520 px, con grano y veta
 ```
