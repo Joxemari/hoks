@@ -1,22 +1,5 @@
 [
   {
-    "id": 1796749370518,
-    "name": "drop · PLLS · todas · 2026-12-08",
-    "status": "open",
-    "created": 1796749370518,
-    "items": [],
-    "drop": {
-      "work": "plls",
-      "format": "horizontal",
-      "pal": {
-        "modo": "todas"
-      },
-      "n": 96,
-      "base": 3743823437,
-      "params": {}
-    }
-  },
-  {
     "id": 1796749367638,
     "name": "drop · PLLS · todas · 2026-12-08",
     "status": "open",
