@@ -305,6 +305,17 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
   }
 
   function mount(host, opts) {
+    // El laboratorio es mesa de estudio (diciembre de 2026): ahí no hay lote.
+    // Producir —apartar, sacar, publicar— es del drop (sketches/_drop/), que
+    // monta el lote con lots:true. A los harnesses se les da un lote mudo con
+    // la misma forma, para no tocar los diez.
+    if (!opts.lots && global.HOKSLAB && global.HOKSLAB.STUDY) {
+      host.innerHTML = '';
+      const none = () => false;
+      return { add: none, addTo: none, attach: () => {}, refresh: () => {}, toggle: none, has: none, openLot: () => {}, createDrop: () => null,
+               renderFull: h => { h.innerHTML = '<span class="hb-empty">El lote vive en el drop: <a href="../_drop/">▶ drop</a></span>'; return 'sin lote'; },
+               sheet: () => global.HOKS.DEFAULT_SHEET, get all() { return []; }, get open() { return null; } };
+    }
     injectCss();
     const toast = opts.toast || (m => console.log(m));
     let batches = [];

@@ -212,6 +212,11 @@
         picker.setPalettes([AUTO].concat(palettes), sel === 'auto' ? 0 : sel + 1);
         pintaLista();
       },
+      // Marcar varias por nombre (el drop llega con las del laboratorio).
+      mark(names) {
+        marcadas.clear(); (names || []).forEach(n => marcadas.add(n));
+        setModo(marcadas.size ? 'varias' : 'todas'); pintaLista();
+      },
       select(v) {
         sel = (v === 'auto' || v == null) ? 'auto' : parseInt(v, 10);
         picker.setIndex(sel === 'auto' ? 0 : sel + 1);
@@ -522,6 +527,9 @@
 .lab-seed input#seed { width:15ch; padding:6px 7px; font-size:12px; border:1px solid var(--border,#e7e5df);
   background:var(--paper,#fbfbfa); border-radius:2px; }
 .lab-bar .lab-push { margin-left:auto; }
+.lab-bar .lab-drop { margin-left:auto; align-self:center; font-family:var(--geo,system-ui); font-size:11px; font-weight:700; letter-spacing:.06em;
+  color:#fff; background:var(--blue,#000ef7); text-decoration:none; padding:7px 12px; border-radius:2px; }
+.lab-bar .lab-drop:hover { opacity:.85; }
 .lab-bar #hb-add { width:auto; padding:7px 14px; }
 .lab-bar #volver { padding:6px 10px; }
 /* La barra arriba del todo y la obra centrada en lo que queda: el escenario
@@ -578,6 +586,62 @@ details.afinado > .hintline.lab-legend { margin:6px 0 2px; }
     if (el && !el.querySelector('input, select, button, a, canvas, #batchPanel')) el.style.display = 'none';
   }
 
+  // ── La mesa de estudio (diciembre de 2026) ──────────────────────────────
+  // El panel de los diez laboratorios queda igual para todos: lo que DECIDES
+  // antes de tirar (obra, formato, campo, paleta) y LA REGLA, que se estudia.
+  // Antes la «tirada» mezclaba la paleta con mandos de la regla (fondo, grano,
+  // arquetipo, tipo, modo) que no tenían chip de auto ni contaban como
+  // fijados; ahora todo mando de la regla vive en un mismo sitio, con su auto,
+  // y «Todo a auto» los devuelve todos. Se hace aquí, sobre los ids comunes,
+  // sin tocar el HTML de cada harness.
+  const STUDY = true;
+  function studyPanel(panel) {
+    const det = panel.querySelector('details.afinado');
+    const pal = panel.querySelector('#palPicker');
+    const tir = pal && pal.closest('.sec');
+    if (!det || !tir) return;
+    const palGroup = pal.closest('.group');
+    // 1. Los mandos de la regla que estaban en «tirada» pasan a la regla.
+    const first = det.querySelector(':scope > .group');
+    [...tir.querySelectorAll(':scope > .group')].forEach(g => {
+      if (g === palGroup || g.contains(det)) return;
+      if (!g.querySelector('select, input[type=range]')) return;
+      det.insertBefore(g, first);
+    });
+    // 2. El % de degradado en auto es una constante de la regla (BG_GRADIENT),
+    // no un mando: se esconde y se clava en su valor exacto. Con el paso de 5
+    // del slider, TRZS (22) producía en el laboratorio con un 20 %.
+    const bgP = panel.querySelector('#bgP'), W = typeof WORK !== 'undefined' ? WORK : null;
+    if (bgP && W && W.BG_GRADIENT != null) {
+      bgP.step = '1'; bgP.value = String(W.BG_GRADIENT); bgP.defaultValue = String(W.BG_GRADIENT);
+      bgP.dispatchEvent(new Event('input', { bubbles: true }));
+      const g = bgP.closest('.group');
+      const box = bgP.closest('#bgAuto') || bgP.parentNode; if (box) box.style.display = 'none';
+      // Fuera del grupo, para que «Fondo» sea un solo mando y lleve su chip de auto.
+      const keep = document.createElement('div'); keep.hidden = true; keep.appendChild(box); panel.appendChild(keep);
+      const h = document.createElement('span'); h.className = 'hintline';
+      h.textContent = 'en auto: degradado ' + W.BG_GRADIENT + ' % · plano ' + (100 - W.BG_GRADIENT) + ' % (lo fija la regla, en algo.js)';
+      if (g) g.appendChild(h);
+    }
+    // Si la regla no tiene degradado nunca (BG_GRADIENT 0: EVOL, HRRS), forzarlo
+    // no es estudiar la regla, es otra obra: el selector de fondo sobra.
+    if (W && W.BG_GRADIENT === 0) { const bg = panel.querySelector('#bg'), g = bg && bg.closest('.group'); if (g) g.style.display = 'none'; }
+    // 3. La regla, en su propia sección; la tirada se queda con la paleta.
+    const s3 = document.createElement('section'); s3.className = 'sec';
+    const h3 = document.createElement('h2'); h3.textContent = '3 · La regla';
+    s3.appendChild(h3); s3.appendChild(det); tir.parentNode.insertBefore(s3, tir.nextSibling);
+    const h2 = tir.querySelector('h2'); if (h2) h2.textContent = '2 · Paleta';
+    const sum = det.querySelector(':scope > summary'); if (sum) sum.textContent = 'Estudio';
+    const hint = det.querySelector(':scope > .hintline');
+    if (hint) hint.textContent = 'auto = lo que hace la obra sola. Mover un mando es estudiar: lo que salga así no se publica; si convence, se escribe en algo.js.';
+    // 4. Sacar: renumerado, y con la receta (copiar o pegar una receta es
+    // sacar o traer una pieza, no un mando de la regla).
+    let sacar = null;
+    panel.querySelectorAll('.sec > h2').forEach(h => { if (/Sacar/i.test(h.textContent)) { h.textContent = '4 · Sacar'; sacar = h.parentNode; } });
+    det.querySelectorAll('.group').forEach(g => { const l = g.querySelector(':scope > .lbl'); if (sacar && l && /^receta$/i.test(l.textContent.trim())) sacar.appendChild(g); });
+    const sub = panel.querySelector('.lab-title small'); if (sub) sub.textContent = 'mesa de estudio · producir es el drop';
+  }
+
   function mountStage() {
     const stage = document.querySelector('.stage'), panel = document.querySelector('.panel');
     const $ = id => document.getElementById(id);
@@ -589,7 +653,7 @@ details.afinado > .hintline.lab-legend { margin:6px 0 2px; }
 
     // 1. Qué se mira: la pieza, doce variaciones de su seed, o el lote.
     const seg = document.createElement('div'); seg.className = 'lab-seg';
-    const views = [['single', 'Pieza', ''], ['sheet', 'Grid', 'g'], ['batch', 'Lote', 'b']];
+    const views = [['single', 'Pieza', ''], ['sheet', 'Grid', 'g']];
     const segBtn = {};
     views.forEach(([v, label, k]) => {
       const b = stageButton(label + (k ? `<kbd>${k}</kbd>` : ''), label === 'Pieza' ? 'Vista de la pieza' : label === 'Grid' ? 'Doce variaciones desde esta seed (g)' : 'El lote abierto entero (b)');
@@ -631,21 +695,36 @@ details.afinado > .hintline.lab-legend { margin:6px 0 2px; }
     const add = $('hb-add');
     if (add) { add.classList.add('lab-push'); add.innerHTML = '+ Al lote<kbd>a</kbd>';
       add.addEventListener('mousedown', e => e.preventDefault()); bar.appendChild(add); }
-    // Y producir: el drop tira en auto y se elige en su propia página.
+    // Producir no es de aquí: el drop tira en auto y se elige en su página.
+    // Se lleva lo que ya se ha decidido —familia, formato, paleta— para no
+    // volver a elegirlo.
     const dropA = document.createElement('a');
-    dropA.href = '../_drop/'; dropA.textContent = '▶ drop'; dropA.title = 'Lanzar un drop: la regla en auto, muchas piezas, eliges las que se quedan';
-    dropA.style.cssText = 'font-size:10px;letter-spacing:.08em;color:inherit;text-decoration:none;border-bottom:1px solid currentColor;margin-left:8px;align-self:center';
+    dropA.className = 'lab-drop'; dropA.textContent = '▶ Drop con esto';
+    dropA.title = 'Lanzar un drop de esta familia, formato y paleta: la regla en auto, muchas piezas, eliges las que se quedan';
+    const dropHref = () => {
+      const q = new URLSearchParams();
+      const slug = (location.pathname.match(/sketches\/([^/]+)\//) || [])[1];
+      if (slug) q.set('w', slug);
+      if ($('fmt') && $('fmt').value) q.set('f', $('fmt').value);
+      try {
+        const pp = typeof palPicker !== 'undefined' ? palPicker : null, P = typeof PALETTES !== 'undefined' ? PALETTES : null;
+        if (pp && P && pp.selection !== 'auto' && P[pp.selection]) q.set('pal', P[pp.selection].name);
+        else if (pp && pp.marcadas && pp.marcadas.length) q.set('pals', pp.marcadas.join('|'));
+      } catch (e) {}
+      return '../_drop/?' + q.toString();
+    };
+    dropA.href = '../_drop/';
+    dropA.addEventListener('mousedown', () => { dropA.href = dropHref(); });
+    dropA.addEventListener('focus', () => { dropA.href = dropHref(); });
     bar.appendChild(dropA);
 
-    // La sección de la columna que era "mirar y elegir" se queda en el lote.
+    // Mesa de estudio: la sección de lote desaparece (el lote es del drop), y
+    // con ella lo que solo sirve para producir —la cartela de una pieza suelta,
+    // encender la familia en la web (eso es del panel)—.
     const bp = $('batchPanel'), sec = bp && bp.closest('.sec');
-    if (sec) {
-      const h = sec.querySelector('h2'); if (h) h.textContent = h.textContent.replace(/Mirar y elegir/i, 'Lote');
-      sec.querySelectorAll('.group').forEach(g => {
-        if (g.contains(bp)) { const l = g.querySelector('.lbl'); if (l && /^lote$/i.test(l.textContent.trim())) l.style.display = 'none'; return; }
-        if (!g.querySelector('input, select, a, canvas') && ![...g.querySelectorAll('button')].some(b => b.style.display !== 'none')) g.style.display = 'none';
-      });
-    }
+    if (sec && STUDY) sec.style.display = 'none';
+    ['cartela', 'launch', 'batchView'].forEach(id => { const el = $(id); if (el && STUDY) el.style.display = 'none'; });
+    if (STUDY) studyPanel(panel);
 
     // Los rasgos describen la pieza que se mira: van debajo de ella.
     const tr = $('traits'), trGroup = tr && tr.closest('.group');
@@ -813,5 +892,5 @@ details.afinado > .hintline.lab-legend { margin:6px 0 2px; }
 
   global.HOKSLAB = { GRADUATED, mountWorkPicker, mountPalettePicker, mountFormatSelect, loadWorks,
                      initialSeed, loadAlgos, wallUrl, readRecipe, mountViewLinks,
-                     formatControls, launch, injectBack, injectCopy, mountStage, sheetSeed, offRule };
+                     formatControls, launch, injectBack, injectCopy, mountStage, sheetSeed, offRule, STUDY };
 })(typeof window !== 'undefined' ? window : globalThis);

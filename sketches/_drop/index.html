@@ -447,16 +447,27 @@ function recipeFor(seed) {
   return { work: d.work, seed: seed >>> 0, format: d.format, base: BASE, params: { ...(d.params || {}) }, palSel: palSel(d.pal), palName, drop: drop.id };
 }
 const batch = HOKSBATCH.mount($('batchPanel'), {
-  work: 'drop', getRecipe: recipeFor, getPalettes: () => PALETTES, getSeed: () => figs[focusI] && figs[focusI].seed,
+  work: 'drop', lots: true, getRecipe: recipeFor, getPalettes: () => PALETTES, getSeed: () => figs[focusI] && figs[focusI].seed,
   toast: m => { $('sub').dataset.toast = m; },
   onChange: () => { marks(); listDrops(); },
 });
 // En el drop se elige en el grid: el «+ al lote» del panel sobra.
 const addBtn = $('batchPanel').querySelector('#hb-add'); if (addBtn) addBtn.style.display = 'none';
 
+// Desde un laboratorio se llega con lo ya decidido: ?w=familia&f=formato y
+// ?pal=una o ?pals=a|b|c.
+const Q = new URLSearchParams(location.search);
+if (Q.get('w') && HOKSLAB.GRADUATED.includes(Q.get('w'))) form.fam = Q.get('w');
+if (Q.get('f')) form.fmt = Q.get('f');
+function palFromQuery() {
+  const one = Q.get('pal'), many = (Q.get('pals') || '').split('|').filter(Boolean);
+  if (one) { const i = PALETTES.findIndex(p => p.name === one); if (i >= 0) palPicker.select(i); }
+  else if (many.length && palPicker.mark) palPicker.mark(many.filter(n => PALETTES.some(p => p.name === n)));
+}
 HOKSLAB.loadAlgos(() => { if (drop) openDrop(drop); else schedulePreview(); });
 HOKSLAB.loadWorks().then(w => { WORKS = w || []; fillFamilies(); listDrops(); });
-E.loadAllPalettes().then(p => { if (p && p.length) { PALETTES = p; palPicker.setPalettes(p); resumen(); } }).catch(() => {});
+E.loadAllPalettes().then(p => { if (p && p.length) { PALETTES = p; palPicker.setPalettes(p); palFromQuery(); resumen(); } }).catch(() => {});
+palFromQuery();
 fillFamilies(); fillQty(); resumen();
 </script>
 </body>
