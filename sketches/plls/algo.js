@@ -317,29 +317,34 @@
     ctx.restore();
     E.grain(ctx, W, H, colors, grainScale, u, seed);
 
-    return { pal, arch, num, styleCount, bgColors, bgFlat: suelos.length === 1 };
+    return { pal, arch, num, styleCount, bgColors, bgFlat: suelos.length === 1, W, H };
   }
 
-  // Traits + rareza global a partir de un resultado de render().
+  // Traits a partir de un resultado de render(). La rareza de cada rasgo es su
+  // frecuencia medida (E.measured): a mano, «Dense» era uncommon y sale en una
+  // de cada cuatro, «Monumental» superrare y sale en el 3 %, «Solo» rare y sale
+  // en el 19 %. FREQ la vuelve a medir `node tools/rasgos.mjs plls --tabla`.
+  const FREQ = /*FREQ*/{  // 100000 semillas por formato, paleta sorteada, params de producción
+    square: {"Archetype":{"Scattered":51.7,"Dense":24.8,"Solo":20.3,"Monumental":3.1},"Finish":{"solid":42.4,"blnd":42.1,"translucent":9.5,"gradient":1.8,"outline":1.8,"ribbed":1.3,"chess":0.98},"Texture":{"Flat":70.1,"Gradient":29.9}},
+    horizontal: {"Archetype":{"Scattered":51.7,"Dense":24.8,"Solo":20.3,"Monumental":3.1},"Finish":{"blnd":42.4,"solid":42.3,"translucent":9.5,"outline":1.8,"gradient":1.7,"ribbed":1.3,"chess":0.98},"Texture":{"Flat":70.1,"Gradient":29.9}},
+  }/*FREQ*/;
   function traits(res) {
     const { pal, arch, num, styleCount } = res;
     const prob = pal.prob != null ? pal.prob : 0.05;
-    const palR = E.palRarity(prob);
-    const archR = arch.name === 'Monumental' ? 'superrare' : arch.name === 'Solo' ? 'rare' : arch.name === 'Dense' ? 'uncommon' : 'common';
+    const T = E.freqTable(FREQ, res.W || 1, res.H || 1);
     const dominant = Object.entries(styleCount).sort((a, b) => b[1] - a[1])[0]?.[0] || 'solid';
-    const finishR = (dominant === 'chess' || dominant === 'ribbed' || dominant === 'gradient') ? 'rare'
-      : (dominant === 'outline' || dominant === 'translucent') ? 'uncommon' : 'common';
+    const ground = res.bgFlat === false ? 'Gradient' : 'Flat';
     return {
       list: [
-        { key: 'Palette',   val: pal.name, colors: pal.colors, rarity: palR },
-        { key: 'Archetype', val: arch.name + ' · ' + num + ' pills', rarity: archR },
-        { key: 'Finish',    val: dominant, rarity: finishR },
-        // Decía «Grain + Gradient» en todas, y el 70 % lleva el fondo plano.
-        { key: 'Texture',   val: res.bgFlat === false ? 'Grain + Gradient' : 'Grain', rarity: res.bgFlat === false ? 'uncommon' : 'common' },
+        { key: 'Palette',   val: pal.name, colors: pal.colors, rarity: E.palRarity(prob) },
+        E.measured(T, 'Archetype', arch.name, arch.name + ' · ' + num + ' pills'),
+        E.measured(T, 'Finish', dominant, dominant),
+        // El grano va siempre; lo que sale en la tirada es el suelo.
+        E.measured(T, 'Texture', ground, ground === 'Gradient' ? 'Grain + Gradient' : 'Grain'),
       ],
       get overall() { return E.overallOf(this.list); },   // su rasgo más raro (ver _engine.js)
     };
   }
 
-  (global.HOKS = global.HOKS || {}).PLLS = { render, traits, ARCHETYPES, FINISH_PROBS, BG_GRADIENT, PILL_RATIO, MONO_SCALE };
+  (global.HOKS = global.HOKS || {}).PLLS = { render, traits, FREQ, ARCHETYPES, FINISH_PROBS, BG_GRADIENT, PILL_RATIO, MONO_SCALE };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -280,63 +280,51 @@
     E.grain(ctx, W, H, colors, grainScale, E.unit(W, H, REF), seed);
 
     return { pal, n, nMin, nMax, drawn, ratio, mode, dScale, rhythm, runMax,
-             alpha, blend, bg, field: square ? 'square' : 'sheet', present };
+             alpha, blend, bg, field: square ? 'square' : 'sheet', present, W, H };
   }
 
-  // Cortes de la rareza global. NO salen de la intuición: se midió la
-  // distribución de `s` sobre 6.000 seeds dispersas con las paletas activas y se
-  // buscaron por fuerza bruta los cortes más cercanos al reparto de la casa
-  // (≈40/35/15/7/3). `s` es un producto de factores discretos, así que la escala
-  // tiene escalones y el reparto no cae exacto: sale 45/34/15/4/1,5.
-  const RAR_CUT = s => s > 0.1785 ? 'common' : s > 0.0875 ? 'uncommon' : s > 0.0375 ? 'rare' : s > 0.0262 ? 'superrare' : 'legendary';
-
-  // Traits + rareza global a partir de un resultado de render().
+  // Traits a partir de un resultado de render(). La rareza de cada rasgo es su
+  // frecuencia medida (E.measured). A mano, 15 de 18 valores no cuadraban: un
+  // solape «Fused» que sale en el 59 % de las piezas se llamaba rare, igual que
+  // el modo Xor (27 %) y dos slots (34 %), y «Grazing» (1,6 %) se llamaba
+  // common; la global salía rare en nueve de cada diez. Antes la global era un
+  // producto de factores con cortes propios (RAR_CUT); desde diciembre de 2026
+  // es el rasgo más raro, como en todas. FREQ la vuelve a medir
+  // `node tools/rasgos.mjs eclps --tabla`.
+  const FREQ = /*FREQ*/{  // 100000 semillas por formato, paleta sorteada, params de producción
+    double: {"Ink":{"Opaque":39.5,"Veiled":27.6,"Glass":21.1,"Opaque · multiply":5.4,"Veiled · multiply":3.6,"Glass · multiply":2.8},"Mode":{"Stack":50,"Xor":28.1,"Ring":21.9},"Overlap":{"Fused":43.1,"Dense":27.6,"Overlap":19.2,"Grazing":8.5,"Apart":1.7},"Rhythm":{"Cadence":64.8,"Scatter":34.4,"Full":0.79},"Slots":{"Medium":43.6,"Many":39.8,"Few":16.6}},
+  }/*FREQ*/;
   function traits(res) {
     const prob = res.pal.prob != null ? res.pal.prob : 0.05;
-    const palR = E.palRarity(prob);
+    const T = E.freqTable(FREQ, res.W || 1, res.H || 1);
 
     // Posición dentro del rango del formato, no valor absoluto: así "Few" y
     // "Many" significan lo mismo en cuadrado que en horizontal.
     const span = Math.max(1, (res.nMax || 14) - (res.nMin || 2));
     const frac = (res.n - (res.nMin || 2)) / span;
     const slotsLabel = frac <= 0.15 ? 'Few' : frac <= 0.6 ? 'Medium' : 'Many';
-    const slotsR = frac <= 0.02 ? 'rare' : frac >= 0.9 ? 'uncommon' : 'common';
 
     const rt = res.ratio;
     const overlapLabel = rt < 0.98 ? 'Apart' : rt < 1.6 ? 'Grazing' : rt < 3 ? 'Overlap' : rt < 5 ? 'Dense' : 'Fused';
-    const overlapR = rt < 0.98 ? 'uncommon' : rt >= 5 ? 'rare' : 'common';
 
-    // La partitura, tal cual: ■ suena, · calla.
+    // La partitura, tal cual: ■ suena, · calla. Que suene entera es su propio
+    // valor: se ve, y no es lo mismo que cualquier cadencia.
     const score = res.present.map(p => (p ? '■' : '·')).join('');
     const pct = Math.round((res.drawn / Math.max(1, res.n)) * 100);
-    // (El silencio total ya no puede salir: la partitura siempre suena.)
-    const rhythmR = res.drawn === res.n ? (res.n <= 4 ? 'uncommon' : 'rare')
-      : res.rhythm === 'Cadence' ? 'common' : 'uncommon';
+    const rhythm = res.drawn === res.n ? 'Full' : res.rhythm;
 
     const inkLabel = res.alpha === 1 ? 'Opaque' : res.alpha >= 0.65 ? 'Veiled' : 'Glass';
-    const inkR = res.blend === 'multiply'
-      ? (inkLabel === 'Glass' ? 'rare' : 'uncommon')
-      : (inkLabel === 'Opaque' ? 'common' : 'uncommon');
-
-    const modeR = res.mode === 'Xor' ? 'rare' : res.mode === 'Ring' ? 'uncommon' : 'common';
-
-    const f = r => (r === 'rare' ? 0.3 : r === 'uncommon' ? 0.7 : 1);
-    // La paleta entra por su RAREZA, no por su probabilidad cruda: el producto con
-    // `prob` dependía de cuántas paletas había activas (con una fijada, prob = 1 y
-    // todo salía common; con todas, casi nada lo era).
-    const fp = r => ({ common: 1, uncommon: 0.7, rare: 0.3, superrare: 0.15, legendary: 0.07 })[r] || 1;
-    const s = fp(palR) * f(slotsR) * f(overlapR) * f(rhythmR) * f(inkR) * f(modeR);
+    const ink = inkLabel + (res.blend === 'multiply' ? ' · multiply' : '');
 
     return {
       list: [
-        { key: 'Palette', val: res.pal.name, colors: res.pal.colors, rarity: palR },
-        { key: 'Slots',   val: res.n + ' · ' + slotsLabel, rarity: slotsR },
-        { key: 'Overlap', val: overlapLabel + ' · ×' + rt.toFixed(2), rarity: overlapR },
-        { key: 'Rhythm',  val: res.rhythm + ' ' + score + ' · ' + pct + '%', rarity: rhythmR },
-        { key: 'Mode',    val: res.mode, rarity: modeR },
-        { key: 'Ink',     val: inkLabel + (res.alpha === 1 ? '' : ' ×' + res.alpha.toFixed(2)) + (res.blend === 'multiply' ? ' · multiply' : ''), rarity: inkR },
+        { key: 'Palette', val: res.pal.name, colors: res.pal.colors, rarity: E.palRarity(prob) },
+        E.measured(T, 'Slots', slotsLabel, res.n + ' · ' + slotsLabel),
+        E.measured(T, 'Overlap', overlapLabel, overlapLabel + ' · ×' + rt.toFixed(2)),
+        E.measured(T, 'Rhythm', rhythm, res.rhythm + ' ' + score + ' · ' + pct + '%'),
+        E.measured(T, 'Mode', res.mode, res.mode),
+        E.measured(T, 'Ink', ink, inkLabel + (res.alpha === 1 ? '' : ' ×' + res.alpha.toFixed(2)) + (res.blend === 'multiply' ? ' · multiply' : '')),
       ],
-      score: s,
       get overall() { return E.overallOf(this.list); },   // su rasgo más raro (ver _engine.js)
     };
   }
@@ -347,5 +335,5 @@
   // puede cambiarlo por works.json; esto es lo que vale sin red y por defecto.
   const FORMATS = ['double'];
 
-  (global.HOKS = global.HOKS || {}).ECLPS = { render, traits, slotRange, THRESHOLD, MODES, RHYTHMS, BG_GRADIENT, FORMATS };
+  (global.HOKS = global.HOKS || {}).ECLPS = { render, traits, FREQ, slotRange, THRESHOLD, MODES, RHYTHMS, BG_GRADIENT, FORMATS };
 })(typeof window !== 'undefined' ? window : globalThis);

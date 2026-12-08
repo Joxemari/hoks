@@ -323,7 +323,7 @@ function drawTraits(t) {
   $('traits').innerHTML = t.list.map(x => `
     <div class="t">
       <span class="k">${x.key}</span>
-      <span class="v">${x.colors ? `<span class="dots">${x.colors.slice(0,6).map(c=>`<span class="dot" style="background:${c}"></span>`).join('')}</span>` : ''}${x.val}</span>
+      <span class="v">${x.colors ? `<span class="dots">${x.colors.slice(0,6).map(c=>`<span class="dot" style="background:${c}"></span>`).join('')}</span>` : ''}${x.val}${x.freqText ? `<span style="font-weight:400;opacity:.6"> · sale ${x.freqText} · ${x.rarity}</span>` : ''}</span>
     </div>`).join('') + `<div class="t" style="margin-top:4px;border-top:1px solid var(--border);padding-top:5px;"><span class="k">Overall</span><span class="v">${t.overall}</span></div>`;
 }
 function renderSheet() {

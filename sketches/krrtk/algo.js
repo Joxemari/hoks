@@ -210,34 +210,40 @@
     const sizes = new Set();
     for (let i = 0; i < squares.length; i++) if (toDraw[i]) sizes.add(i % PER === 0 ? 0 : i % PER <= 3 ? 1 : 2);
     const bg = corners && !E.meshGround(corners) ? 'gradient' : 'solid';
-    return { pal, squares: squares.length, drawCount, depthLevel, coveragePct,
+    return { pal, squares: squares.length, drawCount, depthLevel, coveragePct, W, H,
              sizes: sizes.size, bg, grain: grainScale > 0,
              fields: cols * rows, air: cols * rows === 1 || n === 1 ? 'Wide' : n === 2 ? 'Tight' : 'Medium' };
   }
 
-  // Traits + rareza global a partir de un resultado de render().
+  // Traits a partir de un resultado de render(). La rareza de cada rasgo es su
+  // frecuencia medida (E.measured): a mano, «Sparse» salía rare o common según
+  // un corte que no era el de la etiqueta, y sale en casi una de cada tres.
+  // FREQ la vuelve a medir `node tools/rasgos.mjs krrtk --tabla`.
+  const FREQ = /*FREQ*/{  // 100000 semillas por formato, paleta sorteada, params de producción
+    square: {"Air":{"Wide":100},"Coverage":{"Balanced":66.2,"Sparse":29.3,"Dense":4.5},"Depth":{"1":8.1,"2":57.5,"3":34.4},"Texture":{"Solid":70.8,"Gradient":29.2}},
+    horizontal: {"Air":{"Wide":39.9,"Tight":39.7,"Medium":20.4},"Coverage":{"Balanced":84.1,"Sparse":15.7,"Dense":0.19},"Depth":{"1":0.23,"2":16.6,"3":83.2},"Texture":{"Solid":70.8,"Gradient":29.2}},
+  }/*FREQ*/;
   function traits(res) {
     const prob = res.pal.prob != null ? res.pal.prob : 0.05;
-    const palR = E.palRarity(prob);
+    const T = E.freqTable(FREQ, res.W || 1, res.H || 1);
     const coverageLabel = res.coveragePct > 65 ? 'Dense' : res.coveragePct > 35 ? 'Balanced' : 'Sparse';
-    const coverageR = res.coveragePct > 65 ? 'uncommon' : res.coveragePct < 20 ? 'rare' : 'common';
-    const depthR = res.depthLevel >= 4 ? 'rare' : res.depthLevel >= 3 ? 'uncommon' : 'common';
+    const sizes = res.sizes || res.depthLevel;
+    const air = res.air || 'Wide';
+    const ground = res.bg === 'gradient' ? 'Gradient' : 'Solid';
     return {
       list: [
-        { key: 'Palette',  val: res.pal.name, colors: res.pal.colors, rarity: palR },
-        // Antes decía siempre «2 levels»: la profundidad de la regla, que no varía.
-        // Ahora cuenta los tamaños que se ven (1–3). La rareza no se toca.
-        { key: 'Depth',    val: (res.sizes || res.depthLevel) + (res.sizes === 1 ? ' size' : ' sizes') + ' painted', rarity: depthR },
-        { key: 'Air',      val: (res.air || 'Wide') + (res.fields > 1 ? ' · ' + res.fields + ' fields' : ''), rarity: 'common' },
+        { key: 'Palette',  val: res.pal.name, colors: res.pal.colors, rarity: E.palRarity(prob) },
+        // Cuenta los tamaños que se ven (1–3), no la profundidad de la regla, que no varía.
+        E.measured(T, 'Depth', String(sizes), sizes + (sizes === 1 ? ' size' : ' sizes') + ' painted'),
+        E.measured(T, 'Air', air, air + (res.fields > 1 ? ' · ' + res.fields + ' fields' : '')),
         // El número es cuadrados pintados sobre posibles, no superficie: se dice así.
-        { key: 'Coverage', val: coverageLabel + ' · ' + res.drawCount + '/' + res.squares + ' squares', rarity: coverageR },
-        // Antes decía «Grain + Gradient · rare» también con fondo plano y sin grano.
-        { key: 'Texture',  val: (res.grain === false ? 'No grain' : 'Grain') + ' + ' + (res.bg === 'gradient' ? 'Gradient' : 'Solid'),
-          rarity: res.bg === 'gradient' ? 'uncommon' : 'common' },
+        E.measured(T, 'Coverage', coverageLabel, coverageLabel + ' · ' + res.drawCount + '/' + res.squares + ' squares'),
+        // El grano es un ajuste, no una tirada: se dice, pero lo que se mide es el suelo.
+        E.measured(T, 'Texture', ground, (res.grain === false ? 'No grain' : 'Grain') + ' + ' + ground),
       ],
       get overall() { return E.overallOf(this.list); },   // su rasgo más raro (ver _engine.js)
     };
   }
 
-  (global.HOKS = global.HOKS || {}).KRRTK = { render, traits, THRESHOLD, THRESHOLD_MID, RESCUE_STEP, SNAP, RECT_ALPHA, FIELD_PROBS, BG_GRADIENT };
+  (global.HOKS = global.HOKS || {}).KRRTK = { render, traits, FREQ, THRESHOLD, THRESHOLD_MID, RESCUE_STEP, SNAP, RECT_ALPHA, FIELD_PROBS, BG_GRADIENT };
 })(typeof window !== 'undefined' ? window : globalThis);

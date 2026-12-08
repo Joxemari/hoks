@@ -354,10 +354,15 @@ redeploy de Pages.
   Desde diciembre de 2026 hay **una sola escala** (`E.rarityOf`, los cortes de
   las paletas: >8 % common, >3 % uncommon, >1 % rare, >0,3 % superrare) y la
   rareza de la pieza es la de **su rasgo más raro** (`E.overallOf`), **sin la
-  paleta**: su probabilidad es del motor, no de la obra. DTK y DTKRT etiquetan
-  cada rasgo por su frecuencia medida; en las demás las etiquetas se pusieron a
-  mano y varias no cuadran con lo que sale: `node tools/rasgos.mjs <familia>`
-  dice cuáles. HRRS conserva su fórmula hasta que su sesión la cambie.
+  paleta**: su probabilidad es del motor, no de la obra. **Cada etiqueta es una
+  frecuencia medida, no una opinión**: DTK y DTKRT con sus tablas propias, y
+  PLLS, KRRTK, ECLPS y EVOL con `E.measured` — una tabla
+  `FREQ = /*FREQ*/{…}/*FREQ*/` por formato en su `algo.js`, que escribe
+  `node tools/rasgos.mjs <familia> [n] --tabla` (sin `--tabla`, audita). Si
+  cambia la regla de una familia, se vuelve a medir: la tabla no se sigue sola.
+  Un rasgo sin rareza es descriptivo (el filo de EVOL, sus hebras) y no cuenta.
+  Pendientes: TRZS (su sesión) y HRRS, que conserva su fórmula hasta que su
+  sesión la cambie.
 - **Familias, sin variantes "G"**: la familia es la **matriz** (PLLS, KRRTK, DTK,
   BZRS, DTKRT). Lo que antes era una serie aparte —el mesh gradient de fondo y el
   grano de film— es hoy un **ajuste del laboratorio**: `params.bg`
