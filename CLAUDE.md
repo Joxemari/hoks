@@ -169,7 +169,7 @@ degradado no es un mando, es `BG_GRADIENT` y se clava en su valor exacto) y
 se pida con `lots: true`. Lo que se estudia moviendo mandos no se publica; si
 convence, se escribe en `algo.js`. «▶ Drop con esto», en la barra, lleva
 familia, formato y paleta a **`sketches/_drop/`**: se elige cuántas (48–300 o
-las que sean), se ve la vista previa de 24, se lanza (crea el lote con
+las que sean), se lanza —sin vista previa: no se ve ninguna pieza antes de lanzar, para no enamorarse de una suelta— (crea el lote con
 `lote.drop`, la receta de la tirada), y se repasan todas en el grid —clic o
 espacio elige, intro abre la lupa— para quedarse con las que valen. Lo elegido es
 el lote: impresión, cartelas y publicar salen de ahí. **Lo publicado sale de
