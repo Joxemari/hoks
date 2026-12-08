@@ -757,6 +757,85 @@ rareza entera**. Las tablas `F_*`, la `p` de cada gubia, `P_MAX` y los umbrales 
 `rarComb` son todas frecuencias medidas, así que cambiar el sorteo las invalida.
 Dos pasadas de `verificacion/` y vuelven a cuadrar.
 
+### Séptima revisión: capacidad (diciembre de 2026)
+
+El criterio cambia: no es «que no haya defectos» sino **capacidad** — que el
+motor pueda dar, como una tirada más, obras de la familia que Chillida dibujó.
+No copiar una obra, construir la gramática que las contiene. Una hipótesis por
+vuelta, cada una con su hoja de 12 (seeds 101–112 en los tres formatos), su
+medida sobre 100 obras por formato y la batería de `verificacion/`. Si no
+mejora, se revierte y se apunta aquí como fallida.
+
+La medida de cada vuelta la da un instrumento aparte (fuera del repo) que lee el
+píxel: mancha, centro y tamaño de la masa, distancia al borde del pliego, y la
+**solidez** de la peor placa (área / casco convexo: 1 un rectángulo, ~0,5 una L
+o una C abrazando algo).
+
+- **Vuelta 1 — el vertical existía sólo de nombre.** `nominalAspect` mide
+  ancho/corto, y en vertical eso es 1: el motor componía un cuadrado y lo dejaba
+  pegado arriba, con media hoja vacía. Se lee largo/corto. Medido en vertical:
+  centro de la masa de 0,35 a **0,50** de la altura, mancha p50 de 22% a 28%.
+  Cuadrado y apaisado, **idénticos al píxel**. Batería: bien (0 cuñas, 0,8%
+  cortos, huella 0, 0 soldadas, 0 recortadas).
+
+- **Vuelta 2 — la masa manda en la hoja.** En su gráfica el negro ocupa el
+  papel; aquí el bloque flotaba como un logotipo (mancha p50 26–28%). El lado del
+  bloque pasa de 0,58–0,70 a **0,68–0,80** del lado corto, y se recorta lo que no
+  cabe con su holgura —la primera prueba sin recorte sacó un bloque fuera del
+  pliego (2 de 300, la batería lo cazó)—. Medido: mancha p50 de 32/28/28% a
+  **36/35/34%** (cuadrado/vertical/apaisado), 0 recortadas, 0,3% cortos. Nota: la
+  holgura nueva es conservadora y aparta el bloque del borde más que antes (p05
+  de 0,07 a 0,12 del lado corto); que la masa **toque** el borde —lo que él hace a
+  menudo— queda como variante aparte, no como accidente.
+
+- **Vuelta 3 — el escalón hondo: que las placas encajen.** En su gráfica las
+  masas se abrazan: una mete un brazo en el hueco de otra y el blanco entre las
+  dos es una L o una C. Aquí los escalones eran siempre cortos y las placas
+  salían rectángulos con dientes. Un tercio de los escalones pasa a ser hondo
+  (0,20–0,36 del bloque). Medido: obras con alguna placa en L o en C (solidez
+  < 0,70) de **9/12/9% a 15/18/17%**. Es poco: se ve en la hoja (1, 3, 9) pero la
+  silueta general sigue siendo de escaleras a escuadra. Batería: bien, pero la
+  cuña de verdad subió a 1 de 200 (0,5%, justo el listón): vigilar.
+
+- **Vuelta 4 — la cámara: el vacío metido dentro.** Lo más suyo que le faltaba a
+  la familia. La sajadura dice «casi se suelta»; lo que no tenía equivalente es
+  el **hueco interior al que se llega desde fuera**: el vaciado del alabastro y
+  del granito, la habitación de Tindaya, el blanco rectangular encerrado en el
+  negro de muchos grabados, siempre unido al exterior. Un pasillo de la anchura
+  de la gubia entra por el canto de una placa y acaba en una sala a escuadra
+  (0,10–0,20 del bloque por lado). No es el `calado` —agujero sin salida, de
+  EVOL—: la cámara siempre tiene pasillo, así que el vacío de dentro y el de
+  fuera son el mismo espacio. Guardas: carne alrededor de la sala y a los lados
+  del pasillo (el mismo suelo de 4,6 gubias), la sala no corta la placa, y no se
+  acerca a una sajadura. Las tres salieron mirando: un pasillo pegado a un corte
+  (se leía como el corte que seguía) y dos que la batería cazó como **cinco
+  manchas para cuatro placas**. Medido: **20–23%** de las obras llevan cámara
+  (se intenta en el 22%). Batería: bien. Riesgo con nombre: con gubia fina y a
+  tamaño de miniatura el pasillo casi no se ve y la sala se lee como un agujero
+  suelto; y una sala con pasillo puede leerse como **cerradura** — un signo, que
+  es lo que la familia prohíbe con la cruz. Mirar en grande antes de decidir.
+
+- **Vuelta 5 — *fallida*: «la que falta» deja escombros.** En las hojas había
+  placas pequeñas que parecían flotar lejos de la masa, y la hipótesis era que
+  quitar una placa dejaba a otra sin vecina. Se midió antes de tocar nada:
+  conectando las placas por los cortes que comparten, sólo **0–2%** de las obras
+  quedan partidas en dos grupos. No es eso: lo que hace flotar a esas placas es
+  que son pequeñas y la deriva las aparta, no que estén sueltas. No se cambia
+  nada; queda como pista para la deriva (que una placa pequeña se aparte menos).
+
+- **Vuelta 6 — la rareza, con la escala de la casa.** PTZD era la última familia
+  (con HRRS) con cuenta propia: nueve probabilidades multiplicadas contra la obra
+  más probable y cortes por percentil. Con las vueltas de arriba esos cortes ya no
+  valían: **7% common y 13% legendary**. Pasa a `E.rarityOf` por rasgo (con
+  tablas `F_*` medidas sobre 1500 obras) y `E.overallOf` para la pieza, como las
+  demás. Medido (batería, 400 obras): **common 68% · uncommon 25% · rare 6% ·
+  superrare 1,5% · legendary 0**. `tools/rasgos.mjs ptzd`: cuadran todos los
+  rasgos con etiqueta salvo tres que caen justo en un corte y cambian de lado
+  según el formato (9 placas ≈3%, una sajadura ≈8%, tres tintas ≈2–3,5%). La
+  cámara entra como rasgo. `Mancha` y `Hondura` son informativos (el script los
+  cuenta como valores sueltos y los marca; no son rareza). La batería ya no
+  imprime umbrales de `rarComb`, que no existe.
+
 ## Medido
 
 **2000 tiradas** para las cuñas y el reparto, 1200 para la mancha, cuadrado y
@@ -786,9 +865,8 @@ faltan      0 · 34%   1 · 47%   2 · 19%
 escalones   0 · 21%   1 · 55%   2 · 24%
 mancha      p05 16% · p50 26% · p95 40%
 flequillo   tres placas o más en el suelo de carne: 0,1% de las obras
-overall     common 40,1%  uncommon 35,2%  rare 14,9%  superrare 6,9%  legendary 2,9%
-            (el reparto de la casa es 40/35/15/7/3, y los umbrales son sus
-             percentiles medidos sobre esta misma muestra)
+overall     (hasta la 6ª vuelta de la 7ª revisión: 40/35/15/7/3 por percentiles
+             propios; hoy, escala común de la casa: ver la vuelta 6)
 huella      0 de 180 obras cambia a 760 / 2400 / 4200 px, en los tres formatos
 ms          ~30 por pieza a 520 px, con grano y veta
 ```

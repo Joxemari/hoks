@@ -6,7 +6,8 @@
  * piezas que son polígonos, un blanco que forma un ÁRBOL y no una retícula, y un
  * ORDEN —el de los cortes— que queda escrito en el resultado.
  *
- * La gramática, en ocho reglas (ver README.md para de dónde sale cada una):
+ * La gramática, en once reglas (ver README.md para de dónde sale cada una; las
+ * ocho primeras son las de construcción, las tres últimas las puso el ojo):
  *   1. UN BLOQUE, UNA TINTA. Una masa, no una composición. Ningún color por pieza.
  *   2. EL CORTE ENTRA POR EL BORDE Y PASA POR ENCIMA DEL CANTO. Una grieta empieza
  *      en un canto; las que no, entran por otro corte: son ramas.
@@ -27,6 +28,16 @@
  *   8. CADENCIA. Los cortes no se reparten parejos: se acumulan en un pasaje y
  *      dejan silencios de masa entera. Un bloque con los cortes a intervalos
  *      iguales no es una obra, es una muestra de material.
+ *
+ *   9. EL PULSO. El canto no es una recta: ondula despacio, sobre la geometría
+ *      compartida, así que el hueco sigue midiendo la gubia.
+ *  10. LA QUE FALTA. A la silueta le faltan placas enteras de la orilla.
+ *  11. LO QUE QUEDA TIENE QUE SER MATERIA. Ninguna placa tiene menos de 4,6
+ *      gubias de carne en ningún sitio (ver `grosor`).
+ *
+ * Y dos maneras de meter vacío sin soltar nada: la SAJADURA (un corte que se
+ * queda corto: casi se suelta) y la CÁMARA (un pasillo que acaba en una sala:
+ * el espacio metido dentro del bloque, siempre unido al de fuera).
  *
  * Y de ahí, SIN REGLA PROPIA: la silueta. Nadie la traza. Es lo que queda cuando
  * las piezas se han apartado. El cuadrado del principio no sobrevive a su rotura.
@@ -120,7 +131,7 @@
    * incumpliendo. */
   const TECHO = { fina: 9, media: 7, ancha: 3 };
 
-  const BLOQUE_MIN = 0.58, BLOQUE_MAX = 0.70;   // lado del bloque / lado corto del campo
+  const BLOQUE_MIN = 0.68, BLOQUE_MAX = 0.80;   // lado del bloque / lado corto del campo (era 0,58–0,70: ver la vuelta 2)
 
   // Un corte CRUZA. Va por avances largos en su rumbo y escalones cortos a un
   // lado — la escalera que se ve en la referencia—, no por rachas del mismo
@@ -129,7 +140,8 @@
   const AVANCE_MIN  = 0.20, AVANCE_MAX  = 0.44;   // tramo en el rumbo / lado del bloque
   const ESCALON_MIN = 0.045, ESCALON_MAX = 0.16;  // tramo al costado / lado del bloque
   const TRAMOS_CORTE = [5, 11], TRAMOS_SAJA = [3, 5];
-  const P_DOBLE_ESCALON = 0.24;  // dos escalones seguidos: la placa deja de ser una caja
+  const P_DOBLE_ESCALON = 0.24;
+  const P_ESCALON_HONDO = 0.34, ESCALON_HONDO = [0.20, 0.36];   // el brazo: ver walk()  // dos escalones seguidos: la placa deja de ser una caja
   /* EL BIES SE FUE. Hubo un escalón al bies (±45°) porque la referencia tiene
    * quiebros oblicuos, y era la única fuente de segmentos a 45° del sistema. El
    * problema es lo que hacía DESPUÉS: una arista al bies se convierte en el borde
@@ -191,6 +203,9 @@
   // entrenamiento la puso en −18 en las dos vueltas: no es que sobre, es que
   // sobraba tanta. Con las exigencias de arriba, la que queda es la que viaja.
   const P_SAJADURA = 0.22;
+  // La cámara (vuelta 4): un pasillo corto y una sala a escuadra, en fracción del
+  // lado del bloque. Una de cada cinco obras la intenta; no todas tienen sitio.
+  const P_CAMARA = 0.22, CAMARA_PASILLO = [0.08, 0.20], CAMARA_LADO = [0.10, 0.20];
   // Una sajadura APUNTA a otro borde y se queda corta: ni pega en él (sería un
   // corte que suelta) ni se muere en campo abierto (no diría nada). El aire que
   // le queda por delante, en anchuras de gubia.
@@ -487,7 +502,14 @@
         // El escalón sale a escuadra, y cambia de costado: eso último es lo que
         // impide que la escalera se convierta en una diagonal (la «cordillera»).
         d = (rumbo + lado) & 7;
-        L = rng.range(ESCALON_MIN, ESCALON_MAX) * S * k;
+        // EL ESCALÓN HONDO. Con escalones siempre cortos el corte era una
+        // escalera suave y las placas salían rectángulos con muescas: nada
+        // abrazaba a nada. En su gráfica las masas ENCAJAN — una mete un brazo
+        // en el hueco de la otra, y el blanco entre las dos es un recorrido en
+        // L o en C, no una línea con dientes. Un escalón hondo es eso: el corte
+        // se va de lado lo bastante para que una placa quede con brazo.
+        L = (rng.bool(P_ESCALON_HONDO) ? rng.range(ESCALON_HONDO[0], ESCALON_HONDO[1])
+                                        : rng.range(ESCALON_MIN, ESCALON_MAX)) * S * k;
         if (rng.bool(0.45)) lado = lado === 2 ? 6 : 2;
       }
       // El tramo no se emite de una pieza: se recorre a pasos cortos, y cada
@@ -847,7 +869,12 @@
 
     // Campo normalizado: lado corto = 1, largo = la proporción NOMINAL. Todo se
     // decide y se mide aquí; el píxel sólo aparece al dibujar.
-    const NA = E.nominalAspect(W, H);
+    // La proporción se lee como LARGO/CORTO, no como ancho/corto. `nominalAspect`
+    // mide W/min(W,H), y en vertical eso vale 1: el motor creía estar en un
+    // cuadrado, componía un bloque cuadrado y lo dejaba pegado arriba del pliego,
+    // con media hoja vacía debajo. El vertical no existía; era un cuadrado mal
+    // puesto. Con el lado largo arriba, FW/FH ya reparten bien las dos direcciones.
+    const NA = E.nominalAspect(Math.max(W, H), Math.min(W, H));
     const FW = W >= H ? NA : 1, FH = W >= H ? 1 : NA;
     const SS = Math.min(W, H);
     const toPx = p => [p[0] * SS, p[1] * SS];
@@ -888,7 +915,14 @@
     if (FW >= FH) bw *= estira; else bh *= estira;
     const pulso = rng.range(PULSO_MIN, PULSO_MAX) * S;
     const morfa = rng.range(0.012, MORFA_MAX);
-    const holg = pulso * CANTO_PULSO + morfa * Math.max(bw, bh) + 0.012;
+    let holg = pulso * CANTO_PULSO + morfa * Math.max(bw, bh) + 0.012;
+    /* Y CABE. Con el bloque más grande (vuelta 2), un taco de 0,80 con la
+     * proporción tirada a 1,18 no cabía en el cuadrado con su holgura: el bloque
+     * nacía fuera del pliego. Se recorta lo que no cabe, y la holgura incluye lo
+     * que la deriva puede acumular (cinco pasos de media gubia larga). */
+    const AIRE_MIN = 0.035 + 5 * DERIVA_MAX * GUBIAS[2].w * S;
+    bw = Math.min(bw, FW - 2 * (holg + AIRE_MIN)); bh = Math.min(bh, FH - 2 * (holg + AIRE_MIN));
+    holg = pulso * CANTO_PULSO + morfa * Math.max(bw, bh) + 0.012 + AIRE_MIN;
     const bx = Math.min(FW - bw - holg, Math.max(holg, (FW - bw) / 2 + rng.range(-0.045, 0.045) * FW));
     const by = Math.min(FH - bh - holg, Math.max(holg, (FH - bh) / 2 + rng.range(-0.035, 0.020) * FH));
     const escalones = params.escalones != null ? params.escalones
@@ -1144,6 +1178,81 @@
       sajaduras.push({ pts: cut.pts, poly: cinta(cut.pts, gubia.w * S, rng), drift: pc.drift });
     }
 
+    /* LA CÁMARA. *(vuelta 4)* La sajadura dice «casi se suelta»; lo que en su
+     * obra no tenía equivalente aquí es el VACÍO INTERIOR al que se llega desde
+     * fuera: el hueco tallado dentro del bloque de alabastro o de granito, la
+     * habitación de Tindaya, el blanco rectangular encerrado en el negro de tantos
+     * grabados, unido al papel por un pasillo. No es el `calado` —que es un
+     * agujero sin salida y es de EVOL—: la cámara SIEMPRE tiene su pasillo, así
+     * que el vacío de dentro y el de fuera son el mismo espacio. Es lo más suyo
+     * que le faltaba a la familia: el espacio metido DENTRO de la materia.
+     *
+     * Un pasillo de la anchura de la gubia que entra por el canto de una placa,
+     * corto y recto, y al final una sala a escuadra. La sala tiene que dejar
+     * carne alrededor (el mismo suelo que todo lo demás) y no puede tocar otro
+     * blanco: si tocara, dejaría de ser una sala y sería otro corte. */
+    const camaras = [];
+    const nCam = params.camaras != null ? params.camaras : (rng.bool(P_CAMARA) ? 1 : 0);
+    for (let t = 0; camaras.length < nCam && t < 40; t++) {
+      const cand = piezas.filter(p => Math.abs(area(p.poly)) > areaBloque * 0.16);
+      if (!cand.length) break;
+      const pc = cand[rng.int(0, cand.length - 1)];
+      const ent = entrada(rng, pc, foco, true);
+      const m = pc.poly.length, a = pc.poly[ent.e], b = pc.poly[(ent.e + 1) % m];
+      const p0 = lerp2(a, b, ent.t);
+      let n = norm([-(b[1] - a[1]), b[0] - a[0]]);
+      if (!inside(pc.poly, add(p0, mul(n, 1e-4)))) n = mul(n, -1);
+      const d = dirVec((((snapDir(n, ladeo) + 1) >> 1) << 1) & 7, ladeo), nd = [-d[1], d[0]];
+      const g = gubia.w * S;
+      const pasillo = rng.range(CAMARA_PASILLO[0], CAMARA_PASILLO[1]) * S;
+      const hondo = rng.range(CAMARA_LADO[0], CAMARA_LADO[1]) * S, ancho = rng.range(CAMARA_LADO[0], CAMARA_LADO[1]) * S;
+      const off = rng.range(-0.35, 0.35) * Math.max(0, ancho - 3 * g);   // el pasillo no tiene por qué llegar al centro
+      const q1 = add(p0, mul(d, pasillo));
+      const c0 = add(q1, mul(nd, -ancho / 2 + off)), c1 = add(q1, mul(nd, ancho / 2 + off));
+      const sala = [c0, c1, add(c1, mul(d, hondo)), add(c0, mul(d, hondo))];
+      // Dentro de la placa y con carne alrededor, salvo por el canto de entrada.
+      if (!sala.every(v => inside(pc.poly, v))) continue;
+      // Las esquinas dentro no bastan en una placa cóncava: un lado de la sala
+      // puede salir y volver a entrar, y entonces parte la placa en dos (lo cazó
+      // la batería: cinco manchas para cuatro placas).
+      let corta = false;
+      for (let k = 0; k < 4 && !corta; k++)
+        for (let i = 0; i < pc.poly.length && !corta; i++)
+          if (cross(sala[k], sala[(k + 1) % 4], pc.poly[i], pc.poly[(i + 1) % pc.poly.length])) corta = true;
+      if (corta) continue;
+      let carne = Infinity;
+      for (let i = 0; i < m; i++) {
+        const dd = Math.abs(i - ent.e) % m; if (Math.min(dd, m - dd) <= 6) continue;
+        for (let k = 0; k < 4; k++) {
+          const A = sala[k], B = sala[(k + 1) % 4];
+          for (let s2 = 0; s2 <= 4; s2++) carne = Math.min(carne, distSeg(lerp2(A, B, s2 / 4), pc.poly[i], pc.poly[(i + 1) % m]));
+        }
+      }
+      if (carne < GROSOR_MIN * g) continue;
+      // Y el PASILLO también deja carne a los lados. La primera versión no lo
+      // miraba, y en la hoja salió un pasillo que corría pegado a un corte: se
+      // leía como el corte que seguía, y la sala como un agujero suelto.
+      const tramo = []; for (let k = 0; k <= 12; k++) tramo.push(lerp2(p0, q1, k / 12));
+      const mE = pc.poly.length;
+      if (hilo(pc.poly, tramo, i => { const dd = Math.abs(i - ent.e) % mE; return Math.min(dd, mE - dd) <= 6; })
+          < HILO_MIN * g) continue;
+      // Ni sajadura ni otra sala en medio, NI CERCA: entre la sala y una
+      // sajadura vecina quedaba una tira de carne que se soltaba sola (cinco
+      // manchas para cuatro placas, en la batería). Mismo suelo que el hilo.
+      const bordes = [[p0, q1]].concat(sala.map((v, k) => [v, sala[(k + 1) % 4]]));
+      const lejos = v => !inside(sala, v) && bordes.every(([A, B]) => distSeg(v, A, B) >= HILO_MIN * g);
+      const otros = sajaduras.concat(camaras).filter(o => o.drift === pc.drift);
+      if (otros.some(o => {
+        const pts = o.sala ? o.pts.concat(o.sala) : o.pts, dens = [];
+        for (let k = 0; k < pts.length - 1; k++) for (let j = 0; j < 6; j++) dens.push(lerp2(pts[k], pts[k + 1], j / 6));
+        return !dens.concat([pts[pts.length - 1]]).every(lejos);
+      })) continue;
+      // Un poco de mano: las esquinas de la sala no están a regla.
+      const mano = sala.map(v => add(v, [rng.range(-0.25, 0.25) * g, rng.range(-0.25, 0.25) * g]));
+      const pas = cinta([p0, add(q1, mul(d, g * 0.6))], g, rng);
+      camaras.push({ pts: [p0, q1], sala: mano, pasillo: pas, drift: pc.drift });
+    }
+
     // ── Dibujo ───────────────────────────────────────────────────────────────
     // El orden importa: se rellenan TODAS las placas, después entra la veta
     // recortada contra ellas, y sólo entonces se repasan los contornos. Así el
@@ -1198,13 +1307,23 @@
       ctx.fill();
     }
 
+    // Las cámaras, igual: el pasillo y la sala son suelo.
+    for (const c of camaras) {
+      for (const poly of [c.pasillo, c.sala]) {
+        if (!poly) continue;
+        ctx.beginPath();
+        poly.forEach((p, i) => { const q = toPx(add(p, c.drift)); if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); });
+        ctx.closePath(); ctx.fill();
+      }
+    }
+
     E.grain(ctx, W, H, tintas.concat([col.ground]), grainScale, u, seed);
 
     // Lo medido, que es lo que manda sobre lo declarado.
     const mancha = piezas.reduce((s, p) => s + Math.abs(area(p.poly)), 0) / (FW * FH);
     return {
       pal, tipo: tipo.key, gubia: gubia.key, col, inks: tintas,
-      piezas: piezas.length, sajaduras: sajaduras.length, cortes: cortes.length,
+      piezas: piezas.length, sajaduras: sajaduras.length, camaras: camaras.length, cortes: cortes.length,
       faltan, escalones, tintas: tintas.length, seguir: +seguir.toFixed(2), pulso: +(pulso / S).toFixed(4), morfa: +morfa.toFixed(3),
       pedidos: nCortes,
       hondura: piezas.reduce((m, p) => Math.max(m, p.hondura), 0),
@@ -1212,78 +1331,46 @@
     };
   }
 
-  /* La rareza global es PROBABILIDAD COMBINADA, no el máximo de los rasgos.
-   * Por máximo, con siete rasgos casi cualquier obra encuentra uno poco común y
-   * la familia entera sale rara: medido sobre 400 tiradas daba 6% common, 58%
-   * uncommon, 36% rare y CERO superrare o legendary. Un reparto en el que nada
-   * es común y nada es excepcional no dice nada — el mismo error que EVOL cometió
-   * con «desbocado», que etiquetaba al 88% de las piezas.
-   *
-   * Las frecuencias de abajo salen de esa misma medición, no de la intuición, y
-   * hay que volver a medirlas cada vez que se toque la gramática. Las de ahora
-   * están medidas sobre 2000 tiradas en `verificacion/`, que las imprime listas
-   * para pegar — incluidos los umbrales de `rarComb`, que son percentiles. */
-  const F_PIEZAS = { 2: .148, 3: .234, 4: .191, 5: .165, 6: .106, 7: .073, 8: .040, 9: .032, 10: .011 };
-  // La sajadura pasó de una de cada cuatro a una de cada trece: se sortea menos
-  // (22%) y de las sorteadas sólo pasa la que viaja de verdad por su placa. Ya no
-  // es un rasgo frecuente sino un suceso, y la rareza lo dice.
-  const F_SAJA   = { 0: .911, 1: .089, 2: .002 };
-  const F_FALTA  = { 0: .341, 1: .472, 2: .187 };
-  const F_ESCAL  = { 0: .210, 1: .554, 2: .236 };
-  /* Ojo con esta tabla: NO es el sorteo (74/20/6). La regla 1 exige que todas las
-   * tintas caigan del mismo lado del suelo, y dos de cada tres veces la paleta no
-   * da una segunda que lo cumpla, así que la pieza sale monócroma. Lo policromo es
-   * mucho más raro de lo que se pide — y esto sólo se vio al dispersar las seeds:
-   * con seeds seguidas salía 82/16/2, porque se medían tres paletas. */
-  const F_TINTA  = { 1: .902, 2: .086, 3: .012 };
-
-  function rar(p) { return p > 0.06 ? 'common' : p > 0.018 ? 'uncommon' : p > 0.005 ? 'rare' : p > 0.0012 ? 'superrare' : 'legendary'; }
-
-  // El producto de seis probabilidades es siempre un número diminuto, así que
-  // como valor absoluto no dice nada: cualquier umbral fijo mete al 100% de las
-  // obras en el mismo cajón. Lo que se compara es contra la obra MÁS PROBABLE de
-  // la familia — cuánto se aparta ésta de la que más sale. Así la escala es
-  // legible (1 = la más corriente posible) y no depende de cuántos rasgos haya.
-  const P_MAX = { tipo: 0.34, gubia: 0.50, pz: 0.234, sj: 0.911, papel: 0.685, pal: 0.12, fl: 0.472, es: 0.554, tn: 0.902 };
-  // Los cortes NO salen de la intuición: se midió la distribución real de `r`
-  // sobre 500 tiradas y se pusieron en los percentiles que la casa reparte
-  // (≈40/35/15/7/3). La paleta va aparte en el producto y sólo empuja hacia más
-  // raro, así que el reparto medido queda algo por debajo de esos números.
-  function rarComb(r) { return r > 0.0957 ? 'common' : r > 0.0222 ? 'uncommon' : r > 0.0081 ? 'rare' : r > 0.0020 ? 'superrare' : 'legendary'; }
+  /* LA RAREZA, CON LA ESCALA DE LA CASA (vuelta 6, diciembre de 2026). Cada
+   * rasgo lleva la etiqueta de su frecuencia MEDIDA (`E.rarityOf`: más de 1 de
+   * cada 12,5 common … por debajo de 1 de cada 333 legendary), y la pieza es tan
+   * rara como su rasgo más raro (`E.overallOf`, sin la paleta). Antes PTZD
+   * multiplicaba nueve probabilidades contra la obra más probable y cortaba en
+   * percentiles medidos a mano; con los pesos y las reglas nuevas esos cortes ya
+   * no valían (7% common, 13% legendary) y la familia era la única con su propia
+   * cuenta. Las tablas son frecuencias de 1500 obras (500 por formato, seeds
+   * mezcladas, catálogo real) y hay que volver a medirlas si se toca la gramática:
+   * `verificacion/` da el reparto. */
+  const F_TIPO   = { hendido: .144, partido: .358, arbol: .342, astillado: .156 };
+  const F_GUBIA  = { fina: .496, media: .414, ancha: .090 };
+  const F_PIEZAS = { 2: .124, 3: .259, 4: .208, 5: .148, 6: .111, 7: .069, 8: .044, 9: .029, 10: .009 };
+  const F_SAJA   = { 0: .929, 1: .071 };
+  const F_CAMARA = { 0: .801, 1: .199 };
+  const F_FALTA  = { 0: .299, 1: .509, 2: .191 };
+  const F_ESCAL  = { 0: .198, 1: .536, 2: .266 };
+  /* Ojo con ésta: NO es el sorteo (74/20/6). La regla 1 exige que todas las
+   * tintas caigan del mismo lado del suelo, y la paleta muchas veces no da una
+   * segunda que lo cumpla, así que la pieza sale monócroma. */
+  const F_TINTA  = { 1: .834, 2: .148, 3: .018 };
+  const F_PAPEL  = { blanco: .748, crudo: .252 };
+  const rar = f => E.rarityOf(f || 0.002);
 
   function traits(res) {
-    const pTipo  = (TIPOS.find(t => t.key === res.tipo)  || { p: 0.25 }).p;
-    const pGubia = (GUBIAS.find(g => g.key === res.gubia) || { p: 0.33 }).p;
-    const pPz    = F_PIEZAS[res.piezas] || 0.01;
-    const pSj    = F_SAJA[res.sajaduras] || 0.02;
-    const pPapel = res.crudo ? 0.32 : 0.68;
-    const pPal   = res.pal.prob || 0.05;
-    const pFl    = F_FALTA[res.faltan] || 0.02;
-    const pEs    = F_ESCAL[res.escalones] || 0.02;
-    const pTn    = F_TINTA[res.tintas] || 0.02;
-
     const list = [
-      { key: 'Palette',  val: res.pal.name, colors: res.pal.colors, rarity: E.palRarity(pPal) },
-      { key: 'Tipo',     val: res.tipo,  rarity: rar(pTipo) },
-      { key: 'Gubia',    val: res.gubia, rarity: rar(pGubia) },
-      { key: 'Piezas',   val: String(res.piezas), rarity: rar(pPz) },
-      { key: 'Sajadura', val: res.sajaduras ? String(res.sajaduras) : '—', rarity: rar(pSj) },
-      { key: 'Faltan',   val: res.faltan ? String(res.faltan) : '—', rarity: rar(pFl) },
-      { key: 'Escalones', val: String(res.escalones), rarity: rar(pEs) },
-      { key: 'Tintas',   val: String(res.tintas), colors: res.inks, rarity: rar(pTn) },
+      { key: 'Palette',  val: res.pal.name, colors: res.pal.colors, rarity: E.palRarity(res.pal.prob || 0.05) },
+      { key: 'Tipo',     val: res.tipo,  rarity: rar(F_TIPO[res.tipo]) },
+      { key: 'Gubia',    val: res.gubia, rarity: rar(F_GUBIA[res.gubia]) },
+      { key: 'Piezas',   val: String(res.piezas), rarity: rar(F_PIEZAS[res.piezas]) },
+      { key: 'Sajadura', val: res.sajaduras ? String(res.sajaduras) : '—', rarity: rar(F_SAJA[res.sajaduras]) },
+      { key: 'Cámara',   val: res.camaras ? String(res.camaras) : '—', rarity: rar(F_CAMARA[res.camaras]) },
+      { key: 'Faltan',   val: res.faltan ? String(res.faltan) : '—', rarity: rar(F_FALTA[res.faltan]) },
+      { key: 'Escalones', val: String(res.escalones), rarity: rar(F_ESCAL[res.escalones]) },
+      { key: 'Tintas',   val: String(res.tintas), colors: res.inks, rarity: rar(F_TINTA[res.tintas]) },
       { key: 'Hondura',  val: String(res.hondura), rarity: 'common' },
       { key: 'Mancha',   val: (res.mancha * 100).toFixed(1) + '%', rarity: 'common' },
-      { key: 'Papel',    val: res.crudo ? 'crudo' : 'blanco', rarity: rar(pPapel) },
+      { key: 'Papel',    val: res.crudo ? 'crudo' : 'blanco', rarity: rar(F_PAPEL[res.crudo ? 'crudo' : 'blanco']) },
     ];
-    const r = Math.min(1, pTipo / P_MAX.tipo) * Math.min(1, pGubia / P_MAX.gubia) *
-              Math.min(1, pPz / P_MAX.pz) * Math.min(1, pSj / P_MAX.sj) *
-              Math.min(1, pPapel / P_MAX.papel) * Math.min(1, pPal / P_MAX.pal) *
-              Math.min(1, pFl / P_MAX.fl) * Math.min(1, pEs / P_MAX.es) *
-              Math.min(1, pTn / P_MAX.tn);
-    // `r` sale fuera a propósito: los umbrales de `rarComb` son percentiles de
-    // esta misma cifra, y sin ella la recalibración que el comentario de arriba
-    // exige no se puede hacer desde fuera. Se mide en `verificacion/`.
-    return { list, overall: rarComb(r), r };
+    return { list, overall: E.overallOf(list) };
   }
 
   (global.HOKS = global.HOKS || {}).PTZD = { render, traits, BG_GRADIENT, TIPOS, GUBIAS };

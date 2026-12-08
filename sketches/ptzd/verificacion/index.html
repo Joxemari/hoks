@@ -53,8 +53,7 @@ se toque la gramática. No es una galería: aquí no se mira, se mide.</p>
   <b>cortos</b>: obras que no llegan a los cortes de su tipo. Un
   <code>astillado</code> con cuatro placas no es un astillado, es una etiqueta que
   miente — y la rareza se calcula sobre ella. Y las frecuencias medidas de aquí
-  son las que hay que copiar a las tablas <code>F_*</code> y a
-  <code>P_MAX</code> del algoritmo.</p>
+  son las que hay que copiar a las tablas <code>F_*</code> del algoritmo.</p>
   <pre id="r2" class="esperando">—</pre>
 </section>
 
@@ -241,21 +240,18 @@ se toque la gramática. No es una galería: aquí no se mira, se mide.</p>
   // ── 2 · Reparto ──────────────────────────────────────────────────────────
   async function reparto(N) {
     const acc = {}, add = (k, v) => { (acc[k] = acc[k] || {})[v] = (acc[k][v] || 0) + 1; };
-    const rs = [];
-    let n = 0, cortos = 0;
+        let n = 0, cortos = 0;
     for (const fmt of ['square', 'horizontal']) for (let i = 0; i < N; i++) {
       const L = lienzo(fmt, 520);
       const r = pinta(L.ctx, L.W, L.H, semilla(S0 + i), { grainScale: 0 });
       suelta(L.cv); n++;
       add('tipo', r.tipo); add('gubia', r.gubia); add('piezas', r.piezas);
       add('sajaduras', r.sajaduras); add('faltan', r.faltan); add('escalones', r.escalones);
-      add('tintas', r.tintas);
-      const t = HOKS.PTZD.traits(r); add('rareza', t.overall); rs.push(t.r);
+      add('tintas', r.tintas); add('camaras', r.camaras || 0);
+      const t = HOKS.PTZD.traits(r); add('rareza', t.overall);
       if (r.cortes < r.pedidos) cortos++;
       if (i % 8 === 0) await esperar();
     }
-    rs.sort((a, b) => b - a);
-    const q = f => rs[Math.min(rs.length - 1, Math.floor(f * rs.length))].toPrecision(3);
     const linea = k => k.padEnd(10) + Object.keys(acc[k])
       .sort((a, b) => (isNaN(a) ? String(a).localeCompare(b) : a - b))
       .map(v => `${v} ${pc(acc[k][v], n)}`).join(' · ');
@@ -263,9 +259,9 @@ se toque la gramática. No es una galería: aquí no se mira, se mide.</p>
       bien: cortos <= Math.ceil(n * 0.03),
       texto: [
         `obras ${n} · cortos ${cortos} = ${pc(cortos, n)}`,
-        ...['tipo', 'gubia', 'piezas', 'sajaduras', 'faltan', 'escalones', 'tintas', 'rareza'].map(linea),
-        `umbrales de rarComb, si se quiere el reparto 40/35/15/7/3: ` +
-          [.40, .75, .90, .97].map(f => q(f)).join(' · '),
+        ...['tipo', 'gubia', 'piezas', 'sajaduras', 'camaras', 'faltan', 'escalones', 'tintas', 'rareza'].map(linea),
+        '(la rareza es la escala común de la casa: cada rasgo por su frecuencia y la pieza por el más raro;',
+        ' estas frecuencias son las que hay que copiar a las tablas F_* de algo.js)',
       ].join('\n'),
     };
   }
