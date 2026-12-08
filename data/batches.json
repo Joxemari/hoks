@@ -623,6 +623,47 @@
           "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
           "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
         }
+      },
+      {
+        "work": "plls",
+        "seed": 2456910845,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Hoks",
+        "drop": 1796749786928,
+        "palId": 101,
+        "palColors": [
+          "#dcff32",
+          "#000ef7"
+        ],
+        "addedAt": 1796750045672,
+        "code": {
+          "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "plls",
+        "seed": 2010029589,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Morning",
+        "drop": 1796749786928,
+        "palId": 4,
+        "palColors": [
+          "#ffd919",
+          "#262104",
+          "#fffbe6"
+        ],
+        "addedAt": 1796750047761,
+        "code": {
+          "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
       }
     ],
     "drop": {
