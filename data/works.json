@@ -58,6 +58,7 @@
     "name": "DTK",
     "slug": "dtk",
     "active": true,
+    "year": 2023,
     "description": {
       "en": "A grid of circles. Its side is drawn at random, one to seven cells, and on a DIN sheet the grid stretches with the columns that fit. Each cell draws a number and holds a circle if the number stays under a threshold; if none does, the closest one appears: a blank sheet is not the work. Each circle draws its colour from the palette, never the colour of the ground when the ground is a single colour. The ground is flat seven times in ten; the other three, a gradient between four colours of the same palette, with grain on top. The rare comes when it comes: in the square, a complete seven-by-seven grid is one in some four hundred thousand.",
       "es": "Una rejilla de círculos. El lado se sortea, de una a siete celdas, y en el pliego DIN la rejilla se alarga con las columnas que caben. Cada celda saca un número y lleva círculo si el número no pasa de un umbral; si ninguna lo consigue, aparece la que más cerca estuvo: una hoja en blanco no es la obra. Cada círculo saca su color de la paleta, sin caer en el del suelo cuando el suelo es un solo color. El suelo es plano siete veces de cada diez; las otras tres, un degradado entre cuatro colores de la misma paleta, y encima, grano. Lo raro sale cuando sale: en cuadrado, una rejilla de siete por siete completa es una entre unas cuatrocientas mil.",
