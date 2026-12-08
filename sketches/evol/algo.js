@@ -1493,78 +1493,54 @@
              munones: best.munones,
              esc: best.esc,
              ojos: best.ojos, mancha: best.mancha, modulacion: best.modulacion,
-             grav: best.grav, reserva: best.reserva };
+             grav: best.grav, reserva: best.reserva, W, H };
   }
 
   // ── Traits ──────────────────────────────────────────────────────────────────
+  // La rareza de cada rasgo es su frecuencia medida (E.measured), como en todas
+  // las familias desde diciembre de 2026; FREQ la vuelve a medir
+  // `node tools/rasgos.mjs evol --tabla`. Lo que no es tirada sino herramienta
+  // —el filo, cuántas hebras y placas— se enseña sin rareza: no encarece la pieza.
+  const FREQ = /*FREQ*/{  // 3000 semillas por formato, paleta sorteada, params de producción
+    square: {"Body":{"Desbocado":90.1,"Modulado":9.9},"Gravity":{"North":50.8,"South":49.2},"Ink":{"Cargada":62.2,"Justa":18.9,"Asedio":16.6,"Leve":2.3},"Inks":{"Una trama":54.4,"Dos tramas":29.1,"Una trama · invertida":10.7,"Dos tramas · invertida":5.7},"Paper":{"Blanco":47.8,"Crudo":35.8,"Oscuro":16.4},"Type":{"trama":40,"red":23.5,"muro":19.2,"nudo":17.3},"Voids":{"4":22.7,"2–3":55.4,"≤1":11.3,"5–6":10.1,"7+":0.53}},
+    horizontal: {"Body":{"Desbocado":89.9,"Modulado":10,"Uniforme":0.07},"Gravity":{"North":50.4,"South":49.6},"Ink":{"Cargada":63.5,"Justa":27.8,"Leve":5.2,"Asedio":3.5},"Inks":{"Una trama":54.7,"Dos tramas":29.1,"Una trama · invertida":10.4,"Dos tramas · invertida":5.7},"Paper":{"Blanco":48,"Crudo":35.8,"Oscuro":16.1},"Type":{"trama":40,"red":23.5,"muro":19.2,"nudo":17.3},"Voids":{"4":24.7,"2–3":50.9,"5–6":12.1,"≤1":11,"7+":1.3}},
+  }/*FREQ*/;
   function traits(res) {
     const prob = res.pal.prob != null ? res.pal.prob : 0.05;
-    const palR = E.palRarity(prob);
+    const T = E.freqTable(FREQ, res.W || 1, res.H || 1);
 
     const n = res.ojos.length;
-    // El ojo es el rasgo de la familia, así que su rareza está en los extremos:
-    // una masa que no encierra nada (ciega) y una que encierra mucho (asedio)
-    // son las dos cosas difíciles.
-    const ojosLbl = n === 0 ? 'Ciego' : n === 1 ? 'Un ojo' : n + ' ojos';   // 'Ciego' ya no sale: la trama siempre cierra algo
-    // Recalibrado contra la trama, que reparte muy distinto de los estratos: con hebras
-    // que se cruzan el ojo deja de ser un accidente y pasa a ser consecuencia
-    // geométrica —cero piezas ciegas—, así que lo raro ya no es tener pocos: es tener
-    // muchos.
-    //
-    // Y se mide DENTRO DE SU CLASE. Con dos tramas las celdas no se suman, se
-    // multiplican —cada hebra de encima parte en dos las celdas que cruza— y el conteo
-    // se va por encima del triple: doce ojos en una pieza de dos tramas es lo
-    // corriente. Sin normalizar, el 24% que lleva segunda trama se iba entero a 'rare'
-    // o 'superrare' por el mero hecho de llevarla, y la rareza acababa midiendo el
-    // número de planchas en vez de lo que salió en la tirada.
+    const ojosLbl = n === 0 ? 'Ciego' : n === 1 ? 'Un ojo' : n + ' ojos';
+    // Los ojos se cuentan DENTRO DE SU CLASE. Con dos tramas las celdas no se
+    // suman, se multiplican —cada hebra de encima parte en dos las celdas que
+    // cruza— y doce ojos en una pieza de dos tramas es lo corriente. Sin
+    // normalizar, la rareza mediría el número de planchas y no lo que salió.
     const nn = res.nOtras ? n / 2.6 : n;
-    const ojosR = nn <= 1 ? 'uncommon' : nn <= 3 ? 'common' : nn <= 4.5 ? 'uncommon'
-                : nn <= 6.5 ? 'rare' : 'superrare';
+    const ojosBand = nn <= 1 ? '≤1' : nn <= 3 ? '2–3' : nn <= 4.5 ? '4' : nn <= 6.5 ? '5–6' : '7+';
     // Cuánto suelo queda atrapado: dos piezas con tres ojos no son lo mismo si
     // en una miden el 0,1% de la hoja y en la otra el 6%.
     const areaOjos = res.ojos.reduce((a, b) => a + b, 0);
 
     const m = res.mancha;
     const manchaLbl = m < 0.20 ? 'Leve' : m < 0.30 ? 'Justa' : m < 0.42 ? 'Cargada' : 'Asedio';
-    const manchaR = m < 0.16 ? 'uncommon' : m >= 0.48 ? 'rare' : 'common';
-
-    // Los cortes salen de la distribución MEDIDA sobre 400 tiradas, no de la
-    // intuición: 2:6% 3:6% 4:13% 5:28% 6:47%. Con el corte anterior (desbocado a
-    // partir de 3) el 88% de las piezas llevaba la misma etiqueta y encima la
-    // rareza 'uncommon' — un rasgo que dice lo mismo casi siempre no es un rasgo, y
-    // arrastraba la rareza global de la familia entera hacia abajo.
     const mod = res.modulacion;
     const cuerpoLbl = mod <= 3 ? 'Uniforme' : mod <= 5 ? 'Modulado' : 'Desbocado';
-    const cuerpoR = mod <= 2 ? 'rare' : mod === 3 ? 'uncommon' : 'common';
-
-    // Solo 'isla' es rara: 'estrato' y 'ramificado' salen uno de cada cuatro, que
-    // es corriente. La rareza del tipo se la lleva el que asedia el suelo.
-    const tipoR = res.tipo === 'isla' ? 'rare' : 'common';
-    const tintaR = res.nOtras ? 'uncommon' : res.rol.inv ? 'uncommon' : 'common';
-    const tintaLbl = (res.nOtras ? 'Dos tramas' : 'Una trama')
-                   + (res.rol.inv ? ' · invertida' : '');
+    const tintaLbl = (res.nOtras ? 'Dos tramas' : 'Una trama') + (res.rol.inv ? ' · invertida' : '');
     const papelLbl = res.rol.inv ? 'Oscuro' : res.rol.papel === 'crudo' ? 'Crudo' : 'Blanco';
-
-    // El filo NO entra en la rareza global, y es a propósito: es con qué está hecha
-    // la marca, no qué salió en la tirada. Un rasgo que describe la herramienta se
-    // enseña, pero no encarece la pieza.
-    const filoR = 'common';
-
-    const f = r => r === 'superrare' ? 0.18 : r === 'rare' ? 0.3 : r === 'uncommon' ? 0.7 : 1;
-    const s = prob * f(ojosR) * f(manchaR) * f(cuerpoR) * f(tipoR) * f(tintaR);
+    const grav = res.grav === 'N' ? 'North' : 'South';
 
     return {
       list: [
-        { key: 'Palette', val: res.pal.name, colors: res.pal.colors, rarity: palR },
-        { key: 'Type',    val: res.tipo, rarity: tipoR },
-        { key: 'Weave',   val: res.hebras + ' + ' + res.ramales + 'r · ' + res.cruces + ' knots · ' + res.placas + ' plates', rarity: 'common' },
-        { key: 'Voids',   val: ojosLbl + (n ? ' · ' + (areaOjos * 100).toFixed(1) + '%' : ''), rarity: ojosR },
-        { key: 'Body',    val: cuerpoLbl + ' · ' + (mod + 1) + '/' + NIVELES, rarity: cuerpoR },
-        { key: 'Ink',     val: manchaLbl + ' · ' + Math.round(m * 100) + '%', rarity: manchaR },
-        { key: 'Gravity', val: res.grav === 'N' ? 'North' : 'South', rarity: 'common' },
-        { key: 'Edge',    val: res.filo, rarity: filoR },
-        { key: 'Paper',   val: papelLbl, rarity: res.rol.papel === 'crudo' ? 'uncommon' : 'common' },
-        { key: 'Inks',    val: tintaLbl, rarity: tintaR },
+        { key: 'Palette', val: res.pal.name, colors: res.pal.colors, rarity: E.palRarity(prob) },
+        E.measured(T, 'Type', res.tipo, res.tipo),
+        { key: 'Weave',   val: res.hebras + ' + ' + res.ramales + 'r · ' + res.cruces + ' knots · ' + res.placas + ' plates' },
+        E.measured(T, 'Voids', ojosBand, ojosLbl + (n ? ' · ' + (areaOjos * 100).toFixed(1) + '%' : '')),
+        E.measured(T, 'Body', cuerpoLbl, cuerpoLbl + ' · ' + (mod + 1) + '/' + NIVELES),
+        E.measured(T, 'Ink', manchaLbl, manchaLbl + ' · ' + Math.round(m * 100) + '%'),
+        E.measured(T, 'Gravity', grav, grav),
+        { key: 'Edge',    val: res.filo },
+        E.measured(T, 'Paper', papelLbl, papelLbl),
+        E.measured(T, 'Inks', tintaLbl, tintaLbl),
       ],
       get overall() { return E.overallOf(this.list); },   // su rasgo más raro (ver _engine.js)
     };
@@ -1580,5 +1556,5 @@
   // Queda apuntado como decisión del autor, no resuelto por lo bajo.
   const FORMATS = ['square', 'horizontal'];
 
-  (global.HOKS = global.HOKS || {}).EVOL = { render, traits, TIPOS, FILOS, NIVELES, BG_GRADIENT, FORMATS };
+  (global.HOKS = global.HOKS || {}).EVOL = { render, traits, FREQ, TIPOS, FILOS, NIVELES, BG_GRADIENT, FORMATS };
 })(typeof window !== 'undefined' ? window : globalThis);

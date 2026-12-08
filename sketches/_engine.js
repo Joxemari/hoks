@@ -503,6 +503,34 @@
     return r;
   }
 
+  // Rasgos MEDIDOS (diciembre de 2026). La etiqueta de un rasgo sale de cuántas
+  // veces sale su valor con la regla de producción, no de quien la escribió: a
+  // mano, ECLPS llamaba «rare» a un solape que sale en el 59 % de las piezas y
+  // TRZS «common» a lo que sale en el 1,6 %. Cada familia lleva su tabla
+  // { formato: { Rasgo: { valor: % } } } medida con tools/rasgos.mjs --tabla,
+  // y el rasgo dice el valor (bucket) con el que se busca en ella. Un valor que
+  // no está en la tabla no salió en la medición: legendary. Un rasgo sin bucket
+  // es descriptivo (qué herramienta, cuántas piezas): se enseña y no lleva
+  // rareza, así que no cuenta en la global.
+  function fmtOf(W, H) {
+    const a = W / H;
+    return a > 2.2 ? 'double' : a > 1.15 ? 'horizontal' : a < 0.87 ? 'vertical' : 'square';
+  }
+  function pctText(pct) {
+    if (pct == null) return 'no salió en la medición';
+    return (pct >= 10 ? String(Math.round(pct)) : pct >= 1 ? pct.toFixed(1) : String(pct)).replace('.', ',') + ' %';
+  }
+  // El vertical es el horizontal girado; un formato sin tabla cae al primero.
+  function freqTable(table, W, H) {
+    const f = fmtOf(W, H);
+    return table[f] || (f === 'vertical' && table.horizontal) || table[Object.keys(table)[0]] || {};
+  }
+  function measured(T, key, bucket, val, extra) {
+    const pct = T[key] ? T[key][bucket] : undefined;
+    return Object.assign({ key, val, bucket, freq: pct == null ? null : pct, freqText: pctText(pct),
+                           rarity: rarityOf(pct == null ? 0 : pct / 100) }, extra || {});
+  }
+
   // Paletas vivas (solo activas) desde data/, con fallback embebido.
   const RAW = 'https://raw.githubusercontent.com/Joxemari/hoks/main/data/';
   async function loadPalettes() {
@@ -728,7 +756,7 @@
     Rng, hexToRgb, luma, lerpColor, softLight,
     drawMeshGradient, meshAt, meshGround, seedMix, bakeGrain, applyGrain, grain, GRAIN_DEFAULT, bgMode, pickBg, hash01, fieldMode, fieldGrid, FIELD_MARGIN,
     dcolor, inkDice, inkRoles, inkOn, pickInk, blendMark, blendFor, INK_MIN,
-    ageWeight, palWeight, PAL_DRAW, PAL_RARITY, normalizePalettes, palRarity, rarityOf, overallOf, RARITY_ORDER, loadPalettes, loadAllPalettes, DEFAULTS,
+    ageWeight, palWeight, PAL_DRAW, PAL_RARITY, normalizePalettes, palRarity, rarityOf, overallOf, RARITY_ORDER, fmtOf, pctText, freqTable, measured, loadPalettes, loadAllPalettes, DEFAULTS,
     FORMATS, ALL_FORMATS, formatsFor, SHEETS, SHEET_IDS, sheetIdsFor, WALL_SHEET_IDS, DEFAULT_SHEET, DPI, PREVIEW_SHORT,
     fmtDims, previewDims, printDims, nominalAspect, unit, mountFormat, exportPrint,
   };
