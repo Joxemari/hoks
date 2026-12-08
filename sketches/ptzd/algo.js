@@ -6,7 +6,8 @@
  * piezas que son polígonos, un blanco que forma un ÁRBOL y no una retícula, y un
  * ORDEN —el de los cortes— que queda escrito en el resultado.
  *
- * La gramática, en ocho reglas (ver README.md para de dónde sale cada una):
+ * La gramática, en once reglas (ver README.md para de dónde sale cada una; las
+ * ocho primeras son las de construcción, las tres últimas las puso el ojo):
  *   1. UN BLOQUE, UNA TINTA. Una masa, no una composición. Ningún color por pieza.
  *   2. EL CORTE ENTRA POR EL BORDE Y PASA POR ENCIMA DEL CANTO. Una grieta empieza
  *      en un canto; las que no, entran por otro corte: son ramas.
@@ -27,6 +28,16 @@
  *   8. CADENCIA. Los cortes no se reparten parejos: se acumulan en un pasaje y
  *      dejan silencios de masa entera. Un bloque con los cortes a intervalos
  *      iguales no es una obra, es una muestra de material.
+ *
+ *   9. EL PULSO. El canto no es una recta: ondula despacio, sobre la geometría
+ *      compartida, así que el hueco sigue midiendo la gubia.
+ *  10. LA QUE FALTA. A la silueta le faltan placas enteras de la orilla.
+ *  11. LO QUE QUEDA TIENE QUE SER MATERIA. Ninguna placa tiene menos de 4,6
+ *      gubias de carne en ningún sitio (ver `grosor`).
+ *
+ * Y dos maneras de meter vacío sin soltar nada: la SAJADURA (un corte que se
+ * queda corto: casi se suelta) y la CÁMARA (un pasillo que acaba en una sala:
+ * el espacio metido dentro del bloque, siempre unido al de fuera).
  *
  * Y de ahí, SIN REGLA PROPIA: la silueta. Nadie la traza. Es lo que queda cuando
  * las piezas se han apartado. El cuadrado del principio no sobrevive a su rotura.
