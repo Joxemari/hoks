@@ -126,28 +126,6 @@
       },
       {
         "work": "plls",
-        "seed": 3064049018,
-        "format": "horizontal",
-        "base": 1000,
-        "params": {},
-        "palSel": "auto",
-        "palName": "Itten IV — Red & Cyan",
-        "drop": 1796746955749,
-        "palId": 34,
-        "palColors": [
-          "#c0392b",
-          "#2e86ab",
-          "#1a6e8a",
-          "#a93226"
-        ],
-        "addedAt": 1796746992797,
-        "code": {
-          "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
-          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
-        }
-      },
-      {
-        "work": "plls",
         "seed": 478602624,
         "format": "horizontal",
         "base": 1000,
