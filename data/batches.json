@@ -32,43 +32,5 @@
       "base": 558369164,
       "params": {}
     }
-  },
-  {
-    "id": 1796747033453,
-    "name": "drop · PLLS · todas · 2026-12-08",
-    "status": "open",
-    "created": 1796747033453,
-    "items": [
-      {
-        "work": "plls",
-        "seed": 2761845071,
-        "format": "horizontal",
-        "base": 1000,
-        "params": {},
-        "palSel": "auto",
-        "palName": "Hoks",
-        "drop": 1796747033453,
-        "palId": 101,
-        "palColors": [
-          "#dcff32",
-          "#000ef7"
-        ],
-        "addedAt": 1796747034782,
-        "code": {
-          "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
-          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
-        }
-      }
-    ],
-    "drop": {
-      "work": "plls",
-      "format": "horizontal",
-      "pal": {
-        "modo": "todas"
-      },
-      "n": 96,
-      "base": 1734371426,
-      "params": {}
-    }
   }
 ]
