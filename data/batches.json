@@ -49,6 +49,28 @@
           "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
           "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
         }
+      },
+      {
+        "work": "plls",
+        "seed": 1949698851,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Daily",
+        "drop": 1796749786928,
+        "palId": 29,
+        "palColors": [
+          "#131314",
+          "#272829",
+          "#ffe18e",
+          "#fff0c6"
+        ],
+        "addedAt": 1796749828554,
+        "code": {
+          "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
       }
     ],
     "drop": {
