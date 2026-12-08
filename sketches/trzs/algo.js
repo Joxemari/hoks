@@ -3144,11 +3144,7 @@
     // La rareza global es la de la combinación, no la del rasgo más raro: dos
     // rasgos poco probables a la vez son más raros que cualquiera de los dos.
     const ORDEN = ['common', 'uncommon', 'rare', 'superrare', 'legendary'];
-    const P = { common: 0.5, uncommon: 0.2, rare: 0.07, superrare: 0.02, legendary: 0.005 };
-    let p = 1;
-    for (const it of list) p *= P[it.rarity] == null ? 0.5 : P[it.rarity];
-    const overall = p > 0.02 ? 'common' : p > 0.004 ? 'uncommon' : p > 0.0006 ? 'rare'
-                  : p > 0.00008 ? 'superrare' : 'legendary';
+    const overall = E.overallOf(list);   // su rasgo más raro (ver _engine.js)
     return { list, overall };
   }
 

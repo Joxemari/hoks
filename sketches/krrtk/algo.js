@@ -222,10 +222,6 @@
     const coverageLabel = res.coveragePct > 65 ? 'Dense' : res.coveragePct > 35 ? 'Balanced' : 'Sparse';
     const coverageR = res.coveragePct > 65 ? 'uncommon' : res.coveragePct < 20 ? 'rare' : 'common';
     const depthR = res.depthLevel >= 4 ? 'rare' : res.depthLevel >= 3 ? 'uncommon' : 'common';
-    const score = prob
-      * (depthR === 'rare' ? 0.3 : depthR === 'uncommon' ? 0.7 : 1)
-      * (coverageR === 'rare' ? 0.3 : coverageR === 'uncommon' ? 0.7 : 1);
-    const overall = score > 0.06 ? 'common' : score > 0.025 ? 'uncommon' : score > 0.008 ? 'rare' : score > 0.002 ? 'superrare' : 'legendary';
     return {
       list: [
         { key: 'Palette',  val: res.pal.name, colors: res.pal.colors, rarity: palR },
@@ -239,7 +235,7 @@
         { key: 'Texture',  val: (res.grain === false ? 'No grain' : 'Grain') + ' + ' + (res.bg === 'gradient' ? 'Gradient' : 'Solid'),
           rarity: res.bg === 'gradient' ? 'uncommon' : 'common' },
       ],
-      overall,
+      get overall() { return E.overallOf(this.list); },   // su rasgo más raro (ver _engine.js)
     };
   }
 

@@ -124,14 +124,13 @@
   // «rare» y 7×7 «uncommon» aunque los siete tamaños salen igual (1 de cada 7),
   // en horizontal «Solo» llevaba dos círculos y la global nunca decía «common».
   //
-  // Una sola escala para todo, por frecuencia: más de 1 de cada 5, common; de 1
-  // de cada 20, uncommon; de 1 de cada 100, rare; de 1 de cada 1.000, superrare;
-  // por debajo, legendary. Describe la tirada de producción: si en el
-  // laboratorio se fija la rejilla o el umbral, la etiqueta sigue diciendo
-  // cuánto saldría eso solo.
-  function rarityOf(f) {
-    return f > 0.2 ? 'common' : f > 0.05 ? 'uncommon' : f > 0.01 ? 'rare' : f > 0.001 ? 'superrare' : 'legendary';
-  }
+  // La escala es la común de todas las familias (E.rarityOf en _engine.js):
+  // más de 1 de cada 12,5 common; de 1 de cada 33 uncommon; de 1 de cada 100
+  // rare; de 1 de cada 333 superrare; por debajo, legendary. DTK tuvo unos días
+  // cortes propios (1/5, 1/20, 1/100, 1/1.000). Describe la tirada de
+  // producción: si en el laboratorio se fija la rejilla o el umbral, la
+  // etiqueta sigue diciendo cuánto saldría eso solo.
+  const rarityOf = f => E.rarityOf(f);
   const RANK = { common: 0, uncommon: 1, rare: 2, superrare: 3, legendary: 4 };
   function traits(res) {
     const cols = res.cols || res.n, rows = res.rows || res.n;
@@ -151,7 +150,7 @@
     else if (res.drawn === cells) { coverageLabel = 'Complete'; coverageF = (1 / 7) * Math.pow(THRESHOLD, cells); }
     else if (pct > 0.7) { coverageLabel = 'Full'; coverageF = 0.65; }
     else if (pct > 0.4) { coverageLabel = 'Scattered'; coverageF = 0.12; }
-    else { coverageLabel = 'Sparse'; coverageF = 0.003; }
+    else { coverageLabel = 'Sparse'; coverageF = 0.0035; }   // medido 0,3–0,4 %
     const coverageR = rarityOf(coverageF);
     const prob = res.pal.prob != null ? res.pal.prob : 0.05;
     const palR = E.palRarity(prob);

@@ -1552,7 +1552,6 @@
 
     const f = r => r === 'superrare' ? 0.18 : r === 'rare' ? 0.3 : r === 'uncommon' ? 0.7 : 1;
     const s = prob * f(ojosR) * f(manchaR) * f(cuerpoR) * f(tipoR) * f(tintaR);
-    const overall = s > 0.06 ? 'common' : s > 0.025 ? 'uncommon' : s > 0.008 ? 'rare' : s > 0.002 ? 'superrare' : 'legendary';
 
     return {
       list: [
@@ -1567,7 +1566,7 @@
         { key: 'Paper',   val: papelLbl, rarity: res.rol.papel === 'crudo' ? 'uncommon' : 'common' },
         { key: 'Inks',    val: tintaLbl, rarity: tintaR },
       ],
-      overall,
+      get overall() { return E.overallOf(this.list); },   // su rasgo más raro (ver _engine.js)
     };
   }
 

@@ -328,10 +328,6 @@
     const dominant = Object.entries(styleCount).sort((a, b) => b[1] - a[1])[0]?.[0] || 'solid';
     const finishR = (dominant === 'chess' || dominant === 'ribbed' || dominant === 'gradient') ? 'rare'
       : (dominant === 'outline' || dominant === 'translucent') ? 'uncommon' : 'common';
-    const score = prob
-      * (archR === 'rare' || archR === 'superrare' ? 0.3 : archR === 'uncommon' ? 0.7 : 1)
-      * (finishR === 'rare' ? 0.3 : finishR === 'uncommon' ? 0.7 : 1);
-    const overall = score > 0.06 ? 'common' : score > 0.025 ? 'uncommon' : score > 0.008 ? 'rare' : score > 0.002 ? 'superrare' : 'legendary';
     return {
       list: [
         { key: 'Palette',   val: pal.name, colors: pal.colors, rarity: palR },
@@ -340,7 +336,7 @@
         // Decía «Grain + Gradient» en todas, y el 70 % lleva el fondo plano.
         { key: 'Texture',   val: res.bgFlat === false ? 'Grain + Gradient' : 'Grain', rarity: res.bgFlat === false ? 'uncommon' : 'common' },
       ],
-      overall,
+      get overall() { return E.overallOf(this.list); },   // su rasgo más raro (ver _engine.js)
     };
   }
 

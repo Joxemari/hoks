@@ -326,7 +326,6 @@
     // todo salía common; con todas, casi nada lo era).
     const fp = r => ({ common: 1, uncommon: 0.7, rare: 0.3, superrare: 0.15, legendary: 0.07 })[r] || 1;
     const s = fp(palR) * f(slotsR) * f(overlapR) * f(rhythmR) * f(inkR) * f(modeR);
-    const overall = RAR_CUT(s);
 
     return {
       list: [
@@ -337,7 +336,8 @@
         { key: 'Mode',    val: res.mode, rarity: modeR },
         { key: 'Ink',     val: inkLabel + (res.alpha === 1 ? '' : ' ×' + res.alpha.toFixed(2)) + (res.blend === 'multiply' ? ' · multiply' : ''), rarity: inkR },
       ],
-      overall, score: s,
+      score: s,
+      get overall() { return E.overallOf(this.list); },   // su rasgo más raro (ver _engine.js)
     };
   }
 
