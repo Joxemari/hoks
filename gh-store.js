@@ -115,5 +115,94 @@ async function update(path, fn, msg, tries) {
   }
 }
 
-global.HOKSGH = { token, read, readText, put, putText, update, blobSha };
+// ── Varios archivos en un commit (la Git Data API) ─────────────────────────
+// Publicar ya no mete las imágenes dentro del JSON de la galería (diciembre de
+// 2026): 29 piezas de PLLS con grano eran 68 MB en un solo archivo, que la
+// Contents API rechaza ("too large") y que la página tendría que bajar entero.
+// Ahora cada pieza es su archivo y la galería, un índice. Imágenes e índice
+// tienen que llegar juntos —un índice que apunta a una imagen que no está es
+// una pieza rota en la web—, así que van en el mismo commit.
+//
+//   HOKSGH.commit({ files, json, del }, msg)
+//     files: { ruta: Uint8Array }        binarios nuevos (se suben una vez)
+//     json:  { ruta: fn(actual) → nuevo | undefined }   como update()
+//     del:   [rutas] o fn() → [rutas]   se llama después de los json, así que
+//            puede borrar lo que estos acaban de quitar del índice
+//   Si main avanza entretanto, se repite sobre lo nuevo (las fn otra vez).
+const GIT = 'https://api.github.com/repos/' + REPO + '/git/';
+async function gh(url, opts) {
+  const r = await fetch(url, Object.assign({ cache: 'no-store' }, opts, {
+    headers: Object.assign({ Authorization: 'Bearer ' + token(), Accept: 'application/vnd.github+json' },
+                           opts && opts.body ? { 'Content-Type': 'application/json' } : {}),
+  }));
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = fail(r.status === 422 || r.status === 409 ? 'conflict' : 'write', 'GitHub ' + r.status + (d.message ? ': ' + d.message : '')); e.status = r.status; throw e; }
+  return d;
+}
+function bytesB64(bytes) {
+  let s = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+async function readAt(path, ref) {
+  const r = await fetch(API + path + '?ref=' + ref, {
+    headers: { Authorization: 'Bearer ' + token(), Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
+  if (r.status === 404) return undefined;
+  if (!r.ok) throw fail('read', 'GitHub ' + r.status + ' al leer ' + path);
+  const text = await r.text();
+  try { return JSON.parse(text); } catch (e) { throw fail('parse', path + ' no es JSON válido: no se escribe encima'); }
+}
+// Las rutas de `paths` que existen en `ref` (borrar una que no está rompe el árbol).
+async function existing(paths, ref) {
+  const dirs = {}, out = [];
+  for (const p of paths) {
+    const dir = p.slice(0, p.lastIndexOf('/'));
+    if (!(dir in dirs)) {
+      const r = await fetch(API + dir + '?ref=' + ref, { headers: { Authorization: 'Bearer ' + token() }, cache: 'no-store' });
+      dirs[dir] = r.ok ? new Set((await r.json()).map(x => x.path)) : new Set();
+    }
+    if (dirs[dir].has(p)) out.push(p);
+  }
+  return out;
+}
+async function commit(spec, msg, tries) {
+  if (!token()) throw fail('token', 'sin token de GitHub — guárdalo en admin');
+  tries = tries || 4;
+  const files = spec.files || {}, json = spec.json || {};
+  const blobs = {};
+  for (const p of Object.keys(files)) {
+    blobs[p] = (await gh(GIT + 'blobs', { method: 'POST', body: JSON.stringify({ content: bytesB64(files[p]), encoding: 'base64' }) })).sha;
+  }
+  for (let i = 0; i < tries; i++) {
+    const head = (await gh(GIT + 'ref/heads/main')).object.sha;
+    const base = (await gh(GIT + 'commits/' + head)).tree.sha;
+    const tree = Object.keys(blobs).map(p => ({ path: p, mode: '100644', type: 'blob', sha: blobs[p] }));
+    const data = {};
+    for (const p of Object.keys(json)) {
+      const next = await json[p](await readAt(p, head));
+      if (next === undefined) continue;
+      data[p] = next;
+      tree.push({ path: p, mode: '100644', type: 'blob', content: JSON.stringify(next, null, 2) });
+    }
+    const del = await existing(typeof spec.del === 'function' ? (spec.del() || []) : (spec.del || []), head);
+    del.forEach(p => tree.push({ path: p, mode: '100644', type: 'blob', sha: null }));
+    if (!tree.length) return { data, written: false };
+    const t = (await gh(GIT + 'trees', { method: 'POST', body: JSON.stringify({ base_tree: base, tree }) })).sha;
+    const c = (await gh(GIT + 'commits', { method: 'POST', body: JSON.stringify({ message: msg, tree: t, parents: [head] }) })).sha;
+    try {
+      await gh(GIT + 'refs/heads/main', { method: 'PATCH', body: JSON.stringify({ sha: c, force: false }) });
+      return { data, written: true, commit: c, deleted: del };
+    } catch (e) {
+      if (e.code !== 'conflict' || i === tries - 1) throw e;
+      await new Promise(res => setTimeout(res, 400 * (i + 1)));
+    }
+  }
+}
+
+// La URL de la imagen de una pieza publicada: las nuevas llevan `src` (ruta en
+// el repo, servida desde raw como los JSON); las de antes, el PNG dentro.
+const RAW = 'https://raw.githubusercontent.com/' + REPO + '/main/';
+function pieceSrc(p) { return p && (p.src ? RAW + p.src : p.dataUrl) || ''; }
+
+global.HOKSGH = { token, read, readText, put, putText, update, blobSha, commit, pieceSrc };
 })(window);

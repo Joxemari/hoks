@@ -130,7 +130,8 @@ no carga `nav.js`**, así que cada harness define sus propios tokens `:root`
   agentes: las páginas de familia son artefacto derivado de `works.json`, no se
   editan a mano.
 - **`gh-store.js`** — **El único sitio que escribe en el repo** (panel, lab,
-  índice de uso). Escribe con el `sha` de lo que leyó, así que si el archivo
+  índice de uso). `HOKSGH.commit` escribe varios archivos en un commit (las
+  imágenes de una publicación con su índice). Escribe con el `sha` de lo que leyó, así que si el archivo
   cambió entretanto GitHub da conflicto en vez de ganar el último. Dos formas:
   `HOKSGH.update(path, fn, msg)` para operaciones (añadir piezas, borrar una,
   renombrar un lote: se reaplican sobre lo nuevo si hubo conflicto) y
@@ -275,7 +276,14 @@ redeploy de Pages.
 - **`site.json`** — `aboutText`, `footerEmail`, `footerInstagram`.
 - **`plls.json`, `krrtk.json`, `dtk.json`, `bzrs.json`, `dtkrt.json`,
   `trzs.json`, `eclps.json`, `evol.json`, `gallery.json`** —
-  Obras guardadas como `{seed, dataUrl(base64), savedAt}`. Pueden pesar MB.
+  Obras guardadas. **Desde el 8 de diciembre de 2026 cada pieza es su archivo**:
+  `data/<obra>/<seed>-<savedAt>.jpg` (JPEG al 92 %, lado corto 760 px, 130–330 KB)
+  y la galería es un índice `{seed, src, w, h, savedAt, recipe, code}`. Antes la
+  imagen iba dentro, `{seed, dataUrl(base64), savedAt}`: con grano el PNG pesa
+  ~2 MB, y el primer drop de PLLS (29 piezas) eran 68 MB en un archivo que GitHub
+  rechazó. Las dos formas conviven (`HOKSGH.pieceSrc`). Publicar sube imágenes e
+  índice **en un commit** (`HOKSGH.commit`, Git Data API), y borrar en el panel
+  quita también la imagen.
   Ojo: las anteriores a noviembre de 2026 **no guardan la paleta**, y no se puede
   re-derivar del seed (la elección por peso depende de qué paletas estaban
   activas ese día). De ahí el índice aparte. **Desde entonces, publicar un lote

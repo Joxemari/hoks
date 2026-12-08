@@ -415,6 +415,14 @@ async function ghFetch(path,content,msg){
 }
 // Operaciones (borrar una pieza, renombrar un lote): se aplican sobre lo que
 // haya en main ahora mismo. → el contenido nuevo, o null si falló.
+// Varios archivos en un commit: la galería y las imágenes que deja de nombrar.
+async function ghCommit(spec,msg){
+  if(!getToken()){needToken();return null;}
+  showSaving(true);
+  try{return await HOKSGH.commit(spec,msg);}
+  catch(e){ghError(e);return null;}
+  finally{showSaving(false);}
+}
 async function ghUpdate(path,fn,msg){
   if(!getToken()){needToken();return null;}
   showSaving(true);
@@ -962,7 +970,7 @@ function renderGallery(slug){
   if(!Array.isArray(g)){el.innerHTML='<div class="empty-state">No hay galería publicada para esta familia (data/'+esc(slug)+'.json)</div>';return;}
   const idx=(usage.works||[]).filter(r=>r.family===slug).length;
   const warn=idx!==g.length?`<div class="warn">El índice de uso cuenta ${idx} y la galería tiene ${g.length}: hay filas de más o de menos en palette-usage.json.</div>`:'';
-  el.innerHTML=warn+(g.length?`<div class="gallery-grid">${g.map((item,i)=>`<div class="gallery-item"><img src="${esc(item.dataUrl)}" loading="lazy" alt="${esc(slug)} #${esc(item.seed)}"><div class="gallery-item-footer"><span>#${esc(item.seed)}${item.recipe&&item.recipe.palette?' · '+esc(item.recipe.palette.name):''}</span><button class="gallery-del" title="borrar de la web" onclick="deleteGalleryItem('${slug}',${i})">✕</button></div></div>`).join('')}</div>`:'<div class="empty-state">Sin obra publicada</div>');
+  el.innerHTML=warn+(g.length?`<div class="gallery-grid">${g.map((item,i)=>`<div class="gallery-item"><img src="${esc(HOKSGH.pieceSrc(item))}" loading="lazy" alt="${esc(slug)} #${esc(item.seed)}"><div class="gallery-item-footer"><span>#${esc(item.seed)}${item.recipe&&item.recipe.palette?' · '+esc(item.recipe.palette.name):''}</span><button class="gallery-del" title="borrar de la web" onclick="deleteGalleryItem('${slug}',${i})">✕</button></div></div>`).join('')}</div>`:'<div class="empty-state">Sin obra publicada</div>');
 }
 // Borrar quita la pieza de la galería y su fila del índice de uso de paletas,
 // que antes quedaba huérfana y había que quitar a mano. Se identifica por
@@ -970,12 +978,16 @@ function renderGallery(slug){
 async function deleteGalleryItem(slug,i){
   const it=(GAL[slug]||[])[i];if(!it||!confirm('¿Borrar '+slug.toUpperCase()+' #'+it.seed+' de la web?'))return;
   const same=x=>x&&x.seed===it.seed&&x.savedAt===it.savedAt;
-  const r=await ghUpdate('data/'+slug+'.json',cur=>{
+  // La entrada y su imagen (las publicadas desde diciembre de 2026 la tienen en
+  // su archivo), en el mismo commit.
+  const path='data/'+slug+'.json';let gone=[];
+  const r=await ghCommit({json:{[path]:cur=>{
     if(!Array.isArray(cur))throw new Error(slug+'.json no es una lista');
+    gone=cur.filter(same).map(x=>x.src).filter(Boolean);
     const n=cur.filter(x=>!same(x));return n.length===cur.length?undefined:n;
-  },'delete '+slug+' #'+it.seed);
+  }},del:()=>gone},'delete '+slug+' #'+it.seed);
   if(!r)return;
-  GAL[slug]=r.data;renderGallery(slug);
+  if(r.data[path])GAL[slug]=r.data[path];renderGallery(slug);
   const u=await ghUpdate('data/palette-usage.json',cur=>{
     if(!cur||!Array.isArray(cur.works))return undefined;
     const n=cur.works.filter(w=>!(w.family===slug&&w.seed===it.seed&&w.savedAt===it.savedAt));
@@ -989,7 +1001,8 @@ async function deleteGalleryItem(slug,i){
 }
 async function clearGallery(slug){
   if(!confirm('¿Vaciar TODA la obra publicada de '+slug.toUpperCase()+'? Desaparece de la web.'))return;
-  const r=await ghUpdate('data/'+slug+'.json',()=>[],'clear '+slug+' gallery');
+  let gone=[];
+  const r=await ghCommit({json:{['data/'+slug+'.json']:cur=>{gone=(Array.isArray(cur)?cur:[]).map(x=>x.src).filter(Boolean);return [];}},del:()=>gone},'clear '+slug+' gallery');
   if(!r)return;GAL[slug]=[];renderGallery(slug);toast('Vaciada — las filas de palette-usage.json de '+slug.toUpperCase()+' quedan: quítalas si ya no aplican');
 }
 
@@ -1051,12 +1064,14 @@ async function deleteBatch(id){
   if (!confirm(msg)) return;
   for (const slug of fams) {
     const seeds = new Set(off.filter(it => it.work === slug).map(it => it.seed >>> 0));
-    const r = await ghUpdate('data/' + slug + '.json', cur => {
+    const path = 'data/' + slug + '.json'; let gone = [];
+    const r = await ghCommit({ json: { [path]: cur => {
       if (!Array.isArray(cur)) throw new Error(slug + '.json no es una lista');
+      gone = cur.filter(x => seeds.has(x.seed >>> 0)).map(x => x.src).filter(Boolean);
       const n = cur.filter(x => !seeds.has(x.seed >>> 0)); return n.length === cur.length ? undefined : n;
-    }, 'unpublish ' + seeds.size + ' ' + slug + ' (batch ' + b.name + ' deleted)');
+    } }, del: () => gone }, 'unpublish ' + seeds.size + ' ' + slug + ' (batch ' + b.name + ' deleted)');
     if (r === null) { toast('No se pudo despublicar ' + slug.toUpperCase() + ': el lote no se borra'); return; }
-    if (r && Array.isArray(r.data)) GAL[slug] = r.data;
+    if (r && Array.isArray(r.data[path])) GAL[slug] = r.data[path];
     const u = await ghUpdate('data/palette-usage.json', cur => {
       if (!cur || !Array.isArray(cur.works)) return undefined;
       const n = cur.works.filter(w => !(w.family === slug && seeds.has(w.seed >>> 0)));
