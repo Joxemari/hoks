@@ -428,8 +428,7 @@ drawer.innerHTML = `
   <div id="nav-fam-list">
     <a href="plls.html"${path==='plls.html'?' class="active"':''}><span class="d-em">💊</span>PLLS</a>
     <a href="krrtk.html"${path==='krrtk.html'?' class="active"':''}><span class="d-em">🟥</span>KRRTK</a>
-    <a href="dtkrt.html"${path==='dtkrt.html'?' class="active"':''}><span class="d-em">🔵</span>DTKRT</a>
-    <a class="soon${path==='trzs.html'?' active':''}" href="trzs.html"><span class="d-em">🪢</span>TRZS <small>soon</small></a>
+    <a href="dtk.html"${path==='dtk.html'?' class="active"':''}><span class="d-em">🟥</span>DTK</a>
   </div>
   <div class="d-sep"></div>
   <a href="about.html"${isAbout?' class="active"':''} data-i18n="nav.about">About</a>
