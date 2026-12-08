@@ -442,6 +442,28 @@
           "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
           "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
         }
+      },
+      {
+        "work": "plls",
+        "seed": 2837471348,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Marble",
+        "drop": 1796749786928,
+        "palId": 6,
+        "palColors": [
+          "#218ad4",
+          "#76df55",
+          "#0b1435",
+          "#ffffff"
+        ],
+        "addedAt": 1796749963303,
+        "code": {
+          "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
       }
     ],
     "drop": {
