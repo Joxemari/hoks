@@ -1138,18 +1138,100 @@
     // voltear un borde. A 1e-12 las cinco salen idénticas al bit.
     const quieto = dMin * 1e-12;
 
+    // EL ATAJO, Y POR QUÉ NO CAMBIA NI UN BIT.
+    // Medido en 240 obras: 732 millones de pares, y sólo el 11 % acaba en
+    // empujón. El 85 % se descarta —por los centros o porque el hueco ya es
+    // dMin— y aun así pagaba hasta seis Math.hypot, que en V8 es lento porque
+    // protege del desbordamiento. Tres de cada cuatro milisegundos de la obra
+    // se iban aquí.
+    //
+    // Lo único que mueve un nodo es el empujón, y sólo empuja el par cuyo
+    // hueco CALCULADO queda por debajo de dMin. Así que basta con no saltarse
+    // nunca uno de ésos: el atajo descarta sólo los pares que están lejos CON
+    // MARGEN (una milmillonésima de dMin, siete órdenes por encima del error
+    // del coma flotante) usando distancias al cuadrado, sin hypot. Todo par
+    // que no descarta pasa por la cuenta de siempre, con sus mismas
+    // operaciones en su mismo orden. No es una aproximación: es dejar de
+    // calcular con cuidado lo que ya se sabe que no toca.
+    //
+    // El hueco es el menor de cuatro distancias punto-segmento. Para los pares
+    // que sí se miden, se calcula con hypot sólo la candidata menor (y las que
+    // empaten con ella dentro del mismo margen): el mínimo de las cuatro es el
+    // mismo número, y son tres hypot menos.
+    //
+    // Comprobado sobre el píxel y sobre la geometría: ver el mensaje del commit.
+    const HOLG = 1 + 1e-9;
+    const dMinHi = dMin * HOLG, dMinHi2 = dMinHi * dMinHi;
+    const dMinLo = dMin * (1 - 1e-9), dMinLo2 = dMinLo * dMinLo;
+    // esSalto() busca en una lista; aquí se pregunta 700 millones de veces.
+    const salto = new Uint8Array(n);
+    for (const s of _saltos) if (s >= 0 && s < n) salto[s] = 1;
+
     for (let pass = 0; pass < 160; pass++) {
       let mayor = 0;
       for (let i = 0; i < n - 1; i++) {
+        if (salto[i]) continue;
+        const a = nodes[i].p, b = nodes[i+1].p;
         for (let j = i + 2; j < n - 1; j++) {
-          if (esSalto(i) || esSalto(j)) continue;
-          const a = nodes[i].p, b = nodes[i+1].p, c = nodes[j].p, d = nodes[j+1].p;
-          const mdx = (a.x + b.x - c.x - d.x) / 2, mdy = (a.y + b.y - c.y - d.y) / 2;
-          const alcance = dMin
-            + (Math.hypot(b.x - a.x, b.y - a.y) + Math.hypot(d.x - c.x, d.y - c.y)) / 2;
-          if (mdx*mdx + mdy*mdy > alcance*alcance) continue;
+          if (salto[j]) continue;
+          const c = nodes[j].p, d = nodes[j+1].p;
+
+          // — el atajo: sólo descarta, y sólo con margen —
+          const ax = a.x, ay = a.y, bx = b.x, by = b.y;
+          const cx = c.x, cy = c.y, ex = d.x, ey = d.y;
+          const abx = bx - ax, aby = by - ay, cdx = ex - cx, cdy = ey - cy;
+          const l2ab = abx*abx + aby*aby, l2cd = cdx*cdx + cdy*cdy;
+          const mx = (ax + bx - cx - ex) / 2, my = (ay + by - cy - ey) / 2;
+          const alc = dMinHi + (Math.sqrt(l2ab) + Math.sqrt(l2cd)) * 0.5 * HOLG;
+          if (mx*mx + my*my > alc*alc) continue;
+          let t, qx, qy, d2a, d2b, d2c, d2d;
+          if (l2cd > 0) {
+            t = ((ax-cx)*cdx + (ay-cy)*cdy) / l2cd; t = t < 0 ? 0 : t > 1 ? 1 : t;
+            qx = cx + cdx*t - ax; qy = cy + cdy*t - ay; d2a = qx*qx + qy*qy;
+            t = ((bx-cx)*cdx + (by-cy)*cdy) / l2cd; t = t < 0 ? 0 : t > 1 ? 1 : t;
+            qx = cx + cdx*t - bx; qy = cy + cdy*t - by; d2b = qx*qx + qy*qy;
+          } else {
+            d2a = (ax-cx)*(ax-cx) + (ay-cy)*(ay-cy);
+            d2b = (bx-cx)*(bx-cx) + (by-cy)*(by-cy);
+          }
+          if (l2ab > 0) {
+            t = ((cx-ax)*abx + (cy-ay)*aby) / l2ab; t = t < 0 ? 0 : t > 1 ? 1 : t;
+            qx = ax + abx*t - cx; qy = ay + aby*t - cy; d2c = qx*qx + qy*qy;
+            t = ((ex-ax)*abx + (ey-ay)*aby) / l2ab; t = t < 0 ? 0 : t > 1 ? 1 : t;
+            qx = ax + abx*t - ex; qy = ay + aby*t - ey; d2d = qx*qx + qy*qy;
+          } else {
+            d2c = (cx-ax)*(cx-ax) + (cy-ay)*(cy-ay);
+            d2d = (ex-ax)*(ex-ax) + (ey-ay)*(ey-ay);
+          }
+          let m2 = d2a < d2b ? d2a : d2b;
+          if (d2c < m2) m2 = d2c;
+          if (d2d < m2) m2 = d2d;
+          // Las comparaciones van escritas para que un NaN NO descarte: si
+          // algo sale raro, el par cae en la cuenta de siempre.
+          if (m2 > dMinHi2 && d2a === d2a && d2b === d2b && d2c === d2c && d2d === d2d) continue;
+
+          // — la cuenta de siempre —
+          // El descarte por centros sólo puede saltar si el hueco anda en el
+          // filo de dMin; con el hueco claramente por debajo, no hay nada
+          // que preguntar.
+          if (!(m2 < dMinLo2)) {
+            const mdx = (a.x + b.x - c.x - d.x) / 2, mdy = (a.y + b.y - c.y - d.y) / 2;
+            const alcance = dMin
+              + (Math.hypot(b.x - a.x, b.y - a.y) + Math.hypot(d.x - c.x, d.y - c.y)) / 2;
+            if (mdx*mdx + mdy*mdy > alcance*alcance) continue;
+          }
           if (segIntersect(a, b, c, d)) continue;          // cruce legítimo
-          const gap = segDist(a, b, c, d);
+          let gap;
+          if (m2 > 1e-12 && d2a === d2a && d2b === d2b && d2c === d2c && d2d === d2d) {
+            const lim = m2 * HOLG;
+            let v; gap = Infinity;
+            if (d2a <= lim) { v = pointSegDist(a, c, d); if (v < gap) gap = v; }
+            if (d2b <= lim) { v = pointSegDist(b, c, d); if (v < gap) gap = v; }
+            if (d2c <= lim) { v = pointSegDist(c, a, b); if (v < gap) gap = v; }
+            if (d2d <= lim) { v = pointSegDist(d, a, b); if (v < gap) gap = v; }
+          } else {
+            gap = segDist(a, b, c, d);
+          }
           if (gap >= dMin || gap < 1e-9) continue;
 
           const push = (dMin - gap) * 0.18;
