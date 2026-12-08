@@ -1,1 +1,956 @@
-[]
+[
+  {
+    "seed": 386890308,
+    "src": "data/plls/386890308-1796756494764.jpg",
+    "w": 1075,
+    "h": 760,
+    "savedAt": 1796756494764,
+    "recipe": {
+      "work": "plls",
+      "seed": 386890308,
+      "format": "horizontal",
+      "base": 1000,
+      "params": {
+        "grainScale": 1
+      },
+      "pal": "auto",
+      "palette": {
+        "id": 20,
+        "name": "Edit",
+        "colors": [
+          "#1c1c1c",
+          "#f47a9d",
+          "#f4ea7a",
+          "#f2f2f2"
+        ]
+      }
+    },
+    "code": {
+      "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+      "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+    }
+  },
+  {
+    "seed": 231200201,
+    "src": "data/plls/231200201-1796756494824.jpg",
+    "w": 1075,
+    "h": 760,
+    "savedAt": 1796756494824,
+    "recipe": {
+      "work": "plls",
+      "seed": 231200201,
+      "format": "horizontal",
+      "base": 1000,
+      "params": {
+        "grainScale": 1
+      },
+      "pal": "auto",
+      "palette": {
+        "id": 17,
+        "name": "North",
+        "colors": [
+          "#dc060e",
+          "#ffd400",
+          "#0064b0",
+          "#001a5b",
+          "#ffffff"
+        ]
+      }
+    },
+    "code": {
+      "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+      "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+    }
+  },
+  {
+    "seed": 1949698851,
+    "src": "data/plls/1949698851-1796756494868.jpg",
+    "w": 1075,
+    "h": 760,
+    "savedAt": 1796756494868,
+    "recipe": {
+      "work": "plls",
+      "seed": 1949698851,
+      "format": "horizontal",
+      "base": 1000,
+      "params": {
+        "grainScale": 1
+      },
+      "pal": "auto",
+      "palette": {
+        "id": 29,
+        "name": "Daily",
+        "colors": [
+          "#131314",
+          "#272829",
+          "#ffe18e",
+          "#fff0c6"
+        ]
+      }
+    },
+    "code": {
+      "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+      "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+    }
+  },
+  {
+    "seed": 2377702895,
+    "src": "data/plls/2377702895-1796756494922.jpg",
+    "w": 1075,
+    "h": 760,
+    "savedAt": 1796756494922,
+    "recipe": {
+      "work": "plls",
+      "seed": 2377702895,
+      "format": "horizontal",
+      "base": 1000,
+      "params": {
+        "grainScale": 1
+      },
+      "pal": "auto",
+      "palette": {
+        "id": 30,
+        "name": "Podcast",
+        "colors": [
+          "#584594",
+          "#e488b7",
+          "#d74c41",
+          "#f0d235",
+          "#36ad63",
+          "#69bcea",
+          "#fdfdfd"
+        ]
+      }
+    },
+    "code": {
+      "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+      "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+    }
+  },
+  {
+    "seed": 2010923209,
+    "src": "data/plls/2010923209-1796756494975.jpg",
+    "w": 1075,
+    "h": 760,
+    "savedAt": 1796756494975,
+    "recipe": {
+      "work": "plls",
+      "seed": 2010923209,
+      "format": "horizontal",
+      "base": 1000,
+      "params": {
+        "grainScale": 1
+      },
+      "pal": "auto",
+      "palette": {
+        "id": 16,
+        "name": "Repetition",
+        "colors": [
+          "#2c2060",
+          "#4bd3e5",
+          "#fffbe6",
+          "#ffd919",
+          "#ff4f19"
+        ]
+      }
+    },
+    "code": {
+      "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+      "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+    }
+  },
+  {
+    "seed": 3526644906,
+    "src": "data/plls/3526644906-1796756495026.jpg",
+    "w": 1075,
+    "h": 760,
+    "savedAt": 1796756495026,
+    "recipe": {
+      "work": "plls",
+      "seed": 3526644906,
+      "format": "horizontal",
+      "base": 1000,
+      "params": {
+        "grainScale": 1
+      },
+      "pal": "auto",
+      "palette": {
+        "id": 2,
+        "name": "Mondrian",
+        "colors": [
+          "#0a0a0a",
+          "#f7f3f2",
+          "#0077e1",
+          "#f5d216",
+          "#fc3503"
+        ]
+      }
+    },
+    "code": {
+      "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+      "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+    }
+  },
+  {
+    "seed": 3326230797,
+    "src": "data/plls/3326230797-1796756495074.jpg",
+    "w": 1075,
+    "h": 760,
+    "savedAt": 1796756495074,
+    "recipe": {
+      "work": "plls",
+      "seed": 3326230797,
+      "format": "horizontal",
+      "base": 1000,
+      "params": {
+        "grainScale": 1
+      },
+      "pal": "auto",
+      "palette": {
+        "id": 3,
+        "name": "Paint",
+        "colors": [
+          "#b30000",
+          "#e6cf00",
+          "#1283b3",
+          "#fafafa",
+          "#0a0a0a"
+        ]
+      }
+    },
+    "code": {
+      "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+      "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+    }
+  },
+  {
+    "seed": 835223615,
+    "src": "data/plls/835223615-1796756495128.jpg",
+    "w": 1075,
+    "h": 760,
+    "savedAt": 1796756495128,
+    "recipe": {
+      "work": "plls",
+      "seed": 835223615,
+      "format": "horizontal",
+      "base": 1000,
+      "params": {
+        "grainScale": 1
+      },
+      "pal": "auto",
+      "palette": {
+        "id": 7,
+        "name": "Troll",
+        "colors": [
+          "#294984",
+          "#6ca0a7",
+          "#ffc789",
+          "#df5f50",
+          "#5a3034",
+          "#fff1dd"
+        ]
+      }
+    },
+    "code": {
+      "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+      "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+    }
+  },
+  {
+    "seed": 4183132104,
+    "src": "data/plls/4183132104-1796756495174.jpg",
+    "w": 1075,
+    "h": 760,
+    "savedAt": 1796756495174,
+    "recipe": {
+      "work": "plls",
+      "seed": 4183132104,
+      "format": "horizontal",
+      "base": 1000,
+      "params": {
+        "grainScale": 1
+      },
+      "pal": "auto",
+      "palette": {
+        "id": 9,
+        "name": "Splash",
+        "colors": [
+          "#32312e",
+          "#795330",
+          "#c7ae82",
+          "#f5f2e3"
+        ]
+      }
+    },
+    "code": {
+      "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+      "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+    }
+  },
+  {
+    "seed": 3363870033,
+    "src": "data/plls/3363870033-1796756495219.jpg",
+    "w": 1075,
+    "h": 760,
+    "savedAt": 1796756495219,
+    "recipe": {
+      "work": "plls",
+      "seed": 3363870033,
+      "format": "horizontal",
+      "base": 1000,
+      "params": {
+        "grainScale": 1
+      },
+      "pal": "auto",
+      "palette": {
+        "id": 9,
+        "name": "Splash",
+        "colors": [
+          "#32312e",
+          "#795330",
+          "#c7ae82",
+          "#f5f2e3"
+        ]
+      }
+    },
+    "code": {
+      "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+      "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+    }
+  },
+  {
+    "seed": 330978103,
+    "src": "data/plls/330978103-1796756495273.jpg",
+    "w": 1075,
+    "h": 760,
+    "savedAt": 1796756495273,
+    "recipe": {
+      "work": "plls",
+      "seed": 330978103,
+      "format": "horizontal",
+      "base": 1000,
+      "params": {
+        "grainScale": 1
+      },
+      "pal": "auto",
+      "palette": {
+        "id": 23,
+        "name": "Base",
+        "colors": [
+          "#f0f0f0",
+          "#8c8c8c",
+          "#0f0f0f",
+          "#0863d3",
+          "#f5d216",
+          "#f43809",
+          "#08b233",
+          "#9913bf"
+        ]
+      }
+    },
+    "code": {
+      "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+      "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+    }
+  },
+  {
+    "seed": 3120647464,
+    "src": "data/plls/3120647464-1796756495324.jpg",
+    "w": 1075,
+    "h": 760,
+    "savedAt": 1796756495324,
+    "recipe": {
+      "work": "plls",
+      "seed": 3120647464,
+      "format": "horizontal",
+      "base": 1000,
+      "params": {
+        "grainScale": 1
+      },
+      "pal": "auto",
+      "palette": {
+        "id": 28,
+        "name": "Poet",
+        "colors": [
+          "#f4f3ed",
+          "#efc807",
+          "#ed5d53",
+          "#e2dbb5",
+          "#45291c",
+          "#080b0f"
+        ]
+      }
+    },
+    "code": {
+      "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+      "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+    }
+  },
+  {
+    "seed": 1380652042,
+    "src": "data/plls/1380652042-1796756495375.jpg",
+    "w": 1075,
+    "h": 760,
+    "savedAt": 1796756495375,
+    "recipe": {
+      "work": "plls",
+      "seed": 1380652042,
+      "format": "horizontal",
+      "base": 1000,
+      "params": {
+        "grainScale": 1
+      },
+      "pal": "auto",
+      "palette": {
+        "id": 11,
+        "name": "Her",
+        "colors": [
+          "#cd1440",
+          "#fafafa"
+        ]
+      }
+    },
+    "code": {
+      "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+      "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+    }
+  },
+  {
+    "seed": 1065542090,
+    "src": "data/plls/1065542090-1796756495423.jpg",
+    "w": 1075,
+    "h": 760,
+    "savedAt": 1796756495423,
+    "recipe": {
+      "work": "plls",
+      "seed": 1065542090,
+      "format": "horizontal",
+      "base": 1000,
+      "params": {
+        "grainScale": 1
+      },
+      "pal": "auto",
+      "palette": {
+        "id": 26,
+        "name": "Right",
+        "colors": [
+          "#4464a1",
+          "#62b6de",
+          "#b3dce0",
+          "#fafafa",
+          "#ffc5c7",
+          "#ee726b",
+          "#cd1440"
+        ]
+      }
+    },
+    "code": {
+      "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+      "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+    }
+  },
+  {
+    "seed": 4074813710,
+    "src": "data/plls/4074813710-1796756495500.jpg",
+    "w": 1075,
+    "h": 760,
+    "savedAt": 1796756495500,
+    "recipe": {
+      "work": "plls",
+      "seed": 4074813710,
+      "format": "horizontal",
+      "base": 1000,
+      "params": {
+        "grainScale": 1
+      },
+      "pal": "auto",
+      "palette": {
+        "id": 7,
+        "name": "Troll",
+        "colors": [
+          "#294984",
+          "#6ca0a7",
+          "#ffc789",
+          "#df5f50",
+          "#5a3034",
+          "#fff1dd"
+        ]
+      }
+    },
+    "code": {
+      "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+      "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+    }
+  },
+  {
+    "seed": 3864490007,
+    "src": "data/plls/3864490007-1796756495547.jpg",
+    "w": 1075,
+    "h": 760,
+    "savedAt": 1796756495547,
+    "recipe": {
+      "work": "plls",
+      "seed": 3864490007,
+      "format": "horizontal",
+      "base": 1000,
+      "params": {
+        "grainScale": 1
+      },
+      "pal": "auto",
+      "palette": {
+        "id": 28,
+        "name": "Poet",
+        "colors": [
+          "#f4f3ed",
+          "#efc807",
+          "#ed5d53",
+          "#e2dbb5",
+          "#45291c",
+          "#080b0f"
+        ]
+      }
+    },
+    "code": {
+      "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+      "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+    }
+  },
+  {
+    "seed": 304231694,
+    "src": "data/plls/304231694-1796756495596.jpg",
+    "w": 1075,
+    "h": 760,
+    "savedAt": 1796756495596,
+    "recipe": {
+      "work": "plls",
+      "seed": 304231694,
+      "format": "horizontal",
+      "base": 1000,
+      "params": {
+        "grainScale": 1
+      },
+      "pal": "auto",
+      "palette": {
+        "id": 100,
+        "name": "Tango",
+        "colors": [
+          "#ff5b19",
+          "#161616",
+          "#e5e3d2",
+          "#aecacd"
+        ]
+      }
+    },
+    "code": {
+      "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+      "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+    }
+  },
+  {
+    "seed": 2520662744,
+    "src": "data/plls/2520662744-1796756495639.jpg",
+    "w": 1075,
+    "h": 760,
+    "savedAt": 1796756495639,
+    "recipe": {
+      "work": "plls",
+      "seed": 2520662744,
+      "format": "horizontal",
+      "base": 1000,
+      "params": {
+        "grainScale": 1
+      },
+      "pal": "auto",
+      "palette": {
+        "id": 8,
+        "name": "Meta",
+        "colors": [
+          "#226699",
+          "#dd2e44",
+          "#ffcc4d"
+        ]
+      }
+    },
+    "code": {
+      "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+      "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+    }
+  },
+  {
+    "seed": 3659655042,
+    "src": "data/plls/3659655042-1796756495684.jpg",
+    "w": 1075,
+    "h": 760,
+    "savedAt": 1796756495684,
+    "recipe": {
+      "work": "plls",
+      "seed": 3659655042,
+      "format": "horizontal",
+      "base": 1000,
+      "params": {
+        "grainScale": 1
+      },
+      "pal": "auto",
+      "palette": {
+        "id": 17,
+        "name": "North",
+        "colors": [
+          "#dc060e",
+          "#ffd400",
+          "#0064b0",
+          "#001a5b",
+          "#ffffff"
+        ]
+      }
+    },
+    "code": {
+      "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+      "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+    }
+  },
+  {
+    "seed": 2837471348,
+    "src": "data/plls/2837471348-1796756495728.jpg",
+    "w": 1075,
+    "h": 760,
+    "savedAt": 1796756495728,
+    "recipe": {
+      "work": "plls",
+      "seed": 2837471348,
+      "format": "horizontal",
+      "base": 1000,
+      "params": {
+        "grainScale": 1
+      },
+      "pal": "auto",
+      "palette": {
+        "id": 6,
+        "name": "Marble",
+        "colors": [
+          "#218ad4",
+          "#76df55",
+          "#0b1435",
+          "#ffffff"
+        ]
+      }
+    },
+    "code": {
+      "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+      "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+    }
+  },
+  {
+    "seed": 4144736583,
+    "src": "data/plls/4144736583-1796756495774.jpg",
+    "w": 1075,
+    "h": 760,
+    "savedAt": 1796756495774,
+    "recipe": {
+      "work": "plls",
+      "seed": 4144736583,
+      "format": "horizontal",
+      "base": 1000,
+      "params": {
+        "grainScale": 1
+      },
+      "pal": "auto",
+      "palette": {
+        "id": 100,
+        "name": "Tango",
+        "colors": [
+          "#ff5b19",
+          "#161616",
+          "#e5e3d2",
+          "#aecacd"
+        ]
+      }
+    },
+    "code": {
+      "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+      "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+    }
+  },
+  {
+    "seed": 3524704471,
+    "src": "data/plls/3524704471-1796756495821.jpg",
+    "w": 1075,
+    "h": 760,
+    "savedAt": 1796756495821,
+    "recipe": {
+      "work": "plls",
+      "seed": 3524704471,
+      "format": "horizontal",
+      "base": 1000,
+      "params": {
+        "grainScale": 1
+      },
+      "pal": "auto",
+      "palette": {
+        "id": 1,
+        "name": "Science",
+        "colors": [
+          "#ffe819",
+          "#000000"
+        ]
+      }
+    },
+    "code": {
+      "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+      "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+    }
+  },
+  {
+    "seed": 1268745905,
+    "src": "data/plls/1268745905-1796756495862.jpg",
+    "w": 1075,
+    "h": 760,
+    "savedAt": 1796756495862,
+    "recipe": {
+      "work": "plls",
+      "seed": 1268745905,
+      "format": "horizontal",
+      "base": 1000,
+      "params": {
+        "grainScale": 1
+      },
+      "pal": "auto",
+      "palette": {
+        "id": 31,
+        "name": "Itten I — Yellow & Violet",
+        "colors": [
+          "#e8b84b",
+          "#9b7fb6",
+          "#7a6b8a",
+          "#c9a227"
+        ]
+      }
+    },
+    "code": {
+      "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+      "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+    }
+  },
+  {
+    "seed": 2268849481,
+    "src": "data/plls/2268849481-1796756495908.jpg",
+    "w": 1075,
+    "h": 760,
+    "savedAt": 1796756495908,
+    "recipe": {
+      "work": "plls",
+      "seed": 2268849481,
+      "format": "horizontal",
+      "base": 1000,
+      "params": {
+        "grainScale": 1
+      },
+      "pal": "auto",
+      "palette": {
+        "id": 14,
+        "name": "Escape",
+        "colors": [
+          "#f3e17e",
+          "#dd483c",
+          "#4b8a5f",
+          "#0d150b",
+          "#faf8e2"
+        ]
+      }
+    },
+    "code": {
+      "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+      "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+    }
+  },
+  {
+    "seed": 772847713,
+    "src": "data/plls/772847713-1796756495955.jpg",
+    "w": 1075,
+    "h": 760,
+    "savedAt": 1796756495955,
+    "recipe": {
+      "work": "plls",
+      "seed": 772847713,
+      "format": "horizontal",
+      "base": 1000,
+      "params": {
+        "grainScale": 1
+      },
+      "pal": "auto",
+      "palette": {
+        "id": 10,
+        "name": "Sheets",
+        "colors": [
+          "#025760",
+          "#7fd0d3",
+          "#b3ead7",
+          "#eff7f5",
+          "#fae9c1",
+          "#f8ca75",
+          "#e88d44"
+        ]
+      }
+    },
+    "code": {
+      "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+      "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+    }
+  },
+  {
+    "seed": 3150126062,
+    "src": "data/plls/3150126062-1796756495999.jpg",
+    "w": 1075,
+    "h": 760,
+    "savedAt": 1796756495999,
+    "recipe": {
+      "work": "plls",
+      "seed": 3150126062,
+      "format": "horizontal",
+      "base": 1000,
+      "params": {
+        "grainScale": 1
+      },
+      "pal": "auto",
+      "palette": {
+        "id": 10,
+        "name": "Sheets",
+        "colors": [
+          "#025760",
+          "#7fd0d3",
+          "#b3ead7",
+          "#eff7f5",
+          "#fae9c1",
+          "#f8ca75",
+          "#e88d44"
+        ]
+      }
+    },
+    "code": {
+      "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+      "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+    }
+  },
+  {
+    "seed": 3848399647,
+    "src": "data/plls/3848399647-1796756496045.jpg",
+    "w": 1075,
+    "h": 760,
+    "savedAt": 1796756496045,
+    "recipe": {
+      "work": "plls",
+      "seed": 3848399647,
+      "format": "horizontal",
+      "base": 1000,
+      "params": {
+        "grainScale": 1
+      },
+      "pal": "auto",
+      "palette": {
+        "id": 33,
+        "name": "Itten III — Red & Teal",
+        "colors": [
+          "#c0392b",
+          "#2a7f6f",
+          "#1a6a5a",
+          "#a93226"
+        ]
+      }
+    },
+    "code": {
+      "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+      "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+    }
+  },
+  {
+    "seed": 2456910845,
+    "src": "data/plls/2456910845-1796756496094.jpg",
+    "w": 1075,
+    "h": 760,
+    "savedAt": 1796756496094,
+    "recipe": {
+      "work": "plls",
+      "seed": 2456910845,
+      "format": "horizontal",
+      "base": 1000,
+      "params": {
+        "grainScale": 1
+      },
+      "pal": "auto",
+      "palette": {
+        "id": 101,
+        "name": "Hoks",
+        "colors": [
+          "#dcff32",
+          "#000ef7"
+        ]
+      }
+    },
+    "code": {
+      "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+      "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+    }
+  },
+  {
+    "seed": 2010029589,
+    "src": "data/plls/2010029589-1796756496143.jpg",
+    "w": 1075,
+    "h": 760,
+    "savedAt": 1796756496143,
+    "recipe": {
+      "work": "plls",
+      "seed": 2010029589,
+      "format": "horizontal",
+      "base": 1000,
+      "params": {
+        "grainScale": 1
+      },
+      "pal": "auto",
+      "palette": {
+        "id": 4,
+        "name": "Morning",
+        "colors": [
+          "#ffd919",
+          "#262104",
+          "#fffbe6"
+        ]
+      }
+    },
+    "code": {
+      "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+      "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+    }
+  },
+  {
+    "seed": 4021010757,
+    "src": "data/plls/4021010757-1796756496191.jpg",
+    "w": 1075,
+    "h": 760,
+    "savedAt": 1796756496191,
+    "recipe": {
+      "work": "plls",
+      "seed": 4021010757,
+      "format": "horizontal",
+      "base": 1000,
+      "params": {
+        "grainScale": 1
+      },
+      "pal": "auto",
+      "palette": {
+        "id": 28,
+        "name": "Poet",
+        "colors": [
+          "#f4f3ed",
+          "#efc807",
+          "#ed5d53",
+          "#e2dbb5",
+          "#45291c",
+          "#080b0f"
+        ]
+      }
+    },
+    "code": {
+      "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+      "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+    }
+  }
+]
