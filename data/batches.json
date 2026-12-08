@@ -4,57 +4,7 @@
     "name": "drop · PLLS · todas · 2026-12-08",
     "status": "open",
     "created": 1796749370518,
-    "items": [
-      {
-        "work": "plls",
-        "seed": 1286774383,
-        "format": "horizontal",
-        "base": 1000,
-        "params": {},
-        "palSel": "auto",
-        "palName": "Podcast",
-        "drop": 1796749370518,
-        "palId": 30,
-        "palColors": [
-          "#584594",
-          "#e488b7",
-          "#d74c41",
-          "#f0d235",
-          "#36ad63",
-          "#69bcea",
-          "#fdfdfd"
-        ],
-        "addedAt": 1796749371636,
-        "code": {
-          "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
-          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
-        }
-      },
-      {
-        "work": "plls",
-        "seed": 1742925337,
-        "format": "horizontal",
-        "base": 1000,
-        "params": {},
-        "palSel": "auto",
-        "palName": "Troll",
-        "drop": 1796749370518,
-        "palId": 7,
-        "palColors": [
-          "#294984",
-          "#6ca0a7",
-          "#ffc789",
-          "#df5f50",
-          "#5a3034",
-          "#fff1dd"
-        ],
-        "addedAt": 1796749373907,
-        "code": {
-          "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
-          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
-        }
-      }
-    ],
+    "items": [],
     "drop": {
       "work": "plls",
       "format": "horizontal",
