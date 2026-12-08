@@ -97,10 +97,19 @@
     const x0 = Math.floor(Math.min(...xs) / tile) * tile, x1e = Math.ceil(Math.max(...xs) / tile) * tile;
     const y0 = Math.floor(Math.min(...ys) / tile) * tile, y1e = Math.ceil(Math.max(...ys) / tile) * tile;
     ctx.save(); capsuleOutline(ctx, x1, y1, x2, y2, t); ctx.clip();
+    // SIN COSTURAS (diciembre de 2026). La tesela mide 14·u px, casi nunca un
+    // entero, y cada casilla se pintaba suelta con su borde suavizado: entre dos
+    // casillas quedaba una raya de un píxel a medio cubrir por la que se veía el
+    // suelo — una rejilla clara sobre toda la cápsula. Ahora la cápsula se llena
+    // entera con su color y encima van solo las casillas alternas, con los
+    // bordes en píxel entero: no queda nada a medio cubrir.
+    ctx.fillStyle = `rgb(${r},${g},${b})`;
+    ctx.fillRect(x0, y0, x1e - x0, y1e - y0);
+    ctx.fillStyle = alt;
     for (let tx = x0; tx < x1e; tx += tile) for (let ty = y0; ty < y1e; ty += tile) {
-      const ev = (Math.round(tx / tile) + Math.round(ty / tile)) % 2 === 0;
-      ctx.fillStyle = ev ? `rgb(${r},${g},${b})` : alt;
-      ctx.fillRect(tx, ty, tile, tile);
+      if ((Math.round(tx / tile) + Math.round(ty / tile)) % 2 === 0) continue;
+      const ax = Math.round(tx), ay = Math.round(ty);
+      ctx.fillRect(ax, ay, Math.round(tx + tile) - ax, Math.round(ty + tile) - ay);
     }
     ctx.restore();
   }
