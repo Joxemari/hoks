@@ -6316,6 +6316,11 @@ Mal: ramas tipo araña y piezas sueltas.
 Trazo mediano: 17,8 bandas. Eje mediano: 39°. Distancia común: 90,2 %. Batería limpia. Sigue faltando largo total (129 frente a 229) y que
 los lazos cierren del todo.
 
+**Vuelta 168 — regla del autor: cada trazo, paralelo a otro en algún tramo.** «Todos los trazos tendrán al menos más de un punto
+paralelizado con algún otro». Tocar de cabo (una T) o pasar cerca no basta. Cada trazo necesita un tramo seguido de 2 bandas o más, fuera de
+sus cabos, a la distancia común de otro (D ± 8 %). El que no lo tiene se quita, hasta 4 pasadas. Trazos sueltos: de 12 de 241 a 0. Distancia
+común: 91,5 %. Batería limpia.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

@@ -5369,7 +5369,12 @@
       for (let k = trazos.length - 1; k >= 0; k--) if (largoDe(trazos[k].pts) < W * 5) trazos.splice(k, 1);
       // (vuelta 167: «piezas sueltas: mal». Un trazo que no se arrima a ningún otro —ningún punto suyo a menos de 1,5 D de otro— se quita;
       //  en el original todos se relacionan. Se repite porque quitar uno puede dejar suelto a otro.)
-      for (let r = 0; r < 3; r++) for (let k = trazos.length - 1; k >= 0; k--) { const ms = muestrear(trazos[k].pts, W / 2); let toca = false; for (const q of ms) { for (const t of trazos) if (t !== trazos[k] && dPl(q, t.pts) < D * 1.5) { toca = true; break; } if (toca) break; } if (!toca && trazos.length > 1) trazos.splice(k, 1); } }   // (vuelta 165: sin migas; el original no tiene un trazo de menos de 17 bandas)
+      // (vuelta 168, el autor: «todos los trazos tendrán al menos más de un punto paralelizado con algún otro». No basta tocar de cabo —una
+      //  T— ni pasar cerca: cada trazo necesita un tramo seguido de 2 bandas o más, fuera de sus cabos, a la distancia común de otro (a D,
+      //  con un 8 % de holgura). El que no lo tiene se quita, y se repite, porque quitar uno puede dejar sin pareja a otro.)
+      const tienePareja = t => { const ms = muestrear(t.pts, W / 4), nE = 5; let racha = 0;
+        for (let n = nE; n < ms.length - nE; n++) { let pega = false; for (const o of trazos) { if (o === t) continue; const d = dPl(ms[n], o.pts); if (d > D * 0.92 && d < D * 1.08) { pega = true; break; } } racha = pega ? racha + 1 : 0; if (racha >= 8) return true; } return false; };
+      for (let r = 0; r < 4; r++) { let quita = false; for (let k = trazos.length - 1; k >= 0; k--) if (trazos.length > 2 && !tienePareja(trazos[k])) { trazos.splice(k, 1); quita = true; } if (!quita) break; } }   // (vuelta 165: sin migas; el original no tiene un trazo de menos de 17 bandas)
     if (O.tejido) { trazos.length = 0;
       // LA ORIENTACIÓN DE LA REFERENCIA (vuelta 153). Medido por largo de filo (gramatica.py): en el nudo de líneas solo el 12 % de los
       // filos va a menos de 2° del eje; en `tejido`, el 71 %. El arreglo del bloque: una cizalla por bandas —x se corre con y, y con x—
