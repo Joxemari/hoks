@@ -5264,6 +5264,10 @@
         const dOt = q => { let d = Infinity; for (const t of trazos) d = min(d, dPl(q, t.pts)); return d; };
         let lo = 0, hi = 1; if (dOt(a) < quiere) return; for (let k = 0; k < 20; k++) { const m = (lo + hi) / 2, q = { x: a.x + (b.x - a.x) * m, y: a.y + (b.y - a.y) * m }; if (dOt(q) > quiere) lo = m; else hi = m; }
         out[out.length - 1] = { x: a.x + (b.x - a.x) * lo, y: a.y + (b.y - a.y) * lo, corto: true }; cortoN++; };
+      // (vuelta 171, el autor: «la relación entre algunos extremos no me gusta». Los blancos eran los VÉRTICES de los otros trazos: un cabo
+      //  iba a morir contra el cabo de otro o contra su esquina. En el original muere contra el COSTADO. Ahora los blancos son puntos del
+      //  cuerpo: a 2 bandas o más de sus cabos y a 1 banda o más de sus esquinas.)
+      const blancos = t => { const P = t.pts, ac = arco(P), tot = ac[ac.length - 1], out = []; for (let i = 0; i + 1 < P.length; i++) { const L = ac[i + 1] - ac[i]; for (let s0 = W; s0 <= L - W; s0 += W / 2) { const sp = ac[i] + s0; if (sp < W * 2 || sp > tot - W * 2) continue; const u = s0 / L; out.push({ x: P[i].x + (P[i + 1].x - P[i].x) * u, y: P[i].y + (P[i + 1].y - P[i].y) * u, tx: P[i + 1].x - P[i].x, ty: P[i + 1].y - P[i].y }); } } return out; };
       const vaga = (p, a, n, primero, viaja, lejosDe, busca) => { const out = [], cierra = rng.bool(0.85); let q = p, ang = a, sgP = rng.bool(0.5) ? 1 : -1, murio = false; for (let k = 0; k < n; k++) {
           if (k > 0 || primero) { let sg = rng.bool(viaja ? 0.45 : (cierra && lejosDe ? 0.7 : 0.53)) ? sgP : -sgP;
             // (la primera separación se aleja del anfitrión: al azar, la mitad de las veces torcía hacia él, lo tocaba y el trazo se quedaba en nada)
@@ -5276,10 +5280,10 @@
             // punto más cercano de otro trazo —que no sea el tramo del que acaba de separarse— con un giro de la mezcla medida, hasta tocarlo.
             // (solo blancos a los que se llega DE FRENTE: delante —a menos de 75° del rumbo— y cruzando el trazo a 35° o más; si no, se acercaba
             //  de refilón y acababa de costado, aún en paralelo, cosa que en el original no pasa nunca)
-            if (k >= 2 && busca) { let best = null, bd = Infinity; for (const t of trazos) t.pts.forEach((r, ir) => { const dd = hypot(r.x - q.x, r.y - q.y); if (dd < W * 2 || dd > W * 14) return; if (lejosDe && hypot(r.x - p.x, r.y - p.y) < W * 5 && dPl(r, lejosDe) < W * 0.5) return;
-                const at = Math.atan2(r.y - q.y, r.x - q.x), dA = abs(Math.atan2(Math.sin(at - ang), Math.cos(at - ang))); if (dA > 75 * RAD) return;
-                const r2 = t.pts[ir + 1] || t.pts[ir - 1]; if (r2) { const tx = r2.x - r.x, ty = r2.y - r.y, cosc = abs(tx * Math.cos(at) + ty * Math.sin(at)) / (hypot(tx, ty) || 1e-9); if (cosc > Math.cos(35 * RAD)) return; }
-                if (dd < bd) { bd = dd; best = r; } });
+            if (k >= 2 && busca) { let best = null, bd = Infinity; for (const t of trazos) for (const r of blancos(t)) { const dd = hypot(r.x - q.x, r.y - q.y); if (dd < W * 2 || dd > W * 14) continue; if (lejosDe && hypot(r.x - p.x, r.y - p.y) < W * 5 && dPl(r, lejosDe) < W * 0.5) continue;
+                const at = Math.atan2(r.y - q.y, r.x - q.x), dA = abs(Math.atan2(Math.sin(at - ang), Math.cos(at - ang))); if (dA > 75 * RAD) continue;
+                { const cosc = abs(r.tx * Math.cos(at) + r.ty * Math.sin(at)) / (hypot(r.tx, r.ty) || 1e-9); if (cosc > Math.cos(35 * RAD)) continue; }
+                if (dd < bd) { bd = dd; best = r; } }
               if (best) { const at = Math.atan2(best.y - q.y, best.x - q.x), dA = Math.atan2(Math.sin(at - ang), Math.cos(at - ang)); ang += Math.sign(dA) * min(abs(dA), giroM()); sgP = Math.sign(dA) || sgP; const L = W * Math.exp(rng.range(Math.log(1.8), Math.log(6))); const qa = q; q = { x: q.x + Math.cos(ang) * L, y: q.y + Math.sin(ang) * L }; if (q.x < mg * 0.5 || q.x > fw - mg * 0.5 || q.y < mg * 0.5 || q.y > fh - mg * 0.5 || (nudo && enNudo(q) > 1.32)) break; { const tp = tope(qa, q, k === 0 ? W * 1.5 : 0); q = tp.q; out.push(q); if (tp.choca || !libreQ(q)) { murio = true; corta(out); break; } } continue; } } const fuera = q.x < mg * 1.5 || q.x > fw - mg * 1.5 || q.y < mg * 1.5 || q.y > fh - mg * 1.5 || (nudo && fueraNudo(q));   // (y el NUDO: una elipse tumbada, vuelta 159)
             if (fuera) { const hc = Math.atan2(cy0 - q.y, cx0 - q.x), dA = Math.atan2(Math.sin(hc - ang), Math.cos(hc - ang)); sg = dA > 0 ? 1 : -1; }
             ang += sg * (k === 0 && primero ? rng.range(25, 60) * RAD : giroM() * (viaja ? 0.7 : 1)); sgP = sg; }
@@ -5289,9 +5293,9 @@
         // nadie—; en el original, el 19 %. Si el que busca acaba libre, mira delante —a menos de 70° de su rumbo y de 10 bandas— el trazo más
         // cercano al que llegue de frente (cruzándolo a 35° o más), y va recto hasta él.
         if (busca && !murio && out.length >= 2) { let best = null, bd = Infinity; const q0 = out[out.length - 1], a0 = Math.atan2(q0.y - out[out.length - 2].y, q0.x - out[out.length - 2].x);
-          for (const t of trazos) t.pts.forEach((r, ir) => { const dd = hypot(r.x - q0.x, r.y - q0.y); if (dd < W * 1.5 || dd > W * 10) return; const at = Math.atan2(r.y - q0.y, r.x - q0.x); if (abs(Math.atan2(Math.sin(at - a0), Math.cos(at - a0))) > 70 * RAD) return;
-            const r2 = t.pts[ir + 1] || t.pts[ir - 1]; if (r2) { const tx = r2.x - r.x, ty = r2.y - r.y, cosc = abs(tx * Math.cos(at) + ty * Math.sin(at)) / (hypot(tx, ty) || 1e-9); if (cosc > Math.cos(35 * RAD)) return; }
-            if (dd < bd) { bd = dd; best = r; } });
+          for (const t of trazos) for (const r of blancos(t)) { const dd = hypot(r.x - q0.x, r.y - q0.y); if (dd < W * 1.5 || dd > W * 10) continue; const at = Math.atan2(r.y - q0.y, r.x - q0.x); if (abs(Math.atan2(Math.sin(at - a0), Math.cos(at - a0))) > 70 * RAD) continue;
+            { const cosc = abs(r.tx * Math.cos(at) + r.ty * Math.sin(at)) / (hypot(r.tx, r.ty) || 1e-9); if (cosc > Math.cos(35 * RAD)) continue; }
+            if (dd < bd) { bd = dd; best = r; } }
           if (best) { const qf = { x: q0.x + (best.x - q0.x) * (1 + W / bd), y: q0.y + (best.y - q0.y) * (1 + W / bd) }, tp = tope(q0, qf, 0); if (tp.choca) { out.push(tp.q); corta(out); } } }
         return out; };
       // EL NUDO TUMBADO (vuelta 159). Medido en el original (composicion.py): el conjunto es un nudo alargado 2,1 veces a 32° —más
@@ -5373,6 +5377,36 @@
         if (!ok) continue; P[lado ? P.length - 1 : 0] = fin; t.segs = segsDe(P); }
       // (el original, medido desde el corte del cabo: 56 % mueren contra otro, 25 % se quedan cerca a propósito, 19 % libres)
       cierraCabos(2.5, false, 0.55, cortos);   // (cabos a escuadra: de cerca, los del original son cortes limpios)
+      // CABO CONTRA CABO (vuelta 171; el autor: «la relación entre algunos extremos no me gusta»). Visto de cerca: dos cabos frente a frente
+      // con un hueco entre medias se leen como una línea rota, y un cabo pegado al cabo de otro, como un error. En el original no pasa:
+      // un cabo muere contra un costado o queda libre. Si dos cabos quedan a menos de 2,5 bandas y siguen casi la misma línea (menos de
+      // 50° entre rumbos) y el hueco está vacío, se unen en un solo trazo; si no, el más corto de los dos retrocede hasta 2,5 bandas.
+      for (let pas = 0; pas < 3; pas++) { let cambio = false;
+        const cabos = []; trazos.forEach((t, it) => { const P = t.pts; if (P.length < 2) return; cabos.push({ it, fin: false, p: P[0], d: Math.atan2(P[0].y - P[1].y, P[0].x - P[1].x) }, { it, fin: true, p: P[P.length - 1], d: Math.atan2(P[P.length - 1].y - P[P.length - 2].y, P[P.length - 1].x - P[P.length - 2].x) }); });
+        busca: for (let i = 0; i < cabos.length; i++) for (let j = i + 1; j < cabos.length; j++) { const A = cabos[i], B = cabos[j]; if (A.it === B.it) continue; const dd = hypot(A.p.x - B.p.x, A.p.y - B.p.y); if (dd >= W * 2.5) continue;
+          const tA = trazos[A.it], tB = trazos[B.it], rumbo = Math.atan2(B.p.y - A.p.y, B.p.x - A.p.x), dAB = abs(Math.atan2(Math.sin(A.d - rumbo), Math.cos(A.d - rumbo))), dBA = abs(Math.atan2(Math.sin(B.d - rumbo - Math.PI), Math.cos(B.d - rumbo - Math.PI)));
+          let libre = dAB < 50 * RAD && dBA < 50 * RAD; if (libre) for (const q of muestrear([A.p, B.p], W / 4)) for (const t of trazos) if (t !== tA && t !== tB && dPl(q, t.pts) < D * 0.99) { libre = false; break; }
+          if (libre) { const PA = A.fin ? tA.pts : tA.pts.slice().reverse(), PB = B.fin ? tB.pts.slice().reverse() : tB.pts, pl = PA.concat(PB); if (!sePisa(pl)) { tA.pts = pl; tA.segs = segsDe(pl); trazos.splice(B.it, 1); cambio = true; break busca; } }
+          // (retrocede el cabo que NO muere contra un costado; si los dos mueren contra algo, se quedan: retirar uno de ellos lo dejaba en el
+          //  aire —medido, los cabos libres subían del 36 al 51 %—)
+          const muere = E => trazos.some(t => t !== trazos[E.it] && dPl(E.p, t.pts) < D * 0.8), mA = muere(A), mB = muere(B); if (mA && mB) continue;
+          const C = mA ? B : mB ? A : (largoDe(tA.pts) < largoDe(tB.pts) ? A : B), tC = trazos[C.it], P = C.fin ? tC.pts.slice().reverse() : tC.pts.slice(), Lc = largoDe(P), quita = W * 2.5 - dd + W * 0.3;
+          if (Lc - quita > W * 5) { const nv = subPoli(P, quita, Lc); tC.pts = C.fin ? nv.reverse() : nv; tC.segs = segsDe(tC.pts); cambio = true; break busca; } }
+        if (!cambio) break; }
+      // (y todo cabo que haya quedado en el aire —por la vuelta anterior o porque se le acabaron los tramos— prueba un último tramo recto
+      //  hasta el costado de otro: delante, a menos de 60° y de 8 bandas, cruzándolo a 35° o más. Así los cabos libres bajan sin juntarse
+      //  dos cabos)
+      for (const t of trazos) for (const fin of [false, true]) { const P = t.pts; if (P.length < 2) continue; const e = fin ? P[P.length - 1] : P[0], e2 = fin ? P[P.length - 2] : P[1];
+        if (trazos.some(o => o !== t && dPl(e, o.pts) < D * 1.6)) continue; const a0 = Math.atan2(e.y - e2.y, e.x - e2.x); let best = null, bd = Infinity;
+        for (const o of trazos) { if (o === t) continue; for (const r of blancos(o)) { const dd = hypot(r.x - e.x, r.y - e.y); if (dd < W * 1.2 || dd > W * 8) continue; const at = Math.atan2(r.y - e.y, r.x - e.x); if (abs(Math.atan2(Math.sin(at - a0), Math.cos(at - a0))) > 60 * RAD) continue;
+          if (abs(r.tx * Math.cos(at) + r.ty * Math.sin(at)) / (hypot(r.tx, r.ty) || 1e-9) > Math.cos(35 * RAD)) continue; if (dd < bd) { bd = dd; best = r; } } }
+        if (!best) continue; const qf = { x: e.x + (best.x - e.x) * (1 + W / bd), y: e.y + (best.y - e.y) * (1 + W / bd) }, tp = tope(e, qf, 0); if (!tp.choca) continue;
+        const pl = fin ? P.concat([tp.q]) : [tp.q].concat(P); if (!sePisa(pl)) { t.pts = pl; t.segs = segsDe(pl); } }
+      // (sin garfios: un último tramo de menos de 1,5 bandas que tuerce más de 30° se lee como un gancho en la punta —de cerca, ninguno de
+      //  los cabos del original lo tiene—. Se quita ese tramo; si el cabo deja de tocar, queda libre, que es mejor que un gancho)
+      for (const t of trazos) for (let rep = 0; rep < 2; rep++) for (const fin of [false, true]) { const P = t.pts; if (P.length < 3) continue; const a = fin ? P[P.length - 1] : P[0], b = fin ? P[P.length - 2] : P[1], c = fin ? P[P.length - 3] : P[2];
+        const L = hypot(a.x - b.x, a.y - b.y), g1 = Math.atan2(b.y - c.y, b.x - c.x), g2 = Math.atan2(a.y - b.y, a.x - b.x), tw = abs(Math.atan2(Math.sin(g2 - g1), Math.cos(g2 - g1)));
+        if (L < W * 1.5 && tw > 30 * RAD) { t.pts = fin ? P.slice(0, -1) : P.slice(1); t.segs = segsDe(t.pts); } }
       // 7. la prueba: `pon` no compara entre sí los trozos que salen de UNA misma polilínea. Aquí ningún par de trazos queda a
       //    menos de D (salvo cabo contra costado, que `recortar` deja a un pelo) y ningún trazo se pisa a sí mismo; el que falla, se quita.
       for (let k = trazos.length - 1; k >= 0; k--) { const t = trazos[k]; if (t.pts.length > 2 && sePisa(t.pts)) { trazos.splice(k, 1); continue; }

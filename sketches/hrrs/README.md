@@ -6337,6 +6337,16 @@ tramos sin encontrar a nadie.
 Al morir contra otros, los cabos cierran lazos y el nudo crece. Cabos libres: del 45 al 36 %. Largo total: de 139 a 173 bandas. Trazos: de 7
 a 8, como el original. Acierto medio: del 66,7 al 70,9 %. Distancia común: 92,4 %. Sueltos: 0. Batería limpia.
 
+**Vuelta 171 — la relación entre cabos.** El autor: «la relación entre algunos extremos no me gusta». Visto de cerca, había tres defectos:
+- **Cabo contra cabo o contra esquina.** Un cabo moría contra el cabo de otro o contra su esquina, porque los blancos eran vértices. Ahora
+  son puntos del costado: a 2 bandas o más de los cabos y a 1 o más de las esquinas.
+- **Línea rota.** Dos cabos frente a frente con un hueco. Si siguen casi la misma línea y el hueco está vacío, se unen; si no, retrocede
+  el que no muere contra nada.
+- **Garfios.** Último tramo de menos de 1,5 bandas que tuerce más de 30°: se quita.
+
+Un cabo que queda en el aire prueba un último tramo recto hasta un costado. Coste medido: cabos libres del 36 al 48 %, porque muchos
+«muertos» lo estaban contra el cabo de otro, que ya no vale. Acierto medio: del 70,9 al 67,6 %. Distancia común: 91,5 %. Batería limpia.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
