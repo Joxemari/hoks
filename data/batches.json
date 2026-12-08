@@ -601,6 +601,28 @@
           "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
           "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
         }
+      },
+      {
+        "work": "plls",
+        "seed": 3848399647,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Itten III — Red & Teal",
+        "drop": 1796749786928,
+        "palId": 33,
+        "palColors": [
+          "#c0392b",
+          "#2a7f6f",
+          "#1a6a5a",
+          "#a93226"
+        ],
+        "addedAt": 1796750039015,
+        "code": {
+          "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
       }
     ],
     "drop": {
