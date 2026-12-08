@@ -530,7 +530,8 @@
 .lab-seed input#seed { width:15ch; padding:6px 7px; font-size:12px; border:1px solid var(--border,#e7e5df);
   background:var(--paper,#fbfbfa); border-radius:2px; }
 .lab-bar .lab-push { margin-left:auto; }
-.lab-bar .lab-drop { margin-left:auto; align-self:center; font-family:var(--geo,system-ui); font-size:11px; font-weight:700; letter-spacing:.06em;
+.lab-bar .lab-drop .ico { width:.9em; height:.9em; }
+.lab-bar .lab-drop { display:inline-flex; align-items:center; gap:7px; line-height:1; margin-left:auto; align-self:center; font-family:var(--geo,system-ui); font-size:11px; font-weight:700; letter-spacing:.06em;
   color:#fff; background:var(--blue,#000ef7); text-decoration:none; padding:7px 12px; border-radius:2px; }
 .lab-bar .lab-drop:hover { opacity:.85; }
 .lab-bar #hb-add { width:auto; padding:7px 14px; }
@@ -608,6 +609,7 @@ details.afinado > .hintline.lab-legend { margin:6px 0 2px; }
     const first = det.querySelector(':scope > .group');
     [...tir.querySelectorAll(':scope > .group')].forEach(g => {
       if (g === palGroup || g.contains(det)) return;
+      if (g.querySelector('#bg')) return;   // el fondo se queda con la paleta: es decisión, no regla
       if (!g.querySelector('select, input[type=range]')) return;
       det.insertBefore(g, first);
     });
@@ -633,7 +635,7 @@ details.afinado > .hintline.lab-legend { margin:6px 0 2px; }
     const s3 = document.createElement('section'); s3.className = 'sec';
     const h3 = document.createElement('h2'); h3.textContent = '3 · La regla';
     s3.appendChild(h3); s3.appendChild(det); tir.parentNode.insertBefore(s3, tir.nextSibling);
-    const h2 = tir.querySelector('h2'); if (h2) h2.textContent = '2 · Paleta';
+    const h2 = tir.querySelector('h2'); if (h2) h2.textContent = '2 · Paleta y fondo';
     const sum = det.querySelector(':scope > summary'); if (sum) sum.textContent = 'Estudio';
     const hint = det.querySelector(':scope > .hintline');
     if (hint) hint.textContent = 'auto = lo que hace la obra sola. Mover un mando es estudiar: lo que salga así no se publica; si convence, se escribe en algo.js.';
@@ -704,7 +706,7 @@ details.afinado > .hintline.lab-legend { margin:6px 0 2px; }
     // Se lleva lo que ya se ha decidido —familia, formato, paleta— para no
     // volver a elegirlo.
     const dropA = document.createElement('a');
-    dropA.className = 'lab-drop'; dropA.textContent = '▶ Drop con esto';
+    dropA.className = 'lab-drop'; dropA.innerHTML = '<svg class="ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 1.2 8.6 5 2.2 8.8Z" fill="currentColor"/></svg>Drop con esto';
     dropA.title = 'Lanzar un drop de esta familia, formato y paleta: la regla en auto, muchas piezas, eliges las que se quedan';
     const dropHref = () => {
       const q = new URLSearchParams();
@@ -716,6 +718,7 @@ details.afinado > .hintline.lab-legend { margin:6px 0 2px; }
         if (pp && P && pp.selection !== 'auto' && P[pp.selection]) q.set('pal', P[pp.selection].name);
         else if (pp && pp.marcadas && pp.marcadas.length) q.set('pals', pp.marcadas.join('|'));
       } catch (e) {}
+      const bg = $('bg'); if (bg && (bg.value === 'solid' || bg.value === 'gradient')) q.set('bg', bg.value);
       return '../_drop/?' + q.toString();
     };
     dropA.href = '../_drop/';
@@ -866,7 +869,7 @@ details.afinado > .hintline.lab-legend { margin:6px 0 2px; }
   // apartar, pero la pieza queda marcada y el lote no la publica. Si lo que
   // se estudia convence, se vuelve regla en algo.js y entonces sale en auto.
   // Se mide sobre el HTML: el valor de partida de cada mando es su auto.
-  const RULE_FREE = new Set(['fmt', 'field', 'seed']);
+  const RULE_FREE = new Set(['fmt', 'field', 'seed', 'bg']);   // el fondo, como la paleta, se decide antes de tirar
   function offRule() {
     const panel = document.querySelector('.panel'); if (!panel) return [];
     const out = [];

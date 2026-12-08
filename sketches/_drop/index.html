@@ -18,8 +18,11 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root { --ink:#0a0a0a; --ink3:#8a8983; --border:#e7e5df; --surface:#f3f1ec; --paper:#fbfbfa; --blue:#000ef7; --acid:#dcff32; --red:#c0392b;
           --f:'Courier New',Courier,monospace; --geo:"League Spartan","Century Gothic",Futura,system-ui,sans-serif; }
-  body { font-family: var(--f); background: var(--paper); color: var(--ink); display: grid; grid-template-columns: 290px 1fr; height: 100vh; overflow: hidden; }
-  .panel { border-right: 1px solid var(--border); padding: 1.2rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; }
+  /* Una sola página con scroll: la rueda mueve el grid esté el ratón donde
+     esté. La columna se queda quieta (sticky) y la barra del grid también. */
+  body { font-family: var(--f); background: var(--paper); color: var(--ink); display: grid; grid-template-columns: 290px 1fr; min-height: 100vh; }
+  .panel { border-right: 1px solid var(--border); padding: 1.2rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem;
+           position: sticky; top: 0; height: 100vh; align-self: start; }
   .lab-title { font-family: var(--geo); font-size: 20px; font-weight: 700; letter-spacing: 0.02em; }
   .lab-title small { display:block; font-family:var(--f); font-size:9px; font-weight:400; color:var(--ink3); letter-spacing:0.1em; margin-top:3px; }
   a.back { font-size: 10px; color: var(--ink); letter-spacing: 0.06em; text-decoration: none; border-bottom: 1px solid var(--border); padding-bottom: 3px; align-self: flex-start; }
@@ -28,8 +31,11 @@
   .step h2 .n { font-family: var(--geo); font-size: 15px; }
   .hint { font-size: 9px; color: var(--ink3); letter-spacing: 0.04em; line-height: 1.6; }
   select, input[type=number], input[type=text] { font-family: var(--f); font-size: 11px; padding: 7px; border: 1px solid var(--border); border-radius: 2px; background: #fff; color: var(--ink); width: 100%; }
-  button { font-family: var(--f); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid var(--ink); background: var(--ink); color: #fff; border-radius: 2px; padding: 8px; cursor: pointer; width: 100%; }
+  button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; line-height: 1; font-family: var(--f); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid var(--ink); background: var(--ink); color: #fff; border-radius: 2px; padding: 8px; cursor: pointer; width: 100%; }
   button.ghost { background: transparent; color: var(--ink); border-color: var(--border); }
+  /* Iconos: SVG a 1em, centrados con el texto. Los caracteres ▶ + ⟲ caen en otra
+     fuente con otra línea base y nunca quedan centrados. */
+  .ico { width: .95em; height: .95em; flex: 0 0 auto; display: inline-block; vertical-align: -0.12em; }
   button:disabled { opacity: .35; cursor: default; }
   button:not(:disabled):hover { opacity: 0.8; }
   :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
@@ -47,6 +53,7 @@
 
   /* ── Escenario ─────────────────────────────────────────────────────────── */
   .stage { display: flex; flex-direction: column; min-width: 0; background: var(--surface); }
+  .bar { position: sticky; top: 0; z-index: 10; }
   .bar { display: flex; gap: 10px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--paper); flex-wrap: wrap; }
   .bar .ttl { font-family: var(--geo); font-size: 17px; font-weight: 700; margin-right: auto; }
   .bar .ttl small { display: block; font-family: var(--f); font-size: 10px; font-weight: 400; color: var(--ink3); margin-top: 2px; }
@@ -54,10 +61,21 @@
   .count { font-family: var(--geo); font-size: 15px; font-weight: 700; }
   .count .acid { background: var(--acid); padding: 1px 6px; }
   .bar input[type=range] { width: 110px; }
-  .grid { flex: 1; overflow-y: auto; padding: 16px; display: grid; gap: 14px; align-content: start;
+  .grid { flex: 1; padding: 16px; display: grid; gap: 14px; align-content: start;
           grid-template-columns: repeat(auto-fill, minmax(var(--cell, 200px), 1fr)); }
   .empty { margin: auto; text-align: center; color: var(--ink3); font-size: 11px; line-height: 1.8; padding: 4rem; }
   .empty b { font-family: var(--geo); color: var(--ink); font-size: 22px; display: block; margin-bottom: 6px; }
+  .empty { grid-column: 1 / -1; }
+  /* Sin drop: la tele sin señal. Ruido gris que vibra, una franja que baja y el
+     rótulo encima. No hay pieza que mirar hasta que se lanza. */
+  .nosignal { grid-column: 1 / -1; position: relative; height: calc(100vh - 90px); min-height: 360px; overflow: hidden; background: #6b6b6b; }
+  .nosignal canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+  .nosignal .ns { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center;
+                  background: var(--ink); color: #fff; padding: 18px 26px 16px; max-width: 80%; }
+  .nosignal .ns b { font-family: var(--geo); font-size: 26px; font-weight: 700; letter-spacing: .14em; display: block; line-height: 1; }
+  .nosignal .ns span { display: block; font-size: 11px; letter-spacing: .04em; color: #cfcfcf; margin-top: 10px; line-height: 1.6; }
+  .nosignal .ns .keys { color: #9a9a9a; margin-top: 10px; }
+  .nosignal .ns kbd { background: #222; color: #fff; border-color: #444; }
   figure { position: relative; cursor: pointer; outline: none; }
   figure .frame { background: #fff; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; }
   figure canvas { display: block; width: 100%; height: auto; }
@@ -104,19 +122,24 @@
     <div id="palPicker"></div>
     <span class="hint">Todas = la regla de producción · una = el capítulo · varias = el azar solo entre las marcadas.</span>
   </div>
+  <div class="step" id="bgStep">
+    <h2><span class="n">4</span> Fondo</h2>
+    <div class="seg" id="bgSeg"></div>
+    <span class="hint" id="bgHint"></span>
+  </div>
   <div class="step">
-    <h2><span class="n">4</span> Cuántas</h2>
+    <h2><span class="n">5</span> Cuántas</h2>
     <div class="seg" id="qty"></div>
     <div class="row"><input type="number" id="qtyN" min="12" max="1000" step="12" value="96"></div>
   </div>
   <div class="step">
-    <h2><span class="n">5</span> Nombre</h2>
+    <h2><span class="n">6</span> Nombre</h2>
     <input type="text" id="name" placeholder="drop · …">
     <div class="row"><span class="hint" style="flex:1">seed base <b id="baseV">—</b></span>
-      <button class="ghost" id="reroll" style="width:auto;padding:5px 8px" title="Otra seed base: otras piezas">⟲ otra</button></div>
+      <button class="ghost" id="reroll" style="width:auto;padding:5px 8px" title="Otra seed base: otras piezas"><svg class="ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M8.2 5A3.2 3.2 0 1 1 7.1 2.6M8.3 1.2v2.3H6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>otra</button></div>
   </div>
   <div class="resumen" id="resumen"></div>
-  <button class="launch" id="launch">▶ Lanzar drop</button>
+  <button class="launch" id="launch"><svg class="ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 1.2 8.6 5 2.2 8.8Z" fill="currentColor"/></svg>Lanzar drop</button>
   <span class="hint">Lanzar crea el lote del drop (se guarda en GitHub con tu sesión de admin). No publica nada: publicar es el botón del lote, con lo elegido.</span>
 
   <hr>
@@ -139,7 +162,7 @@
       <button class="on" data-v="all">Todas</button>
       <button data-v="picks">Elegidas</button>
     </div>
-    <button class="ghost" id="newDrop" style="width:auto;padding:6px 10px;display:none">+ drop nuevo</button>
+    <button class="ghost" id="newDrop" style="width:auto;padding:6px 10px;display:none"><svg class="ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.5v7M1.5 5h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>drop nuevo</button>
     <label class="hint">tamaño <input type="range" id="cell" min="120" max="360" step="20" value="200"></label>
   </div>
   <div class="grid" id="grid">
@@ -176,7 +199,7 @@ const BASE = 1000;          // lo mismo que mandan los harnesses en la receta
 
 let PALETTES = E.normalizePalettes(E.DEFAULTS);
 let WORKS = [];
-let form = { fam: null, fmt: null, n: 96, base: newBase() };
+let form = { fam: null, fmt: null, n: 96, base: newBase(), bg: 'auto' };
 let drop = null;            // el drop abierto: { id, name, drop:{work, format, pal, n, base} }
 let figs = [];              // una por seed del drop
 let focusI = 0, lupaI = -1;
@@ -229,8 +252,23 @@ function fillFormats() {
   if (!list.includes(form.fmt)) form.fmt = list[0];
   $('fmt').innerHTML = list.map(f => `<button data-f="${f}" class="${f === form.fmt ? 'on' : ''}">${FMT_LABEL[f] || f}</button>`).join('');
   $('fmt').querySelectorAll('button').forEach(b => b.onclick = () => { form.fmt = b.dataset.f; fillFormats(); });
+  fillBg();
+}
+// El fondo es decisión del drop, como la paleta (8 de diciembre de 2026): la
+// familia conserva sus dos fondos, pero un drop puede ir solo con uno para que
+// el grid se lea como una serie. «Los dos» es la regla tal cual.
+const BG_LABEL = { auto: 'los dos', solid: 'liso', gradient: 'degradado' };
+function bgRule() { const A = E[(form.fam || '').toUpperCase()]; return A && A.BG_GRADIENT != null ? A.BG_GRADIENT : null; }
+function fillBg() {
+  const g = bgRule(), has = g != null && g > 0 && g < 100;
+  $('bgStep').style.display = has || g == null ? '' : 'none';   // sin algo cargado aún, no se decide nada
+  if (!has && g != null) form.bg = 'auto';
+  $('bgSeg').innerHTML = ['auto', 'solid', 'gradient'].map(k => `<button data-b="${k}" class="${k === form.bg ? 'on' : ''}">${BG_LABEL[k]}</button>`).join('');
+  $('bgSeg').querySelectorAll('button').forEach(b => b.onclick = () => { form.bg = b.dataset.b; fillBg(); });
+  $('bgHint').textContent = has ? `Los dos = la regla: liso ${100 - g} % · degradado ${g} %, con grano.` : '';
   resumen();
 }
+const bgText = b => b && b !== 'auto' ? 'fondo ' + BG_LABEL[b] : '';
 function fillQty() {
   $('qty').innerHTML = QTY.map(q => `<button data-q="${q}" class="${q === form.n ? 'on' : ''}">${q}</button>`).join('');
   $('qty').querySelectorAll('button').forEach(b => b.onclick = () => { form.n = +b.dataset.q; $('qtyN').value = form.n; fillQty(); });
@@ -243,13 +281,13 @@ $('name').oninput = () => resumen();
 
 function defaultName() {
   const m = palMetaFromPicker(), d = new Date().toISOString().slice(0, 10);
-  return `drop · ${famName(form.fam)} · ${m.modo === 'una' ? m.name : m.modo === 'varias' ? 'varias' : 'todas'} · ${d}`;
+  return `drop · ${famName(form.fam)} · ${m.modo === 'una' ? m.name : m.modo === 'varias' ? 'varias' : 'todas'}${form.bg !== 'auto' ? ' · ' + BG_LABEL[form.bg] : ''} · ${d}`;
 }
 function resumen() {
   $('baseV').textContent = form.base;
   $('name').placeholder = defaultName();
   const m = palMetaFromPicker();
-  $('resumen').innerHTML = `<b>${form.n}</b> piezas de <b>${famName(form.fam)}</b>, en <b>${(FMT_LABEL[form.fmt] || form.fmt || '').replace(/^\S+\s/, '')}</b>, paleta <b>${palText(m)}</b>. ` +
+  $('resumen').innerHTML = `<b>${form.n}</b> piezas de <b>${famName(form.fam)}</b>, en <b>${(FMT_LABEL[form.fmt] || form.fmt || '').replace(/^\S+\s/, '')}</b>, paleta <b>${palText(m)}</b>${form.bg !== 'auto' ? `, fondo <b>${BG_LABEL[form.bg]}</b>` : ''}. ` +
     `Todo lo demás, la regla en auto.`;
   schedulePreview();
 }
@@ -258,18 +296,55 @@ function resumen() {
 // lanzar, el grid dice qué se va a tirar y nada más.
 function schedulePreview() {
   if (drop) return;
-  $('grid').innerHTML = `<div class="empty"><b>Lanza el drop</b>${$('resumen').innerHTML}<br><br>
-    Las piezas aparecen al lanzar: todas a la vez, para elegir entre todas.<br><br>
-    <span class="keys"><kbd>clic</kbd> o <kbd>espacio</kbd> elige · <kbd>←↑→↓</kbd> se mueve · <kbd>intro</kbd> lupa · <kbd>e</kbd> solo elegidas</span></div>`;
+  const txt = $('resumen').textContent.trim();
+  let ns = $('grid').querySelector('.nosignal');
+  if (!ns) {
+    $('grid').innerHTML = `<div class="nosignal"><canvas></canvas><div class="ns"><b>SIN SEÑAL</b><span class="ns-what"></span>
+      <span class="keys">lanza el drop y aparecen todas a la vez</span></div></div>`;
+    ns = $('grid').querySelector('.nosignal');
+    noSignal(ns.querySelector('canvas'));
+  }
+  ns.querySelector('.ns-what').textContent = txt;
   $('ttl').firstChild.textContent = 'Sin drop'; $('sub').textContent = ''; $('count').innerHTML = '';
   $('newDrop').style.display = 'none';
+}
+// La tele sin señal: ruido gris a baja resolución, escalado sin suavizar, con
+// una franja más clara que baja despacio y algún salto de línea. Se para sola
+// en cuanto el lienzo sale del documento (al lanzar el drop).
+function noSignal(cv) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const x = cv.getContext('2d');
+  let w = 0, h = 0, img = null, band = 0, t = 0;
+  function size() {
+    const r = cv.getBoundingClientRect();
+    w = Math.max(80, Math.round(r.width / 3)); h = Math.max(60, Math.round(r.height / 3));
+    cv.width = w; cv.height = h; img = x.createImageData(w, h);
+  }
+  function frame() {
+    if (!cv.isConnected) return;
+    if (cv.width !== Math.max(80, Math.round(cv.getBoundingClientRect().width / 3))) size();
+    const d = img.data; t++;
+    band = (band + h / 240) % (h * 1.6);
+    const jump = Math.random() < 0.04 ? (Math.random() * h) | 0 : -1;
+    for (let y = 0; y < h; y++) {
+      const db = Math.abs(y - band), lift = db < h * 0.08 ? 38 * (1 - db / (h * 0.08)) : 0;
+      const shift = (jump >= 0 && Math.abs(y - jump) < 3) ? 40 : 0;
+      for (let xx = 0; xx < w; xx++) {
+        const v = Math.min(255, 70 + Math.random() * 150 + lift + shift) | 0, k = (y * w + xx) * 4;
+        d[k] = d[k + 1] = d[k + 2] = v; d[k + 3] = 255;
+      }
+    }
+    x.putImageData(img, 0, 0);
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  size(); frame();
 }
 $('newDrop').onclick = () => { drop = null; batch.openLot(null); listDrops(); schedulePreview(); };
 
 // ── Lanzar ───────────────────────────────────────────────────────────────────
 $('launch').onclick = () => {
   if (!getToken()) { if (!confirm('Sin sesión de admin el drop no se guarda en GitHub: se puede mirar y elegir, pero se queda en este navegador. ¿Seguir?')) return; }
-  const meta = { work: form.fam, format: form.fmt, pal: palMetaFromPicker(), n: form.n, base: form.base, params: {} };
+  const meta = { work: form.fam, format: form.fmt, pal: palMetaFromPicker(), n: form.n, base: form.base, params: form.bg !== 'auto' ? { bg: form.bg } : {} };
   const name = $('name').value.trim() || defaultName();
   const b = batch.createDrop(name, meta);
   openDrop(b);
@@ -295,7 +370,7 @@ function pump() {
 const io = new IntersectionObserver(es => {
   es.forEach(e => { const f = e.target.__fig; if (e.isIntersecting && f && !f.drawn && !queue.includes(f)) { queue.push(f); } });
   pump();
-}, { root: $('grid'), rootMargin: '600px' });
+}, { root: null, rootMargin: '600px' });
 
 function drawThumb(f) {
   const d = drop.drop, A = E[d.work.toUpperCase()];
@@ -312,7 +387,7 @@ function openDrop(b) {
   const d = b.drop, A = E[d.work.toUpperCase()];
   $('ttl').firstChild.textContent = b.name;
   $('newDrop').style.display = '';
-  $('sub').textContent = `${famName(d.work)} · ${FMT_LABEL[d.format] || d.format} · ${palText(d.pal)} · ${d.n} piezas · base ${d.base}`;
+  $('sub').textContent = `${famName(d.work)} · ${FMT_LABEL[d.format] || d.format} · ${palText(d.pal)}${d.params && d.params.bg ? ' · ' + bgText(d.params.bg) : ''} · ${d.n} piezas · base ${d.base}`;
   const grid = $('grid'); grid.innerHTML = ''; queue.length = 0; figs = [];
   if (!A) { grid.innerHTML = `<div class="empty"><b>No carga ${famName(d.work)}</b>Su algo.js no está.</div>`; return; }
   const dims = E.fmtDims(d.format, THUMB);
@@ -456,12 +531,13 @@ const addBtn = $('batchPanel').querySelector('#hb-add'); if (addBtn) addBtn.styl
 const Q = new URLSearchParams(location.search);
 if (Q.get('w') && HOKSLAB.GRADUATED.includes(Q.get('w'))) form.fam = Q.get('w');
 if (Q.get('f')) form.fmt = Q.get('f');
+if (['solid', 'gradient'].includes(Q.get('bg'))) form.bg = Q.get('bg');
 function palFromQuery() {
   const one = Q.get('pal'), many = (Q.get('pals') || '').split('|').filter(Boolean);
   if (one) { const i = PALETTES.findIndex(p => p.name === one); if (i >= 0) palPicker.select(i); }
   else if (many.length && palPicker.mark) palPicker.mark(many.filter(n => PALETTES.some(p => p.name === n)));
 }
-HOKSLAB.loadAlgos(() => { if (drop) openDrop(drop); else schedulePreview(); });
+HOKSLAB.loadAlgos(() => { fillBg(); if (drop) openDrop(drop); else schedulePreview(); });
 HOKSLAB.loadWorks().then(w => { WORKS = w || []; fillFamilies(); listDrops(); });
 E.loadAllPalettes().then(p => { if (p && p.length) { PALETTES = p; palPicker.setPalettes(p); palFromQuery(); resumen(); } }).catch(() => {});
 palFromQuery();
