@@ -1,6 +1,6 @@
 /* hoks · registro de uso de paletas — data/palette-usage.json
  *
- * Los JSON de obras guardadas solo llevan {seed, dataUrl, savedAt}: nunca
+ * Los JSON de obras guardadas llevan {seed, src | dataUrl, savedAt, …}: nunca
  * registraron la paleta, y no se puede re-derivar del seed (rng.weighted()
  * depende del conjunto de paletas activas en el momento del dibujo). Así que
  * el uso vive en su propio índice: una fila por obra guardada.

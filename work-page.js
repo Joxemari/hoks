@@ -24,6 +24,9 @@
   'use strict';
 
   const RAW = 'https://raw.githubusercontent.com/Joxemari/hoks/main/data/';
+  // La imagen de una pieza: las publicadas desde diciembre de 2026 la tienen en
+  // su archivo (`src`, ruta en el repo); las de antes, como PNG dentro del JSON.
+  const imgOf = p => p.src ? RAW.replace(/data\/$/, '') + p.src : p.dataUrl;
   // Emoji por familia — el mismo lenguaje del canvas de diseño y del nav.
   const FAM_EM = { plls: '💊', krrtk: '🟥', dtk: '🟥', dtkrt: '🔵', eclps: '🌑', trzs: '🪢', bzrs: '〰️' };
 
@@ -334,7 +337,7 @@
     let pieces = [];
     function openPiece(i) {
       const p = pieces[i]; if (!p) return;
-      lbImg.src = p.dataUrl;
+      lbImg.src = imgOf(p);
       const d = p.savedAt ? new Date(p.savedAt) : null;
       lbCap.textContent = '#' + p.seed + (d ? ' · ' + d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '');
       lb.classList.add('open');
@@ -352,7 +355,8 @@
         }
         pieces.forEach((p, i) => {
           const fig = el('figure', 'wk-piece');
-          const img = el('img'); img.src = p.dataUrl; img.alt = slug + ' #' + p.seed; img.loading = 'lazy';
+          const img = el('img'); img.src = imgOf(p); img.alt = slug + ' #' + p.seed; img.loading = 'lazy';
+          if (p.w && p.h) { img.width = p.w; img.height = p.h; img.style.height = 'auto'; }
           fig.appendChild(img);
           fig.appendChild(el('figcaption', null, '<span>#' + esc(p.seed) + '</span><b>1/1</b>'));
           fig.onclick = () => openPiece(i);

@@ -293,15 +293,26 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
     for (const k in src) if (src[k]) { try { code[k] = await gitBlob(src[k]); } catch (e) {} }
     return code;
   }
-  // La entrada de galería de una receta: el PNG a la resolución del sitio, su
-  // receta y su código. Es lo que hace publicar, pieza a pieza.
+  // La entrada de galería de una receta: la imagen a la resolución del sitio,
+  // su receta y su código. Es lo que hace publicar, pieza a pieza.
+  // La imagen va en su propio archivo, data/<obra>/<seed>-<savedAt>.jpg, y la
+  // entrada solo la nombra (`src`): con el PNG dentro del JSON, 29 piezas de
+  // PLLS con grano eran 68 MB en un archivo y GitHub no lo aceptó. JPEG al 92 %:
+  // medido sobre ese drop, 140–320 KB por pieza (el PNG, 1,5–2 MB), y es lo que
+  // raw.githubusercontent sirve con su tipo (image/jpeg); webp pesaba parecido.
+  // La impresión no sale de aquí: sale de la receta, a 300 dpi.
+  const PUB_TYPE = 'image/jpeg', PUB_Q = 0.92, PUB_EXT = 'jpg';
   function entryFor(it, palettes, code) {
     const c = document.createElement('canvas');
     const d = dimsFor(it, global.HOKS.PREVIEW_SHORT); c.width = d.W; c.height = d.H;
     const res = renderRecipe(c.getContext('2d'), d.W, d.H, it, palettes);
     if (!res) return null;
-    return { res, entry: { seed: it.seed, dataUrl: c.toDataURL('image/png'), savedAt: Date.now(),
-                           recipe: recipeOf(it, res.pal), code: code || {} } };
+    const savedAt = Date.now();
+    const path = 'data/' + it.work + '/' + (it.seed >>> 0) + '-' + savedAt + '.' + PUB_EXT;
+    const bin = atob(c.toDataURL(PUB_TYPE, PUB_Q).split(',')[1]);
+    const bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return { res, path, bytes, entry: { seed: it.seed, src: path, w: d.W, h: d.H, savedAt,
+                                        recipe: recipeOf(it, res.pal), code: code || {} } };
   }
 
   function mount(host, opts) {
@@ -636,11 +647,15 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
         if (!made.length) continue;
         // La galería se lee y se escribe en la misma operación: si otra
         // publicación entra a la vez, se repite sobre lo nuevo en vez de pisarla.
+        // Las imágenes y el índice de la galería, en el mismo commit: si otra
+        // publicación entra a la vez, el índice se rehace sobre lo nuevo en vez
+        // de pisarla, y nunca queda una entrada sin su imagen.
         try {
-          await GH().update('data/' + work + '.json', cur => {
+          const files = {}; made.forEach(x => { files[x.m.path] = x.m.bytes; });
+          await GH().commit({ files, json: { ['data/' + work + '.json']: cur => {
             if (cur !== undefined && !Array.isArray(cur)) throw new Error(work + '.json no es una lista: no se escribe encima');
             return made.map(x => x.m.entry).concat(cur || []);
-          }, 'publish ' + made.length + ' ' + work + ' from batch ' + b.name);
+          } } }, 'publish ' + made.length + ' ' + work + ' from batch ' + b.name);
         } catch (e) { warned = true; note('⚠ ' + work + ': ' + e.message + ' · no se ha publicado nada de ' + work.toUpperCase()); break; }
         // Solo ahora está publicada: antes se marcaba antes de subir, y un
         // fallo dejaba piezas "publicadas" que nunca llegaron a la galería.

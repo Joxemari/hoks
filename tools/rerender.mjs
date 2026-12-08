@@ -50,6 +50,12 @@ if (!entry.recipe || !entry.code || !entry.code.algo || !entry.code.engine) {
   process.exit(1);
 }
 const { recipe, code } = entry;
+// La imagen publicada: en su archivo (`src`, desde diciembre de 2026, en JPEG)
+// o dentro del JSON (las de antes, PNG). El JPEG no es al píxel: la
+// comprobación por bloques sí vale, y «idéntica al píxel» ya no puede salir.
+const refImg = entry.src
+  ? 'data:image/jpeg;base64,' + fs.readFileSync(path.join(ROOT, entry.src)).toString('base64')
+  : entry.dataUrl;
 
 function blob(hash, what) {
   try { return execFileSync('git', ['-C', ROOT, 'cat-file', '-p', hash], { maxBuffer: 1 << 26 }).toString('utf8'); }
@@ -109,7 +115,7 @@ const out = await page.evaluate(async ({ recipe, sheet, check, ref, BLOCK_TOL })
   const buf = new Uint8Array(await blob.arrayBuffer());
   let s = ''; for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));
   return { ...info, png: btoa(s) };
-}, { recipe, sheet, check, ref: entry.dataUrl, BLOCK_TOL });
+}, { recipe, sheet, check, ref: refImg, BLOCK_TOL });
 await browser.close();
 
 const tag = `${work} #${seed} · ${recipe.format} · ${out.palette}`;
@@ -118,6 +124,7 @@ if (check) {
   console.log(`${tag} · ${out.W}×${out.H} · ` + (!ok
     ? `NO coincide: ${out.off} de ${out.blocks} bloques distintos (peor: ${out.worst})`
     : out.px === 0 ? 'idéntica al píxel a lo publicado'
+    : entry.src ? `misma composición (lo publicado es JPEG: ${out.px} px difieren por la compresión)`
     : `misma composición, grano distinto (${out.px} px): se pintó con el grano aleatorio de antes`));
   process.exit(ok ? 0 : 1);
 }
