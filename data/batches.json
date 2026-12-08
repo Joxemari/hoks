@@ -19,25 +19,6 @@
     }
   },
   {
-    "id": 1796756683607,
-    "name": "drop · PLLS · todas · liso · 2026-12-08",
-    "status": "open",
-    "created": 1796756683607,
-    "items": [],
-    "drop": {
-      "work": "plls",
-      "format": "square",
-      "pal": {
-        "modo": "todas"
-      },
-      "n": 144,
-      "base": 973592107,
-      "params": {
-        "bg": "solid"
-      }
-    }
-  },
-  {
     "id": 1796749786928,
     "name": "drop · PLLS · todas · 2026-12-08",
     "status": "open",
