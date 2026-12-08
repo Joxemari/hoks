@@ -847,7 +847,12 @@
 
     // Campo normalizado: lado corto = 1, largo = la proporción NOMINAL. Todo se
     // decide y se mide aquí; el píxel sólo aparece al dibujar.
-    const NA = E.nominalAspect(W, H);
+    // La proporción se lee como LARGO/CORTO, no como ancho/corto. `nominalAspect`
+    // mide W/min(W,H), y en vertical eso vale 1: el motor creía estar en un
+    // cuadrado, componía un bloque cuadrado y lo dejaba pegado arriba del pliego,
+    // con media hoja vacía debajo. El vertical no existía; era un cuadrado mal
+    // puesto. Con el lado largo arriba, FW/FH ya reparten bien las dos direcciones.
+    const NA = E.nominalAspect(Math.max(W, H), Math.min(W, H));
     const FW = W >= H ? NA : 1, FH = W >= H ? 1 : NA;
     const SS = Math.min(W, H);
     const toPx = p => [p[0] * SS, p[1] * SS];

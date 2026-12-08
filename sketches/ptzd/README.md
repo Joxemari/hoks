@@ -757,6 +757,27 @@ rareza entera**. Las tablas `F_*`, la `p` de cada gubia, `P_MAX` y los umbrales 
 `rarComb` son todas frecuencias medidas, así que cambiar el sorteo las invalida.
 Dos pasadas de `verificacion/` y vuelven a cuadrar.
 
+### Séptima revisión: capacidad (diciembre de 2026)
+
+El criterio cambia: no es «que no haya defectos» sino **capacidad** — que el
+motor pueda dar, como una tirada más, obras de la familia que Chillida dibujó.
+No copiar una obra, construir la gramática que las contiene. Una hipótesis por
+vuelta, cada una con su hoja de 12 (seeds 101–112 en los tres formatos), su
+medida sobre 100 obras por formato y la batería de `verificacion/`. Si no
+mejora, se revierte y se apunta aquí como fallida.
+
+La medida de cada vuelta la da un instrumento aparte (fuera del repo) que lee el
+píxel: mancha, centro y tamaño de la masa, distancia al borde del pliego, y la
+**solidez** de la peor placa (área / casco convexo: 1 un rectángulo, ~0,5 una L
+o una C abrazando algo).
+
+- **Vuelta 1 — el vertical existía sólo de nombre.** `nominalAspect` mide
+  ancho/corto, y en vertical eso es 1: el motor componía un cuadrado y lo dejaba
+  pegado arriba, con media hoja vacía. Se lee largo/corto. Medido en vertical:
+  centro de la masa de 0,35 a **0,50** de la altura, mancha p50 de 22% a 28%.
+  Cuadrado y apaisado, **idénticos al píxel**. Batería: bien (0 cuñas, 0,8%
+  cortos, huella 0, 0 soldadas, 0 recortadas).
+
 ## Medido
 
 **2000 tiradas** para las cuñas y el reparto, 1200 para la mancha, cuadrado y
