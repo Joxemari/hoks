@@ -137,6 +137,32 @@
           "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
           "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
         }
+      },
+      {
+        "work": "krrtk",
+        "seed": 2022284714,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Base",
+        "drop": 1797096064531,
+        "palId": 23,
+        "palColors": [
+          "#f0f0f0",
+          "#8c8c8c",
+          "#0f0f0f",
+          "#0863d3",
+          "#f5d216",
+          "#f43809",
+          "#08b233",
+          "#9913bf"
+        ],
+        "addedAt": 1797096083490,
+        "code": {
+          "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
       }
     ],
     "drop": {
