@@ -388,6 +388,49 @@
           "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
           "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
         }
+      },
+      {
+        "work": "krrtk",
+        "seed": 948104524,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "North",
+        "drop": 1797096064531,
+        "palId": 17,
+        "palColors": [
+          "#dc060e",
+          "#ffd400",
+          "#0064b0",
+          "#001a5b",
+          "#ffffff"
+        ],
+        "addedAt": 1797096117198,
+        "code": {
+          "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "krrtk",
+        "seed": 2983987922,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Hoks",
+        "drop": 1797096064531,
+        "palId": 101,
+        "palColors": [
+          "#dcff32",
+          "#000ef7"
+        ],
+        "addedAt": 1797096118950,
+        "code": {
+          "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
       }
     ],
     "drop": {
