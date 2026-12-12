@@ -1,5 +1,22 @@
 [
   {
+    "id": 1797096244480,
+    "name": "drop · DTK · todas · 2026-12-12",
+    "status": "open",
+    "created": 1797096244480,
+    "items": [],
+    "drop": {
+      "work": "dtk",
+      "format": "horizontal",
+      "pal": {
+        "modo": "todas"
+      },
+      "n": 96,
+      "base": 204650058,
+      "params": {}
+    }
+  },
+  {
     "id": 1797096064531,
     "name": "drop · KRRTK · todas · 2026-12-12",
     "status": "open",
