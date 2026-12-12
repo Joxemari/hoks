@@ -914,6 +914,57 @@
           "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
           "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
         }
+      },
+      {
+        "work": "plls",
+        "seed": 2502827607,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {
+          "bg": "solid"
+        },
+        "palSel": "auto",
+        "palName": "Marble",
+        "drop": 1796756695301,
+        "palId": 6,
+        "palColors": [
+          "#218ad4",
+          "#76df55",
+          "#0b1435",
+          "#ffffff"
+        ],
+        "addedAt": 1797089884217,
+        "code": {
+          "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "plls",
+        "seed": 3081202330,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {
+          "bg": "solid"
+        },
+        "palSel": "auto",
+        "palName": "Right",
+        "drop": 1796756695301,
+        "palId": 26,
+        "palColors": [
+          "#4464a1",
+          "#62b6de",
+          "#b3dce0",
+          "#fafafa",
+          "#ffc5c7",
+          "#ee726b",
+          "#cd1440"
+        ],
+        "addedAt": 1797089885078,
+        "code": {
+          "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
       }
     ],
     "drop": {
