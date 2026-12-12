@@ -668,34 +668,42 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
                                       paletteId: m.res.pal.id, paletteName: m.res.pal.name });
         }
         if (!made.length) continue;
-        // La galería se lee y se escribe en la misma operación: si otra
-        // publicación entra a la vez, se repite sobre lo nuevo en vez de pisarla.
-        // Las imágenes y el índice de la galería, en el mismo commit: si otra
-        // publicación entra a la vez, el índice se rehace sobre lo nuevo en vez
-        // de pisarla, y nunca queda una entrada sin su imagen.
+        // TODO en un commit (12 de diciembre de 2026): las imágenes, la galería,
+        // la marca de publicada en el lote y el índice de uso de paletas. Antes
+        // eran tres escrituras seguidas, y si la página se cerraba o una fallaba
+        // entre medias quedaban piezas en la web sin su fila de paleta (pasó con
+        // el primer drop de DTK: 11 publicadas, 0 en el índice). Si main avanza
+        // mientras tanto, las tres se rehacen sobre lo nuevo.
+        const seeds = new Set(made.map(x => x.it.seed >>> 0));
         try {
           const files = {}; made.forEach(x => { files[x.m.path] = x.m.bytes; files[x.m.thumb] = x.m.thumbBytes; });
-          await GH().commit({ files, json: { ['data/' + work + '.json']: cur => {
-            if (cur !== undefined && !Array.isArray(cur)) throw new Error(work + '.json no es una lista: no se escribe encima');
-            return made.map(x => x.m.entry).concat(cur || []);
-          } } }, 'publish ' + made.length + ' ' + work + ' from batch ' + b.name);
+          await GH().commit({ files, json: {
+            ['data/' + work + '.json']: cur => {
+              if (cur !== undefined && !Array.isArray(cur)) throw new Error(work + '.json no es una lista: no se escribe encima');
+              return made.map(x => x.m.entry).concat(cur || []);
+            },
+            'data/batches.json': cur => {
+              if (!Array.isArray(cur)) return undefined;
+              const lot = cur.find(x => x && x.id === b.id); if (!lot) return undefined;
+              (lot.items || []).forEach(it => { if (it.work === work && seeds.has(it.seed >>> 0)) it.published = true; });
+              return cur;
+            },
+            'data/palette-usage.json': cur => {
+              if (!usage.length) return undefined;
+              if (cur !== undefined && !(cur && Array.isArray(cur.works))) throw new Error('palette-usage.json no tiene la forma esperada: no se escribe encima');
+              const data = cur || { works: [] };
+              data.works.unshift(...usage.filter(r => r.paletteId != null).map(r => ({ family: r.family, seed: Number(r.seed), savedAt: r.savedAt,
+                paletteId: r.paletteId, paletteName: r.paletteName, source: 'save' })));
+              data.generated = Date.now();
+              return data;
+            },
+          } }, 'publish ' + made.length + ' ' + work + ' from ' + b.name);
         } catch (e) { warned = true; note('⚠ ' + work + ': ' + e.message + ' · no se ha publicado nada de ' + work.toUpperCase()); break; }
-        // Solo ahora está publicada: antes se marcaba antes de subir, y un
-        // fallo dejaba piezas "publicadas" que nunca llegaron a la galería.
-        // Se marca sobre el lote vigente (la sincronización puede haberlo
-        // sustituido por la copia de main), pieza a pieza por obra y seed.
+        // Publicada ya en main (lote incluido): se marca también la copia local.
         const cur = batches.find(x => x.id === b.id) || b;
-        cur.items.forEach(it => { if (made.some(x => x.it.work === it.work && x.it.seed === it.seed)) it.published = true; });
+        cur.items.forEach(it => { if (it.work === work && seeds.has(it.seed >>> 0)) it.published = true; });
         done += made.length;
-        touch(b.id);
-        try { await syncNow('mark published ' + work + ' in ' + b.name); }
-        catch (e) { warned = true; note('⚠ publicado, pero el lote no se pudo marcar: ' + e.message); }
-        // El índice de uso (data/palette-usage.json) solo tiene sentido si se
-        // alimenta aquí: publicar es lo único que crea obra guardada.
-        if (global.HOKSUSAGE) {
-          try { await global.HOKSUSAGE.recordMany(usage); }
-          catch (e) { warned = true; note('⚠ publicado, pero el índice de paletas no se actualizó: ' + e.message); }
-        }
+        render();
       }
       if (!warned) note('');
       render();
