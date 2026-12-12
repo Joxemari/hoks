@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#fbfbfa">
+<meta name="robots" content="noindex">
+<title>drop · móvil — hoks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700&display=swap">
+<style>
+  /* EL DROP EN EL MÓVIL (diciembre de 2026). En el teléfono no cabe el grid, así
+     que se mira una pieza cada vez y se decide con el pulgar: a la derecha se
+     queda, a la izquierda fuera. Es el mismo drop que el de escritorio —mismas
+     seeds, misma paleta, mismo lote—: lo que eliges aquí aparece elegido allí.
+     Al acabar, lo elegido se repasa y se publica desde aquí. */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --ink:#0a0a0a; --ink3:#8a8983; --border:#e7e5df; --surface:#f3f1ec; --paper:#fbfbfa; --blue:#000ef7; --acid:#dcff32; --red:#c0392b;
+          --f:'Courier New',Courier,monospace; --geo:"League Spartan","Century Gothic",Futura,system-ui,sans-serif;
+          --sb: env(safe-area-inset-bottom, 0px); --st: env(safe-area-inset-top, 0px); }
+  html, body { height: 100%; }
+  body { font-family: var(--f); background: var(--paper); color: var(--ink); -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .ico { width: 1em; height: 1em; display: block; flex: 0 0 auto; }
+  .screen { display: none; min-height: 100dvh; flex-direction: column; }
+  .screen.on { display: flex; }
+
+  /* Cabecera común: 56 px, la flecha a un pulgar. */
+  header { display: flex; align-items: center; gap: 8px; padding: calc(8px + var(--st)) 8px 8px; min-height: 56px; border-bottom: 1px solid var(--border); background: var(--paper); position: sticky; top: 0; z-index: 5; }
+  header h1 { font-family: var(--geo); font-size: 20px; font-weight: 700; letter-spacing: .01em; flex: 1; min-width: 0; line-height: 1.05; }
+  header h1 small { display: block; font-family: var(--f); font-size: 11px; font-weight: 400; color: var(--ink3); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .iconbtn { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 20px; flex: 0 0 auto; }
+  .iconbtn:active { background: var(--surface); }
+
+  .big { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 56px; padding: 0 18px; border-radius: 3px;
+         font-family: var(--geo); font-size: 18px; font-weight: 700; letter-spacing: .02em; background: var(--ink); color: #fff; }
+  .big .ico { font-size: 18px; }
+  .big.blue { background: var(--blue); }
+  .big.ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+  .big:disabled { opacity: .35; }
+  .big:not(:disabled):active { transform: scale(.98); }
+  .pad { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+  .note { font-size: 12px; color: var(--ink3); line-height: 1.6; }
+  .warn { background: #fff3c4; border: 1px solid #e6d27a; padding: 12px 14px; font-size: 12px; line-height: 1.6; border-radius: 3px; }
+  .warn a { color: var(--ink); font-weight: 700; }
+
+  /* ── Inicio ─────────────────────────────────────────────────────────────── */
+  .card { display: flex; gap: 12px; align-items: center; width: 100%; text-align: left; padding: 12px; border: 1px solid var(--border); border-radius: 3px; background: #fff; min-height: 76px; }
+  .card:active { border-color: var(--ink); }
+  .card canvas { width: 56px; height: 56px; object-fit: contain; background: var(--surface); flex: 0 0 auto; }
+  .card .t { flex: 1; min-width: 0; }
+  .card .t b { font-family: var(--geo); font-size: 16px; display: block; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .card .t span { font-size: 11px; color: var(--ink3); display: block; margin-top: 4px; line-height: 1.5; }
+  .bar { height: 3px; background: var(--border); margin-top: 6px; }
+  .bar i { display: block; height: 100%; background: var(--ink); }
+  h2 { font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; display: flex; gap: 8px; align-items: baseline; }
+  h2 .n { font-family: var(--geo); font-size: 17px; letter-spacing: 0; }
+
+  /* ── Nuevo drop ─────────────────────────────────────────────────────────── */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips button { min-height: 44px; padding: 0 14px; border: 1px solid var(--border); border-radius: 22px; font-size: 13px; color: var(--ink3); background: #fff; }
+  .chips button.on { border-color: var(--ink); background: var(--ink); color: #fff; font-weight: 700; }
+  .chips button small { font-size: 10px; opacity: .7; margin-left: 4px; }
+  .step { display: flex; flex-direction: column; gap: 10px; padding: 4px 0 8px; border-bottom: 1px solid var(--border); }
+  .step:last-of-type { border-bottom: 0; }
+  .sticky-foot { position: sticky; bottom: 0; background: var(--paper); border-top: 1px solid var(--border); padding: 12px 16px calc(12px + var(--sb)); display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+  .sticky-foot .note { color: var(--ink); }
+  #palPicker { font-size: 13px; }
+
+  /* ── Repaso: una pieza cada vez ─────────────────────────────────────────── */
+  #swipe { height: 100dvh; overflow: hidden; background: var(--surface); }
+  #swipe header { background: var(--surface); border-bottom: 0; }
+  .count { font-family: var(--geo); font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 6px; padding: 0 6px; }
+  .count .acid { background: var(--acid); padding: 2px 8px; border-radius: 2px; }
+  .prog { height: 3px; background: var(--border); margin: 0 16px; }
+  .prog i { display: block; height: 100%; background: var(--ink); transition: width .2s; }
+  .deck { position: relative; flex: 1; margin: 12px 16px; touch-action: none; }
+  .piece { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; will-change: transform; }
+  .piece .inner { position: relative; max-width: 100%; max-height: 100%; box-shadow: 0 6px 30px rgba(0,0,0,.14); background: #fff; }
+  .piece canvas { display: block; width: 100%; height: 100%; }
+  .piece.under { transform: scale(.96); opacity: .0; transition: transform .2s, opacity .2s; }
+  .piece.under.ready { opacity: 1; }
+  .piece.fly { transition: transform .26s cubic-bezier(.2,.7,.3,1), opacity .26s; }
+  .piece.back { transition: transform .22s cubic-bezier(.3,1.4,.5,1); }
+  .stamp { position: absolute; top: 18px; padding: 6px 14px 4px; font-family: var(--geo); font-weight: 700; font-size: 30px; letter-spacing: .08em; border: 4px solid; border-radius: 4px; opacity: 0; pointer-events: none; background: rgba(255,255,255,.85); }
+  .stamp.yes { left: 18px; color: var(--ink); border-color: var(--ink); background: var(--acid); transform: rotate(-12deg); }
+  .stamp.no  { right: 18px; color: var(--red); border-color: var(--red); transform: rotate(12deg); }
+  .picked-badge { position: absolute; top: 10px; right: 10px; background: var(--acid); border: 1px solid var(--ink); font-size: 11px; font-weight: 700; padding: 4px 8px; display: none; }
+  .piece.is-pick .picked-badge { display: block; }
+  .meta { text-align: center; font-size: 11px; color: var(--ink3); min-height: 16px; padding: 0 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .actions { display: flex; justify-content: center; align-items: center; gap: 26px; padding: 12px 16px calc(16px + var(--sb)); }
+  .round { width: 68px; height: 68px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 28px; background: #fff; border: 1px solid var(--border); box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+  .round.small { width: 48px; height: 48px; font-size: 20px; color: var(--ink3); }
+  .round.no { color: var(--red); }
+  .round.yes { background: var(--acid); border-color: var(--ink); color: var(--ink); }
+  .side { flex: 1; font-size: 12px; letter-spacing: .06em; color: var(--ink3); }
+  .side.no { text-align: right; color: var(--red); }
+  .side.yes { text-align: left; color: var(--ink); }
+  .round:active { transform: scale(.92); }
+  .round:disabled { opacity: .3; }
+  .hint-first { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); background: var(--ink); color: #fff; font-size: 12px; padding: 8px 12px; border-radius: 3px; white-space: nowrap; pointer-events: none; transition: opacity .4s; }
+
+  /* La lupa: la pieza a pantalla completa, con su ficha. */
+  .info { position: fixed; inset: 0; background: rgba(251,251,250,.98); z-index: 20; display: none; flex-direction: column; overflow-y: auto; }
+  .info.on { display: flex; }
+  .info .big-piece { padding: 16px; display: flex; justify-content: center; }
+  .info .big-piece canvas { max-width: 100%; max-height: 62dvh; box-shadow: 0 2px 20px rgba(0,0,0,.1); }
+  .info dl { padding: 0 16px 16px; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 12px; }
+  .info dt { color: var(--ink3); text-transform: uppercase; font-size: 10px; letter-spacing: .06em; padding-top: 2px; }
+  .info dd { font-weight: 700; text-align: right; }
+
+  /* ── Fin: lo elegido ────────────────────────────────────────────────────── */
+  .done-title { font-family: var(--geo); font-size: 30px; font-weight: 700; line-height: 1.05; }
+  .done-title .acid { background: var(--acid); padding: 0 6px; }
+  .mosaic { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .mosaic button { position: relative; background: #fff; border: 1px solid var(--border); aspect-ratio: var(--ar, 1); overflow: hidden; }
+  .mosaic canvas { width: 100%; height: 100%; display: block; }
+  .mosaic button.out canvas { opacity: .25; filter: grayscale(1); }
+  .mosaic button.out::after { content: 'fuera'; position: absolute; inset: auto 0 0 0; font-size: 10px; background: var(--red); color: #fff; padding: 2px; }
+  .mosaic button.pub::after { content: 'publicada'; position: absolute; inset: auto 0 0 0; font-size: 10px; background: var(--blue); color: #fff; padding: 2px; }
+  #status { font-size: 12px; line-height: 1.6; min-height: 1.6em; }
+  #batchHost { display: none; }
+  .toast { position: fixed; left: 50%; bottom: calc(110px + var(--sb)); transform: translateX(-50%); background: var(--ink); color: #fff; font-size: 12px; padding: 10px 14px; border-radius: 3px; z-index: 30; opacity: 0; transition: opacity .2s; pointer-events: none; max-width: 90vw; text-align: center; }
+  .toast.on { opacity: 1; }
+  /* El chip «← atrás» que _lab.js pone en los laboratorios: aquí la cabecera
+     ya tiene su flecha y el chip tapaba el botón de elegir. */
+  #hoks-back { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { .piece.fly, .piece.back, .piece.under { transition: none; } }
+</style>
+</head>
+<body>
+
+<!-- ── Inicio ─────────────────────────────────────────────────────────────── -->
+<section class="screen" id="home">
+  <header>
+    <a class="iconbtn" href="index.html" aria-label="Versión de escritorio" title="Versión de escritorio (el grid)">
+      <svg class="ico" viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="1.5" width="8" height="5.5" rx=".4" stroke="currentColor" stroke-width="1" fill="none"/><path d="M3.5 8.6h3" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></a>
+    <h1>Drop<small>tira la regla · tú eliges con el pulgar</small></h1>
+  </header>
+  <div class="pad">
+    <div class="warn" id="noToken" hidden>Sin sesión de admin en este móvil: lo que elijas se queda aquí y no se puede publicar. <a href="../../admin.html">Entra en el panel con tu llave</a> y vuelve.</div>
+    <button class="big blue" id="goNew"><svg class="ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.5v7M1.5 5h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>Nuevo drop</button>
+    <h2 style="margin-top:6px">Drops abiertos</h2>
+    <div id="dropList" style="display:flex;flex-direction:column;gap:8px"><span class="note">Cargando…</span></div>
+  </div>
+</section>
+
+<!-- ── Nuevo drop ─────────────────────────────────────────────────────────── -->
+<section class="screen" id="nuevo">
+  <header>
+    <button class="iconbtn" data-go="home" aria-label="Volver"><svg class="ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M6.5 1.5 3 5l3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
+    <h1>Nuevo drop<small>se decide qué se tira; lo demás, la regla en auto</small></h1>
+  </header>
+  <div class="pad">
+    <div class="step"><h2><span class="n">1</span> Familia</h2><div class="chips" id="fam"></div></div>
+    <div class="step"><h2><span class="n">2</span> Formato</h2><div class="chips" id="fmt"></div></div>
+    <div class="step"><h2><span class="n">3</span> Paleta</h2><div id="palPicker"></div>
+      <span class="note">Al azar entre todas = la regla · una = el capítulo.</span></div>
+    <div class="step" id="bgStep"><h2><span class="n">4</span> Fondo</h2><div class="chips" id="bg"></div><span class="note" id="bgHint"></span></div>
+    <div class="step"><h2><span class="n">5</span> Cuántas</h2><div class="chips" id="qty"></div></div>
+  </div>
+  <div class="sticky-foot">
+    <span class="note" id="resumen"></span>
+    <button class="big blue" id="launch"><svg class="ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 1.2 8.6 5 2.2 8.8Z" fill="currentColor"/></svg>Lanzar y repasar</button>
+  </div>
+</section>
+
+<!-- ── Repaso ─────────────────────────────────────────────────────────────── -->
+<section class="screen" id="swipe">
+  <header>
+    <button class="iconbtn" id="swBack" aria-label="Salir del repaso"><svg class="ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M6.5 1.5 3 5l3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
+    <h1 id="swTitle">—<small id="swSub"></small></h1>
+    <span class="count" title="Elegidas"><span class="acid" id="swPicks">0</span></span>
+    <button class="iconbtn" id="swList" aria-label="Ver lo elegido" title="Ver lo elegido"><svg class="ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5h3v3h-3zM5.5 1.5h3v3h-3zM1.5 5.5h3v3h-3zM5.5 5.5h3v3h-3z" stroke="currentColor" stroke-width="1" fill="none"/></svg></button>
+  </header>
+  <div class="prog"><i id="swProg"></i></div>
+  <div class="deck" id="deck"></div>
+  <div class="meta" id="swMeta"></div>
+  <div class="actions">
+    <span class="side no">← fuera</span>
+    <button class="round small" id="btnUndo" aria-label="Deshacer"><svg class="ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4.2h4a2.2 2.2 0 0 1 0 4.4H4M4.3 2.2 2.3 4.2l2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
+    <span class="side yes">me la quedo →</span>
+  </div>
+</section>
+
+<!-- ── Lo elegido ─────────────────────────────────────────────────────────── -->
+<section class="screen" id="fin">
+  <header>
+    <button class="iconbtn" data-go="home" aria-label="Volver"><svg class="ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M6.5 1.5 3 5l3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
+    <h1 id="finTitle">—<small id="finSub"></small></h1>
+  </header>
+  <div class="pad">
+    <div class="done-title" id="finHead"></div>
+    <span class="note">Toca una para sacarla; vuelve a tocar para dejarla.</span>
+    <div class="mosaic" id="mosaic"></div>
+    <button class="big ghost" id="btnRest">Seguir repasando</button>
+    <button class="big ghost" id="btnSecond">Segunda pasada: solo las elegidas</button>
+    <a class="big ghost" id="seeWeb" href="#" target="_blank" style="display:none;text-decoration:none"></a>
+  </div>
+  <div class="sticky-foot">
+    <span id="status"></span>
+    <button class="big blue" id="btnPub">Publicar en la web</button>
+  </div>
+</section>
+
+<div class="info" id="info">
+  <header>
+    <button class="iconbtn" id="infoClose" aria-label="Cerrar"><svg class="ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 2.2l5.6 5.6M7.8 2.2 2.2 7.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+    <h1 id="infoT">—</h1>
+  </header>
+  <div class="big-piece" id="infoPiece"></div>
+  <dl id="infoTraits"></dl>
+</div>
+<div class="toast" id="toast"></div>
+<div id="batchHost"></div>
+
+<script src="../../palette-picker.js?v=6"></script>
+<script src="../../gh-store.js"></script>
+<script src="../../usage.js?v=7"></script>
+<script src="../_lab.js?v=13"></script>
+<script src="../_batch.js?v=14"></script>
+<script src="../_cartela.js?v=7"></script>
+<script src="../_engine.js?v=8"></script>
+<script src="core.js?v=1"></script>
+<script>
+const $ = id => document.getElementById(id);
+const E = HOKS, D = HOKSDROP;
+let PALETTES = E.normalizePalettes(E.DEFAULTS);
+let WORKS = [];
+let ALGOS = false;
+const famName = slug => { const w = WORKS.find(x => x.slug === slug); return w ? w.name : slug.toUpperCase(); };
+const vibe = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
+let toastT = 0;
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2200); }
+
+// ── Pantallas ────────────────────────────────────────────────────────────────
+// Cada pantalla deja su rastro en el historial: el «atrás» del teléfono vuelve
+// a la anterior en vez de salir de la página.
+function show(id, push) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+  window.scrollTo(0, 0);
+  if (push !== false) history.pushState({ s: id, d: drop && drop.id }, '', '#' + id);
+  if (id === 'home') listDrops();
+}
+window.addEventListener('popstate', e => {
+  if ($('info').classList.contains('on')) { $('info').classList.remove('on'); return; }
+  const s = (e.state && e.state.s) || 'home';
+  if ((s === 'swipe' || s === 'fin') && !drop) { show('home', false); return; }
+  if (s === 'swipe') enterSwipe(false); else if (s === 'fin') enterFin(false); else show(s, false);
+});
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => history.length > 1 ? history.back() : show(b.dataset.go));
+
+// ── El lote (el mismo de escritorio) ─────────────────────────────────────────
+let drop = null;
+const batch = HOKSBATCH.mount($('batchHost'), {
+  work: 'drop', lots: true, getRecipe: seed => D.recipeFor(drop, seed, PALETTES), getPalettes: () => PALETTES,
+  // El lote avisa de cada pieza que entra («→ drop … · sincronizando»): en el
+  // móvil eso tapa la siguiente. Solo pasan los avisos.
+  toast: m => { if (!/^→/.test(String(m))) toast(m); },
+  onChange: () => { if ($('swipe').classList.contains('on')) counters(); if ($('home').classList.contains('on')) listDrops(); },
+});
+// La nota del lote (publicando…, ⚠ …) se enseña aquí: el panel está escondido.
+new MutationObserver(() => { const n = $('batchHost').querySelector('#hb-note'); if (n) $('status').textContent = n.textContent; })
+  .observe($('batchHost'), { subtree: true, childList: true, characterData: true });
+
+const lot = () => drop && (batch.all.find(b => b.id === drop.id) || drop);
+const picked = () => new Map(((lot() || {}).items || []).map(it => [it.seed >>> 0, it]));
+
+// ── El repaso de cada drop, en este móvil ────────────────────────────────────
+// Qué se ha visto y qué ha ido fuera no es del lote (el lote es lo elegido): se
+// guarda en el teléfono, por drop. Así se puede dejar a medias y seguir luego.
+const SKEY = id => 'hoks-swipe:' + id;
+function loadState(id) { try { return JSON.parse(localStorage.getItem(SKEY(id))) || null; } catch (e) { return null; } }
+function saveState() { try { localStorage.setItem(SKEY(drop.id), JSON.stringify(st)); } catch (e) {} }
+let st = null;   // { pos, hist:[{seed, yes, changed}], second: null | {seeds, pos, hist} }
+
+// ── Inicio ───────────────────────────────────────────────────────────────────
+function listDrops() {
+  $('noToken').hidden = !!D.getToken();
+  const list = batch.all.filter(b => b.drop && b.status !== 'closed');
+  const host = $('dropList');
+  if (!list.length) { host.innerHTML = '<span class="note">Aún no hay drops. Lanza uno.</span>'; return; }
+  host.innerHTML = '';
+  list.forEach(b => {
+    const s = loadState(b.id);
+    const pub = b.items.filter(i => i.published).length;
+    const done = s ? Math.min(s.pos || 0, b.drop.n) : 0;
+    const card = document.createElement('button'); card.className = 'card';
+    const t = document.createElement('div'); t.className = 't';
+    t.innerHTML = `<b></b><span></span><div class="bar"><i style="width:${(100 * done / b.drop.n).toFixed(1)}%"></i></div>`;
+    t.querySelector('b').textContent = `${famName(b.drop.work)} · ${D.palShort(b.drop.pal)}${b.drop.params && b.drop.params.bg && b.drop.params.bg !== 'auto' ? ' · ' + D.BG_LABEL[b.drop.params.bg] : ''}`;
+    // «Vistas» es de este móvil; un drop repasado en el escritorio no lo sabe.
+    t.querySelector('span').textContent = `${D.FMT_WORD[b.drop.format] || b.drop.format} · ` +
+      (s ? `vistas ${done} de ${b.drop.n}` : `${b.drop.n} tiradas`) + ` · ${b.items.length} elegidas` + (pub ? ` · ${pub} publicadas` : '');
+    const thumb = document.createElement('canvas'); thumb.width = thumb.height = 1;
+    card.appendChild(thumb); card.appendChild(t);
+    // Repasado ya (aquí o, si tiene elegidas y nunca se abrió aquí, en el
+    // escritorio): a lo elegido. Si no, al repaso, donde se quedó.
+    card.onclick = () => { openDrop(b); (done >= b.drop.n || (!s && b.items.length)) ? enterFin() : enterSwipe(); };
+    host.appendChild(card);
+    if (ALGOS) requestAnimationFrame(() => { const it = b.items[0]; const seed = it ? it.seed : D.seedAt(b.drop.base, 0);
+      const r = D.render(b, seed, 112, PALETTES); if (r) { thumb.replaceWith(r.canvas); r.canvas.style.cssText = 'width:56px;height:56px;object-fit:contain;background:var(--surface);flex:0 0 auto'; } });
+  });
+}
+$('goNew').onclick = () => { form.base = D.newBase(); show('nuevo'); fillAll(); };
+
+// ── Nuevo drop ───────────────────────────────────────────────────────────────
+const form = { fam: null, fmt: null, n: 96, base: D.newBase(), bg: 'auto' };
+const palPicker = HOKSLAB.mountPalettePicker($('palPicker'), { palettes: PALETTES, onChange: () => resumen() });
+function palMeta() {
+  const sel = palPicker.selection;
+  if (sel !== 'auto') return { modo: 'una', name: PALETTES[sel] ? PALETTES[sel].name : null };
+  const m = palPicker.marcadas;
+  return m.length ? { modo: 'varias', names: m } : { modo: 'todas' };
+}
+function chips(host, items, cur, on) {
+  host.innerHTML = items.map(([v, l, small]) => `<button data-v="${v}" class="${String(v) === String(cur) ? 'on' : ''}">${l}${small ? `<small>${small}</small>` : ''}</button>`).join('');
+  host.querySelectorAll('button').forEach(b => b.onclick = () => { on(b.dataset.v); vibe(5); });
+}
+function fillAll() {
+  const fams = HOKSLAB.GRADUATED.slice().sort((a, b) => (isActive(b) - isActive(a)));
+  if (!form.fam) form.fam = fams[0];
+  chips($('fam'), fams.map(s => [s, famName(s), isActive(s) ? '' : 'fuera de la web']), form.fam, v => { form.fam = v; fillAll(); });
+  const list = E.formatsFor(form.fam, WORKS) || (E[form.fam.toUpperCase()] && E[form.fam.toUpperCase()].FORMATS) || E.FORMATS;
+  if (!list.includes(form.fmt)) form.fmt = list[0];
+  chips($('fmt'), list.map(f => [f, D.FMT_WORD[f] || f]), form.fmt, v => { form.fmt = v; fillAll(); });
+  const g = D.bgRule(form.fam), has = g != null && g > 0 && g < 100;
+  $('bgStep').style.display = has || g == null ? '' : 'none';
+  if (!has && g != null) form.bg = 'auto';
+  chips($('bg'), ['auto', 'solid', 'gradient'].map(k => [k, D.BG_LABEL[k]]), form.bg, v => { form.bg = v; fillAll(); });
+  $('bgHint').textContent = has ? `Los dos = la regla: liso ${100 - g} % · degradado ${g} %.` : '';
+  chips($('qty'), D.QTY.map(q => [q, q]), form.n, v => { form.n = +v; fillAll(); });
+  resumen();
+}
+const isActive = s => { const w = WORKS.find(x => x.slug === s); return w && w.active ? 1 : 0; };
+function resumen() {
+  $('resumen').innerHTML = `<b>${form.n}</b> de <b>${famName(form.fam)}</b>, ${D.FMT_WORD[form.fmt] || form.fmt}, paleta <b>${D.palText(palMeta())}</b>${form.bg !== 'auto' ? `, fondo <b>${D.BG_LABEL[form.bg]}</b>` : ''}.`;
+}
+$('launch').onclick = () => {
+  if (!ALGOS) { toast('Cargando los algoritmos…'); return; }
+  if (!D.getToken() && !confirm('Sin sesión de admin el drop se queda en este móvil y no se podrá publicar. ¿Seguir?')) return;
+  const meta = { work: form.fam, format: form.fmt, pal: palMeta(), n: form.n, base: form.base, params: form.bg !== 'auto' ? { bg: form.bg } : {} };
+  const b = batch.createDrop(D.defaultName(famName(form.fam), meta.pal, form.bg), meta);
+  openDrop(b); vibe(15);
+  history.replaceState({ s: 'home' }, '', '#home');
+  enterSwipe();
+};
+
+// ── Abrir un drop ────────────────────────────────────────────────────────────
+function openDrop(b) {
+  drop = b; batch.openLot(b.id);
+  st = loadState(b.id) || { pos: 0, hist: [], second: null };
+  st.hist = st.hist || [];
+}
+
+// ── Repaso ───────────────────────────────────────────────────────────────────
+// La cola es el drop entero (primera pasada) o lo elegido (segunda pasada).
+const pass = () => st.second || st;
+const queueSeeds = () => st.second ? st.second.seeds : null;
+function seedAtPos(p) { const q = queueSeeds(); return q ? q[p] : D.seedAt(drop.drop.base, p); }
+function total() { const q = queueSeeds(); return q ? q.length : drop.drop.n; }
+
+let cards = [];          // [arriba, debajo]
+let busy = false;
+function enterSwipe(push) {
+  if (!drop) return show('home');
+  show('swipe', push);
+  $('swTitle').firstChild.textContent = famName(drop.drop.work) + (st.second ? ' · segunda pasada' : '');
+  $('swSub').textContent = `${D.FMT_WORD[drop.drop.format] || drop.drop.format} · ${D.palShort(drop.drop.pal)}${drop.drop.params && drop.drop.params.bg ? ' · ' + D.BG_LABEL[drop.drop.params.bg] : ''}`;
+  if (pass().pos >= total()) return enterFin();
+  buildDeck();
+  if (!localStorage.getItem('hoks-swipe-hint')) {
+    const h = document.createElement('div'); h.className = 'hint-first'; h.textContent = 'desliza → me la quedo · ← fuera · toca para verla';
+    $('deck').appendChild(h); setTimeout(() => { h.style.opacity = 0; setTimeout(() => h.remove(), 500); }, 3200);
+    localStorage.setItem('hoks-swipe-hint', '1');
+  }
+}
+// El lado corto de la pieza en píxeles reales: lo que cabe en el mazo × la
+// densidad de la pantalla, con techo (más no se ve y el móvil tarda).
+function cardShort() {
+  const r = $('deck').getBoundingClientRect(), dims = E.fmtDims(drop.drop.format, 1000);
+  const k = Math.min(r.width / dims.W, r.height / dims.H);
+  const short = Math.min(dims.W, dims.H) * k;
+  return Math.max(200, Math.min(1100, Math.round(short * Math.min(2, window.devicePixelRatio || 1))));
+}
+function makeCard(p) {
+  const el = document.createElement('div'); el.className = 'piece';
+  const inner = document.createElement('div'); inner.className = 'inner';
+  const seed = seedAtPos(p);
+  const r = D.render(drop, seed, cardShort(), PALETTES);
+  const box = $('deck').getBoundingClientRect(), k = Math.min(box.width / r.canvas.width, box.height / r.canvas.height);
+  inner.style.width = (r.canvas.width * k) + 'px'; inner.style.height = (r.canvas.height * k) + 'px';
+  inner.appendChild(r.canvas);
+  inner.insertAdjacentHTML('beforeend', '<span class="stamp yes">SÍ</span><span class="stamp no">FUERA</span><span class="picked-badge">elegida</span>');
+  el.appendChild(inner);
+  return { el, inner, p, seed, res: r.res, yes: inner.querySelector('.stamp.yes'), no: inner.querySelector('.stamp.no') };
+}
+function buildDeck() {
+  $('deck').querySelectorAll('.piece').forEach(n => n.remove()); cards = [];
+  const p = pass().pos;
+  const top = makeCard(p); $('deck').appendChild(top.el); cards[0] = top; bind(top);
+  queueUnder();
+  counters();
+}
+// La siguiente se pinta debajo después de enseñar esta, para no frenar el gesto.
+function queueUnder() {
+  const p = pass().pos + 1;
+  if (p >= total()) { cards[1] = null; return; }
+  setTimeout(() => {
+    if (!cards[0] || cards[0].p !== p - 1 || (cards[1] && cards[1].p === p)) return;
+    const u = makeCard(p); u.el.classList.add('under'); $('deck').insertBefore(u.el, $('deck').firstChild); cards[1] = u;
+    requestAnimationFrame(() => u.el.classList.add('ready'));
+  }, 30);
+}
+function counters() {
+  if (!drop || !cards[0]) return;
+  const P = picked(), n = P.size;
+  $('swPicks').textContent = n;
+  const pos = pass().pos;
+  $('swProg').style.width = (100 * pos / total()) + '%';
+  const c = cards[0], it = P.get(c.seed >>> 0);
+  c.el.classList.toggle('is-pick', !!it);
+  c.inner.querySelector('.picked-badge').textContent = it && it.published ? 'publicada' : 'elegida';
+  $('swMeta').textContent = `${pos + 1} de ${total()} · #${c.seed}${c.res && c.res.pal ? ' · ' + c.res.pal.name : ''}`;
+  $('btnUndo').disabled = !pass().hist.length;
+}
+
+// ── El gesto ─────────────────────────────────────────────────────────────────
+function bind(c) {
+  let x0 = 0, y0 = 0, t0 = 0, dx = 0, dy = 0, down = false, id = null;
+  const W = () => $('deck').getBoundingClientRect().width;
+  c.el.addEventListener('pointerdown', e => {
+    if (busy) return; down = true; id = e.pointerId; c.el.setPointerCapture(id);
+    x0 = e.clientX; y0 = e.clientY; t0 = performance.now(); dx = dy = 0; c.el.classList.remove('back');
+  });
+  c.el.addEventListener('pointermove', e => {
+    if (!down || e.pointerId !== id) return;
+    dx = e.clientX - x0; dy = e.clientY - y0;
+    c.el.style.transform = `translate(${dx}px, ${dy * 0.25}px) rotate(${dx / 18}deg)`;
+    const k = Math.min(1, Math.abs(dx) / (W() * 0.25));
+    c.yes.style.opacity = dx > 0 ? k : 0; c.no.style.opacity = dx < 0 ? k : 0;
+    if (cards[1]) cards[1].el.style.transform = `scale(${0.96 + 0.04 * k})`;
+  });
+  const end = e => {
+    if (!down || (e && e.pointerId !== id)) return; down = false;
+    const dt = performance.now() - t0, v = Math.abs(dx) / Math.max(1, dt);
+    if (Math.abs(dx) < 8 && Math.abs(dy) < 8 && dt < 400) { resetCard(c); openInfo(c); return; }
+    if (Math.abs(dx) > W() * 0.28 || (v > 0.55 && Math.abs(dx) > 30)) decide(dx > 0);
+    else resetCard(c);
+  };
+  c.el.addEventListener('pointerup', end);
+  c.el.addEventListener('pointercancel', () => { down = false; resetCard(c); });
+}
+function resetCard(c) {
+  c.el.classList.add('back'); c.el.style.transform = ''; c.yes.style.opacity = 0; c.no.style.opacity = 0;
+  if (cards[1]) cards[1].el.style.transform = '';
+}
+
+// Decidir: a la derecha se queda (entra en el lote), a la izquierda fuera (si
+// estaba elegida, sale; lo publicado no se toca). Cada decisión se apunta para
+// poder deshacerla.
+function decide(yes) {
+  if (busy || !cards[0]) return; busy = true;
+  const c = cards[0], P = picked(), it = P.get(c.seed >>> 0);
+  let changed = false;
+  if (yes && !it) { batch.toggle(drop.drop.work, c.seed); changed = true; }
+  if (!yes && it) {
+    if (it.published) toast('Publicada: no se quita desde aquí');
+    else { batch.toggle(drop.drop.work, c.seed); changed = true; }
+  }
+  pass().hist.push({ seed: c.seed >>> 0, yes, changed });
+  if (pass().hist.length > 400) pass().hist.shift();
+  pass().pos++; saveState(); vibe(yes ? 18 : 8);
+  const w = $('deck').getBoundingClientRect().width;
+  (yes ? c.yes : c.no).style.opacity = 1;
+  c.el.classList.remove('back'); c.el.classList.add('fly');
+  c.el.style.transform = `translate(${(yes ? 1 : -1) * w * 1.4}px, 40px) rotate(${yes ? 24 : -24}deg)`;
+  c.el.style.opacity = 0;
+  setTimeout(() => {
+    c.el.remove();
+    busy = false;
+    if (pass().pos >= total()) { cards = []; enterFin(); return; }
+    const u = cards[1];
+    if (u && u.p === pass().pos) { u.el.classList.remove('under', 'ready'); u.el.style.transform = ''; cards = [u]; bind(u); queueUnder(); counters(); }
+    else buildDeck();
+  }, 230);
+}
+function undo() {
+  if (busy) return;
+  const h = pass().hist.pop(); if (!h) return;
+  if (h.changed) batch.toggle(drop.drop.work, h.seed);   // deshace la entrada o la salida
+  pass().pos = Math.max(0, pass().pos - 1); saveState(); vibe(6);
+  if (!$('swipe').classList.contains('on')) enterSwipe(); else buildDeck();
+}
+// Se decide deslizando, no con botones (12 de diciembre de 2026): el gesto es
+// el juicio. Debajo solo quedan las dos direcciones escritas y deshacer.
+$('btnUndo').onclick = undo;
+$('swBack').onclick = () => show('home');
+$('swList').onclick = () => enterFin();
+document.addEventListener('keydown', e => {
+  if (!$('swipe').classList.contains('on') || $('info').classList.contains('on')) {
+    if (e.key === 'Escape' && $('info').classList.contains('on')) $('info').classList.remove('on');
+    return;
+  }
+  if (e.key === 'ArrowRight') decide(true);
+  else if (e.key === 'ArrowLeft') decide(false);
+  else if (e.key === 'Backspace' || e.key === 'z') undo();
+  else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (cards[0]) openInfo(cards[0]); }
+});
+
+// ── La pieza a pantalla completa ─────────────────────────────────────────────
+function openInfo(c) {
+  const A = E[drop.drop.work.toUpperCase()];
+  const r = D.render(drop, c.seed, Math.min(1400, Math.round(Math.min(innerWidth, innerHeight) * Math.min(2, devicePixelRatio || 1))), PALETTES);
+  $('infoPiece').innerHTML = ''; $('infoPiece').appendChild(r.canvas);
+  $('infoT').textContent = `${famName(drop.drop.work)} #${c.seed}`;
+  let t = null; try { t = A.traits(r.res); } catch (e) {}
+  $('infoTraits').innerHTML = (t ? t.list.map(x => `<dt>${x.key}</dt><dd>${x.val}${x.freqText ? ` <span style="font-weight:400;color:var(--ink3)">· ${x.freqText}</span>` : ''}</dd>`).join('') +
+    `<dt>Overall</dt><dd>${t.overall}</dd>` : '');
+  $('info').classList.add('on'); history.pushState({ s: 'swipe', info: 1 }, '', '#swipe');
+}
+$('infoClose').onclick = () => history.back();
+
+// ── Lo elegido ───────────────────────────────────────────────────────────────
+function enterFin(push) {
+  if (!drop) return show('home');
+  show('fin', push);
+  const P = picked(), items = [...P.values()], d = drop.drop;
+  const all = !st.second && st.pos >= d.n;
+  $('finTitle').firstChild.textContent = famName(d.work);
+  $('finSub').textContent = `${D.FMT_WORD[d.format] || d.format} · ${D.palShort(d.pal)} · ${d.n} tiradas`;
+  $('finHead').innerHTML = (st.second ? (st.second.pos >= st.second.seeds.length ? 'Segunda pasada hecha.<br>' : '') : all ? `Vistas las ${d.n}.<br>` : `Vistas ${Math.min(st.pos, d.n)} de ${d.n}.<br>`) +
+    `Te quedas con <span class="acid">${items.length}</span>.`;
+  $('btnRest').style.display = (!all || st.second) ? '' : 'none';
+  $('btnRest').textContent = st.second && st.second.pos < st.second.seeds.length ? 'Seguir la segunda pasada' : 'Seguir repasando';
+  $('btnSecond').style.display = items.filter(it => !it.published).length > 1 ? '' : 'none';
+  const anyPub = items.some(it => it.published), w = WORKS.find(x => x.slug === d.work);
+  $('seeWeb').style.display = anyPub ? '' : 'none';
+  $('seeWeb').href = w && w.page ? '../../' + w.page : '../../work.html?w=' + d.work;
+  $('seeWeb').textContent = `Ver ${famName(d.work)} en la web ↗`;
+  const dims = E.fmtDims(d.format, 1000);
+  const host = $('mosaic'); host.innerHTML = ''; host.style.setProperty('--ar', dims.W + ' / ' + dims.H);
+  items.forEach(it => {
+    const b = document.createElement('button'); b.style.aspectRatio = dims.W + ' / ' + dims.H;
+    if (it.published) b.classList.add('pub');
+    host.appendChild(b);
+    setTimeout(() => { const r = D.render(drop, it.seed, 220, PALETTES); if (r) b.prepend(r.canvas); }, 0);
+    b.onclick = () => {
+      if (it.published) { toast('Publicada: no se quita desde aquí'); return; }
+      batch.toggle(d.work, it.seed); b.classList.toggle('out', !picked().has(it.seed >>> 0)); vibe(8); finCount();
+    };
+  });
+  finCount();
+}
+function finCount() {
+  const P = picked(), pend = [...P.values()].filter(it => !it.published).length;
+  $('btnPub').disabled = !pend || !D.getToken();
+  $('btnPub').textContent = pend ? `Publicar ${pend} en la web` : 'Nada nuevo que publicar';
+  if (!D.getToken()) $('status').textContent = 'Sin sesión de admin en este móvil: no se puede publicar.';
+}
+$('btnRest').onclick = () => { if (st.second && st.second.pos >= st.second.seeds.length) st.second = null; saveState(); enterSwipe(); };
+$('btnSecond').onclick = () => {
+  const seeds = [...picked().values()].filter(it => !it.published).map(it => it.seed >>> 0);
+  if (!seeds.length) { toast('No hay elegidas sin publicar'); return; }
+  st.second = { seeds, pos: 0, hist: [] }; saveState(); enterSwipe();
+};
+$('btnPub').onclick = async () => {
+  $('btnPub').disabled = true;
+  await batch.publish();
+  // Hecha la publicación, la segunda pasada se cierra: lo publicado ya no se repasa.
+  if (st.second) { st.second = null; saveState(); }
+  enterFin(false);
+};
+
+// ── Arranque ─────────────────────────────────────────────────────────────────
+HOKSLAB.loadAlgos(() => { ALGOS = true; fillAll(); listDrops(); });
+HOKSLAB.loadWorks().then(w => { WORKS = w || []; fillAll(); listDrops(); });
+E.loadAllPalettes().then(p => { if (p && p.length) { PALETTES = p; palPicker.setPalettes(p); resumen(); } }).catch(() => {});
+history.replaceState({ s: 'home' }, '', '#home');
+show('home', false);
+</script>
+</body>
+</html>

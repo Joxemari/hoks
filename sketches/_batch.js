@@ -827,7 +827,7 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
     }
 
     return { add, addTo, attach, refresh: render, renderFull, sheet: () => $('hb-res').value,
-             createDrop, openLot, has, toggle, renameLot, removeLot,
+             createDrop, openLot, has, toggle, renameLot, removeLot, publish,
              get all() { return batches; },
              get open() { return openBatch(); } };
   }

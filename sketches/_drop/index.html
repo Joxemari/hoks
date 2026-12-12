@@ -54,6 +54,8 @@
   .drow .dico { flex: 0 0 30px; width: 30px; padding: 0; background: transparent; color: var(--ink3); border-color: var(--border); }
   .drow .dico:not(:disabled):hover { color: var(--ink); border-color: var(--ink); opacity: 1; }
   .drow .dico.del:not(:disabled):hover { color: var(--red); border-color: var(--red); }
+  .tomovil { display: none; background: var(--blue); color: #fff; font-size: 13px; padding: 14px 16px; text-decoration: none; font-weight: 700; }
+  @media (max-width: 760px) { .tomovil { display: block; } body { grid-template-columns: 1fr; } .panel { position: static; height: auto; } }
   hr { border: 0; border-top: 1px solid var(--border); }
 
   /* ── Escenario ─────────────────────────────────────────────────────────── */
@@ -160,6 +162,7 @@
 </aside>
 
 <main class="stage">
+  <a class="tomovil" id="toMovil" href="movil.html">Estás en el móvil: abre la versión para el pulgar →</a>
   <div class="bar">
     <div class="ttl" id="ttl">Sin drop<small id="sub"></small></div>
     <div class="count" id="count"></div>
@@ -191,18 +194,20 @@
 <script src="../../gh-store.js"></script>
 <script src="../../usage.js?v=7"></script>
 <script src="../_lab.js?v=13"></script>
-<script src="../_batch.js?v=13"></script>
+<script src="../_batch.js?v=14"></script>
 <script src="../_cartela.js?v=7"></script>
 <script src="../_engine.js?v=8"></script>
+<script src="core.js?v=1"></script>
 <script>
 const $ = id => document.getElementById(id);
 const E = HOKS;
 const Q = new URLSearchParams(location.search);
 let OPEN_ID = parseInt(Q.get('open'), 10) || null;   // ?open=<id>: el panel abre un drop
-const FMT_LABEL = { square: '□ cuadrado', horizontal: '▭ apaisado', vertical: '▯ vertical', double: '▭▭ doble' };
-const QTY = [48, 96, 144, 300];
+// Lo que no es pantalla —paleta, seeds, receta— vive en core.js: el móvil
+// (movil.html) elige sobre el mismo drop y tiene que pintar lo mismo.
+const D = HOKSDROP;
+const { FMT_LABEL, QTY, BG_LABEL, newBase, seedAt, palText } = D;
 const THUMB = 240;          // lado corto de la miniatura, en px de lienzo
-const BASE = 1000;          // lo mismo que mandan los harnesses en la receta
 
 let PALETTES = E.normalizePalettes(E.DEFAULTS);
 let WORKS = [];
@@ -211,8 +216,6 @@ let drop = null;            // el drop abierto: { id, name, drop:{work, format, 
 let figs = [];              // una por seed del drop
 let focusI = 0, lupaI = -1;
 
-function newBase() { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] >>> 0; }
-const seedAt = (base, i) => HOKSLAB.sheetSeed(base, i);
 const famName = slug => { const w = WORKS.find(x => x.slug === slug); return w ? w.name : slug.toUpperCase(); };
 
 // ── La paleta del drop ───────────────────────────────────────────────────────
@@ -225,23 +228,7 @@ function palMetaFromPicker() {
   const m = palPicker.marcadas;
   return m.length ? { modo: 'varias', names: m } : { modo: 'todas' };
 }
-function palOpts(meta) {
-  if (meta.modo === 'una') {
-    const i = PALETTES.findIndex(p => p.name === meta.name);
-    return i >= 0 ? { palettes: PALETTES, locked: true, lockedIdx: i } : { palettes: PALETTES };
-  }
-  if (meta.modo === 'varias') {
-    const sub = PALETTES.filter(p => (meta.names || []).includes(p.name));
-    if (sub.length) return { palettes: sub.map(p => Object.assign({}, p, { prob: 1 / sub.length })) };
-  }
-  return { palettes: PALETTES };
-}
-function palSel(meta) {
-  if (meta.modo !== 'una') return 'auto';
-  const i = PALETTES.findIndex(p => p.name === meta.name);
-  return i >= 0 ? i : 'auto';
-}
-const palText = m => m.modo === 'una' ? m.name : m.modo === 'varias' ? (m.names || []).length + ' paletas: ' + (m.names || []).join(', ') : 'todas, al azar';
+const palOpts = meta => D.palOpts(meta, PALETTES);
 
 // ── Formulario ───────────────────────────────────────────────────────────────
 function fillFamilies() {
@@ -264,8 +251,7 @@ function fillFormats() {
 // El fondo es decisión del drop, como la paleta (8 de diciembre de 2026): la
 // familia conserva sus dos fondos, pero un drop puede ir solo con uno para que
 // el grid se lea como una serie. «Los dos» es la regla tal cual.
-const BG_LABEL = { auto: 'los dos', solid: 'liso', gradient: 'degradado' };
-function bgRule() { const A = E[(form.fam || '').toUpperCase()]; return A && A.BG_GRADIENT != null ? A.BG_GRADIENT : null; }
+function bgRule() { return D.bgRule(form.fam); }
 function fillBg() {
   const g = bgRule(), has = g != null && g > 0 && g < 100;
   $('bgStep').style.display = has || g == null ? '' : 'none';   // sin algo cargado aún, no se decide nada
@@ -286,10 +272,7 @@ $('fam').onchange = () => { form.fam = $('fam').value; fillFormats(); };
 $('reroll').onclick = () => { form.base = newBase(); resumen(); };
 $('name').oninput = () => resumen();
 
-function defaultName() {
-  const m = palMetaFromPicker(), d = new Date().toISOString().slice(0, 10);
-  return `drop · ${famName(form.fam)} · ${m.modo === 'una' ? m.name : m.modo === 'varias' ? 'varias' : 'todas'}${form.bg !== 'auto' ? ' · ' + BG_LABEL[form.bg] : ''} · ${d}`;
-}
+function defaultName() { return D.defaultName(famName(form.fam), palMetaFromPicker(), form.bg); }
 function resumen() {
   $('baseV').textContent = form.base;
   $('name').placeholder = defaultName();
@@ -357,7 +340,7 @@ $('launch').onclick = () => {
   openDrop(b);
   form.base = newBase(); $('name').value = ''; resumen();
 };
-function getToken() { try { return localStorage.getItem('hoks-gh-token') || ''; } catch (e) { return ''; } }
+const getToken = D.getToken;
 
 // ── El grid ──────────────────────────────────────────────────────────────────
 // Trescientas piezas no se pintan de golpe: se pinta lo que está a la vista,
@@ -533,14 +516,7 @@ function listDrops() {
 
 // ── El lote ──────────────────────────────────────────────────────────────────
 // La receta de una seed del drop: la regla en auto, la paleta del drop.
-function recipeFor(seed) {
-  if (!drop) return null;
-  const d = drop.drop, A = E[d.work.toUpperCase()];
-  const c = document.createElement('canvas'); c.width = c.height = 8;
-  let palName = null;
-  try { const r = A.render(c.getContext('2d'), 8, 8, seed >>> 0, { ...palOpts(d.pal), params: d.params || {} }); palName = r && r.pal && r.pal.name; } catch (e) {}
-  return { work: d.work, seed: seed >>> 0, format: d.format, base: BASE, params: { ...(d.params || {}) }, palSel: palSel(d.pal), palName, drop: drop.id };
-}
+function recipeFor(seed) { return D.recipeFor(drop, seed, PALETTES); }
 const batch = HOKSBATCH.mount($('batchPanel'), {
   work: 'drop', lots: true, getRecipe: recipeFor, getPalettes: () => PALETTES, getSeed: () => figs[focusI] && figs[focusI].seed,
   toast: m => { $('sub').dataset.toast = m; },
