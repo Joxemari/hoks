@@ -4,7 +4,54 @@
     "name": "drop · PLLS · todas · liso · 2026-12-08",
     "status": "open",
     "created": 1796756695301,
-    "items": [],
+    "items": [
+      {
+        "work": "plls",
+        "seed": 3162575028,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {
+          "bg": "solid"
+        },
+        "palSel": "auto",
+        "palName": "Itten III — Red & Teal",
+        "drop": 1796756695301,
+        "palId": 33,
+        "palColors": [
+          "#c0392b",
+          "#2a7f6f",
+          "#1a6a5a",
+          "#a93226"
+        ],
+        "addedAt": 1797089789131,
+        "code": {
+          "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "plls",
+        "seed": 1330222053,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {
+          "bg": "solid"
+        },
+        "palSel": "auto",
+        "palName": "Science",
+        "drop": 1796756695301,
+        "palId": 1,
+        "palColors": [
+          "#ffe819",
+          "#000000"
+        ],
+        "addedAt": 1797089789917,
+        "code": {
+          "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      }
+    ],
     "drop": {
       "work": "plls",
       "format": "horizontal",
