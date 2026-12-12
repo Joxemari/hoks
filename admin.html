@@ -837,6 +837,7 @@ function switchTab(name){
   document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
   $('tab-'+name).classList.add('active');
+  if(name==='batches'&&typeof loadBatches==='function'&&getToken())loadBatches();
 }
 
 // ── LOAD ──────────────────────────────────────────────
@@ -1038,6 +1039,9 @@ function getBatches(){try{return JSON.parse(localStorage.getItem(BATCH_KEY)||'[]
 // ── LOTES ─────────────────────────────────────────────
 // Viven en data/batches.json y se llenan desde el laboratorio. Aquí se revisan.
 let batches = [];
+// Los drops cambian desde otras páginas (el drop, el móvil): se releen al
+// entrar en la pestaña y al volver a esta ventana, no solo al cargar.
+window.addEventListener('focus',()=>{ if(document.querySelector('.tab-btn.active[data-tab="batches"]')) loadBatches(); });
 function loadBatches(){ ghRead('batches.json').then(d => { batchesOk = Array.isArray(d); batches = batchesOk ? d : []; renderBatches(); renderWorks(); }).catch(() => { batchesOk = false; renderWorks(); }); }
 // Cada acción del panel es una operación sobre lo que hay en main, no una
 // copia entera: el laboratorio escribe en el mismo archivo (piezas apartadas,
