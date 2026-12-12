@@ -208,6 +208,56 @@
           "algo": "d805a7b698bdc2526a57f48b2d388898a8028831",
           "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
         }
+      },
+      {
+        "work": "dtk",
+        "seed": 143243419,
+        "format": "square",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Homage",
+        "drop": 1797096382560,
+        "palId": 22,
+        "palColors": [
+          "#fef9c6",
+          "#ffcc4d",
+          "#f5b800",
+          "#56a1c4",
+          "#4464a1",
+          "#ee726b",
+          "#df5f50",
+          "#5a3034"
+        ],
+        "addedAt": 1797096977194,
+        "code": {
+          "algo": "d805a7b698bdc2526a57f48b2d388898a8028831",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "dtk",
+        "seed": 4237640706,
+        "format": "square",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Troll",
+        "drop": 1797096382560,
+        "palId": 7,
+        "palColors": [
+          "#294984",
+          "#6ca0a7",
+          "#ffc789",
+          "#df5f50",
+          "#5a3034",
+          "#fff1dd"
+        ],
+        "addedAt": 1797096978571,
+        "code": {
+          "algo": "d805a7b698bdc2526a57f48b2d388898a8028831",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
       }
     ],
     "drop": {
