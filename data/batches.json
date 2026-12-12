@@ -771,6 +771,74 @@
           "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
           "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
         }
+      },
+      {
+        "work": "krrtk",
+        "seed": 806595405,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Sheets",
+        "drop": 1797096064531,
+        "palId": 10,
+        "palColors": [
+          "#025760",
+          "#7fd0d3",
+          "#b3ead7",
+          "#eff7f5",
+          "#fae9c1",
+          "#f8ca75",
+          "#e88d44"
+        ],
+        "addedAt": 1797096162254,
+        "code": {
+          "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "krrtk",
+        "seed": 3653425920,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Light",
+        "drop": 1797096064531,
+        "palId": 13,
+        "palColors": [
+          "#00b2b4",
+          "#fdd35b",
+          "#3b4696",
+          "#f4737d",
+          "#333333"
+        ],
+        "addedAt": 1797096162987,
+        "code": {
+          "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "krrtk",
+        "seed": 3678278514,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Science",
+        "drop": 1797096064531,
+        "palId": 1,
+        "palColors": [
+          "#ffe819",
+          "#000000"
+        ],
+        "addedAt": 1797096164163,
+        "code": {
+          "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
       }
     ],
     "drop": {
