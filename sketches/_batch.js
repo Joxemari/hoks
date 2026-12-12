@@ -346,6 +346,15 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
       // del panel, así que va en el panel.
       `<button class="hb-btn hb-take" id="hb-add">+ Al lote<kbd>a</kbd></button>` +
       `<div class="hb-strip" id="hb-strip"></div>` +
+      // El grano de la impresión. La obra lleva el suyo (su receta), pero cómo
+      // sale en papel no se sabe hasta imprimirlo: a 300 dpi cada grano es un
+      // bloque de varios píxeles (conserva su tamaño respecto a la obra), y la
+      // tinta y el papel lo pueden empastar o perder. Esto solo cambia el
+      // archivo que se descarga: ni la pieza, ni su receta, ni lo publicado.
+      // El nombre del archivo lo dice, para no confundir pruebas con la obra.
+      `<div class="hb-row"><select id="hb-grain" title="Solo el archivo de impresión: la obra publicada no cambia">` +
+      `<option value="">grano · el de la obra</option><option value="0.5">grano · suave</option><option value="0">sin grano</option>` +
+      `</select></div>` +
       `<div class="hb-row hb-exprow"><select id="hb-res">` +
       global.HOKS.SHEET_IDS.map(id => `<option value="${id}"${id === global.HOKS.DEFAULT_SHEET ? ' selected' : ''} title="${id} a 300 dpi">${id}</option>`).join('') +
       `</select><button class="hb-btn" id="hb-dl" title="El archivo de impresión: cada pieza re-renderizada al pliego elegido, a 300 dpi">↓ Impresión</button>` +
@@ -558,15 +567,17 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
       // Nunca un pliego en blanco: si el algoritmo de una pieza no carga, se dice.
       const sin = await ensureWorks(b.items);
       if (sin.length) { note('⚠ no carga el algoritmo de ' + [...new Set(sin.map(it => it.work))].join(', ') + ': no se exporta nada'); return; }
-      note(`generando ${b.items.length} PNG a ${sheet} · 300 dpi…`);
+      const gv = $('hb-grain').value, gTag = gv === '' ? '' : gv === '0' ? '_sin-grano' : '_grano-suave';
+      const forPrint = it => gv === '' ? it : { ...it, params: { ...(it.params || {}), grainScale: Number(gv) } };
+      note(`generando ${b.items.length} PNG a ${sheet} · 300 dpi${gv === '' ? '' : gv === '0' ? ' · sin grano' : ' · grano suave'}…`);
       // exportPrint re-renderiza a tamaño de papel (no reescala) y avisa si el
       // navegador no puede con ese lienzo.
       b.items.forEach((it, i) => setTimeout(() => {
         try {
           global.HOKS.exportPrint({
-            name: `${b.name.replace(/\s+/g, '_')}_${i + 1}_${it.work}_${it.seed}`,
+            name: `${b.name.replace(/\s+/g, '_')}_${i + 1}_${it.work}_${it.seed}${gTag}`,
             fmt: it.format || 'square', sheet,
-            render: (ctx, W, H) => renderRecipe(ctx, W, H, it, palettes),
+            render: (ctx, W, H) => renderRecipe(ctx, W, H, forPrint(it), palettes),
           });
         } catch (e) { note('⚠ ' + e.message); }
         if (i === b.items.length - 1) note('');
