@@ -351,6 +351,29 @@
           "algo": "d805a7b698bdc2526a57f48b2d388898a8028831",
           "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
         }
+      },
+      {
+        "work": "dtk",
+        "seed": 3433987341,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Escape",
+        "drop": 1797096244480,
+        "palId": 14,
+        "palColors": [
+          "#f3e17e",
+          "#dd483c",
+          "#4b8a5f",
+          "#0d150b",
+          "#faf8e2"
+        ],
+        "addedAt": 1797096929069,
+        "code": {
+          "algo": "d805a7b698bdc2526a57f48b2d388898a8028831",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
       }
     ],
     "drop": {
