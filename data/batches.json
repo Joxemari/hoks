@@ -1,5 +1,22 @@
 [
   {
+    "id": 1797096064531,
+    "name": "drop · KRRTK · todas · 2026-12-12",
+    "status": "open",
+    "created": 1797096064531,
+    "items": [],
+    "drop": {
+      "work": "krrtk",
+      "format": "horizontal",
+      "pal": {
+        "modo": "todas"
+      },
+      "n": 144,
+      "base": 2768628425,
+      "params": {}
+    }
+  },
+  {
     "id": 1796756695301,
     "name": "drop · PLLS · todas · liso · 2026-12-08",
     "status": "open",
