@@ -173,6 +173,31 @@
           "algo": "d805a7b698bdc2526a57f48b2d388898a8028831",
           "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
         }
+      },
+      {
+        "work": "dtk",
+        "seed": 1200246576,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Slussen",
+        "drop": 1797096244480,
+        "palId": 27,
+        "palColors": [
+          "#fafafa",
+          "#f398c3",
+          "#f44e24",
+          "#f4d730",
+          "#23b247",
+          "#2a76d3",
+          "#0a0a0a"
+        ],
+        "addedAt": 1797096897056,
+        "code": {
+          "algo": "d805a7b698bdc2526a57f48b2d388898a8028831",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
       }
     ],
     "drop": {
