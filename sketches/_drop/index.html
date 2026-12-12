@@ -202,7 +202,8 @@
 const $ = id => document.getElementById(id);
 const E = HOKS;
 const Q = new URLSearchParams(location.search);
-let OPEN_ID = parseInt(Q.get('open'), 10) || null;   // ?open=<id>: el panel abre un drop
+let OPEN_ID = parseInt(Q.get('open'), 10) || null;
+const urlOpen = () => parseInt(new URLSearchParams(location.search).get('open'), 10) || null;   // ?open=<id>: el panel abre un drop
 // Lo que no es pantalla —paleta, seeds, receta— vive en core.js: el móvil
 // (movil.html) elige sobre el mismo drop y tiene que pintar lo mismo.
 const D = HOKSDROP;
@@ -329,7 +330,19 @@ function noSignal(cv) {
   }
   size(); frame();
 }
-$('newDrop').onclick = () => { drop = null; batch.openLot(null); listDrops(); schedulePreview(); };
+function closeDrop(fromHistory) {
+  if (!fromHistory && urlOpen()) history.pushState({ open: null }, '', location.pathname);
+  drop = null; queue.length = 0; figs = []; batch.openLot(null); listDrops(); schedulePreview();
+}
+$('newDrop').onclick = () => closeDrop();
+window.addEventListener('popstate', e => {
+  const st = e.state || {};
+  if (lupaI >= 0 && !st.lupa) shutLupa();
+  const id = urlOpen();
+  if (id && (!drop || drop.id !== id)) { const b = batch.all.find(x => x.id === id); if (b) openDrop(b, true); }
+  else if (!id && drop) closeDrop(true);
+});
+history.replaceState({ open: urlOpen() }, '');
 
 // ── Lanzar ───────────────────────────────────────────────────────────────────
 $('launch').onclick = () => {
@@ -349,10 +362,13 @@ const queue = [];
 let pumping = false;
 function pump() {
   if (pumping) return; pumping = true;
+  // Una pieza que falla no puede parar la cola: antes, un error dejaba
+  // `pumping` en true y el grid no volvía a pintar nada en toda la sesión (pasaba
+  // al cerrar un drop con la cola a medias y abrir otro: solo rayas).
   const step = () => {
     const f = queue.shift();
     if (!f) { pumping = false; return; }
-    if (!f.drawn) drawThumb(f);
+    try { if (!f.drawn && drop && figs.includes(f)) drawThumb(f); } catch (e) { console.warn('drop: no se pudo pintar #' + f.seed, e); }
     setTimeout(step, 0);
   };
   step();
@@ -372,7 +388,12 @@ function drawThumb(f) {
   f.pal.textContent = f.res && f.res.pal ? f.res.pal.name : '';
 }
 
-function openDrop(b) {
+// ── Historial ────────────────────────────────────────────────────────────────
+// Abrir un drop y abrir la lupa dejan su paso en el historial, así el «atrás»
+// del navegador cierra la lupa y luego el drop, en vez de salir de la página
+// (antes, al lanzar un drop y dar atrás se volvía al panel).
+function openDrop(b, fromHistory) {
+  if (!fromHistory && urlOpen() !== b.id) history.pushState({ open: b.id }, '', '?open=' + b.id);
   drop = b; batch.openLot(b.id);
   const d = b.drop, A = E[d.work.toUpperCase()];
   $('ttl').firstChild.textContent = b.name;
@@ -434,6 +455,7 @@ function cols() {
 
 // ── La lupa ──────────────────────────────────────────────────────────────────
 function openLupa(i) {
+  if (lupaI < 0) history.pushState({ open: drop && drop.id, lupa: 1 }, '', location.search || location.pathname);
   lupaI = Math.max(0, Math.min(figs.length - 1, i));
   const f = figs[lupaI], d = drop.drop, A = E[d.work.toUpperCase()];
   const dims = E.previewDims(d.format);
@@ -453,7 +475,9 @@ function lupaPickBtn() {
   $('lupaPick').textContent = on ? '✓ Elegida · quitar' : 'Elegir';
 }
 $('lupaPick').onclick = () => { if (lupaI >= 0) toggle(figs[lupaI]); };
-function closeLupa() { $('lupa').classList.remove('on'); if (lupaI >= 0) setFocus(lupaI); lupaI = -1; }
+function shutLupa() { $('lupa').classList.remove('on'); if (lupaI >= 0) setFocus(lupaI); lupaI = -1; }
+// Cerrar la lupa es deshacer su paso en el historial: así «atrás» y Esc hacen lo mismo.
+function closeLupa() { if (history.state && history.state.lupa) history.back(); else shutLupa(); }
 
 // ── Teclado ──────────────────────────────────────────────────────────────────
 document.addEventListener('keydown', e => {

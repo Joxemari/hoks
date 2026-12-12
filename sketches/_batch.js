@@ -620,7 +620,17 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
     // Publicar: el lote es la curaduría, así que la galería pública se alimenta
     // de aquí y no de un botón suelto en la página de obra. La imagen se fabrica
     // ahora, desde la receta, a la resolución del sitio.
+    // Mientras se publica, salir de la página (atrás, cerrar, recargar) corta
+    // la publicación: las imágenes se pintan aquí y el commit va al final, así
+    // que en GitHub no queda nada a medias, pero tampoco nada hecho. Se avisa.
+    let publishing = false;
+    global.addEventListener && global.addEventListener('beforeunload', e => { if (publishing) { e.preventDefault(); e.returnValue = ''; } });
     async function publish() {
+      if (publishing) return;
+      publishing = true;
+      try { return await publishNow(); } finally { publishing = false; }
+    }
+    async function publishNow() {
       const b = openBatch(); if (!b || !b.items.length) return;
       const pending = b.items.filter(it => !it.published);
       if (!pending.length) { toast('Todo el lote ya está publicado'); return; }
