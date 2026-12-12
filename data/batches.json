@@ -965,6 +965,92 @@
           "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
           "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
         }
+      },
+      {
+        "work": "plls",
+        "seed": 1106881062,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {
+          "bg": "solid"
+        },
+        "palSel": "auto",
+        "palName": "Right",
+        "drop": 1796756695301,
+        "palId": 26,
+        "palColors": [
+          "#4464a1",
+          "#62b6de",
+          "#b3dce0",
+          "#fafafa",
+          "#ffc5c7",
+          "#ee726b",
+          "#cd1440"
+        ],
+        "addedAt": 1797089888369,
+        "code": {
+          "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "plls",
+        "seed": 4247981316,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {
+          "bg": "solid"
+        },
+        "palSel": "auto",
+        "palName": "Slussen",
+        "drop": 1796756695301,
+        "palId": 27,
+        "palColors": [
+          "#fafafa",
+          "#f398c3",
+          "#f44e24",
+          "#f4d730",
+          "#23b247",
+          "#2a76d3",
+          "#0a0a0a"
+        ],
+        "addedAt": 1797089889191,
+        "code": {
+          "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "plls",
+        "seed": 3192670960,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {
+          "bg": "solid"
+        },
+        "palSel": "auto",
+        "palName": "Ten",
+        "drop": 1796756695301,
+        "palId": 24,
+        "palColors": [
+          "#fffbe6",
+          "#050505",
+          "#abcd5e",
+          "#29ac9f",
+          "#14976b",
+          "#b3dce0",
+          "#62b6de",
+          "#2b67af",
+          "#f589a3",
+          "#ef562f",
+          "#fc8405",
+          "#f9d531"
+        ],
+        "addedAt": 1797089890357,
+        "code": {
+          "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
       }
     ],
     "drop": {
