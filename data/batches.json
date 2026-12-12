@@ -100,6 +100,56 @@
           "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
           "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
         }
+      },
+      {
+        "work": "plls",
+        "seed": 1851450768,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {
+          "bg": "solid"
+        },
+        "palSel": "auto",
+        "palName": "Wheel",
+        "drop": 1796756695301,
+        "palId": 19,
+        "palColors": [
+          "#ffe140",
+          "#ffa922",
+          "#1bc0c6",
+          "#2484ae",
+          "#134e6e"
+        ],
+        "addedAt": 1797089802553,
+        "code": {
+          "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "plls",
+        "seed": 36869315,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {
+          "bg": "solid"
+        },
+        "palSel": "auto",
+        "palName": "Mondrian",
+        "drop": 1796756695301,
+        "palId": 2,
+        "palColors": [
+          "#0a0a0a",
+          "#f7f3f2",
+          "#0077e1",
+          "#f5d216",
+          "#fc3503"
+        ],
+        "addedAt": 1797089804171,
+        "code": {
+          "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
       }
     ],
     "drop": {
