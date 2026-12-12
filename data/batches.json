@@ -4,7 +4,29 @@
     "name": "drop · DTK · todas · 2026-12-12",
     "status": "open",
     "created": 1797096382560,
-    "items": [],
+    "items": [
+      {
+        "work": "dtk",
+        "seed": 2062525979,
+        "format": "square",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Meta",
+        "drop": 1797096382560,
+        "palId": 8,
+        "palColors": [
+          "#226699",
+          "#dd2e44",
+          "#ffcc4d"
+        ],
+        "addedAt": 1797096387296,
+        "code": {
+          "algo": "d805a7b698bdc2526a57f48b2d388898a8028831",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      }
+    ],
     "drop": {
       "work": "dtk",
       "format": "square",
