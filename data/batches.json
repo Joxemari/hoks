@@ -220,6 +220,73 @@
           "algo": "d805a7b698bdc2526a57f48b2d388898a8028831",
           "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
         }
+      },
+      {
+        "work": "dtk",
+        "seed": 69601259,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Play",
+        "drop": 1797096244480,
+        "palId": 15,
+        "palColors": [
+          "#e20404",
+          "#fcd202",
+          "#ffffff",
+          "#000000"
+        ],
+        "addedAt": 1797096906347,
+        "code": {
+          "algo": "d805a7b698bdc2526a57f48b2d388898a8028831",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "dtk",
+        "seed": 3270941101,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Repetition",
+        "drop": 1797096244480,
+        "palId": 16,
+        "palColors": [
+          "#2c2060",
+          "#4bd3e5",
+          "#fffbe6",
+          "#ffd919",
+          "#ff4f19"
+        ],
+        "addedAt": 1797096907122,
+        "code": {
+          "algo": "d805a7b698bdc2526a57f48b2d388898a8028831",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "dtk",
+        "seed": 1422645258,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Itten III — Red & Teal",
+        "drop": 1797096244480,
+        "palId": 33,
+        "palColors": [
+          "#c0392b",
+          "#2a7f6f",
+          "#1a6a5a",
+          "#a93226"
+        ],
+        "addedAt": 1797096909255,
+        "code": {
+          "algo": "d805a7b698bdc2526a57f48b2d388898a8028831",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
       }
     ],
     "drop": {
