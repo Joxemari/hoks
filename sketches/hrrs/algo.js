@@ -5255,6 +5255,9 @@
       // (vuelta 165: el tramo entero, no solo su punta. Con tramos de hasta 6 bandas, la punta caía libre al otro lado de un trazo y el
       //  tramo lo cruzaba; `pon` partía entonces el trazo en trozos —medido: trazo mediano 13 bandas; el original, 25—. Ahora el tramo
       //  se para en el primer punto donde se arrima a otro, y ahí muere.)
+      // (vuelta 172: un cabo que va a morir llega a un pelo, no se queda a un palmo. `tope` se para donde algo queda a menos de 1,1 D —a
+      //  media banda del otro—; desde ahí se avanza en pasitos hasta que el corte queda a medio trazo más un pelo del eje ajeno)
+      const aPelo = (q, ang, yo) => { let r = q; for (let i = 0; i < 24; i++) { const n = { x: r.x + Math.cos(ang) * W / 16, y: r.y + Math.sin(ang) * W / 16 }; let dm = Infinity; for (const t of trazos) if (t !== yo) dm = min(dm, dPl(n, t.pts)); if (dm < W / 2 + g * 1.15) break; r = n; } return r; };
       const tope = (a, q, salta) => { const L = hypot(q.x - a.x, q.y - a.y), n = max(1, Math.ceil(L / (W / 3)));
         for (let i = 1; i <= n; i++) { const u = i / n; if (u * L < salta) continue; const r = { x: a.x + (q.x - a.x) * u, y: a.y + (q.y - a.y) * u }; if (!libreQ(r)) return { q: r, choca: true }; } return { q, choca: false }; };
       // SE QUEDA CORTO (vuelta 158; el autor a las 13:40: «puede que alguna se quede corta y la distancia sea mayor»). Medido en el original
@@ -5293,10 +5296,10 @@
         // nadie—; en el original, el 19 %. Si el que busca acaba libre, mira delante —a menos de 70° de su rumbo y de 10 bandas— el trazo más
         // cercano al que llegue de frente (cruzándolo a 35° o más), y va recto hasta él.
         if (busca && !murio && out.length >= 2) { let best = null, bd = Infinity; const q0 = out[out.length - 1], a0 = Math.atan2(q0.y - out[out.length - 2].y, q0.x - out[out.length - 2].x);
-          for (const t of trazos) for (const r of blancos(t)) { const dd = hypot(r.x - q0.x, r.y - q0.y); if (dd < W * 1.5 || dd > W * 10) continue; const at = Math.atan2(r.y - q0.y, r.x - q0.x); if (abs(Math.atan2(Math.sin(at - a0), Math.cos(at - a0))) > 70 * RAD) continue;
+          for (const t of trazos) for (const r of blancos(t)) { const dd = hypot(r.x - q0.x, r.y - q0.y); if (dd < W * 1.5 || dd > W * 14) continue; const at = Math.atan2(r.y - q0.y, r.x - q0.x); if (abs(Math.atan2(Math.sin(at - a0), Math.cos(at - a0))) > 80 * RAD) continue;
             { const cosc = abs(r.tx * Math.cos(at) + r.ty * Math.sin(at)) / (hypot(r.tx, r.ty) || 1e-9); if (cosc > Math.cos(35 * RAD)) continue; }
             if (dd < bd) { bd = dd; best = r; } }
-          if (best) { const qf = { x: q0.x + (best.x - q0.x) * (1 + W / bd), y: q0.y + (best.y - q0.y) * (1 + W / bd) }, tp = tope(q0, qf, 0); if (tp.choca) { out.push(tp.q); corta(out); } } }
+          if (best) { const qf = { x: q0.x + (best.x - q0.x) * (1 + W / bd), y: q0.y + (best.y - q0.y) * (1 + W / bd) }, tp = tope(q0, qf, 0); if (tp.choca) { out.push(aPelo(tp.q, Math.atan2(qf.y - q0.y, qf.x - q0.x), null)); corta(out); } } }
         return out; };
       // EL NUDO TUMBADO (vuelta 159). Medido en el original (composicion.py): el conjunto es un nudo alargado 2,1 veces a 32° —más
       // tumbado que de pie— que cruza el 93 % del ancho y el 74 % del alto; la otra estampa de la familia, tumbada en horizontal (1,6).
@@ -5398,10 +5401,10 @@
       //  dos cabos)
       for (const t of trazos) for (const fin of [false, true]) { const P = t.pts; if (P.length < 2) continue; const e = fin ? P[P.length - 1] : P[0], e2 = fin ? P[P.length - 2] : P[1];
         if (trazos.some(o => o !== t && dPl(e, o.pts) < D * 1.6)) continue; const a0 = Math.atan2(e.y - e2.y, e.x - e2.x); let best = null, bd = Infinity;
-        for (const o of trazos) { if (o === t) continue; for (const r of blancos(o)) { const dd = hypot(r.x - e.x, r.y - e.y); if (dd < W * 1.2 || dd > W * 8) continue; const at = Math.atan2(r.y - e.y, r.x - e.x); if (abs(Math.atan2(Math.sin(at - a0), Math.cos(at - a0))) > 60 * RAD) continue;
+        for (const o of trazos) { if (o === t) continue; for (const r of blancos(o)) { const dd = hypot(r.x - e.x, r.y - e.y); if (dd < W * 1.2 || dd > W * 12) continue; const at = Math.atan2(r.y - e.y, r.x - e.x); if (abs(Math.atan2(Math.sin(at - a0), Math.cos(at - a0))) > 80 * RAD) continue;
           if (abs(r.tx * Math.cos(at) + r.ty * Math.sin(at)) / (hypot(r.tx, r.ty) || 1e-9) > Math.cos(35 * RAD)) continue; if (dd < bd) { bd = dd; best = r; } } }
         if (!best) continue; const qf = { x: e.x + (best.x - e.x) * (1 + W / bd), y: e.y + (best.y - e.y) * (1 + W / bd) }, tp = tope(e, qf, 0); if (!tp.choca) continue;
-        const pl = fin ? P.concat([tp.q]) : [tp.q].concat(P); if (!sePisa(pl)) { t.pts = pl; t.segs = segsDe(pl); } }
+        const qq = aPelo(tp.q, Math.atan2(qf.y - e.y, qf.x - e.x), t), pl = fin ? P.concat([qq]) : [qq].concat(P); if (!sePisa(pl)) { t.pts = pl; t.segs = segsDe(pl); } }
       // (sin garfios: un último tramo de menos de 1,5 bandas que tuerce más de 30° se lee como un gancho en la punta —de cerca, ninguno de
       //  los cabos del original lo tiene—. Se quita ese tramo; si el cabo deja de tocar, queda libre, que es mejor que un gancho)
       for (const t of trazos) for (let rep = 0; rep < 2; rep++) for (const fin of [false, true]) { const P = t.pts; if (P.length < 3) continue; const a = fin ? P[P.length - 1] : P[0], b = fin ? P[P.length - 2] : P[1], c = fin ? P[P.length - 3] : P[2];

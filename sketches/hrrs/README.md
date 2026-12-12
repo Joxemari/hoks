@@ -6347,6 +6347,11 @@ a 8, como el original. Acierto medio: del 66,7 al 70,9 %. Distancia común: 92,4
 Un cabo que queda en el aire prueba un último tramo recto hasta un costado. Coste medido: cabos libres del 36 al 48 %, porque muchos
 «muertos» lo estaban contra el cabo de otro, que ya no vale. Acierto medio: del 70,9 al 67,6 %. Distancia común: 91,5 %. Batería limpia.
 
+**Vuelta 172 — el cabo que va a morir llega a un pelo.** El último tramo se paraba a 1,1 D del otro trazo, a medio palmo; ahora avanza a
+pasitos hasta quedar a medio trazo más un pelo de su eje. El tramo final busca más lejos: 14 bandas y 80°, antes 10 y 70°. Cabos libres:
+del 48 al 37 %, sin volver a cabo contra cabo. Acierto medio: del 67,6 al 72,6 %, el más alto hasta ahora. Distancia común: 92,0 %. Batería
+limpia.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
