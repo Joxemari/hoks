@@ -4,7 +4,29 @@
     "name": "drop · KRRTK · todas · 2026-12-12",
     "status": "open",
     "created": 1797096064531,
-    "items": [],
+    "items": [
+      {
+        "work": "krrtk",
+        "seed": 2751916352,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Morning",
+        "drop": 1797096064531,
+        "palId": 4,
+        "palColors": [
+          "#ffd919",
+          "#262104",
+          "#fffbe6"
+        ],
+        "addedAt": 1797096069580,
+        "code": {
+          "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      }
+    ],
     "drop": {
       "work": "krrtk",
       "format": "horizontal",
