@@ -311,7 +311,9 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
     const path = 'data/' + it.work + '/' + (it.seed >>> 0) + '-' + savedAt + '.' + PUB_EXT;
     const bin = atob(c.toDataURL(PUB_TYPE, PUB_Q).split(',')[1]);
     const bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    return { res, path, bytes, entry: { seed: it.seed, src: path, w: d.W, h: d.H, savedAt,
+    const thumb = path.replace(/\.jpg$/, '-t.jpg');
+    return { res, path, bytes, thumb, thumbBytes: GH().thumbBytes(c, d.W, d.H),
+             entry: { seed: it.seed, src: path, thumb, w: d.W, h: d.H, savedAt,
                                         recipe: recipeOf(it, res.pal), code: code || {} } };
   }
 
@@ -662,7 +664,7 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
         // publicación entra a la vez, el índice se rehace sobre lo nuevo en vez
         // de pisarla, y nunca queda una entrada sin su imagen.
         try {
-          const files = {}; made.forEach(x => { files[x.m.path] = x.m.bytes; });
+          const files = {}; made.forEach(x => { files[x.m.path] = x.m.bytes; files[x.m.thumb] = x.m.thumbBytes; });
           await GH().commit({ files, json: { ['data/' + work + '.json']: cur => {
             if (cur !== undefined && !Array.isArray(cur)) throw new Error(work + '.json no es una lista: no se escribe encima');
             return made.map(x => x.m.entry).concat(cur || []);

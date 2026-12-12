@@ -279,7 +279,7 @@ nav.hoks-top {
   padding: 0 1.6rem; height: 52px;
   background: var(--paper); border-bottom: 1px solid var(--line);
 }
-.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; padding: 10px; margin: -10px; }
 .nav-logo .mark {
   width: 27px; height: 25px; background: var(--ink);
   -webkit-mask: url("${MONO}") center/contain no-repeat;
@@ -294,8 +294,11 @@ nav.hoks-top {
   text-transform: uppercase; background: var(--red); color: #fff;
   padding: 3px 8px; border-radius: 3px; cursor: pointer;
 }
+/* Zona de toque de 44 px (la guía de iOS y Android) con el mismo dibujo de
+   28 × 20: el relleno agranda el botón y el margen negativo lo deja donde estaba. */
 .nav-burger {
-  width: 28px; height: 20px; background: none; border: 0; padding: 0; cursor: pointer;
+  width: 44px; height: 44px; box-sizing: border-box; padding: 12px 8px; margin: -12px -8px;
+  background: none; border: 0; cursor: pointer;
   display: flex; flex-direction: column; justify-content: center; gap: 5px;
 }
 .nav-burger span { display: block; height: 2px; background: var(--blue); transition: transform .2s, opacity .2s; }
@@ -334,18 +337,18 @@ nav.hoks-top {
 .nav-drawer .d-em { display: inline-block; width: 20px; font-size: 15px; line-height: 1; }
 .nav-drawer .d-sep { height: 1px; background: rgba(255,255,255,0.18); margin: 15px 0; }
 .nav-drawer .d-close {
-  position: absolute; top: 24px; right: 26px; width: 22px; height: 22px;
+  position: absolute; top: 13px; right: 15px; width: 44px; height: 44px;
   background: none; border: 0; padding: 0; cursor: pointer;
 }
 .nav-drawer .d-close::before, .nav-drawer .d-close::after {
-  content: ''; position: absolute; top: 10px; left: 0; width: 22px; height: 2px; background: #fff;
+  content: ''; position: absolute; top: 21px; left: 11px; width: 22px; height: 2px; background: #fff;
 }
 .nav-drawer .d-close::before { transform: rotate(45deg); }
 .nav-drawer .d-close::after { transform: rotate(-45deg); }
 .nav-drawer .d-lang { display: flex; gap: 16px; margin-top: 10px; }
 .nav-drawer .d-lang button {
   font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
-  color: rgba(255,255,255,0.7); background: none; border: 0; padding: 0; cursor: pointer;
+  color: rgba(255,255,255,0.7); background: none; border: 0; padding: 14px 4px; margin: -14px -4px; cursor: pointer;
   transition: color .15s;
 }
 .nav-drawer .d-lang button:hover, .nav-drawer .d-lang button.active { color: var(--acid); }
@@ -357,12 +360,14 @@ nav.hoks-top {
 
 /* Footer */
 .site-footer {
+  /* Abajo del todo aunque la página sea corta (body es flex en columna). */
+  margin-top: auto;
   padding: 1.2rem 1.6rem; border-top: 1px solid var(--line);
   display: flex; align-items: center; justify-content: space-between; background: var(--paper);
 }
 .footer-copy { font-family: var(--mono); font-size: 10px; color: var(--mut); letter-spacing: 0.1em; }
 .footer-links { display: flex; gap: 1.4rem; }
-.footer-links a { font-family: var(--mono); font-size: 10px; color: var(--mut); text-decoration: none; letter-spacing: 0.1em; text-transform: uppercase; transition: color .15s; }
+.footer-links a { font-family: var(--mono); font-size: 10px; color: var(--mut); text-decoration: none; letter-spacing: 0.1em; text-transform: uppercase; transition: color .15s; padding: 16px 6px; margin: -16px -6px; }
 .footer-links a:hover { color: var(--ink); }
 `;
 

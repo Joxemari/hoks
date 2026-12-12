@@ -17,7 +17,8 @@ webfont: **League Spartan** (Google Fonts), cargada desde `nav.js`.
 
 **Sistema de diseño (2026).** El sitio dejó atrás el "Courier New único" por un
 lenguaje de dos voces: **League Spartan** (display — títulos, nombres de familia,
-botones) + **Courier New** (captions, datos, operativa). Paleta en tokens `:root`
+botones) + **la mono del sistema** (captions, datos, operativa: `--mono`, SF Mono /
+Consolas / Menlo según el equipo; el laboratorio sigue en Courier New). Paleta en tokens `:root`
 que inyecta `nav.js` en todas las páginas: `--paper #fbfbfa`, `--ink #0a0a0a`,
 `--blue #000ef7`, `--acid #dcff32`, `--line #e7e5df`, `--mut #8a8983`,
 `--body #26251f`, `--red #c0392b`. El nav es un **cajón azul** que entra desde la
@@ -273,8 +274,8 @@ redeploy de Pages.
   —publicadas o no— y marca `· (fuera de la web)` las que no lo están: el lab es
   la mesa de trabajo, y esconder lo inactivo escondía justo el trabajo en curso.
   Activar una familia es, por tanto, un clic en el panel y nada más: ni tocar
-  `nav.js`, ni la landing, ni escribir un `<slug>.html`. Hoy activas: **plls,
-  krrtk, dtk, dtkrt y trzs** (ECLPS está graduada pero apagada, sin lote). Lo que sí hace falta antes es que la obra esté en
+  `nav.js`, ni la landing, ni escribir un `<slug>.html`. Hoy activas (12 de diciembre de 2026): **plls, krrtk y dtk**; DTKRT, TRZS
+  y ECLPS están graduadas pero apagadas. Lo que sí hace falta antes es que la obra esté en
   el registro (**+ Add Family**) y graduada, o saldrá sin celdas demo.
 - **`palettes.json`** — Paletas con `colors`, `active`, `tags`, `notes`. Mezcla
   sets de Roni Kaufman (color_pals) y series Itten (contraste complementario).
