@@ -173,7 +173,12 @@ familia, formato y paleta a **`sketches/_drop/`**: se elige cuántas (48–300 o
 las que sean), se lanza —sin vista previa: no se ve ninguna pieza antes de lanzar, para no enamorarse de una suelta— (crea el lote con
 `lote.drop`, la receta de la tirada), y se repasan todas en el grid —clic o
 espacio elige, intro abre la lupa— para quedarse con las que valen. Lo elegido es
-el lote: impresión, cartelas y publicar salen de ahí. **Lo publicado sale de
+el lote: impresión, cartelas y publicar salen de ahí. **En el móvil**
+(`sketches/_drop/movil.html`, diciembre de 2026) el mismo drop se lanza y se
+repasa de una en una, **deslizando**: a la derecha se queda, a la izquierda
+fuera; al acabar, lo elegido, una segunda pasada y publicar. Lo que no es
+pantalla (paleta, seeds, receta) está en `sketches/_drop/core.js`, que usan las
+dos páginas. **Lo publicado sale de
 los lotes**: borrar un lote en el panel quita sus piezas de la web.
 
 Motor compartido (`_engine.js`: Rng, mesh
