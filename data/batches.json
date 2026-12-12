@@ -875,7 +875,11 @@
           "#cd1440",
           "#fafafa"
         ],
-        "addedAt": 1797096168834
+        "addedAt": 1797096168834,
+        "code": {
+          "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
       }
     ],
     "drop": {
