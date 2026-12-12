@@ -970,10 +970,36 @@ function renderGallery(slug){
   const g=GAL[slug];
   if(!Array.isArray(g)){el.innerHTML='<div class="empty-state">No hay galería publicada para esta familia (data/'+esc(slug)+'.json)</div>';return;}
   const idx=(usage.works||[]).filter(r=>r.family===slug).length;
-  const warn=idx!==g.length?`<div class="warn">El índice de uso cuenta ${idx} y la galería tiene ${g.length}: hay filas de más o de menos en palette-usage.json.</div>`:'';
+  const warn=idx!==g.length?`<div class="warn">El índice de uso cuenta ${idx} y la galería tiene ${g.length}: hay filas de más o de menos en palette-usage.json. <button class="btn-line btn-sm" onclick="fixUsage('${slug}')">Rehacer desde la galería</button></div>`:'';
   const sinMini=g.filter(x=>x.src&&!x.thumb).length;
   const mini=sinMini?`<div class="warn">${sinMini} pieza${sinMini>1?'s':''} sin miniatura: la página de la familia baja la imagen entera en cada celda. <button class="btn-line btn-sm" onclick="makeThumbs('${slug}')">Hacer miniaturas</button></div>`:'';
   el.innerHTML=warn+mini+(g.length?`<div class="gallery-grid">${g.map((item,i)=>`<div class="gallery-item"><img loading="lazy" src="${esc(HOKSGH.pieceThumb(item))}" alt="${esc(slug)} #${esc(item.seed)}"><div class="gallery-item-footer"><span>#${esc(item.seed)}${item.recipe&&item.recipe.palette?' · '+esc(item.recipe.palette.name):''}</span><button class="gallery-del" title="borrar de la web" onclick="deleteGalleryItem('${slug}',${i})">✕</button></div></div>`).join('')}</div>`:'<div class="empty-state">Sin obra publicada</div>');
+}
+// El índice de uso de una familia, rehecho desde su galería: una fila por
+// pieza publicada, con la paleta de su receta. Quita las filas de piezas que ya
+// no están y añade las que faltan; las que cuadran se quedan como estaban (las
+// «backfill» incluidas). Hacía falta porque publicar escribía el índice aparte
+// y, si se cortaba, quedaban piezas sin fila (el primer drop de DTK).
+async function fixUsage(slug){
+  const g=GAL[slug];if(!Array.isArray(g))return;
+  const sinPal=g.filter(x=>!(x.recipe&&x.recipe.palette&&x.recipe.palette.id!=null)).length;
+  if(!confirm(`¿Rehacer las filas de ${slug.toUpperCase()} en el índice de uso desde las ${g.length} piezas de su galería?`+(sinPal?`\n\n${sinPal} pieza${sinPal>1?'s no llevan':' no lleva'} paleta en la receta: se conserva su fila si la tiene.`:'')))return;
+  const r=await ghUpdate('data/palette-usage.json',cur=>{
+    if(cur!==undefined&&!(cur&&Array.isArray(cur.works)))throw new Error('palette-usage.json no tiene la forma esperada');
+    const data=cur||{works:[]};
+    const key=x=>(x.seed>>>0)+'';
+    const inGal=new Set(g.map(key));
+    const mine=data.works.filter(w=>w.family===slug);
+    const keep=mine.filter(w=>inGal.has(key(w)));
+    const have=new Set(keep.map(key));
+    const add=g.filter(x=>!have.has(key(x))&&x.recipe&&x.recipe.palette&&x.recipe.palette.id!=null)
+      .map(x=>({family:slug,seed:x.seed>>>0,savedAt:x.savedAt||Date.now(),paletteId:x.recipe.palette.id,paletteName:x.recipe.palette.name,source:'save'}));
+    if(keep.length===mine.length&&!add.length)return undefined;
+    data.works=add.concat(data.works.filter(w=>w.family!==slug||inGal.has(key(w))));
+    data.generated=Date.now();
+    return data;
+  },'palette usage: rehecho '+slug+' desde su galería');
+  if(!r)return;if(r.data)usage=r.data;renderGallery(slug);renderWorks();toast('Índice de '+slug.toUpperCase()+' al día');
 }
 // Las piezas publicadas antes del 12 de diciembre de 2026 no tienen miniatura.
 // Se hacen aquí, desde su JPEG publicado (no se re-renderiza nada), y van en un
