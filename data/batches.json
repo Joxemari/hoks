@@ -39,23 +39,6 @@
     }
   },
   {
-    "id": 1797096291357,
-    "name": "drop · PLLS · todas · 2026-12-12",
-    "status": "open",
-    "created": 1797096291357,
-    "items": [],
-    "drop": {
-      "work": "plls",
-      "format": "square",
-      "pal": {
-        "modo": "todas"
-      },
-      "n": 96,
-      "base": 472402970,
-      "params": {}
-    }
-  },
-  {
     "id": 1797096244480,
     "name": "drop · DTK · todas · 2026-12-12",
     "status": "open",
