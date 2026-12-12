@@ -34,6 +34,8 @@ body { font-family: var(--geo); background: var(--paper); color: var(--ink); min
 .controls-left { display: flex; gap: 14px; align-items: center; flex: 1; flex-wrap: wrap; min-width: 0; }
 .controls-right { flex-shrink: 0; }
 .search-wrap { flex: 1; min-width: 160px; max-width: 320px; }
+/* En el móvil el buscador ocupa la fila: a media anchura el texto de ayuda se cortaba («or t…»). */
+@media (max-width: 560px) { .search-wrap { flex: 1 1 100%; max-width: none; } }
 .search-wrap input {
   width: 100%; background: #fff; border: 1px solid var(--line);
   border-radius: 8px; padding: 10px 14px; font-family: var(--mono);
@@ -90,7 +92,7 @@ body { font-family: var(--geo); background: var(--paper); color: var(--ink); min
 .hex-chip { font-family: var(--mono); font-size: 10px; letter-spacing: 0.03em; color: var(--mut); cursor: pointer; transition: color 0.12s; }
 .hex-chip:hover { color: var(--ink); }
 .card-actions { display: flex; gap: 2px; flex-shrink: 0; }
-.btn-icon { background: none; border: none; cursor: pointer; color: var(--mut); font-size: 13px; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; border-radius: 8px; transition: color 0.12s, background 0.12s; }
+.btn-icon { background: none; border: none; cursor: pointer; color: var(--mut); font-size: 13px; width: 40px; height: 40px; margin: -7px; display: flex; align-items: center; justify-content: center; border-radius: 8px; transition: color 0.12s, background 0.12s; }
 .btn-icon:hover { color: var(--ink); background: var(--paper); }
 .empty-state { grid-column: 1/-1; padding: 5rem 2rem; text-align: center; }
 .empty-big { font-family: var(--geo); font-size: 1.4rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--mut); margin-bottom: 6px; }

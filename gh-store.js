@@ -203,6 +203,21 @@ async function commit(spec, msg, tries) {
 // el repo, servida desde raw como los JSON); las de antes, el PNG dentro.
 const RAW = 'https://raw.githubusercontent.com/' + REPO + '/main/';
 function pieceSrc(p) { return p && (p.src ? RAW + p.src : p.dataUrl) || ''; }
+// La miniatura (desde el 12 de diciembre de 2026): 400 px de lado corto, para
+// las rejillas. Sin ella, cada celda de 200 px bajaba la pieza entera de 760.
+function pieceThumb(p) { return p && p.thumb ? RAW + p.thumb : pieceSrc(p); }
+// Las imágenes de una entrada de galería (para borrarlas con ella).
+function pieceFiles(p) { return p ? [p.src, p.thumb].filter(Boolean) : []; }
+// Una miniatura desde una imagen ya dibujada: JPEG, lado corto `short`.
+const THUMB_SHORT = 400, THUMB_Q = 0.85;
+function thumbBytes(srcCanvasOrImg, w, h) {
+  const k = THUMB_SHORT / Math.min(w, h);
+  const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
+  const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(srcCanvasOrImg, 0, 0, c.width, c.height);
+  const bin = atob(c.toDataURL('image/jpeg', THUMB_Q).split(',')[1]);
+  const out = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
 
-global.HOKSGH = { token, read, readText, put, putText, update, blobSha, commit, pieceSrc };
+global.HOKSGH = { token, read, readText, put, putText, update, blobSha, commit, pieceSrc, pieceThumb, pieceFiles, thumbBytes, RAW };
 })(window);

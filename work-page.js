@@ -27,6 +27,8 @@
   // La imagen de una pieza: las publicadas desde diciembre de 2026 la tienen en
   // su archivo (`src`, ruta en el repo); las de antes, como PNG dentro del JSON.
   const imgOf = p => p.src ? RAW.replace(/data\/$/, '') + p.src : p.dataUrl;
+  // En la rejilla, la miniatura (400 px) si la tiene; la lupa abre la pieza.
+  const thumbOf = p => p.thumb ? RAW.replace(/data\/$/, '') + p.thumb : imgOf(p);
   // Emoji por familia — el mismo lenguaje del canvas de diseño y del nav.
   const FAM_EM = { plls: '💊', krrtk: '🟥', dtk: '🟥', dtkrt: '🔵', eclps: '🌑', trzs: '🪢', bzrs: '〰️' };
 
@@ -103,6 +105,8 @@
   border: 1px solid var(--ink); background: var(--ink); color: #fff; padding: 13px 18px; border-radius: 10px; cursor: pointer; }
 .wk-gen:hover { background: #000; }
 .wk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+/* En el móvil, dos por fila: con una sola, 73 piezas eran un scroll de metros. */
+@media (max-width: 560px) { .wk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .wk-piece figcaption { font-size: 9px; } }
 .wk-piece { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; cursor: zoom-in; background: #fff; }
 .wk-piece img { width: 100%; display: block; }
 .wk-piece figcaption { font-family: var(--mono); font-size: 10px; color: var(--mut); letter-spacing: 0.05em;
@@ -283,7 +287,7 @@
 
 
     const lb = el('div', 'wk-lb');
-    const lbImg = el('img'); const lbCap = el('span', 'wk-lb-cap');
+    const lbImg = el('img'); lbImg.alt = ''; const lbCap = el('span', 'wk-lb-cap');
     lb.appendChild(lbImg); lb.appendChild(lbCap);
     lb.onclick = () => lb.classList.remove('open');
     document.body.appendChild(lb);
@@ -295,14 +299,19 @@
       .then(list => {
         const arr = list || [];
         const w = arr.find(x => x.slug === slug);
-        // Enlace a la familia siguiente por su página real (works.json), no adivinada.
-        if (nextSlug) {
-          const nw = arr.find(x => x.slug === nextSlug);
-          const nb = root.querySelector('.wk-next .nb');
-          if (nb) nb.href = (global.HOKSNAV && HOKSNAV.workHref)
-            ? HOKSNAV.workHref({ page: nw && nw.page, slug: nextSlug })
-            : (nextSlug + '.html');
-        }
+        // La familia siguiente es la siguiente ENCENDIDA, en el orden del catálogo
+        // (works.json), dando la vuelta. La tabla fija de arriba solo sirve sin
+        // red: mandaba de PLLS a DTKRT aunque DTKRT estuviera fuera de la web, y
+        // DTK no tenía siguiente.
+        const act = arr.filter(x => x && x.active);
+        const at = act.findIndex(x => x.slug === slug);
+        const nw = act.length > 1 ? act[(at + 1) % act.length] : null;
+        if (nw && nw.slug !== slug) {
+          if (!nextWrap.parentNode) { nextWrap.innerHTML = '<span class="nl">' + esc(t('next.family', 'Next family')) + '</span>'; nextWrap.appendChild(el('a', 'nb')); root.appendChild(nextWrap); }
+          const nb = nextWrap.querySelector('.nb');
+          nb.href = (global.HOKSNAV && HOKSNAV.workHref) ? HOKSNAV.workHref(nw) : (nw.page || ('work.html?w=' + nw.slug));
+          nb.innerHTML = (FAM_EM[nw.slug] || '') + ' ' + esc(nw.slug.toUpperCase()) + ' <span>→</span>';
+        } else if (nextWrap.parentNode) nextWrap.remove();
         if (!w) return;
         currentWork = w;
         if (w.name) name.textContent = w.name;
@@ -355,7 +364,9 @@
         }
         pieces.forEach((p, i) => {
           const fig = el('figure', 'wk-piece');
-          const img = el('img'); img.src = imgOf(p); img.alt = slug + ' #' + p.seed; img.loading = 'lazy';
+          // `loading` antes que `src`: al revés, el navegador ya ha pedido la imagen
+          // y lazy no sirve (en escritorio se bajaban las 73 piezas, 17 MB).
+          const img = el('img'); img.loading = 'lazy'; img.decoding = 'async'; img.alt = slug + ' #' + p.seed; img.src = thumbOf(p);
           if (p.w && p.h) { img.width = p.w; img.height = p.h; img.style.height = 'auto'; }
           fig.appendChild(img);
           fig.appendChild(el('figcaption', null, '<span>#' + esc(p.seed) + '</span><b>1/1</b>'));

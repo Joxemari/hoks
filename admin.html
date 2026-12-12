@@ -970,7 +970,31 @@ function renderGallery(slug){
   if(!Array.isArray(g)){el.innerHTML='<div class="empty-state">No hay galería publicada para esta familia (data/'+esc(slug)+'.json)</div>';return;}
   const idx=(usage.works||[]).filter(r=>r.family===slug).length;
   const warn=idx!==g.length?`<div class="warn">El índice de uso cuenta ${idx} y la galería tiene ${g.length}: hay filas de más o de menos en palette-usage.json.</div>`:'';
-  el.innerHTML=warn+(g.length?`<div class="gallery-grid">${g.map((item,i)=>`<div class="gallery-item"><img src="${esc(HOKSGH.pieceSrc(item))}" loading="lazy" alt="${esc(slug)} #${esc(item.seed)}"><div class="gallery-item-footer"><span>#${esc(item.seed)}${item.recipe&&item.recipe.palette?' · '+esc(item.recipe.palette.name):''}</span><button class="gallery-del" title="borrar de la web" onclick="deleteGalleryItem('${slug}',${i})">✕</button></div></div>`).join('')}</div>`:'<div class="empty-state">Sin obra publicada</div>');
+  const sinMini=g.filter(x=>x.src&&!x.thumb).length;
+  const mini=sinMini?`<div class="warn">${sinMini} pieza${sinMini>1?'s':''} sin miniatura: la página de la familia baja la imagen entera en cada celda. <button class="btn-line btn-sm" onclick="makeThumbs('${slug}')">Hacer miniaturas</button></div>`:'';
+  el.innerHTML=warn+mini+(g.length?`<div class="gallery-grid">${g.map((item,i)=>`<div class="gallery-item"><img loading="lazy" src="${esc(HOKSGH.pieceThumb(item))}" alt="${esc(slug)} #${esc(item.seed)}"><div class="gallery-item-footer"><span>#${esc(item.seed)}${item.recipe&&item.recipe.palette?' · '+esc(item.recipe.palette.name):''}</span><button class="gallery-del" title="borrar de la web" onclick="deleteGalleryItem('${slug}',${i})">✕</button></div></div>`).join('')}</div>`:'<div class="empty-state">Sin obra publicada</div>');
+}
+// Las piezas publicadas antes del 12 de diciembre de 2026 no tienen miniatura.
+// Se hacen aquí, desde su JPEG publicado (no se re-renderiza nada), y van en un
+// solo commit con la galería.
+async function makeThumbs(slug){
+  const g=(GAL[slug]||[]).filter(x=>x.src&&!x.thumb);if(!g.length)return;
+  if(!confirm(`¿Hacer ${g.length} miniatura${g.length>1?'s':''} de ${slug.toUpperCase()}? Se escribe en main, en un commit.`))return;
+  toast('Haciendo miniaturas…');
+  const files={},made={};
+  for(const it of g){
+    try{
+      const im=new Image();im.crossOrigin='anonymous';im.src=HOKSGH.pieceSrc(it)+'?t='+Date.now();await im.decode();
+      const p=it.src.replace(/\.jpg$/,'-t.jpg');files[p]=HOKSGH.thumbBytes(im,im.naturalWidth,im.naturalHeight);made[it.src]=p;
+    }catch(e){}
+  }
+  const n=Object.keys(made).length;if(!n){toast('No se pudo leer ninguna imagen');return;}
+  const path='data/'+slug+'.json';
+  const r=await ghCommit({files,json:{[path]:cur=>{
+    if(!Array.isArray(cur))throw new Error(slug+'.json no es una lista');
+    let k=0;cur.forEach(x=>{if(x&&made[x.src]&&!x.thumb){x.thumb=made[x.src];k++;}});return k?cur:undefined;
+  }}},'thumbs: '+n+' '+slug);
+  if(!r)return;if(r.data[path])GAL[slug]=r.data[path];renderGallery(slug);toast(n+' miniaturas hechas');
 }
 // Borrar quita la pieza de la galería y su fila del índice de uso de paletas,
 // que antes quedaba huérfana y había que quitar a mano. Se identifica por
@@ -983,7 +1007,7 @@ async function deleteGalleryItem(slug,i){
   const path='data/'+slug+'.json';let gone=[];
   const r=await ghCommit({json:{[path]:cur=>{
     if(!Array.isArray(cur))throw new Error(slug+'.json no es una lista');
-    gone=cur.filter(same).map(x=>x.src).filter(Boolean);
+    gone=cur.filter(same).flatMap(HOKSGH.pieceFiles);
     const n=cur.filter(x=>!same(x));return n.length===cur.length?undefined:n;
   }},del:()=>gone},'delete '+slug+' #'+it.seed);
   if(!r)return;
@@ -1002,7 +1026,7 @@ async function deleteGalleryItem(slug,i){
 async function clearGallery(slug){
   if(!confirm('¿Vaciar TODA la obra publicada de '+slug.toUpperCase()+'? Desaparece de la web.'))return;
   let gone=[];
-  const r=await ghCommit({json:{['data/'+slug+'.json']:cur=>{gone=(Array.isArray(cur)?cur:[]).map(x=>x.src).filter(Boolean);return [];}},del:()=>gone},'clear '+slug+' gallery');
+  const r=await ghCommit({json:{['data/'+slug+'.json']:cur=>{gone=(Array.isArray(cur)?cur:[]).flatMap(HOKSGH.pieceFiles);return [];}},del:()=>gone},'clear '+slug+' gallery');
   if(!r)return;GAL[slug]=[];renderGallery(slug);toast('Vaciada — las filas de palette-usage.json de '+slug.toUpperCase()+' quedan: quítalas si ya no aplican');
 }
 
@@ -1067,7 +1091,7 @@ async function deleteBatch(id){
     const path = 'data/' + slug + '.json'; let gone = [];
     const r = await ghCommit({ json: { [path]: cur => {
       if (!Array.isArray(cur)) throw new Error(slug + '.json no es una lista');
-      gone = cur.filter(x => seeds.has(x.seed >>> 0)).map(x => x.src).filter(Boolean);
+      gone = cur.filter(x => seeds.has(x.seed >>> 0)).flatMap(HOKSGH.pieceFiles);
       const n = cur.filter(x => !seeds.has(x.seed >>> 0)); return n.length === cur.length ? undefined : n;
     } }, del: () => gone }, 'unpublish ' + seeds.size + ' ' + slug + ' (batch ' + b.name + ' deleted)');
     if (r === null) { toast('No se pudo despublicar ' + slug.toUpperCase() + ': el lote no se borra'); return; }

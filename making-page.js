@@ -32,6 +32,12 @@
 .mo-num { display: block; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--blue); }
 .mo-lab { display: block; margin-top: 7px; font-family: var(--geo); font-weight: 700; font-size: 13.5px;
   letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); line-height: 1.2; }
+/* La página del ensayo no tenía letra propia: el párrafo de «en preparación»
+   salía en Times. La del sitio para leer es League Spartan, como en About. */
+.mo-wrap { font-family: var(--geo); }
+/* Hueco reservado antes de que llegue la imagen: sin alto, todas las figuras
+   caben a la vez en pantalla y loading=lazy las pide todas (5 MB de golpe). */
+.mo-fig img { aspect-ratio: auto 5 / 2; width: 100%; height: auto; }
 .mo-col { max-width: 600px; min-width: 0; }
 .mo-col p { font-size: 17.5px; line-height: 1.78; color: var(--body); margin: 0 0 20px; }
 .mo-col p:last-child { margin-bottom: 0; }

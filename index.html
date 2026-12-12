@@ -73,6 +73,7 @@
   html{scroll-behavior:smooth}
   body{font-family:var(--geo); background:var(--paper); color:var(--ink); overflow-x:hidden}
   a{color:inherit; text-decoration:none}
+  .vh{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
   .lbl{font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase}
 
   /* ── Header + cajón azul (los de la landing actual, tal cual) ── */
@@ -188,7 +189,9 @@
 
   @media (max-width:820px){
     .th{grid-template-columns:1fr; gap:9vh; padding:14vh 24px}
-    .th-code{font-size:13px}
+    /* El código de la tesis va en `pre`: a 13 px no cabía en 390 px y era lo que
+       ensanchaba la página. Más pequeño, y si aun así no cabe, se desliza. */
+    .th-code{font-size:11px; max-width:100%; overflow-x:auto; justify-self:stretch}
     .sec{padding:12vh 16px 6vh}
     .fam{grid-template-columns:34px minmax(0,1fr) 24px; gap:10px}
     .fam .ds,.fam .yr,.fam canvas{display:none}
@@ -203,6 +206,9 @@
 </style>
 </head>
 <body>
+
+<!-- El título de la página para quien no la ve: la landing es todo imagen. -->
+<h1 class="vh">hoks — code blacksmith</h1>
 
 <!-- ── HEADER ── -->
 <header id="top">
