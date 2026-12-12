@@ -720,7 +720,35 @@
           "#2a76d3",
           "#0a0a0a"
         ],
-        "addedAt": 1797096157632
+        "addedAt": 1797096157632,
+        "code": {
+          "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "krrtk",
+        "seed": 3806506733,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Troll",
+        "drop": 1797096064531,
+        "palId": 7,
+        "palColors": [
+          "#294984",
+          "#6ca0a7",
+          "#ffc789",
+          "#df5f50",
+          "#5a3034",
+          "#fff1dd"
+        ],
+        "addedAt": 1797096159452,
+        "code": {
+          "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
       }
     ],
     "drop": {
