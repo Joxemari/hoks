@@ -880,6 +880,58 @@
           "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
           "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
         }
+      },
+      {
+        "work": "krrtk",
+        "seed": 1151484736,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Memphis",
+        "drop": 1797096064531,
+        "palId": 99,
+        "palColors": [
+          "#ff6b6b",
+          "#feca57",
+          "#48dbfb",
+          "#ff9ff3",
+          "#54a0ff",
+          "#5f27cd",
+          "#00d2d3",
+          "#ff9f43",
+          "#1dd1a1",
+          "#2e2e2e"
+        ],
+        "addedAt": 1797096171176,
+        "code": {
+          "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "krrtk",
+        "seed": 3618657455,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Poet",
+        "drop": 1797096064531,
+        "palId": 28,
+        "palColors": [
+          "#f4f3ed",
+          "#efc807",
+          "#ed5d53",
+          "#e2dbb5",
+          "#45291c",
+          "#080b0f"
+        ],
+        "addedAt": 1797096173003,
+        "code": {
+          "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
       }
     ],
     "drop": {
