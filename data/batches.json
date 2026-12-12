@@ -298,6 +298,50 @@
           "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
           "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
         }
+      },
+      {
+        "work": "krrtk",
+        "seed": 1345242170,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Morning",
+        "drop": 1797096064531,
+        "palId": 4,
+        "palColors": [
+          "#ffd919",
+          "#262104",
+          "#fffbe6"
+        ],
+        "addedAt": 1797096108028,
+        "code": {
+          "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "krrtk",
+        "seed": 2445356466,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Paint",
+        "drop": 1797096064531,
+        "palId": 3,
+        "palColors": [
+          "#b30000",
+          "#e6cf00",
+          "#1283b3",
+          "#fafafa",
+          "#0a0a0a"
+        ],
+        "addedAt": 1797096109663,
+        "code": {
+          "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
       }
     ],
     "drop": {
