@@ -932,6 +932,52 @@
           "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
           "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
         }
+      },
+      {
+        "work": "krrtk",
+        "seed": 915636321,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Fans",
+        "drop": 1797096064531,
+        "palId": 12,
+        "palColors": [
+          "#000000",
+          "#83a6bc",
+          "#faece1",
+          "#bab1a8"
+        ],
+        "addedAt": 1797096173730,
+        "code": {
+          "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "krrtk",
+        "seed": 2731876818,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Poet",
+        "drop": 1797096064531,
+        "palId": 28,
+        "palColors": [
+          "#f4f3ed",
+          "#efc807",
+          "#ed5d53",
+          "#e2dbb5",
+          "#45291c",
+          "#080b0f"
+        ],
+        "addedAt": 1797096174757,
+        "code": {
+          "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
       }
     ],
     "drop": {
