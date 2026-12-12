@@ -134,7 +134,29 @@
           "#ffe18e",
           "#fff0c6"
         ],
-        "addedAt": 1797096966808
+        "addedAt": 1797096966808,
+        "code": {
+          "algo": "d805a7b698bdc2526a57f48b2d388898a8028831",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "dtk",
+        "seed": 178843062,
+        "format": "square",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Fans",
+        "drop": 1797096382560,
+        "palId": 12,
+        "palColors": [
+          "#000000",
+          "#83a6bc",
+          "#faece1",
+          "#bab1a8"
+        ],
+        "addedAt": 1797096968808
       }
     ],
     "drop": {
