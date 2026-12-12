@@ -46,28 +46,6 @@
     "items": [
       {
         "work": "dtk",
-        "seed": 204650058,
-        "format": "horizontal",
-        "base": 1000,
-        "params": {},
-        "palSel": "auto",
-        "palName": "Itten III — Red & Teal",
-        "drop": 1797096244480,
-        "palId": 33,
-        "palColors": [
-          "#c0392b",
-          "#2a7f6f",
-          "#1a6a5a",
-          "#a93226"
-        ],
-        "addedAt": 1797096247580,
-        "code": {
-          "algo": "d805a7b698bdc2526a57f48b2d388898a8028831",
-          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
-        }
-      },
-      {
-        "work": "dtk",
         "seed": 2515795176,
         "format": "horizontal",
         "base": 1000,
@@ -83,6 +61,28 @@
           "#fff0c6"
         ],
         "addedAt": 1797096250142,
+        "code": {
+          "algo": "d805a7b698bdc2526a57f48b2d388898a8028831",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "dtk",
+        "seed": 204650058,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Itten III — Red & Teal",
+        "drop": 1797096244480,
+        "palId": 33,
+        "palColors": [
+          "#c0392b",
+          "#2a7f6f",
+          "#1a6a5a",
+          "#a93226"
+        ],
+        "addedAt": 1797096487998,
         "code": {
           "algo": "d805a7b698bdc2526a57f48b2d388898a8028831",
           "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
