@@ -838,6 +838,31 @@
           "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
           "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
         }
+      },
+      {
+        "work": "plls",
+        "seed": 1311755646,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {
+          "bg": "solid"
+        },
+        "palSel": "auto",
+        "palName": "Light",
+        "drop": 1796756695301,
+        "palId": 13,
+        "palColors": [
+          "#00b2b4",
+          "#fdd35b",
+          "#3b4696",
+          "#f4737d",
+          "#333333"
+        ],
+        "addedAt": 1797089876590,
+        "code": {
+          "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
       }
     ],
     "drop": {
