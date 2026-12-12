@@ -180,9 +180,9 @@
   <div class="deck" id="deck"></div>
   <div class="meta" id="swMeta"></div>
   <div class="actions">
-    <span class="side no">← fuera</span>
+    <button class="round no" id="btnNo" aria-label="Fuera"><svg class="ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 2.2l5.6 5.6M7.8 2.2 2.2 7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
     <button class="round small" id="btnUndo" aria-label="Deshacer"><svg class="ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4.2h4a2.2 2.2 0 0 1 0 4.4H4M4.3 2.2 2.3 4.2l2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
-    <span class="side yes">me la quedo →</span>
+    <button class="round yes" id="btnYes" aria-label="Me la quedo"><svg class="ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.8 5.2 4 7.4l4.4-4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
   </div>
 </section>
 
@@ -495,8 +495,11 @@ function undo() {
   pass().pos = Math.max(0, pass().pos - 1); saveState(); vibe(6);
   if (!$('swipe').classList.contains('on')) enterSwipe(); else buildDeck();
 }
-// Se decide deslizando, no con botones (12 de diciembre de 2026): el gesto es
-// el juicio. Debajo solo quedan las dos direcciones escritas y deshacer.
+// Se decide deslizando: el gesto es el juicio. Los dos botones redondos se
+// quedan (12 de diciembre de 2026): dicen hacia dónde va cada cosa y dan la
+// misma salida sin arrastrar. Al pulsarlos la pieza sale volando igual.
+$('btnYes').onclick = () => decide(true);
+$('btnNo').onclick = () => decide(false);
 $('btnUndo').onclick = undo;
 $('swBack').onclick = () => show('home');
 $('swList').onclick = () => enterFin();
