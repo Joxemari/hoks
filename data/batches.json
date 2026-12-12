@@ -978,6 +978,29 @@
           "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
           "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
         }
+      },
+      {
+        "work": "krrtk",
+        "seed": 1894322450,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Wheel",
+        "drop": 1797096064531,
+        "palId": 19,
+        "palColors": [
+          "#ffe140",
+          "#ffa922",
+          "#1bc0c6",
+          "#2484ae",
+          "#134e6e"
+        ],
+        "addedAt": 1797096203211,
+        "code": {
+          "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
       }
     ],
     "drop": {
