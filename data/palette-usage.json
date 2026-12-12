@@ -1,7 +1,351 @@
 {
   "note": "Que paleta usa cada obra guardada. Las filas source:\"backfill\" se reconstruyeron re-renderizando cada seed con el algoritmo de su epoca (rescatado de git) y comparando pixel a pixel: los JSON de obras nunca guardaron la paleta. Las nuevas las escribe la propia pagina al Guardar (source:\"save\"). Regenerable; no editar a mano.",
-  "generated": 1796756539191,
+  "generated": 1797089973113,
   "works": [
+    {
+      "family": "plls",
+      "seed": 3162575028,
+      "savedAt": 1797089921848,
+      "paletteId": 33,
+      "paletteName": "Itten III — Red & Teal",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 1330222053,
+      "savedAt": 1797089921954,
+      "paletteId": 1,
+      "paletteName": "Science",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 3413985823,
+      "savedAt": 1797089922024,
+      "paletteId": 28,
+      "paletteName": "Poet",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 2103605472,
+      "savedAt": 1797089922064,
+      "paletteId": 25,
+      "paletteName": "Iris",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 1851450768,
+      "savedAt": 1797089922106,
+      "paletteId": 19,
+      "paletteName": "Wheel",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 36869315,
+      "savedAt": 1797089922144,
+      "paletteId": 2,
+      "paletteName": "Mondrian",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 4038846929,
+      "savedAt": 1797089922188,
+      "paletteId": 7,
+      "paletteName": "Troll",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 1099501505,
+      "savedAt": 1797089922230,
+      "paletteId": 28,
+      "paletteName": "Poet",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 386061907,
+      "savedAt": 1797089922267,
+      "paletteId": 18,
+      "paletteName": "Commit",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 1592813213,
+      "savedAt": 1797089922306,
+      "paletteId": 33,
+      "paletteName": "Itten III — Red & Teal",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 2630280037,
+      "savedAt": 1797089922349,
+      "paletteId": 25,
+      "paletteName": "Iris",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 1534617283,
+      "savedAt": 1797089922388,
+      "paletteId": 34,
+      "paletteName": "Itten IV — Red & Cyan",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 3853239206,
+      "savedAt": 1797089922431,
+      "paletteId": 17,
+      "paletteName": "North",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 384811757,
+      "savedAt": 1797089922470,
+      "paletteId": 100,
+      "paletteName": "Tango",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 3405080884,
+      "savedAt": 1797089922509,
+      "paletteId": 23,
+      "paletteName": "Base",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 2461337650,
+      "savedAt": 1797089922553,
+      "paletteId": 24,
+      "paletteName": "Ten",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 4286285799,
+      "savedAt": 1797089922594,
+      "paletteId": 27,
+      "paletteName": "Slussen",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 1091783046,
+      "savedAt": 1797089922636,
+      "paletteId": 16,
+      "paletteName": "Repetition",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 2702398249,
+      "savedAt": 1797089922677,
+      "paletteId": 9,
+      "paletteName": "Splash",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 2633674996,
+      "savedAt": 1797089922721,
+      "paletteId": 15,
+      "paletteName": "Play",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 1232877067,
+      "savedAt": 1797089922759,
+      "paletteId": 28,
+      "paletteName": "Poet",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 395882231,
+      "savedAt": 1797089922798,
+      "paletteId": 14,
+      "paletteName": "Escape",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 954738500,
+      "savedAt": 1797089922837,
+      "paletteId": 18,
+      "paletteName": "Commit",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 3050020638,
+      "savedAt": 1797089922876,
+      "paletteId": 6,
+      "paletteName": "Marble",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 2532879107,
+      "savedAt": 1797089922917,
+      "paletteId": 26,
+      "paletteName": "Right",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 579461334,
+      "savedAt": 1797089922960,
+      "paletteId": 34,
+      "paletteName": "Itten IV — Red & Cyan",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 1303115365,
+      "savedAt": 1797089923001,
+      "paletteId": 29,
+      "paletteName": "Daily",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 1128343834,
+      "savedAt": 1797089923041,
+      "paletteId": 24,
+      "paletteName": "Ten",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 2758327094,
+      "savedAt": 1797089923080,
+      "paletteId": 23,
+      "paletteName": "Base",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 971206993,
+      "savedAt": 1797089923123,
+      "paletteId": 33,
+      "paletteName": "Itten III — Red & Teal",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 522361818,
+      "savedAt": 1797089923166,
+      "paletteId": 32,
+      "paletteName": "Itten II — Orange & Blue",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 705383499,
+      "savedAt": 1797089923214,
+      "paletteId": 13,
+      "paletteName": "Light",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 2556141221,
+      "savedAt": 1797089923257,
+      "paletteId": 100,
+      "paletteName": "Tango",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 1311755646,
+      "savedAt": 1797089923301,
+      "paletteId": 13,
+      "paletteName": "Light",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 3543272004,
+      "savedAt": 1797089923344,
+      "paletteId": 35,
+      "paletteName": "Itten V — Purple & Yellow-Green",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 256031281,
+      "savedAt": 1797089923388,
+      "paletteId": 30,
+      "paletteName": "Podcast",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 2502827607,
+      "savedAt": 1797089923431,
+      "paletteId": 6,
+      "paletteName": "Marble",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 3081202330,
+      "savedAt": 1797089923474,
+      "paletteId": 26,
+      "paletteName": "Right",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 1106881062,
+      "savedAt": 1797089923521,
+      "paletteId": 26,
+      "paletteName": "Right",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 4247981316,
+      "savedAt": 1797089923563,
+      "paletteId": 27,
+      "paletteName": "Slussen",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 3177306510,
+      "savedAt": 1797089923608,
+      "paletteId": 4,
+      "paletteName": "Morning",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 74374089,
+      "savedAt": 1797089923651,
+      "paletteId": 4,
+      "paletteName": "Morning",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 3408538836,
+      "savedAt": 1797089923694,
+      "paletteId": 28,
+      "paletteName": "Poet",
+      "source": "save"
+    },
     {
       "family": "plls",
       "seed": 386890308,
