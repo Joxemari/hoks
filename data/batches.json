@@ -69,6 +69,72 @@
           "algo": "d805a7b698bdc2526a57f48b2d388898a8028831",
           "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
         }
+      },
+      {
+        "work": "dtk",
+        "seed": 1355820326,
+        "format": "square",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Slussen",
+        "drop": 1797096382560,
+        "palId": 27,
+        "palColors": [
+          "#fafafa",
+          "#f398c3",
+          "#f44e24",
+          "#f4d730",
+          "#23b247",
+          "#2a76d3",
+          "#0a0a0a"
+        ],
+        "addedAt": 1797096964698,
+        "code": {
+          "algo": "d805a7b698bdc2526a57f48b2d388898a8028831",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "dtk",
+        "seed": 2996245,
+        "format": "square",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "North",
+        "drop": 1797096382560,
+        "palId": 17,
+        "palColors": [
+          "#dc060e",
+          "#ffd400",
+          "#0064b0",
+          "#001a5b",
+          "#ffffff"
+        ],
+        "addedAt": 1797096966321,
+        "code": {
+          "algo": "d805a7b698bdc2526a57f48b2d388898a8028831",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "dtk",
+        "seed": 2069865774,
+        "format": "square",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Daily",
+        "drop": 1797096382560,
+        "palId": 29,
+        "palColors": [
+          "#131314",
+          "#272829",
+          "#ffe18e",
+          "#fff0c6"
+        ],
+        "addedAt": 1797096966808
       }
     ],
     "drop": {
