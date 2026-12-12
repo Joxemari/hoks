@@ -1022,31 +1022,22 @@
       },
       {
         "work": "plls",
-        "seed": 3192670960,
+        "seed": 3177306510,
         "format": "horizontal",
         "base": 1000,
         "params": {
           "bg": "solid"
         },
         "palSel": "auto",
-        "palName": "Ten",
+        "palName": "Morning",
         "drop": 1796756695301,
-        "palId": 24,
+        "palId": 4,
         "palColors": [
-          "#fffbe6",
-          "#050505",
-          "#abcd5e",
-          "#29ac9f",
-          "#14976b",
-          "#b3dce0",
-          "#62b6de",
-          "#2b67af",
-          "#f589a3",
-          "#ef562f",
-          "#fc8405",
-          "#f9d531"
+          "#ffd919",
+          "#262104",
+          "#fffbe6"
         ],
-        "addedAt": 1797089890357,
+        "addedAt": 1797089893401,
         "code": {
           "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
           "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
