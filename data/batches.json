@@ -93,6 +93,50 @@
           "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
           "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
         }
+      },
+      {
+        "work": "krrtk",
+        "seed": 2149695522,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Tango",
+        "drop": 1797096064531,
+        "palId": 100,
+        "palColors": [
+          "#ff5b19",
+          "#161616",
+          "#e5e3d2",
+          "#aecacd"
+        ],
+        "addedAt": 1797096080007,
+        "code": {
+          "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "krrtk",
+        "seed": 4138062256,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Fans",
+        "drop": 1797096064531,
+        "palId": 12,
+        "palColors": [
+          "#000000",
+          "#83a6bc",
+          "#faece1",
+          "#bab1a8"
+        ],
+        "addedAt": 1797096081868,
+        "code": {
+          "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
       }
     ],
     "drop": {
