@@ -235,6 +235,69 @@
           "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
           "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
         }
+      },
+      {
+        "work": "krrtk",
+        "seed": 3966284124,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Her",
+        "drop": 1797096064531,
+        "palId": 11,
+        "palColors": [
+          "#cd1440",
+          "#fafafa"
+        ],
+        "addedAt": 1797096102826,
+        "code": {
+          "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "krrtk",
+        "seed": 2479174434,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Fans",
+        "drop": 1797096064531,
+        "palId": 12,
+        "palColors": [
+          "#000000",
+          "#83a6bc",
+          "#faece1",
+          "#bab1a8"
+        ],
+        "addedAt": 1797096104011,
+        "code": {
+          "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "krrtk",
+        "seed": 3886983702,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Meta",
+        "drop": 1797096064531,
+        "palId": 8,
+        "palColors": [
+          "#226699",
+          "#dd2e44",
+          "#ffcc4d"
+        ],
+        "addedAt": 1797096105668,
+        "code": {
+          "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
       }
     ],
     "drop": {
