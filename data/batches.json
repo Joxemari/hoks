@@ -198,6 +198,28 @@
           "algo": "d805a7b698bdc2526a57f48b2d388898a8028831",
           "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
         }
+      },
+      {
+        "work": "dtk",
+        "seed": 1417447325,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Play",
+        "drop": 1797096244480,
+        "palId": 15,
+        "palColors": [
+          "#e20404",
+          "#fcd202",
+          "#ffffff",
+          "#000000"
+        ],
+        "addedAt": 1797096901130,
+        "code": {
+          "algo": "d805a7b698bdc2526a57f48b2d388898a8028831",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
       }
     ],
     "drop": {
