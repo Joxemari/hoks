@@ -589,6 +589,76 @@
           "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
           "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
         }
+      },
+      {
+        "work": "krrtk",
+        "seed": 1623935456,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Escape",
+        "drop": 1797096064531,
+        "palId": 14,
+        "palColors": [
+          "#f3e17e",
+          "#dd483c",
+          "#4b8a5f",
+          "#0d150b",
+          "#faf8e2"
+        ],
+        "addedAt": 1797096149747,
+        "code": {
+          "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "krrtk",
+        "seed": 2019308695,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Splash",
+        "drop": 1797096064531,
+        "palId": 9,
+        "palColors": [
+          "#32312e",
+          "#795330",
+          "#c7ae82",
+          "#f5f2e3"
+        ],
+        "addedAt": 1797096150918,
+        "code": {
+          "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "krrtk",
+        "seed": 2782731747,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {},
+        "palSel": "auto",
+        "palName": "Right",
+        "drop": 1797096064531,
+        "palId": 26,
+        "palColors": [
+          "#4464a1",
+          "#62b6de",
+          "#b3dce0",
+          "#fafafa",
+          "#ffc5c7",
+          "#ee726b",
+          "#cd1440"
+        ],
+        "addedAt": 1797096152371,
+        "code": {
+          "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
       }
     ],
     "drop": {
