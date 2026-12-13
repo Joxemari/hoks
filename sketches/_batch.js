@@ -401,6 +401,7 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
           await syncNow();
           render();
           note('✓ guardado en GitHub');
+          autoPublish();
           setTimeout(() => { if (!dirty) note(''); }, 1800);
         }
         catch (e) { note('⚠ pendiente de GitHub: ' + e.message); }
@@ -625,12 +626,29 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
     // que en GitHub no queda nada a medias, pero tampoco nada hecho. Se avisa.
     let publishing = false;
     global.addEventListener && global.addEventListener('beforeunload', e => { if (publishing) { e.preventDefault(); e.returnValue = ''; } });
-    async function publish() {
+    async function publish(o) {
       if (publishing) return;
       publishing = true;
-      try { return await publishNow(); } finally { publishing = false; }
+      let done = 0;
+      try { done = await publishNow(o || {}); return done; }
+      finally { publishing = false; if (o && o.auto && done) autoPublish(); }   // si se eligió más mientras publicaba; si falla, no reintenta en bucle
     }
-    async function publishNow() {
+    // En un drop, lo elegido ES lo publicado (12 de diciembre de 2026): no hay
+    // un segundo paso. Cuando la elección ya está guardada en GitHub, lo que
+    // falte por publicar del drop abierto se publica solo, sin preguntar. Así
+    // un drop con piezas elegidas siempre está en la web, y la familia tiene
+    // drop publicado si y solo si tiene piezas elegidas en un drop.
+    let autoTimer = null;
+    function autoPublish() {
+      clearTimeout(autoTimer);
+      autoTimer = setTimeout(() => {
+        const b = openBatch();
+        if (!b || !b.drop || publishing || dirty) return;
+        if (!b.items.some(it => !it.published)) return;
+        publish({ auto: true });
+      }, 600);
+    }
+    async function publishNow(o) {
       const b = openBatch(); if (!b || !b.items.length) return;
       const pending = b.items.filter(it => !it.published);
       if (!pending.length) { toast('Todo el lote ya está publicado'); return; }
@@ -644,7 +662,7 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
       }
       const fams = [...new Set(pending.map(it => it.work.toUpperCase()))].join(', ');
       const ya = b.items.length - pending.length;
-      if (!confirm(`¿Publicar en la web ${pending.length} pieza${pending.length > 1 ? 's' : ''} de «${b.name}» (${fams})?\n\n` +
+      if (!o.auto && !confirm(`¿Publicar en la web ${pending.length} pieza${pending.length > 1 ? 's' : ''} de «${b.name}» (${fams})?\n\n` +
         `Se escribe directamente en main: salen en hoks.design en cuanto GitHub lo sirva, y quedan en la galería de su familia.` +
         (ya ? `\n${ya} ya estaba${ya > 1 ? 'n' : ''} publicada${ya > 1 ? 's' : ''} y no se repite${ya > 1 ? 'n' : ''}.` : ''))) return;
       const palettes = opts.getPalettes ? opts.getPalettes() : [];
@@ -708,6 +726,7 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
       if (!warned) note('');
       render();
       if (done) toast('Publicado · ' + done + ' pieza(s)');
+      return done;
     }
 
 
@@ -801,6 +820,7 @@ figure:hover .hb-add, .hb-add:focus-visible { border-color:var(--ink,#111); colo
     function openLot(id) {
       openId = id; if (id) localStorage.setItem(OPEN_KEY, String(id)); else localStorage.removeItem(OPEN_KEY);
       render();
+      autoPublish();   // un drop con elegidas sin publicar (los de antes de esta regla) se pone al día al abrirlo
     }
     function has(work, seed) {
       const b = openBatch();
