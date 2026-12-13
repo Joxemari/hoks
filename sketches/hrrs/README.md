@@ -6356,6 +6356,19 @@ limpia.
 ahí. Ahora llegan a un pelo; los cortos quedan solo para los que no buscaban. Cabos: del 47 al 52 % mueren contra otro, y los libres bajan del
 37 al 33 % (original: 56 y 19 %). Celdas medidas: sin cambio (1,5–2; original, 5). Distancia común: 91,2 %. Batería limpia.
 
+**Vuelta 174 — gesto: la familia, no el cartel.** En la hoja de progresión, las tres seeds del gesto salían casi iguales al cartel, y eso
+es calcar, no una serie. El autor: «el sistema puede cambiar todo eso, pero el motor debería ser capaz de producir el original, y que se
+puedan identificar las familias».
+- **Opciones de la obra.** Cada pieza del cartel es ahora una opción que se sortea una vez por obra, con el dado de la obra y no con el
+  de cada candidato. Si no, ganaba siempre el candidato con todo. Las opciones: barra de arriba (que cruza el de dentro) 3 de 4; barra
+  de abajo 2 de 3; el tercero 4 de 5; el haz que sube en vez de bajar 3 de 10; espejo 1 de 2.
+- **Rangos.** Las medidas van en rangos que contienen las del cartel: arranque del 7 al 22 % de la altura, alto del 34 al 52 %, centro
+  del 40 al 64 % del ancho, de 1 a 3 quiebros, y el brazo llega al 6–30 % del ancho.
+- **`params.cartel`.** Fija cada opción en la del cartel: es la prueba de que el motor llega al original.
+- **Mínimos.** `minTrazos` baja a 3. `falta()` deja de pedir haces al gesto. Se quita lo que se ve dentro del pliego en menos de 3 bandas.
+
+Distancia común: 93,7 %. Batería limpia, salvo 1 trazo suelto en 148.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 

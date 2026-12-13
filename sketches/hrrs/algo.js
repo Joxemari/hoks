@@ -4106,7 +4106,7 @@
     // vibra 2,2 (vuelta 152): la mano medida en el cartel —virutas de 0,1–0,25 bandas en los filos libres tras ajustar la gramática al
     // 98,9 %— es mayor que la de por defecto (nudos de ±0,045 W); a 2,2 las barras salían onduladas y algún pelo ondeaba: 1,5, y las barras sin mano (en el cartel son lo más recto: su anchura varía ±1,4 px). El halo corta al vecino con el mismo filo, así que el pelo no cambia.
     gesto: { vibra: 1.5, ancho: [0.068, 0.082], gam: [0.07, 0.1], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
-             bandas: [1, 1], tramo: [2, 4], paso: [1.2, 2.6], jog: [22, 50], giros: [4, 6], cauces: [0, 0], zona: [0.7, 0.9], arriba: 0.07, minTrazos: 6, maxTrazos: 12, minHaces: 0, minL: 2,
+             bandas: [1, 1], tramo: [2, 4], paso: [1.2, 2.6], jog: [22, 50], giros: [4, 6], cauces: [0, 0], zona: [0.7, 0.9], arriba: 0.07, minTrazos: 3, maxTrazos: 12, minHaces: 0, minL: 2,   /* (vuelta 174: 3, no 6 —sin barras ni tercero, la obra tiene 3 o 4 trazos y es de la familia—) */
              lazo: 0, companeras: [0, 0], acompana: 0, puente: 0, gesto: true, papel: { media: 1 } },
   };
   // la paralela de una polilínea a distancia d (positiva: a la izquierda del avance),
@@ -5525,25 +5525,35 @@
       const xEn = (pl, y) => { const xs = []; for (let i = 0; i + 1 < pl.length; i++) { const a = pl[i], b = pl[i + 1]; if ((a.y - y) * (b.y - y) <= 0 && a.y !== b.y) xs.push(a.x + (b.x - a.x) * (y - a.y) / (b.y - a.y)); } return xs; };
       const cruceDe = (P, Q) => { for (let i = 0; i + 1 < P.length; i++) for (let j = 0; j + 1 < Q.length; j++) { const a = P[i], b = P[i + 1], c = Q[j], d = Q[j + 1], r = { x: b.x - a.x, y: b.y - a.y }, s2 = { x: d.x - c.x, y: d.y - c.y }, den = r.x * s2.y - r.y * s2.x;
           if (abs(den) < 1e-9) continue; const t = ((c.x - a.x) * s2.y - (c.y - a.y) * s2.x) / den, u = ((c.x - a.x) * r.y - (c.y - a.y) * r.x) / den; if (t >= 0 && t <= 1 && u >= 0 && u <= 1) return { i, j, p: { x: a.x + r.x * t, y: a.y + r.y * t } }; } return null; };
+      // LA FAMILIA, NO EL CARTEL (vuelta 174). El autor: «el sistema puede cambiar todo eso, pero el motor debería ser capaz de producir el
+      // original —con eso sabemos que ha absorbido su esencia— y que se puedan identificar las familias». Las tres seeds de la hoja de
+      // progresión salían casi iguales al cartel: eso es calcar, no una serie. Ahora cada pieza del cartel es una OPCIÓN del sorteo y el
+      // cartel es una de sus tiradas: barra de arriba (la cruza el de dentro) 3 de 4; barra de abajo 2 de 3; el tercero 4 de 5; el haz que
+      // sube en vez de bajar 3 de 10; y las medidas en rangos que contienen las del cartel. `params.cartel` fija cada opción en la del
+      // cartel: es la prueba de que el motor llega al original.
+      // (las opciones se sortean UNA vez por obra —con el dado de la obra, no con el de cada candidato—: si no, de los 24 candidatos ganaba
+      //  casi siempre el que lo llevaba todo, porque puntúa un poco mejor, y la obra volvía a ser el cartel 11 veces de 12)
+      const dO = new E.Rng((Math.floor((params._papelV != null ? params._papelV : rng.range(0, 1)) * 4294967295) ^ 0x6E5) >>> 0);
+      const cartel = !!params.cartel, barraA = cartel || dO.bool(0.75), barraB = cartel || dO.bool(0.65), conTer = cartel || dO.bool(0.8), voltea = !cartel && dO.bool(0.3), espejoO = !cartel && dO.bool(0.5);
       let hecho = null;
       for (let intento = 0; intento < 25 && !hecho; intento++) {
         // 1. el centro
         // (proporciones del cartel: el centro baja del 17 % al 50 % de la altura con UN quiebro decidido, o dos; los brazos a media altura y
         //  debajo mucho vacío. Con tres a cinco quiebros —lo que se pidió al trazo principal de antes— aquí se amontonaba)
-        const yA = fh * rng.range(0.1, 0.15), yT = yA + mB, alto = fh * rng.range(0.4, 0.46);   // (el centro arranca a un pelo bajo la barra, como en el cartel: lo que no toca el canto es su otro cabo)
-        const V = madre({ x: fw * rng.range(0.48, 0.6), y: yT }, alto, 1, 2); if (!V || V.length < 3) continue;
-        const P = V[V.length - 1], c1 = { x: P.x - W * rng.range(0.7, 1.3), y: P.y + W * rng.range(0.6, 1) }, xFin = fw * rng.range(0.1, 0.16), nOl = rng.int(2, 3), brazoC = [c1];
+        const yA = fh * (cartel ? rng.range(0.1, 0.15) : rng.range(0.07, 0.22)), yT = yA + mB, alto = fh * (cartel ? rng.range(0.4, 0.46) : rng.range(0.34, 0.52));   // (el centro arranca a un pelo bajo la barra, como en el cartel: lo que no toca el canto es su otro cabo)
+        const V = madre({ x: fw * (cartel ? rng.range(0.48, 0.6) : rng.range(0.4, 0.64)), y: yT }, alto, 1, cartel ? 2 : 3); if (!V || V.length < 3) continue;
+        const P = V[V.length - 1], c1 = { x: P.x - W * rng.range(0.7, 1.3), y: P.y + W * rng.range(0.6, 1) }, xFin = fw * (cartel ? rng.range(0.1, 0.16) : rng.range(0.06, 0.3)), nOl = rng.int(2, 3), brazoC = [c1];
         for (let k = 1; k <= nOl; k++) brazoC.push({ x: c1.x + (xFin - c1.x) * k / nOl, y: c1.y + W * rng.range(-0.45, 0.45) });
         const C = sinCortos(V.concat(brazoC)); if (sePisa(C)) continue;   // (se simplifica ANTES de sacar sus paralelas: después, el centro y su paralela se simplificaban distinto y dejaban de serlo)
         // lados: FUERA es la paralela que arranca a la izquierda (por fuera del giro a la izquierda)
         const pa = paralela(C, D), pb = paralela(C, -D); if (!pa || !pb) continue;
         const sF = pa[0].x < C[0].x ? 1 : -1, Fz = sF > 0 ? pa : pb, Dn = sF > 0 ? pb : pa;
         // 2. FUERA
-        const fuer = (Fz[0].y > yA + mB + W * 0.05 ? [{ x: Fz[0].x, y: yA + mB }] : []).concat(Fz.slice(0));   /* (si ya arranca a un pelo de la barra, como el centro, no se alarga: el tramo nulo hacía que `sePisa` tirase la obra) */ fuer.push(alarga(Fz[Fz.length - 2], Fz[Fz.length - 1], Fz[Fz.length - 1].x + fuera));
+        const fuer = (!barraA ? [{ x: Fz[0].x, y: -fuera }] : Fz[0].y > yA + mB + W * 0.05 ? [{ x: Fz[0].x, y: yA + mB }] : []).concat(Fz.slice(0));   /* (sin barra arriba, sube hasta el canto) */   /* (si ya arranca a un pelo de la barra, como el centro, no se alarga: el tramo nulo hacía que `sePisa` tirase la obra) */ fuer.push(alarga(Fz[Fz.length - 2], Fz[Fz.length - 1], Fz[Fz.length - 1].x + fuera));
         // 3. DENTRO: hasta yV en la bajada; luego de lado, arriba en oblicuo, y al canto derecho
         const yV = yT + alto * rng.range(0.58, 0.7), Dv = cortaY(Dn, yV), Q = Dv[Dv.length - 1];
         const q1 = { x: Q.x + W * rng.range(1, 1.5), y: Q.y }, an = rng.range(55, 72) * RAD, h = W * rng.range(1.6, 2.4), q2 = { x: q1.x + h / Math.tan(an), y: q1.y - h }, q3 = { x: fw + fuera, y: q2.y - W * rng.range(0, 0.5) };
-        const armD = [Q, q1, q2, q3], dent = [{ x: Dv[0].x, y: yA - W * rng.range(1, 1.8) }].concat(Dv, armD.slice(1));
+        const armD = [Q, q1, q2, q3], dent = [{ x: Dv[0].x, y: barraA ? yA - W * rng.range(1, 1.8) : -fuera }].concat(Dv, armD.slice(1));
         if (q2.y < yA + W * 2.2) continue;
         // 4. el TERCERO: la paralela del brazo, por debajo, hasta encontrar al centro a D por dentro; baja con él hasta el codo del centro
         const oa = paralela(armD, D), ob = paralela(armD, -D); if (!oa || !ob) continue;
@@ -5559,15 +5569,18 @@
         const xd = xEn(dent, yA)[0], xf = xEn(fuer, yA + mB + W * 0.05)[0]; if (xd == null || xf == null) continue;
         const barI = [{ x: xf - W * rng.range(0.4, 1.2), y: yA }, { x: xd - mB, y: yA }], barD = [{ x: xd + mB, y: yA }, { x: fw + fuera, y: yA }];
         const yG = fh * rng.range(0.8, 0.88), xt = xEn(ter, yG); if (!xt.length) continue; const barB = [{ x: fw + fuera, y: yG }, { x: max(...xt) + mB, y: yG }];
-        hecho = [C, fuer, dent, ter, barI, barD, barB]; }
-      if (hecho) { const espejo = rng.bool(0.5);
+        hecho = [[C, 'centro'], [fuer, 'fuera'], [dent, 'dentro']]; if (conTer) hecho.push([ter, 'tercero']); if (barraA) hecho.push([barI, 'barraI'], [barD, 'barraD']); if (barraB && conTer) hecho.push([barB, 'barraB']); }
+      if (hecho) { const espejo = espejoO;
         // (sin `sinCortos` aquí: fundir tramos cortos de un trazo DERIVADO lo sacaba de su paralela —el tercero quedaba a 0,97 W del centro
         //  en vez de a D, y la prueba final lo borraba en una obra de cada tres—; solo se quitan los puntos repetidos)
         const sinRep = pl => pl.filter((q, i) => i === 0 || hypot(q.x - pl[i - 1].x, q.y - pl[i - 1].y) > W * 0.05);
-        hecho.forEach((pl, ix) => { if (espejo) pl = pl.map(q => ({ x: fw - q.x, y: q.y })); const q = sinRep(pl); trazos.push({ pts: q, segs: segsDe(q), rel: 'hebra', nom: ['centro', 'fuera', 'dentro', 'tercero', 'barraI', 'barraD', 'barraB'][ix], recta: ix >= 4 }); }); }
+        hecho.forEach(([pl, nom]) => { if (espejo) pl = pl.map(q => ({ x: fw - q.x, y: q.y })); if (voltea) pl = pl.map(q => ({ x: q.x, y: fh - q.y })); const q = sinRep(pl); trazos.push({ pts: q, segs: segsDe(q), rel: 'hebra', nom, recta: nom.startsWith('barra') }); }); }
       // la prueba final: distancia según el ancho de CADA trazo (la fina pesa menos)
       const wDe = t => W * (t.wk || 1);
       cierraCabos(1.5, true);
+      // (vuelta 174: sin migas. Con el haz volteado o reflejado, una barra entre el canto y el tercero podía quedarse en un taco de una
+      //  banda; en el cartel no hay ni uno. Lo que mide menos de 3 bandas, fuera.)
+      for (let k = trazos.length - 1; k >= 0; k--) { const vis = muestrear(trazos[k].pts, W / 4).filter(q => q.x > 0 && q.y > 0 && q.x < fw && q.y < fh).length * W / 4; if (vis < W * 3) trazos.splice(k, 1); }   // (lo que se VE dentro del pliego)
       for (let k = trazos.length - 1; k >= 0; k--) { const t = trazos[k]; if (t.pts.length > 2 && sePisa(t.pts)) { trazos.splice(k, 1); continue; }
         const ms = muestrear(t.pts, W / 4), nE = 5; let mal = false; for (let j = 0; j < trazos.length && !mal; j++) { if (j === k) continue; const u = trazos[j], dPar = wDe(t) / 2 + g + wDe(u) / 2; if (t.fina && u.contraFina || u.fina && t.contraFina) continue;   /* (ese par está construido a un pelo: mF) */
           // (cuando lo más cercano del otro es SU cabo, es él quien muere contra este: basta media anchura de este más g —el
@@ -5605,7 +5618,7 @@
     let pisa = 0, manda = Ls.length ? Ls[Ls.length - 1] : 0; if (O.brazos) { const cs = new Set(); for (const t of ctx.trazos) for (const q of muestrear(t.pts, W / 2)) if (q.x >= 0 && q.y >= 0 && q.x < fw && q.y < fh) cs.add(Math.floor(q.x / fw * 3) + 3 * Math.floor(q.y / fh * 3)); pisa = cs.size; }
     return { trazos: ctx.trazos, W, g, D, cerco: 0, patas: 0, masaN: 0, masa: med.ocupacion, objMasa: 0, mano: 1, ventanas: 0,
              pega: 1, recto: 0.6, vibF: 0, conc: 0, relleno: 1, relCount: { hebra: ctx.trazos.length }, vibra: false,
-             pliego: O.brazos ? { pisa, manda, masa: med.ocupacion } : null, sueltos: O.junto ? sueltos : 0, cauce: !!O.cauce, papel, redQ, patasN, haces: O.cauce ? haces : 0, minTrazos: O.minTrazos || 0, maxTrazos: O.maxTrazos || 0, minHaces: O.minHaces || 0, orto: false, travesia: TRAV, halo: ctx.halo, cierre: CIERRE_POR, rumbos: [0],
+             pliego: O.brazos ? { pisa, manda, masa: med.ocupacion } : null, sueltos: O.junto ? sueltos : 0, cauce: !!O.cauce, papel, redQ, patasN, haces: O.cauce ? haces : 0, minTrazos: O.minTrazos || 0, maxTrazos: O.maxTrazos || 0, minHaces: O.minHaces || 0, gestoT: !!O.gesto, orto: false, travesia: TRAV, halo: ctx.halo, cierre: CIERRE_POR, rumbos: [0],
              modelo: 'hebra', pedidos: max(3, ctx.trazos.length), celdas: 0, cobertura: med.ocupacion, dbg: null, bordes: null, ladeo: 0, centros: 1,
              ojos: med.ojos, ocupacion: med.ocupacion, pasillos: pas.n, largoPas: pas.largo / W, vert, quiebros,
              largoMax: Ls.length ? Ls[Ls.length - 1] : 0, reparto: lMed > 0 ? Ls[Ls.length - 1] / lMed : 0,
@@ -6187,7 +6200,7 @@
     //    queda el que tiene un trazo que manda.
     if (c.trazos.length >= 3 && c.reparto < 1.5) f += (1.5 - c.reparto) * 0.9;
     // 4b. (cauce) con menos de cuatro trazos la obra se lee pobre; y que haya más de un cauce (alguien que nazca de alguien)
-    if (c.cauce) { const mn = c.minTrazos || 4; if (c.trazos.length < mn) f += (mn - c.trazos.length) * 1.5; if (c.haces < (c.minHaces || 2)) f += 0.8; if (c.trazos.length > (c.maxTrazos || 9)) f += (c.trazos.length - (c.maxTrazos || 9)) * 0.5; }
+    if (c.cauce) { const mn = c.minTrazos || 4; if (c.trazos.length < mn) f += (mn - c.trazos.length) * 1.5; if (!c.gestoT && c.haces < (c.minHaces || 2)) f += 0.8;   /* (vuelta 174: el gesto no pide haces: sin barras ni tercero también es de la familia, y este castigo hacía ganar siempre la tirada con todo) */ if (c.trazos.length > (c.maxTrazos || 9)) f += (c.trazos.length - (c.maxTrazos || 9)) * 0.5; }
     // 4d. (nudo, vuelta 136) un nudo no lleva piezas sueltas: cada trazo va a un pelo de otro en algún tramo.
     if (c.sueltos) f += c.sueltos * 0.6;
     // 4c. (travesía, vuelta 130) la obra es del PLIEGO ENTERO: de los candidatos se queda el que pisa al menos siete de sus
