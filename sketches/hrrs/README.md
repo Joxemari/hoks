@@ -6352,6 +6352,10 @@ pasitos hasta quedar a medio trazo más un pelo de su eje. El tramo final busca 
 del 48 al 37 %, sin volver a cabo contra cabo. Acierto medio: del 67,6 al 72,6 %, el más alto hasta ahora. Distancia común: 92,0 %. Batería
 limpia.
 
+**Vuelta 173 — el cabo que fue a buscar dónde morir, cierra.** Antes, 4 de cada 10 se quedaban cortos a propósito y la celda se abría por
+ahí. Ahora llegan a un pelo; los cortos quedan solo para los que no buscaban. Cabos: del 47 al 52 % mueren contra otro, y los libres bajan del
+37 al 33 % (original: 56 y 19 %). Celdas medidas: sin cambio (1,5–2; original, 5). Distancia común: 91,2 %. Batería limpia.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
