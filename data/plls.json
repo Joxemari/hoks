@@ -1,5 +1,42 @@
 [
   {
+    "seed": 3729645291,
+    "src": "data/plls/3729645291-1797245283566.jpg",
+    "thumb": "data/plls/3729645291-1797245283566-t.jpg",
+    "w": 1075,
+    "h": 760,
+    "savedAt": 1797245283566,
+    "recipe": {
+      "work": "plls",
+      "seed": 3729645291,
+      "format": "horizontal",
+      "base": 1000,
+      "params": {
+        "bg": "solid",
+        "grainScale": 1
+      },
+      "pal": "locked",
+      "palette": {
+        "id": 22,
+        "name": "Homage",
+        "colors": [
+          "#fef9c6",
+          "#ffcc4d",
+          "#f5b800",
+          "#56a1c4",
+          "#4464a1",
+          "#ee726b",
+          "#df5f50",
+          "#5a3034"
+        ]
+      }
+    },
+    "code": {
+      "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+      "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+    }
+  },
+  {
     "seed": 106920195,
     "src": "data/plls/106920195-1797245263642.jpg",
     "thumb": "data/plls/106920195-1797245263642-t.jpg",
