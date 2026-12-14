@@ -234,7 +234,8 @@
         "code": {
           "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
           "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
-        }
+        },
+        "published": true
       },
       {
         "work": "plls",
@@ -262,7 +263,8 @@
         "code": {
           "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
           "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
-        }
+        },
+        "published": true
       },
       {
         "work": "plls",
@@ -290,7 +292,8 @@
         "code": {
           "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
           "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
-        }
+        },
+        "published": true
       },
       {
         "work": "plls",

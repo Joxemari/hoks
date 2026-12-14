@@ -1,7 +1,31 @@
 {
   "note": "Que paleta usa cada obra guardada. Las filas source:\"backfill\" se reconstruyeron re-renderizando cada seed con el algoritmo de su epoca (rescatado de git) y comparando pixel a pixel: los JSON de obras nunca guardaron la paleta. Las nuevas las escribe la propia pagina al Guardar (source:\"save\"). Regenerable; no editar a mano.",
-  "generated": 1797245001748,
+  "generated": 1797245254739,
   "works": [
+    {
+      "family": "plls",
+      "seed": 932500802,
+      "savedAt": 1797245233665,
+      "paletteId": 22,
+      "paletteName": "Homage",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 1153804022,
+      "savedAt": 1797245233743,
+      "paletteId": 22,
+      "paletteName": "Homage",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 1669909761,
+      "savedAt": 1797245233796,
+      "paletteId": 22,
+      "paletteName": "Homage",
+      "source": "save"
+    },
     {
       "family": "plls",
       "seed": 2065162759,
