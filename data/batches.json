@@ -468,6 +468,34 @@
           "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
         },
         "published": true
+      },
+      {
+        "work": "plls",
+        "seed": 439438801,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {
+          "bg": "solid"
+        },
+        "palSel": 21,
+        "palName": "Homage",
+        "drop": 1797244921882,
+        "palId": 22,
+        "palColors": [
+          "#fef9c6",
+          "#ffcc4d",
+          "#f5b800",
+          "#56a1c4",
+          "#4464a1",
+          "#ee726b",
+          "#df5f50",
+          "#5a3034"
+        ],
+        "addedAt": 1797245448010,
+        "code": {
+          "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
       }
     ],
     "drop": {
