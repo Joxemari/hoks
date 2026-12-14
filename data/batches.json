@@ -1,5 +1,23 @@
 [
   {
+    "id": 1797244896105,
+    "name": "drop · PLLS · Homage · 2026-12-14",
+    "status": "open",
+    "created": 1797244896105,
+    "items": [],
+    "drop": {
+      "work": "plls",
+      "format": "square",
+      "pal": {
+        "modo": "una",
+        "name": "Homage"
+      },
+      "n": 96,
+      "base": 4095271846,
+      "params": {}
+    }
+  },
+  {
     "id": 1797096382560,
     "name": "drop · DTK · todas · 2026-12-12",
     "status": "open",
