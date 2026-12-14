@@ -1,5 +1,25 @@
 [
   {
+    "id": 1797244904497,
+    "name": "drop · PLLS · Homage · liso · 2026-12-14",
+    "status": "open",
+    "created": 1797244904497,
+    "items": [],
+    "drop": {
+      "work": "plls",
+      "format": "square",
+      "pal": {
+        "modo": "una",
+        "name": "Homage"
+      },
+      "n": 96,
+      "base": 3249012153,
+      "params": {
+        "bg": "solid"
+      }
+    }
+  },
+  {
     "id": 1797244896105,
     "name": "drop · PLLS · Homage · 2026-12-14",
     "status": "open",
