@@ -6369,6 +6369,21 @@ puedan identificar las familias».
 
 Distancia común: 93,7 %. Batería limpia, salvo 1 trazo suelto en 148.
 
+**Vuelta 175 — revisión a fondo: ¿llega cada motor a su original?** Hasta aquí se decía a ojo. Ahora se mide: los ejes de 400 seeds contra
+los del original, a la misma caja, con la mejor posición, escala (±20 %) y reflejo; acierto = F1 a menos de media banda (estudio fuera del
+repo). **El listón es 82**: es lo que dan dos fotos distintas de la misma obra. Dos originales sin relación dan 33–67.
+La mejor de 400, antes de tocar nada: gesto 84, corte 70, tejido 61, bucle 56. **Solo llegaba el gesto.**
+De paso se corrigen dos fallos del gesto. La regla «sin migas» de la 174 borraba el trozo de barra que corona el haz en el cartel (mide dos
+bandas), y el cierre de cabos lo encogía hasta hacerlo astilla. El modo `cartel` no era el cartel. Batería del gesto: 0 trazos sueltos.
+
+**Vuelta 176 — `tejido`, reescrito por su gramática.** Era un peine de palos cortos, con un tercio de los trazos sueltos. Leído trazo a trazo, el
+original se construye como el cartel: un CENTRO que baja y hace escalera; DENTRO y FUERA, sus paralelas a D; un BRAZO que muere contra él; un
+LAZO con panza que sube a morir bajo la escalera; un SUELO a D de FUERA y del LAZO; la ENTRADA a D de la panza; una PATA, un TECHO y su
+FORRO. Y un RECUADRO que los corta a todos. Las medidas van en bandas y en rangos; las piezas que no sostienen a otras son opciones de la
+obra, y también el número de escalones, el espejo, el volteo, el giro y la proporción. `params.original` fija las opciones del original.
+La mejor de 400: de 61 a **87** en sorteo libre, y 91 (mediana 81) con `original`. Sueltos: 0 de 285. Distancia común: 88,8 %. Batería
+limpia. Una tirada que no cumple se repite entera; no se borran trazos. Nunca queda en blanco.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
