@@ -476,6 +476,7 @@
     peine:   { prob: 0.04, n: [1, 1], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     colgado: { prob: 0, n: [2, 4], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     lazos:   { prob: 0, n: [5, 12], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
+    cadena:  { prob: 0, n: [3, 14], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     bucle:   { prob: 0, n: [3, 14], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     tejido:  { prob: 0, n: [7, 20], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },
     gesto:   { prob: 0, n: [5, 12], cerco: [0, 0], w: {}, ejes: {}, reja: {}, libre: {} },   // (solo laboratorio: la travesía como río, vuelta 144)   // (solo laboratorio: el nudo de líneas por construcción, vuelta 143)   // (solo laboratorio: el nudo de lazos por corte, vuelta 142)
@@ -4090,6 +4091,10 @@
     bucle: { vibra: 0.5, esquina: 1, ancho: [0.02, 0.026], gam: [0.32, 0.5], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
              bandas: [1, 1], tramo: [2, 4], paso: [1.2, 2.6], jog: [22, 50], giros: [4, 6], cauces: [0, 0], zona: [0.7, 0.9], arriba: 0.07, minTrazos: 5, maxTrazos: 14, minHaces: 0, minL: 3,   /* (minTrazos 5: de los 24 candidatos gana uno con todas sus celdas y el «7»; con 3 ganaban cadenas de dos celdas) */
              lazo: 0, companeras: [0, 0], acompana: 0, puente: 0, bucle: true, celdasB: [3, 4], papel: { media: 1 } },
+    // LA CADENA (vuelta 177, solo laboratorio): el mismo original que `bucle`, por su gramática —celdas que se apoyan en la pared de la anterior—.
+    cadena: { vibra: 0.5, esquina: 1, ancho: [0.0192, 0.0225], gam: [0.24, 0.34], cuerpo: [1, 1], alto: [1, 1], haces: [1, 1], hebras: [1, 1], cauce: true,
+              bandas: [1, 1], tramo: [2, 4], paso: [1.2, 2.6], jog: [22, 50], giros: [4, 6], cauces: [0, 0], zona: [0.7, 0.9], arriba: 0.07, minTrazos: 4, maxTrazos: 14, minHaces: 0, minL: 3,
+              lazo: 0, companeras: [0, 0], acompana: 0, puente: 0, cadena: true, papel: { media: 1 } },
     // EL TEJIDO (vuelta 143, solo laboratorio): el nudo de líneas por construcción. La referencia es una TRAMA, no un reparto:
     // haces verticales que bajan del borde de arriba de la figura (cortados todos a la misma altura), se ondulan a quiebros
     // cortos y siguen en patas; dos horizontales que entran por la izquierda y salen por la derecha; y un lazo a la izquierda
@@ -5433,6 +5438,67 @@
         const L2 = {}; trazos.forEach((t, i) => { const r = raiz(i); L2[r] = (L2[r] || 0) + largoDe(t.pts); }); let mejor = -1, mL = -1; for (const r in L2) if (L2[r] > mL) { mL = L2[r]; mejor = +r; }
         for (let k = n - 1; k >= 0; k--) if (raiz(k) !== mejor) trazos.splice(k, 1); }
       } }   // (vuelta 165: sin migas; el original no tiene un trazo de menos de 17 bandas)
+    if (O.cadena) { trazos.length = 0;
+      // LA CADENA (vuelta 177): el nudo de lazos por su gramática. `bucle` crece por paralelas al azar y, de 400 seeds, la que más se
+      // acerca al original se queda en 56 sobre 100. Leído trazo a trazo, el original son 8 trazos largos (20–50 bandas) y tres celdas en
+      // cascada, y CADA CELDA SE APOYA EN UNA PARED DE LA ANTERIOR:
+      //   1. el CENTRO da la vuelta casi entera a la celda grande: techo, codo, bajada con un escalón, suelo, y sube a morir bajo la COLA;
+      //   2. DENTRO: su paralela a D por dentro, techo y escalón; por el otro lado sigue recta y ondula, hasta la COLA;
+      //   3. el FORRO: a D bajo DENTRO; un gancho corto a un lado, y al otro se suelta y cae en oblicuo, libre, partiendo la celda;
+      //   4. la COLA entra por el borde, hace codo y vuelve a entrar, corta; 5. el ARCO va a D por fuera de ese codo, salta por encima y
+      //      cae a morir contra DENTRO: es la segunda celda, la de arriba;
+      //   6. FUERA: a D del CENTRO por fuera, de abajo a arriba; arriba dobla y cae libre; abajo hace codo y muere contra la VUELTA;
+      //   7. la VUELTA: a D del doblez de FUERA; en su esquina regresa, baja, y sale en una cola libre: es la tercera celda;
+      //   8. la CAÍDA: a D de esa esquina, y de ahí baja hasta el borde.
+      const dO = new E.Rng((Math.floor((params._papelV != null ? params._papelV : rng.range(0, 1)) * 4294967295) ^ 0x8F3) >>> 0);
+      const orig = !!params.original, op = q => dO.bool(q) || orig, d = D / W, h = 0.5 + g / W * 1.12;
+      const con = { forro: op(0.82), arco: op(0.82), vuelta: op(0.9), caida: op(0.8) };
+      const espX = !orig && dO.bool(0.5), espY = !orig && dO.bool(0.4), giraC = !orig && dO.bool(0.3), aC = orig ? 1 : dO.range(0.62, 1.12), bC = orig ? 1 : dO.range(0.68, 1.25), cC = orig ? 1 : dO.range(0.75, 1.5), incl = orig ? 0 : dO.range(-16, 16) * RAD;   // (la celda grande, más o menos ancha y alta; las otras, más o menos grandes)
+      const V = (x, y) => ({ x, y }), dPl = (q, pl) => { let m = Infinity; for (let i = 0; i + 1 < pl.length; i++) m = min(m, pointSegDist(q.x, q.y, pl[i].x, pl[i].y, pl[i + 1].x, pl[i + 1].y)); return m; };
+      const lado = (pl, vale) => { for (const s1 of [1, -1]) { const q = paralela(pl, s1 * d); if (q && q.length >= 2 && vale(q)) return q; } return null; };
+      const entre = (A, B, t) => V(A.x + (B.x - A.x) * t, A.y + (B.y - A.y) * t);
+      let hecho = null, hY = '';
+      for (let intento = 0; intento < 300 && !hecho; intento++) { const z = {}, r = (lo, hi) => rng.range(lo, hi); let mal = false;
+        if (intento === 140) con.forro = con.forro && orig; if (intento === 200) con.arco = con.arco && orig; if (intento === 240) con.caida = con.caida && orig;
+        // 1. el centro (el origen es su codo de arriba)
+        const K = V(0, 0), P1 = V(-r(3, 4.2), -r(0.5, 1.2)), P0 = V(P1.x - r(1.8, 2.8), P1.y + r(0.1, 0.5)), S1 = V(-r(0.2, 0.9), r(3.1, 4.3)), S2 = V(S1.x - r(1.8, 3), S1.y + r(0.9, 1.7)), Q = V(S2.x - r(1.4, 2.8), S2.y + r(7.4, 9.6) * bC), Q2 = V(Q.x - r(0.9, 1.5), Q.y + r(-0.1, 0.2));
+        const L1 = V(Q2.x - r(11.2, 13.8) * aC, Q2.y - r(3.2, 5) * bC), Rm = entre(Q2, L1, r(0.6, 0.78)); Rm.y += r(0.3, 0.8); const L2 = V(L1.x - r(1, 1.9), L1.y - r(3, 4.1) * bC);
+        // 2. dentro, y su prolongación; 4. la cola, que lo cierra
+        const xO = L2.x + r(1.8, 3), yO = r(-0.2, 1), din = lado([P0, P1, K, S1, S2, entre(S2, Q, r(0.2, 0.42))], q => q[0].y > P0.y); if (!din) continue;
+        const o2 = V(din[0].x - r(1.4, 2.8) * aC, din[0].y + r(0.1, 0.9)), o3 = V(o2.x - r(3.2, 4.6) * aC, o2.y - r(1.1, 2)); if (o3.x < xO + 2.5) continue;
+        const cola = [V(-60, yO + r(2, 3.2)), V(xO - r(5.8, 7.6), yO + r(2.2, 3)), V(xO - r(4.4, 5.4), yO + r(1.2, 1.9)), V(xO, yO)], k1 = V(xO - r(0.3, 0.8), yO - r(1.9, 2.6)), k2 = V(k1.x + r(0.3, 0.6), k1.y - r(0.4, 0.7)), k3 = V(k2.x + r(3.4, 5.4), k2.y - r(0.3, 0.8)); z.cola = cola.concat([k1, k2, k3]);
+        z.dentro = [V(xO + h + r(0.02, 0.15), yO - r(0.1, 0.3)), o3, o2].concat(din);
+        { const xe = L2.x - r(0.5, 1.1), a0 = cola[2], a1 = cola[3], ye = a0.y + (a1.y - a0.y) * clamp((xe - a0.x) / (a1.x - a0.x), 0, 1); z.centro = [P0, P1, K, S1, S2, Q, Q2, Rm, L1, L2, V(xe, ye + h + r(0.02, 0.12))]; if (L2.y < ye + 2) continue; }
+        // 3. el forro
+        if (con.forro) { const f = lado(z.dentro.slice(0, 3), q => q[1].y > o3.y), l = lado([L1, L2, z.centro[z.centro.length - 1]], q => q[1].x > L2.x); if (!f || !l) continue; const gx = l[2].x, yCo = x => cola[2].y + (cola[3].y - cola[2].y) * clamp((x - cola[2].x) / (cola[3].x - cola[2].x), 0, 1), gy = max(yCo(gx) + d * 1.08, f[0].y + (f[1].y - f[0].y) * clamp((gx - f[0].x) / (f[1].x - f[0].x), -0.6, 0.6)), fx = xO + 0.15, fy = max(yO + d * 1.06, f[0].y + (f[1].y - f[0].y) * clamp((fx - f[0].x) / (f[1].x - f[0].x), -0.6, 0.6));   /* (por debajo de la cola y de dentro, a D de las dos) */
+          const cr = entre(f[1], f[2], r(0.18, 0.34)), bajo = min(L1.y, Rm.y), Lc = (bajo - cr.y) * r(0.62, 0.86); z.forro = [entre(V(gx, gy), V(l[1].x, l[1].y), r(0.45, 0.75)), V(gx, gy)].concat(fx > gx + 0.8 && fx < f[1].x - 1.5 ? [V(fx, fy)] : [], [f[1], cr, V(cr.x - Lc * r(0.28, 0.5), cr.y + Lc)]); }
+        // 5. el arco
+        if (con.arco) { const a = lado([cola[2], V(xO, yO), k1, k2, k3].slice(2), q => q[0].x < k1.x); if (!a) continue; const xd = P0.x - h - r(0.05, 0.2), ax = a[0].x, A = V(ax - r(3.6, 5), a[0].y + r(0.9, 1.7)), B = V(A.x - r(0.1, 0.5), A.y + r(0.4, 0.7)), xc0 = B.x + r(0.3, 0.8), yc = cola[2].y + (cola[3].y - cola[2].y) * clamp((xc0 - cola[2].x) / (cola[3].x - cola[2].x), 0, 1) - h;
+          if (yc - B.y < 1.2 || xc0 < cola[1].x) continue; const cu = V((a[2].x + xd) / 2 + r(0, 1.2), min(a[2].y, P1.y) - r(0.9, 1.9)), hb = V(xd - r(0.9, 1.4), cu.y + r(0.7, 1.4)), yd = (() => { const u = z.dentro; for (let i = 0; i + 1 < u.length; i++) if ((u[i].x - xd) * (u[i + 1].x - xd) <= 0) return u[i].y + (u[i + 1].y - u[i].y) * (xd - u[i].x) / (u[i + 1].x - u[i].x); return 1; })();
+          if (cu.x < a[2].x + 0.8 || hb.x < cu.x + 0.8) continue; z.arco = [V(xc0, yc), B, A, V(ax - r(0.3, 0.7), a[0].y + r(0.1, 0.5)), a[1], V(a[2].x - r(0, 0.6), a[2].y), cu, hb, V(xd, yd - h - r(0, 0.06))]; }
+        // 6. fuera
+        const fu = lado([entre(K, S1, 0.8), S1, S2, Q, Q2], q => q[2].x > S2.x); if (!fu) continue; const w2 = r(2.6, 3.6) * cC, u1 = V(fu[1].x + r(0, 0.3), fu[1].y - r(0.8, 1.1)), u2 = V(u1.x + r(1.7, 2.6) * cC, u1.y + r(0.05, 0.4)), u3 = V(u2.x + r(0.6, 1.1), u2.y + r(0.8, 1.5)), u4 = V(u3.x + r(1.7, 2.7) * cC, u3.y + r(4.4, 6) * cC);
+        const q1 = V(fu[4].x - r(0.4, 1), fu[4].y + r(2.2, 3.4)), q2 = V(q1.x + r(0.3, 0.8), q1.y + r(0.8, 1.4)); z.fuera = [u4, u3, u2, u1].concat(fu.slice(1), [q1, q2]);
+        // 7. la vuelta
+        const vu = lado([u1, u2, u3, u4], q => q[2].x > u3.x); let fin = V(q2.x + r(3, 4.4), q2.y + r(1.1, 1.9)); if (!vu) continue;
+        if (con.vuelta) { const e3 = entre(vu[2], vu[3], 1 + d / hypot(vu[3].x - vu[2].x, vu[3].y - vu[2].y) * r(1.0, 1.5)), e4 = V(e3.x - r(2.2, 3), e3.y + r(1, 1.6)), e5 = V(e4.x - r(1.8, 2.7), e4.y + r(0.1, 0.5)), e6 = V(e5.x - r(0.5, 1.2), e5.y + r(3.2, 4.4) * cC), e7 = V(e6.x - r(0.9, 1.7), e6.y + r(2.4, 3.4) * cC), e8 = V(e7.x - r(1.6, 2.5), e7.y + r(1.8, 2.7)), e9 = V(e8.x + r(1.4, 2.2), e8.y + r(1.2, 1.9)), e10 = V(e9.x + r(1.4, 2.1), e9.y + r(0.4, 0.8)), e11 = V(e10.x + r(2.4, 4), e10.y + r(0.2, 0.6));
+          z.vuelta = [V(vu[0].x + r(0.2, 0.5), vu[0].y - r(1.3, 2)), V(vu[0].x + 0.02, vu[0].y), vu[1], vu[2], e3, e4, e5, e6, e7, e8, e9, e10, e11];
+          const ti = r(0.55, 0.9), obj = entre(e7, e8, ti), nx = -(e8.y - e7.y), ny = e8.x - e7.x, nn = hypot(nx, ny), s0 = Math.sign((q2.x - obj.x) * nx + (q2.y - obj.y) * ny) || 1; fin = V(obj.x + nx / nn * s0 * (h + 0.04), obj.y + ny / nn * s0 * (h + 0.04)); if (fin.x < q2.x + 1.5 || fin.y < q2.y - 0.3) continue;
+          // 8. la caída
+          if (con.caida) { const c = lado([vu[2], e3, e4, e5, entre(e5, e6, r(0.75, 1.1))], q => q[2].y > e4.y); if (!c) continue; const g1 = V(c[1].x + r(-0.1, 0.4), c[1].y + r(-0.1, 0.3)), g2 = V(g1.x + r(1.2, 2), g1.y + r(1.7, 2.5)), g3 = V(g2.x + r(-0.2, 0.15), g2.y + r(1.8, 2.7)), g4 = V(g3.x + r(2.4, 3.8), g3.y + r(2.2, 3.2)), g5 = V(g4.x + r(-0.1, 0.4), g4.y + r(0.7, 1.4)), g6 = V(g5.x - r(0.4, 1), g5.y + r(1.7, 2.6)), g7 = V(g6.x + r(-0.4, 0.4), g6.y + r(3.4, 5.4)); z.caida = [c[4], c[3], c[2], c[1], g2, g3, g4, g5, g6, g7]; } }
+        z.fuera.push(fin); if (z.fuera[z.fuera.length - 2].y > fin.y + 0.4) continue;
+        // la cola llega hasta donde llega el arco, o un poco más (en el original sale por el canto del papel)
+        const xA = min(con.arco ? z.arco[1].x : 99, cola[1].x) - r(1.6, 3.4); z.cola[0] = V(xA, cola[1].y + (cola[0].y - cola[1].y) * 0.15);
+        const giro = u => { let x = espX ? -u.x : u.x, y = espY ? -u.y : u.y; if (giraC) { const q = x; x = y; y = -q; } return V(x * Math.cos(incl) - y * Math.sin(incl), x * Math.sin(incl) + y * Math.cos(incl)); };
+        const nom = Object.keys(z), pls = nom.map(n => z[n].filter((u, i, a) => !i || hypot(u.x - a[i - 1].x, u.y - a[i - 1].y) > 0.06));
+        const ms = pls.map(q => muestrear(q, 0.25)); for (let i = 0; i < pls.length && !mal; i++) { if (sePisa(pls[i].map(q => V(q.x * W, q.y * W)))) { mal = true; hY = 'pisa ' + nom[i]; break; }
+          for (let j = 0; j < pls.length && !mal; j++) { if (i === j) continue; const Pj = pls[j], a0 = Pj[0], a9 = Pj[Pj.length - 1]; for (let n = 0; n < ms[i].length; n++) { const q = ms[i][n], v = dPl(q, Pj); if (v >= d * 0.975) continue; const cab = n < 5 || n >= ms[i].length - 5, cj = min(hypot(q.x - a0.x, q.y - a0.y), hypot(q.x - a9.x, q.y - a9.y)) < v + 0.6; if (v < h * 0.95 || !(cab || cj)) { mal = true; hY = nom[i] + '-' + nom[j]; break; } } } }
+        { const T = pls.flat().map(giro), xs = T.map(u => u.x), ys = T.map(u => u.y); if ((max(...xs) - min(...xs)) * W > fw * 0.93 || (max(...ys) - min(...ys)) * W > fh * 0.93) { mal = true; hY = 'papel'; } }   // (cabe en el papel, con aire)
+        if (globalThis.__r) globalThis.__r[mal ? hY : 'bien'] = (globalThis.__r[mal ? hY : 'bien'] || 0) + 1;
+        if (!mal) hecho = { pls: pls.map(q => q.map(giro)), nom }; }
+      if (hecho) { const P = hecho.pls;
+        let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const q of P) for (const u of q) { x0 = min(x0, u.x); x1 = max(x1, u.x); y0 = min(y0, u.y); y1 = max(y1, u.y); }
+        const cx = fw / 2 - (x0 + x1) / 2 * W, cy = fh * rng.range(0.45, 0.5) - (y0 + y1) / 2 * W; P.forEach((q, i) => { const pts = q.map(u => V(u.x * W + cx, u.y * W + cy)); trazos.push({ pts, segs: segsDe(pts), rel: 'hebra', nom: hecho.nom[i] }); }); } }
     if (O.tejido) { trazos.length = 0;
       // EL TEJIDO POR SU GRAMÁTICA (vuelta 176). El de antes era un peine: una horizontal, verticales colgando, palos cortos y uno de cada
       // tres sueltos; de 400 seeds, la que más se acercaba al original se quedaba en 61 sobre 100 (dos fotos de la misma obra dan 82; dos
@@ -5643,7 +5709,7 @@
       // (la anchura varía ±2 % por trazo; en la travesía, con el pelo a 0,04 W, eso se
       // comía medio canal, y aun ±0,5 % de una banda de 82 px es medio píxel por filo:
       // ahí la anchura es la misma en todos los trazos)
-      ctx.trazos.push({ pts: t.pts, segs: t.segs, ramas: t.ramas || [], W: W * (t.wk || 1) * (TRAV || t.wk || O.gesto || O.bucle || O.tejido ? 1 : rng.range(0.98, 1.02)),   /* (sin temblor de anchura en los tipos de distancia común: ±2 % por trazo movía el hueco medio g) */ rel: t.rel, sangra: fuera, gubia: null, fin: 'hebra', celdas: 0, cruza: false, marco: t.rel === 'marco', caras: t.carasL || [null, null], recta: !!t.recta }); }
+      ctx.trazos.push({ pts: t.pts, segs: t.segs, ramas: t.ramas || [], W: W * (t.wk || 1) * (TRAV || t.wk || O.gesto || O.bucle || O.tejido || O.cadena ? 1 : rng.range(0.98, 1.02)),   /* (sin temblor de anchura en los tipos de distancia común: ±2 % por trazo movía el hueco medio g) */ rel: t.rel, sangra: fuera, gubia: null, fin: 'hebra', celdas: 0, cruza: false, marco: t.rel === 'marco', caras: t.carasL || [null, null], recta: !!t.recta }); }
     holguras(ctx);
     const med = ctx.trazos.length ? medir(ctx.trazos, W, fw, fh) : { ojos: [], ocupacion: 0 };
     const pas = pasillos(ctx.trazos, W, D);
@@ -5655,7 +5721,7 @@
     let pisa = 0, manda = Ls.length ? Ls[Ls.length - 1] : 0; if (O.brazos) { const cs = new Set(); for (const t of ctx.trazos) for (const q of muestrear(t.pts, W / 2)) if (q.x >= 0 && q.y >= 0 && q.x < fw && q.y < fh) cs.add(Math.floor(q.x / fw * 3) + 3 * Math.floor(q.y / fh * 3)); pisa = cs.size; }
     return { trazos: ctx.trazos, W, g, D, cerco: 0, patas: 0, masaN: 0, masa: med.ocupacion, objMasa: 0, mano: 1, ventanas: 0,
              pega: 1, recto: 0.6, vibF: 0, conc: 0, relleno: 1, relCount: { hebra: ctx.trazos.length }, vibra: false,
-             pliego: O.brazos ? { pisa, manda, masa: med.ocupacion } : null, sueltos: O.junto ? sueltos : 0, cauce: !!O.cauce, papel, redQ, patasN, haces: O.cauce ? haces : 0, minTrazos: O.minTrazos || 0, maxTrazos: O.maxTrazos || 0, minHaces: O.minHaces || 0, gestoT: !!O.gesto || !!O.tejido, orto: false, travesia: TRAV, halo: ctx.halo, cierre: CIERRE_POR, rumbos: [0],
+             pliego: O.brazos ? { pisa, manda, masa: med.ocupacion } : null, sueltos: O.junto ? sueltos : 0, cauce: !!O.cauce, papel, redQ, patasN, haces: O.cauce ? haces : 0, minTrazos: O.minTrazos || 0, maxTrazos: O.maxTrazos || 0, minHaces: O.minHaces || 0, gestoT: !!O.gesto || !!O.tejido || !!O.cadena, orto: false, travesia: TRAV, halo: ctx.halo, cierre: CIERRE_POR, rumbos: [0],
              modelo: 'hebra', pedidos: max(3, ctx.trazos.length), celdas: 0, cobertura: med.ocupacion, dbg: null, bordes: null, ladeo: 0, centros: 1,
              ojos: med.ojos, ocupacion: med.ocupacion, pasillos: pas.n, largoPas: pas.largo / W, vert, quiebros,
              largoMax: Ls.length ? Ls[Ls.length - 1] : 0, reparto: lMed > 0 ? Ls[Ls.length - 1] / lMed : 0,

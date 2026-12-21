@@ -6384,6 +6384,15 @@ obra, y también el número de escalones, el espejo, el volteo, el giro y la pro
 La mejor de 400: de 61 a **87** en sorteo libre, y 91 (mediana 81) con `original`. Sueltos: 0 de 285. Distancia común: 88,8 %. Batería
 limpia. Una tirada que no cumple se repite entera; no se borran trazos. Nunca queda en blanco.
 
+**Vuelta 177 — `cadena`: el nudo de lazos por su gramática (tipo nuevo, solo laboratorio; `bucle` no se toca).** Leído trazo a trazo, el
+original son 8 trazos largos y tres celdas en cascada, y cada celda se apoya en una pared de la anterior: el CENTRO da la vuelta a la
+celda grande; DENTRO es su paralela; el FORRO va bajo DENTRO y cae en oblicuo; la COLA entra por el borde y el ARCO salta por encima; FUERA es
+la paralela exterior del centro, la VUELTA se apoya en FUERA, y la CAÍDA, en la VUELTA. Opciones de la obra: forro, arco, vuelta, caída, espejo,
+volteo, giro, inclinación (±16°) y tamaño de cada celda. La mejor de 400: 80 en sorteo libre (`bucle`, 56) y 86 con `params.original`
+(listón, 82). Cabos libres: 24 % (original, 19 %). Distancia común: 91,9 %. Sueltos: 0 de 219. Batería limpia.
+**Variedad, medida igual** (parejas de seeds que pasan de 82, o sea, casi la misma obra): corte, bucle y cadena 0 %; tejido 3,7 %; **gesto
+21,5 %**. El gesto llega al original, pero se repite: es lo siguiente.
+
 **Sin decidir, y es del autor:** si el macizo debe poder llevar ramas (hoy no); y el modelo `calco`, que lleva ejes de obras ajenas en un
 repositorio público.
 
