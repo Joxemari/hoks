@@ -162,6 +162,8 @@
   }
 
   function missing(slug) {
+    // Sin ensayo todavía: que no se indexe una página vacía.
+    const nx = document.createElement('meta'); nx.name = 'robots'; nx.content = 'noindex'; document.head.appendChild(nx);
     const wrap = document.createElement('div'); wrap.className = 'mo-wrap';
     wrap.innerHTML = '<a class="mo-back" href="index.html">← ' + t('mof.back', 'Back to') + ' hoks</a>' +
       '<div class="mo-hero"><div class="mo-rail"></div><div><span class="mo-eye">' +

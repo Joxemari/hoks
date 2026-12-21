@@ -3,7 +3,7 @@
 > hoks — code blacksmith, forging algorithms into matter.
 > Joxemari Gallastegi works between Donostia and San Francisco.
 > Each family is a rule, not a picture: an algorithm
-> plus a seed, a deterministic RNG, and a weighted palette. What you see is the
+> plus a seed, a deterministic RNG, and a palette. What you see is the
 > residue of a system at work. No framework, no build step: the repository is
 > the website.
 
@@ -13,12 +13,11 @@ apart, not one decision apart.
 
 ## Vocabulary
 
-- **family** — a matrix of rules with its own name (PLLS, KRRTK, DTKRT, ECLPS,
-  TRZS). Not a collection of images: the images are what the rules leave behind.
+- **family** — a matrix of rules with its own name (PLLS, KRRTK, DTK). Not a collection of images: the images are what the rules leave behind.
 - **seed** — the integer that fixes one piece. `Rng` is an LCG, so seed → image
   is a function, not a lottery.
-- **palette** — a named set of colours, chosen by weight at draw time. Recent
-  palettes are likelier; retired ones stop appearing but keep their history.
+- **palette** — a named set of colours, drawn at even odds among the active
+  ones, or fixed by hand. Retired ones stop appearing but keep their history.
 - **format** — every piece exists square, vertical and horizontal (1:√2, DIN).
   Not a crop: the algorithm is given other dimensions and recomposes.
 - **sheet** (*pliego*) — the paper it prints on: A4, A3, A2, A1 at 300 dpi.

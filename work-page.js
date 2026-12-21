@@ -47,7 +47,7 @@
   // lenguaje universal: no se traduce, se lee igual en cualquier idioma.
   const FAM_CODE = {
     plls:  'capsule = (p1,p2,thick)  · a distance\nn = weighted(archetype)  · 4 moods\nplace = try 24×, else overlap\nskin  = 1 of 7 finishes\nground = flat 7/10 · gradient 3/10 + grain',
-    krrtk: 'square(x,y,s):\n  if s>min and rng()<split:\n    4× square(·, s/2)  · divide\n  else:\n    fill(square)  · or stop',
+    krrtk: 'square → 4, drop the 4th  · twice\n13 squares per field\nshow = rand > 0.6  · mid 0.5\nif none: lower it, look again\nink = 60%  · overlaps add tones\nground = flat 7/10 · mesh 3/10 + grain',
     dtk:   'grid = n×n circles\npresent[i][j] = rng() ≤ 0.8\ncolor = pick(palette)\ndraw circle if present',
     dtkrt: 'lattice = grid(cols,rows)\nmask[c] = rand ≤ t  · circle?\nregion  = grow(cell→cell)  · shared\nrole = luma → floor/block/dot\nground = flat 7/10 · mesh 3/10 + grain',
     eclps: 'two disks, one ground\nΔ = offset(disk₂)  · the eclipse\nrole = luma → shadow / light\nground = mesh + grain',
@@ -132,7 +132,7 @@
   text-transform: uppercase; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 12px; }
 .wk-next .nb:hover { color: var(--blue); }
 @media (max-width: 720px) { .wk-mof { grid-template-columns: 1fr; } }
-.wk-soon { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 12px;
+.wk-soon { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 12px;
   color: var(--mut); letter-spacing: 0.04em; }
 .wk-soon-badge { font-family: var(--geo); font-weight: 700; font-size: 10px; letter-spacing: 0.14em;
   text-transform: uppercase; background: var(--acid); color: var(--ink); padding: 5px 11px; border-radius: 20px; }
@@ -210,12 +210,12 @@
       // Cartela de museo: "This one" · nombre · seed vivo (con punto ácido que
       // dice que se regenera) · formato · edición · año. Sin rareza (eso es del lab).
       const cart = el('div', 'wk-cartela',
-        '<div class="sh"><span class="live-dot"></span>' + esc(t('cartela.thisone', 'This one')) + '</div>' +
+        '<div class="sh"><span class="live-dot"></span><span data-k="cartela.thisone">' + esc(t('cartela.thisone', 'This one')) + '</span></div>' +
         '<div class="cart"><span class="big">' + FAM_EM[slug] + ' ' + esc(slug.toUpperCase()) + '</span>' +
-        '<div><span class="k">' + esc(t('cartela.seed', 'seed')) + '</span> <span class="seedval">…</span></div>' +
-        '<div><span class="k">' + esc(t('cartela.format', 'format')) + '</span> ' + esc(t('cartela.horizontal', 'Horizontal (DIN)')) + '</div>' +
-        '<div><span class="k">' + esc(t('cartela.edition', 'edition')) + '</span> ' + esc(t('cartela.unique', '1/1 · unique print')) + '</div>' +
-        '<div class="cart-year" style="display:none"><span class="k">' + esc(t('cartela.year', 'year')) + '</span> <span class="yearval"></span></div>' +
+        '<div><span class="k" data-k="cartela.seed">' + esc(t('cartela.seed', 'seed')) + '</span> <span class="seedval">…</span></div>' +
+        '<div><span class="k" data-k="cartela.format">' + esc(t('cartela.format', 'format')) + '</span> <span data-k="cartela.horizontal">' + esc(t('cartela.horizontal', 'Horizontal (DIN)')) + '</span></div>' +
+        '<div><span class="k" data-k="cartela.edition">' + esc(t('cartela.edition', 'edition')) + '</span> <span data-k="cartela.unique">' + esc(t('cartela.unique', '1/1 · unique print')) + '</span></div>' +
+        '<div class="cart-year" style="display:none"><span class="k" data-k="cartela.year">' + esc(t('cartela.year', 'year')) + '</span> <span class="yearval"></span></div>' +
         '</div>');
       // El botón vive DENTRO de la tarjeta "This one", a la derecha, como el mockup.
       genBtn = el('button', 'wk-gen', '↻ ' + esc(t('btn.generate', 'Generate')));
@@ -247,7 +247,7 @@
     //    un enlace muerto: la sección queda referenciada, no rota.
     const mof = el('div', 'wk-mof');
     mof.innerHTML =
-      '<div><div class="wk-mof-k">' + esc(t('mof.k', 'Making of')) + '</div>' +
+      '<div><div class="wk-mof-k" data-k="mof.k">' + esc(t('mof.k', 'Making of')) + '</div>' +
       '<div class="wk-mof-t"></div><div class="wk-mof-s"></div></div>';
     const mofGo = el('a', 'wk-mof-go soon'); mofGo.textContent = t('mof.prep', 'In preparation');
     mof.appendChild(mofGo);
@@ -329,6 +329,7 @@
     // ── Cambio de idioma: reescribir las etiquetas dependientes del idioma ──
     // (el nav se re-traduce solo; estas se construyen en JS y hay que refrescarlas)
     global.addEventListener('hoks:langchange', () => {
+      root.querySelectorAll('[data-k]').forEach(e => { e.textContent = t(e.dataset.k, e.textContent); });
       const genLabel = root.querySelector('.wk-gen');
       if (genLabel) genLabel.textContent = '↻ ' + t('btn.generate', 'Generate');
       const genSec = root.querySelector('.wk-sec');
@@ -346,7 +347,7 @@
     let pieces = [];
     function openPiece(i) {
       const p = pieces[i]; if (!p) return;
-      lbImg.src = imgOf(p);
+      lbImg.src = imgOf(p); lbImg.alt = slug.toUpperCase() + ' #' + p.seed;
       const d = p.savedAt ? new Date(p.savedAt) : null;
       lbCap.textContent = '#' + p.seed + (d ? ' · ' + d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '');
       lb.classList.add('open');
@@ -359,7 +360,7 @@
         // vez de dejar un hueco, para que la sección vacía no parezca rota.
         if (!pieces.length) {
           grid.appendChild(el('div', 'wk-soon',
-            '<span class="wk-soon-badge">Soon</span> New work is being made for this family.'));
+            '<span class="wk-soon-badge" data-k="soon.badge">' + esc(t('soon.badge', 'Soon')) + '</span> <span data-k="soon.text">' + esc(t('soon.text', 'New work is being made for this family.')) + '</span>'));
           return;
         }
         pieces.forEach((p, i) => {
@@ -399,6 +400,8 @@
   // de dejar la página en blanco preguntándose qué ha pasado.
   function missing() {
     css();
+    // Una dirección sin obra no se indexa.
+    const nx = document.createElement('meta'); nx.name = 'robots'; nx.content = 'noindex'; document.head.appendChild(nx);
     const root = el('div', 'wk');
     const head = el('div', 'wk-head');
     head.appendChild(el('h1', 'wk-name', '—'));
