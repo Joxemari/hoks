@@ -1,7 +1,79 @@
 {
   "note": "Que paleta usa cada obra guardada. Las filas source:\"backfill\" se reconstruyeron re-renderizando cada seed con el algoritmo de su epoca (rescatado de git) y comparando pixel a pixel: los JSON de obras nunca guardaron la paleta. Las nuevas las escribe la propia pagina al Guardar (source:\"save\"). Regenerable; no editar a mano.",
-  "generated": 1797843341518,
+  "generated": 1798460294767,
   "works": [
+    {
+      "family": "plls",
+      "seed": 1753933620,
+      "savedAt": 1798460243326,
+      "paletteId": 22,
+      "paletteName": "Homage",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 941382459,
+      "savedAt": 1798460243577,
+      "paletteId": 22,
+      "paletteName": "Homage",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 320096711,
+      "savedAt": 1798460243716,
+      "paletteId": 22,
+      "paletteName": "Homage",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 1673261581,
+      "savedAt": 1798460243972,
+      "paletteId": 22,
+      "paletteName": "Homage",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 3063607803,
+      "savedAt": 1798460244093,
+      "paletteId": 22,
+      "paletteName": "Homage",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 3105740188,
+      "savedAt": 1798460244344,
+      "paletteId": 22,
+      "paletteName": "Homage",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 2119465166,
+      "savedAt": 1798460244605,
+      "paletteId": 22,
+      "paletteName": "Homage",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 617907852,
+      "savedAt": 1798460244867,
+      "paletteId": 22,
+      "paletteName": "Homage",
+      "source": "save"
+    },
+    {
+      "family": "plls",
+      "seed": 1086635512,
+      "savedAt": 1798460244991,
+      "paletteId": 22,
+      "paletteName": "Homage",
+      "source": "save"
+    },
     {
       "family": "plls",
       "seed": 439438801,
