@@ -1,5 +1,484 @@
 [
   {
+    "id": 1798390239704,
+    "name": "drop · PLLS · Homage · liso · 2026-12-27",
+    "status": "open",
+    "created": 1798390239704,
+    "items": [
+      {
+        "work": "plls",
+        "seed": 1753933620,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {
+          "bg": "solid"
+        },
+        "palSel": 21,
+        "palName": "Homage",
+        "drop": 1798390239704,
+        "palId": 22,
+        "palColors": [
+          "#fef9c6",
+          "#ffcc4d",
+          "#f5b800",
+          "#56a1c4",
+          "#4464a1",
+          "#ee726b",
+          "#df5f50",
+          "#5a3034"
+        ],
+        "addedAt": 1798390247925,
+        "code": {
+          "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "plls",
+        "seed": 941382459,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {
+          "bg": "solid"
+        },
+        "palSel": 21,
+        "palName": "Homage",
+        "drop": 1798390239704,
+        "palId": 22,
+        "palColors": [
+          "#fef9c6",
+          "#ffcc4d",
+          "#f5b800",
+          "#56a1c4",
+          "#4464a1",
+          "#ee726b",
+          "#df5f50",
+          "#5a3034"
+        ],
+        "addedAt": 1798390256467,
+        "code": {
+          "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "plls",
+        "seed": 320096711,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {
+          "bg": "solid"
+        },
+        "palSel": 21,
+        "palName": "Homage",
+        "drop": 1798390239704,
+        "palId": 22,
+        "palColors": [
+          "#fef9c6",
+          "#ffcc4d",
+          "#f5b800",
+          "#56a1c4",
+          "#4464a1",
+          "#ee726b",
+          "#df5f50",
+          "#5a3034"
+        ],
+        "addedAt": 1798390266283,
+        "code": {
+          "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "plls",
+        "seed": 1673261581,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {
+          "bg": "solid"
+        },
+        "palSel": 21,
+        "palName": "Homage",
+        "drop": 1798390239704,
+        "palId": 22,
+        "palColors": [
+          "#fef9c6",
+          "#ffcc4d",
+          "#f5b800",
+          "#56a1c4",
+          "#4464a1",
+          "#ee726b",
+          "#df5f50",
+          "#5a3034"
+        ],
+        "addedAt": 1798390272251,
+        "code": {
+          "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "plls",
+        "seed": 3063607803,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {
+          "bg": "solid"
+        },
+        "palSel": 21,
+        "palName": "Homage",
+        "drop": 1798390239704,
+        "palId": 22,
+        "palColors": [
+          "#fef9c6",
+          "#ffcc4d",
+          "#f5b800",
+          "#56a1c4",
+          "#4464a1",
+          "#ee726b",
+          "#df5f50",
+          "#5a3034"
+        ],
+        "addedAt": 1798390277491,
+        "code": {
+          "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "plls",
+        "seed": 3105740188,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {
+          "bg": "solid"
+        },
+        "palSel": 21,
+        "palName": "Homage",
+        "drop": 1798390239704,
+        "palId": 22,
+        "palColors": [
+          "#fef9c6",
+          "#ffcc4d",
+          "#f5b800",
+          "#56a1c4",
+          "#4464a1",
+          "#ee726b",
+          "#df5f50",
+          "#5a3034"
+        ],
+        "addedAt": 1798390283981,
+        "code": {
+          "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "plls",
+        "seed": 2119465166,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {
+          "bg": "solid"
+        },
+        "palSel": 21,
+        "palName": "Homage",
+        "drop": 1798390239704,
+        "palId": 22,
+        "palColors": [
+          "#fef9c6",
+          "#ffcc4d",
+          "#f5b800",
+          "#56a1c4",
+          "#4464a1",
+          "#ee726b",
+          "#df5f50",
+          "#5a3034"
+        ],
+        "addedAt": 1798390287415,
+        "code": {
+          "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "plls",
+        "seed": 617907852,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {
+          "bg": "solid"
+        },
+        "palSel": 21,
+        "palName": "Homage",
+        "drop": 1798390239704,
+        "palId": 22,
+        "palColors": [
+          "#fef9c6",
+          "#ffcc4d",
+          "#f5b800",
+          "#56a1c4",
+          "#4464a1",
+          "#ee726b",
+          "#df5f50",
+          "#5a3034"
+        ],
+        "addedAt": 1798390288411,
+        "code": {
+          "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "plls",
+        "seed": 1086635512,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {
+          "bg": "solid"
+        },
+        "palSel": 21,
+        "palName": "Homage",
+        "drop": 1798390239704,
+        "palId": 22,
+        "palColors": [
+          "#fef9c6",
+          "#ffcc4d",
+          "#f5b800",
+          "#56a1c4",
+          "#4464a1",
+          "#ee726b",
+          "#df5f50",
+          "#5a3034"
+        ],
+        "addedAt": 1798390291001,
+        "code": {
+          "algo": "9daa483c416b0285e78e300269c6abb26cd38ff7",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      }
+    ],
+    "drop": {
+      "work": "plls",
+      "format": "horizontal",
+      "pal": {
+        "modo": "una",
+        "name": "Homage"
+      },
+      "n": 96,
+      "base": 1214576420,
+      "params": {
+        "bg": "solid"
+      }
+    }
+  },
+  {
+    "id": 1798390227773,
+    "name": "drop · PLLS · Poet · liso · 2026-12-27",
+    "status": "open",
+    "created": 1798390227773,
+    "items": [],
+    "drop": {
+      "work": "plls",
+      "format": "horizontal",
+      "pal": {
+        "modo": "una",
+        "name": "Poet"
+      },
+      "n": 96,
+      "base": 1318116975,
+      "params": {
+        "bg": "solid"
+      }
+    }
+  },
+  {
+    "id": 1798390213668,
+    "name": "drop · PLLS · Escape · liso · 2026-12-27",
+    "status": "open",
+    "created": 1798390213668,
+    "items": [],
+    "drop": {
+      "work": "plls",
+      "format": "horizontal",
+      "pal": {
+        "modo": "una",
+        "name": "Escape"
+      },
+      "n": 96,
+      "base": 761691,
+      "params": {
+        "bg": "solid"
+      }
+    }
+  },
+  {
+    "id": 1798390196202,
+    "name": "drop · PLLS · todas · liso · 2026-12-27",
+    "status": "open",
+    "created": 1798390196202,
+    "items": [],
+    "drop": {
+      "work": "plls",
+      "format": "horizontal",
+      "pal": {
+        "modo": "todas"
+      },
+      "n": 96,
+      "base": 2965205836,
+      "params": {
+        "bg": "solid"
+      }
+    }
+  },
+  {
+    "id": 1798390128750,
+    "name": "drop · KRRTK · todas · liso · 2026-12-27",
+    "status": "open",
+    "created": 1798390128750,
+    "items": [
+      {
+        "work": "krrtk",
+        "seed": 521932987,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {
+          "bg": "solid"
+        },
+        "palSel": "auto",
+        "palName": "Iris",
+        "drop": 1798390128750,
+        "palId": 25,
+        "palColors": [
+          "#ebedec",
+          "#71859d",
+          "#f6d448",
+          "#fafafa"
+        ],
+        "addedAt": 1798390137995,
+        "code": {
+          "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "krrtk",
+        "seed": 2074566069,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {
+          "bg": "solid"
+        },
+        "palSel": "auto",
+        "palName": "Escape",
+        "drop": 1798390128750,
+        "palId": 14,
+        "palColors": [
+          "#f3e17e",
+          "#dd483c",
+          "#4b8a5f",
+          "#0d150b",
+          "#faf8e2"
+        ],
+        "addedAt": 1798390139773,
+        "code": {
+          "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "krrtk",
+        "seed": 1395176458,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {
+          "bg": "solid"
+        },
+        "palSel": "auto",
+        "palName": "Sheets",
+        "drop": 1798390128750,
+        "palId": 10,
+        "palColors": [
+          "#025760",
+          "#7fd0d3",
+          "#b3ead7",
+          "#eff7f5",
+          "#fae9c1",
+          "#f8ca75",
+          "#e88d44"
+        ],
+        "addedAt": 1798390142657,
+        "code": {
+          "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "krrtk",
+        "seed": 3085965663,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {
+          "bg": "solid"
+        },
+        "palSel": "auto",
+        "palName": "Poet",
+        "drop": 1798390128750,
+        "palId": 28,
+        "palColors": [
+          "#f4f3ed",
+          "#efc807",
+          "#ed5d53",
+          "#e2dbb5",
+          "#45291c",
+          "#080b0f"
+        ],
+        "addedAt": 1798390143950,
+        "code": {
+          "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      },
+      {
+        "work": "krrtk",
+        "seed": 3812959768,
+        "format": "horizontal",
+        "base": 1000,
+        "params": {
+          "bg": "solid"
+        },
+        "palSel": "auto",
+        "palName": "Mondrian",
+        "drop": 1798390128750,
+        "palId": 2,
+        "palColors": [
+          "#0a0a0a",
+          "#f7f3f2",
+          "#0077e1",
+          "#f5d216",
+          "#fc3503"
+        ],
+        "addedAt": 1798390163569,
+        "code": {
+          "algo": "e80e6918cc96a44748b6e46c7a06b122ac53de95",
+          "engine": "d2a68bcaae79d0bb778f6bd02c4f9a38ab50059e"
+        }
+      }
+    ],
+    "drop": {
+      "work": "krrtk",
+      "format": "horizontal",
+      "pal": {
+        "modo": "todas"
+      },
+      "n": 96,
+      "base": 737657344,
+      "params": {
+        "bg": "solid"
+      }
+    }
+  },
+  {
     "id": 1797244921882,
     "name": "drop · PLLS · Homage · liso · 2026-12-14",
     "status": "open",
